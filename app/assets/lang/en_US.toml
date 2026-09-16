@@ -227,7 +227,7 @@ errorTitle = "Something Went Wrong"
 errorMessage = "Microsoft authentication failed. Please try again."
 okButton = "OK"
 
-[js.settings.mstfLogout]
+[js.settings.msftLogout]
 errorTitle = "Something Went Wrong"
 errorMessage = "Microsoft logout failed. Please try again."
 okButton = "OK"

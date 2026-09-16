@@ -331,7 +331,7 @@ errorTitle = "Algo salió mal"
 errorMessage = "La autenticación con Microsoft falló. Inténtalo de nuevo."
 okButton = "OK"
 
-[js.settings.mstfLogout]
+[js.settings.msftLogout]
 errorTitle = "Algo salió mal"
 errorMessage = "El cierre de sesión de Microsoft falló. Inténtalo de nuevo."
 okButton = "OK"
