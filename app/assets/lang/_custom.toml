@@ -326,11 +326,6 @@ dismiss = "Cerrar"
 executables = "Ejecutables"
 allFiles = "Todos los archivos"
 
-[js.settings.mstfLogin]
-errorTitle = "Algo salió mal"
-errorMessage = "La autenticación con Microsoft falló. Inténtalo de nuevo."
-okButton = "OK"
-
 [js.settings.msftLogout]
 errorTitle = "Algo salió mal"
 errorMessage = "El cierre de sesión de Microsoft falló. Inténtalo de nuevo."
