@@ -132,8 +132,8 @@ async function toggleServerSelection(toggleState, primeraVez = false){
     const cabecera = document.getElementById('serverSelectHeader')
     if(cabecera != null){
         cabecera.innerHTML = primeraVez
-            ? Lang.queryJS('overlay.serverSelectHeaderPrimera')
-            : Lang.queryJS('overlay.serverSelectHeader')
+            ? Lang.queryEJS('overlay.serverSelectHeaderPrimera')
+            : Lang.queryEJS('overlay.serverSelectHeader')
     }
     const pista = document.getElementById('serverSelectPista')
     if(pista != null){
