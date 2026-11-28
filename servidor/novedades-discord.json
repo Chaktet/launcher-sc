@@ -446,7 +446,16 @@
     "2026-11-27-servidor-Quita-o-cambia-tu-mismo-el-Discord-vinculado",
     "2026-11-27-servidor-El-PokeBuilder-ensena-tu-Pokemon-con-su-skin",
     "2026-11-27-servidor-La-fusion-de-Ditto-ya-funciona-en-el-PokeNav-nuevo",
-    "2026-11-27-servidor-Las-MT-cuestan-la-tercera-parte"
+    "2026-11-27-servidor-Las-MT-cuestan-la-tercera-parte",
+    "2026-11-28-servidor-La-GTS-ahora-premia-comerciar",
+    "2026-11-28-servidor-Criar-Pokemon-ahora-es-mucho-mas-facil",
+    "2026-11-28-servidor-Una-skin-legendaria-distinta-cada-mes-en-las-cacerias",
+    "2026-11-28-servidor-Elige-tu-Pokemon-inicial-con-inicial",
+    "2026-11-28-servidor-Basta-con-3-horas-de-juego-para-enviar-y-comerciar",
+    "2026-11-28-servidor-Los-guardianes-legendarios-ya-se-encuentran",
+    "2026-11-28-servidor-Quien-es-Quien-nadie-puede-sacarte-del-tablero",
+    "2026-11-28-pack-Vuelven-35-skins-que-habian-desaparecido",
+    "2026-11-28-servidor-Aviso-claro-si-entras-con-otra-version"
   ],
   "mensajes": [
     {
@@ -1295,6 +1304,21 @@
         "2026-11-27-servidor-El-PokeBuilder-ensena-tu-Pokemon-con-su-skin",
         "2026-11-27-servidor-La-fusion-de-Ditto-ya-funciona-en-el-PokeNav-nuevo",
         "2026-11-27-servidor-Las-MT-cuestan-la-tercera-parte"
+      ]
+    },
+    {
+      "fecha": "2026-11-28",
+      "mensaje": "1576256018986303583",
+      "entradas": [
+        "2026-11-28-servidor-La-GTS-ahora-premia-comerciar",
+        "2026-11-28-servidor-Criar-Pokemon-ahora-es-mucho-mas-facil",
+        "2026-11-28-servidor-Una-skin-legendaria-distinta-cada-mes-en-las-cacerias",
+        "2026-11-28-servidor-Elige-tu-Pokemon-inicial-con-inicial",
+        "2026-11-28-servidor-Basta-con-3-horas-de-juego-para-enviar-y-comerciar",
+        "2026-11-28-servidor-Los-guardianes-legendarios-ya-se-encuentran",
+        "2026-11-28-servidor-Quien-es-Quien-nadie-puede-sacarte-del-tablero",
+        "2026-11-28-pack-Vuelven-35-skins-que-habian-desaparecido",
+        "2026-11-28-servidor-Aviso-claro-si-entras-con-otra-version"
       ]
     }
   ]
