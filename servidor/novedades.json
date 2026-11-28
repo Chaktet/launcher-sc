@@ -2,6 +2,83 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-11-28-servidor-Ranked-retos-legendarios-y-bingo-en-el-PokeNav",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ranked, retos, legendarios y bingo en el PokéNav",
+      "puntos": [
+        "Buscas partida de ranked o casual con tu rango y tu ELO a la vista, y la sala te lleva paso a paso hasta el combate.",
+        "La Lista negra marca los Pokémon restringidos y los objetos que no puedes llevar.",
+        "Retar a otro jugador tiene sala propia, donde preparáis el equipo hasta que los dos pulsáis Listo.",
+        "El evento de legendarios se sigue con el rastreo y los guardianes que quedan, y tu cartón de bingo se actualiza solo."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Casino-minijuegos-clanes-eventos-y-torneos",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Casino, minijuegos, clanes, eventos y torneos",
+      "puntos": [
+        "Casino, ruleta, lotería y cara o cruz muestran tu saldo, y en la ruleta pones las fichas sobre el tapete.",
+        "Sumo, Quién es Quién y fútbol reúnen colas, retos y torneos en un mismo sitio.",
+        "Tu clan tiene miembros, banco, misiones, mejoras, guerras y zonas en pestañas.",
+        "El calendario de eventos, los torneos con su cuadro, las preguntas y los directos también estrenan pantalla."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Crianza-formas-PokeWiki-PokeBuilder-y-Herreria",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Crianza, formas, PokéWiki, PokéBuilder y Herrería",
+      "puntos": [
+        "La guardería se maneja sin abrir cofres, y los cambios de forma o evolución muestran el Pokémon en 3D.",
+        "La PokéWiki se abre en el PokéNav y el PokéBuilder va por pasos, con un resumen antes de pagar.",
+        "Herrería: antes de gastar fragmentos ves lo que pagas, y las partículas se prueban sobre tu Pokémon antes de ponerlas."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Premios-tiendas-e-intercambios-tambien-renovados",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Premios, tiendas e intercambios, también renovados",
+      "puntos": [
+        "Kits, recompensa diaria, agenda, buzón, llaves y premios de la Pokédex tienen pantalla propia.",
+        "Con /bp menu ves tres niveles del pase a la vez y reclamas cada premio con un botón.",
+        "Las tiendas, las placas y la revisión antes de pagar tienen diseño nuevo.",
+        "La minería, los intercambios y los envíos también se hacen desde pantallas nuevas."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-El-PokeNav-se-maneja-mejor",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El PokéNav se maneja mejor",
+      "puntos": [
+        "El buscador entiende preguntas, plurales y erratas, y puedes filtrar los resultados por grupo.",
+        "«Volver» te lleva a la pantalla anterior aunque hayas llegado con un comando.",
+        "En el móvil responden mejor el toque, el deslizar y la escritura.",
+        "En Expediciones ya puedes elegir el grado Extrema.",
+        "Para tenerlo todo, entra con el launcher, que se actualiza al darle a JUGAR. En el móvil, descarga el pack nuevo."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Pantallas-que-no-cargaban-o-se-cortaban",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Pantallas que no cargaban o se cortaban",
+      "puntos": [
+        "Raids, legendarios, lotería, torneos, glow y otras ya no se quedan en «El servidor no ha contestado».",
+        "La mochila de pesca vende también los peces del inventario, y los textos se leen enteros con la ventana pequeña.",
+        "Vuelve el botón para canjear 8 Llaves Pokémon por una Legendaria."
+      ]
+    },
+    {
       "id": "2026-11-28-servidor-La-GTS-ahora-premia-comerciar",
       "fecha": "2026-11-28",
       "tipo": "servidor",
