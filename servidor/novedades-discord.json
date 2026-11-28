@@ -455,7 +455,13 @@
     "2026-11-28-servidor-Los-guardianes-legendarios-ya-se-encuentran",
     "2026-11-28-servidor-Quien-es-Quien-nadie-puede-sacarte-del-tablero",
     "2026-11-28-pack-Vuelven-35-skins-que-habian-desaparecido",
-    "2026-11-28-servidor-Aviso-claro-si-entras-con-otra-version"
+    "2026-11-28-servidor-Aviso-claro-si-entras-con-otra-version",
+    "2026-11-28-servidor-Ranked-retos-legendarios-y-bingo-en-el-PokeNav",
+    "2026-11-28-servidor-Casino-minijuegos-clanes-eventos-y-torneos",
+    "2026-11-28-servidor-Crianza-formas-PokeWiki-PokeBuilder-y-Herreria",
+    "2026-11-28-servidor-Premios-tiendas-e-intercambios-tambien-renovados",
+    "2026-11-28-servidor-El-PokeNav-se-maneja-mejor",
+    "2026-11-28-servidor-Pantallas-que-no-cargaban-o-se-cortaban"
   ],
   "mensajes": [
     {
@@ -1319,6 +1325,18 @@
         "2026-11-28-servidor-Quien-es-Quien-nadie-puede-sacarte-del-tablero",
         "2026-11-28-pack-Vuelven-35-skins-que-habian-desaparecido",
         "2026-11-28-servidor-Aviso-claro-si-entras-con-otra-version"
+      ]
+    },
+    {
+      "fecha": "2026-11-28",
+      "mensaje": "1576256119414857951",
+      "entradas": [
+        "2026-11-28-servidor-Ranked-retos-legendarios-y-bingo-en-el-PokeNav",
+        "2026-11-28-servidor-Casino-minijuegos-clanes-eventos-y-torneos",
+        "2026-11-28-servidor-Crianza-formas-PokeWiki-PokeBuilder-y-Herreria",
+        "2026-11-28-servidor-Premios-tiendas-e-intercambios-tambien-renovados",
+        "2026-11-28-servidor-El-PokeNav-se-maneja-mejor",
+        "2026-11-28-servidor-Pantallas-que-no-cargaban-o-se-cortaban"
       ]
     }
   ]
