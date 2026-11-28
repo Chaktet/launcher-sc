@@ -2,6 +2,110 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-11-28-servidor-La-GTS-ahora-premia-comerciar",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "La GTS ahora premia comerciar",
+      "puntos": [
+        "Publicar y retirar anuncios ya no cuesta comisión. Para vender se piden 3 horas de juego activo y 20 especies capturadas.",
+        "En la pestaña Bolsa pides lo que buscas: tu dinero queda apartado y el primero que lo tenga puede vendértelo al momento.",
+        "Puedes hacer ofertas por cualquier anuncio, y con /gts encargo pides un Pokémon criado a tu gusto diciendo cuánto pagas.",
+        "Cada venta da una papeleta para el sorteo semanal de llaves de la Caja Pokémon. En diciembre empieza la primera temporada con premios.",
+        "Sigue a tus vendedores favoritos con /gts seguir y destaca tus anuncios desde /gts anuncios. Con más reputación tienes más huecos.",
+        "Con el Discord vinculado, /gts avisos discord te manda por privado las ventas y ofertas que lleguen sin estar conectado."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Criar-Pokemon-ahora-es-mucho-mas-facil",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Criar Pokémon ahora es mucho más fácil",
+      "puntos": [
+        "Se acabó el límite de huevos al día. Cada Pokémon empieza con 10 puestas y puede llegar a 25, y la Hierba fértil baja a 25.000 ₽.",
+        "En PokéNav › Crianza, «Recoger todos» te da los huevos listos de una vez y «Criar otra vez» repite la pareja en los huecos libres.",
+        "Antes de elegir pareja ves los IVs, la naturaleza y los movimientos que puede sacar la cría.",
+        "Las crías heredan los movimientos huevo de sus padres. El Ditto no pasa ninguno.",
+        "El Lazo destino y la Piedra eterna sirven desde la mochila: enciende sus interruptores en la pantalla de pareja."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Una-skin-legendaria-distinta-cada-mes-en-las-cacerias",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Una skin legendaria distinta cada mes en las cacerías",
+      "puntos": [
+        "La tienda de cacerías cambia cada mes la skin legendaria que vende, una por jugador.",
+        "Sustituye a la Regigigas fija, y la del mes es la misma en Kanto y Kalos."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Elige-tu-Pokemon-inicial-con-inicial",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Elige tu Pokémon inicial con /inicial",
+      "puntos": [
+        "Si pulsabas M y no se abría la elección de inicial, escribe /inicial y te sale la pantalla.",
+        "Al entrar en Kanto o Kalos sin inicial te llega un aviso en el chat: púlsalo y eliges tu Pokémon.",
+        "Si la M te abre el mapa, ve a Opciones, Controles, y pon el mapa en otra tecla."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Basta-con-3-horas-de-juego-para-enviar-y-comerciar",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Basta con 3 horas de juego para enviar y comerciar",
+      "puntos": [
+        "/pay, regalar, enviar Pokémon u objetos, enviar tokens, intercambiar y vender en la GTS piden 3 horas de juego activo en vez de 10."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Los-guardianes-legendarios-ya-se-encuentran",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los guardianes legendarios ya se encuentran",
+      "puntos": [
+        "Cada guardián lleva un cartel con su nombre que se ve a través de las paredes, y ya no pierde el contorno rojo.",
+        "Las protecciones de terreno ya no impiden golpear a guardianes ni legendarios."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Quien-es-Quien-nadie-puede-sacarte-del-tablero",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Quién es Quién: nadie puede sacarte del tablero",
+      "puntos": [
+        "Mientras estás en una partida ningún jugador puede pegarte, aunque tengáis el PvP activado. Tú tampoco puedes pegar."
+      ]
+    },
+    {
+      "id": "2026-11-28-pack-Vuelven-35-skins-que-habian-desaparecido",
+      "fecha": "2026-11-28",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "titulo": "Vuelven 35 skins que habían desaparecido",
+      "puntos": [
+        "Mimikyu con traje de Sylveon y otras skins que tus Pokémon tenían puestas se ven otra vez.",
+        "También vuelven las de gimnasio de Deoxys, Giratina e Iron Moth."
+      ]
+    },
+    {
+      "id": "2026-11-28-servidor-Aviso-claro-si-entras-con-otra-version",
+      "fecha": "2026-11-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Aviso claro si entras con otra versión",
+      "puntos": [
+        "Si intentas entrar con una versión de Minecraft que no vale, el juego te lo dice al conectar."
+      ]
+    },
+    {
       "id": "2026-11-27-servidor-Torre-los-Pokemon-prestados-ya-no-se-quedan-a-nivel-1",
       "fecha": "2026-11-27",
       "tipo": "servidor",
