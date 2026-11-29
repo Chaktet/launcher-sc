@@ -1,4 +1,4 @@
-# Códigos de error de arranque (SC-01 … SC-19) y del juego (SC-90 … SC-93)
+# Códigos de error de arranque (SC-01 … SC-19) y del juego (SC-90 … SC-98)
 
 > Estado verificado: 2026-08-06. Definidos en [landing.js](../app/assets/js/scripts/landing.js),
 > constante `SC_ERR`.
@@ -486,6 +486,8 @@ anónimo, con códigos que **no se enseñan al jugador**:
 | **SC-93** | Un modelo de Cobblemon falla o tumba el juego | `x`: `parte` (`Can't find part`, el crash de Wartortle del 15-09), `modelo` (`Unable to load model … for …`), `pose` (`Failed to deserialize pose`), `geo` (un `.geo.json` que no se lee); `m`: hueso, modelo, grupo de animación o fichero | `herramientas/crash_item_clase.js` y `validar_pack.js` sobre el pack publicado |
 | **SC-95** | El juego se cierra con un crash que pasa por TouchController (mod táctil del móvil, alpha; desde sc-avisos-cliente 1.6.0, 11-11) | `k` = clase de la excepción; `f` = primera clase.método de TouchController (`top.fifthlight.*`, con `-` en lugar de `$`) | Buscar `f` en el código de TouchController (LGPL, github.com/TouchController/TouchController); los cierres del móvil sin esta causa siguen llegando como SC-45 |
 | **SC-96** | Una excepción que pasa por TouchController quedó en el log y el juego siguió | `k`, `f` como SC-95 | Igual que SC-95 |
+| **SC-97** | El juego estuvo congelado 5 s o más estando en un mundo (sc-avisos-cliente 1.8.0, 27-11; primer congelón de la sesión). **Aviso de rendimiento, no un fallo:** ~110 jugadores al día, 5-6 por hora (28-11); el vigía solo avisa desde 15 en una hora | `d` segundos, `m` memoria máxima MB, `u` memoria usada MB al congelarse, `a` 1 = móvil, `f` 1 = ventana con foco | `Congelones.java`; mirar si `u` va pegada a `m` (falta memoria) o `d` muy largo con `f=0` (ventana minimizada) |
+| **SC-98** | Desconexión por «Timed out» (sc-avisos-cliente 1.8.0) | `t` 1 = hubo congelón en los 2 min previos, `m`, `a` como SC-97 | Comparar con SC-97 del mismo día: cuántos timeouts explica un congelón |
 
 - **Cuándo mira:** al terminar cada carga de recursos (al arrancar, F3+T o al cambiar packs: cuando se quita la
   pantalla de carga), al vaciar el juego los packs por un error (`clearResourcePacksOnError`) y justo antes de
