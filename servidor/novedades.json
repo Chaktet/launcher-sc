@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Temporada-19-de-gimnasios-con-premios-de-skin",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Temporada 19 de gimnasios con premios de skin",
+      "puntos": [
+        "Ya está en marcha la temporada 19 de gimnasios.",
+        "Con 5 medallas te llevas un Beedrill, con 15 un Zygarde y con 25 un Kingambit, los tres a nivel 50 y con la skin de gimnasio nueva.",
+        "En el móvil, descarga el pack nuevo para ver la skin."
+      ]
+    },
+    {
       "id": "2026-12-01-pack-SC-3.3.59",
       "fecha": "2026-12-01",
       "tipo": "pack",
