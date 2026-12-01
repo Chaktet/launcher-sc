@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Los-alfa-ya-no-pierden-su-tamano",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los alfa ya no pierden su tamaño",
+      "puntos": [
+        "Algunos Pokémon alfa volvían con tamaño normal después de la Torre o de un minijuego.",
+        "Ahora conservan su tamaño de alfa. Si ves que alguno lo pierde, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Zacian-Zamazenta-Rotom-y-Silvally-arreglados",
       "fecha": "2026-12-01",
       "tipo": "servidor",
