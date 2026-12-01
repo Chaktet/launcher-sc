@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Pide-en-la-GTS-el-Pokemon-exacto-que-buscas",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Pide en la GTS el Pokémon exacto que buscas",
+      "puntos": [
+        "En la Bolsa ya puedes pedir un Pokémon con la forma, el género, la naturaleza, los IV o la skin que quieras.",
+        "La Bolsa trae una guía de 3 pasos, el botón Buscar a la vista y sugerencias mientras escribes.",
+        "Mientras eliges, ves el Pokémon en 3D con la forma que has marcado.",
+        "Ya no se pueden pedir objetos que nadie puede vender, como la PokéNav.",
+        "En el móvil, descarga el pack nuevo para verlo."
+      ]
+    },
+    {
       "id": "2026-11-28-servidor-Ranked-retos-legendarios-y-bingo-en-el-PokeNav",
       "fecha": "2026-11-28",
       "tipo": "servidor",
