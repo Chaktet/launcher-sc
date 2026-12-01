@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Vuelven-la-cola-de-minijuegos-de-la-red-y-las-sorpresas",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Vuelven la cola de minijuegos de la red y las sorpresas",
+      "puntos": [
+        "Del 26 al 30 de noviembre, /rueda apuntar decía que la cola de minijuegos estaba apagada, y dejaron de salir sorpresas.",
+        "Ya funciona otra vez: te apuntas desde Kanto o desde Kalos y jugáis juntos los de las dos regiones. Las sorpresas vuelven a salir cada 3 horas."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Los-alfa-ya-no-pierden-su-tamano",
       "fecha": "2026-12-01",
       "tipo": "servidor",
