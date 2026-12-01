@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Ruleta-de-Navidad-y-probador-de-formas",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ruleta de Navidad y probador de formas",
+      "puntos": [
+        "138 skins de temporada en la ruleta hasta el 15 de enero. Mientras dure, no salen en la Tienda Nocturna.",
+        "En el catálogo pruebas cada skin en sus formas (Mega, Alola, Galar, Hisui, los electrodomésticos de Rotom y más), solo las que existen de verdad para esa skin.",
+        "«Ver en el mundo» te enseña la skin en la forma que hayas elegido.",
+        "La caja de temporada trae 21 skins y las medallas dan Beedrill, Zygarde y Kingambit con su skin de gimnasio."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Expediciones-con-clases-Sanador-Tanque-o-Ataque",
       "fecha": "2026-12-01",
       "tipo": "servidor",
