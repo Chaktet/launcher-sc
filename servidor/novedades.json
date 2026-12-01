@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-pack-SC-3.3.59",
+      "fecha": "2026-12-01",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.59",
+      "titulo": "Placas de legendarios y singulares",
+      "puntos": [
+        "Llegan 235 placas nuevas a la tienda de placas, de 94 legendarios y singulares.",
+        "Hay tres estilos: la cara del Pokémon, el Pokémon de cuerpo entero y una versión animada.",
+        "Las animadas tienen efectos según el tipo: rayos, llamas, burbujas, nieve, hojas, cometas y más.",
+        "Están en las pestañas Leyendas, Legendarios y Cuerpo, de 400 a 1500 SCC según el estilo y la rareza."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-La-Navidad-llega-completa-regalos-arbol-y-minijuegos",
       "fecha": "2026-12-01",
       "tipo": "servidor",
