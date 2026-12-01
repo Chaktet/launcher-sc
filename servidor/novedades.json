@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Mas-formas-de-ganar-tokens",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Más formas de ganar tokens",
+      "puntos": [
+        "Cada hora que pasas jugando activo te da 40 tokens, hasta 6 horas al día.",
+        "Al ganar una expedición puedes llevarte 30 tokens extra, y con suerte un premio gordo de 250.",
+        "Cada victoria en ranked da 25 tokens, contando las 5 primeras del día.",
+        "Las partidas de Royale, Escondite y Ditto Party con 4 jugadores o más dan 20 tokens, hasta 5 partidas al día.",
+        "Hay bolsas de tokens nuevas en las tiendas de expediciones, raids y comunidad.",
+        "Un fin de semana al mes, los tokens que ganas jugando valen el doble (lo que compras en las tiendas no cambia)."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Pide-en-la-GTS-el-Pokemon-exacto-que-buscas",
       "fecha": "2026-12-01",
       "tipo": "servidor",
