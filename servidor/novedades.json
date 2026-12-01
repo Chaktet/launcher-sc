@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Llega-la-Navidad-calendario-de-adviento-y-tienda-de-copos",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Llega la Navidad: calendario de adviento y tienda de copos",
+      "puntos": [
+        "Del 1 al 31 de diciembre abres una casilla cada día con un premio sorpresa. Si no la abres ese día, se pierde. Abrir las 31 tiene premio extra.",
+        "Ganas copos de nieve jugando y con las misiones: tres nuevas cada día y una semanal.",
+        "Cambia los copos en la tienda de Navidad. Lo que vende cambia de un día a otro.",
+        "Lo encuentras todo en el PokéNav, en Jugar → Con otros → Navidad. También puedes escribir /adviento."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Ruleta-de-Navidad-y-probador-de-formas",
       "fecha": "2026-12-01",
       "tipo": "servidor",
