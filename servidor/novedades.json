@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Nuevas-normas-en-Ranked-individuales",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Nuevas normas en Ranked individuales",
+      "puntos": [
+        "Ahora pueden jugar los legendarios, y puedes llevar varios en el mismo equipo. Solo quedan fuera Miraidon, Xerneas, Zacian (en sus dos formas) y Calyrex Jinete Espectral.",
+        "Habilidades prohibidas: Veleta, Sombra Trampa, Trampa Arena, Velo Arena, Manto Níveo, Tumbos y Agrupamiento.",
+        "Movimiento prohibido: Ascenso Draco.",
+        "Los objetos prohibidos siguen siendo los mismos. Dobles no cambia."
+      ]
+    },
+    {
       "id": "2026-12-01-modpack-Escribe-el-IV-o-EV-exacto-en-el-PokeBuilder",
       "fecha": "2026-12-01",
       "tipo": "modpack",
