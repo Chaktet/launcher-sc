@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Expediciones-con-clases-Sanador-Tanque-o-Ataque",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Expediciones con clases: Sanador, Tanque o Ataque",
+      "puntos": [
+        "En la cola de la expedición eliges tu papel con los botones del chat o con /expedicion clase. Se queda fijo al empezar la primera fase.",
+        "Sanador: se regenera solo y cada pocos segundos cura a los compañeros que tiene cerca. Los efectos malos de los mobs le duran más.",
+        "Tanque: recibe menos daño, casi no le empujan y los mobs de alrededor van a por él. A cambio pega algo menos.",
+        "Ataque: pega más fuerte y recupera un poco de vida con cada mob que mata, pero recibe más daño.",
+        "La vida que cura el Sanador y el daño que aguanta el Tanque cuentan en su aporte al repartir los premios.",
+        "El jefe de Experto tiene menos vida y pega menos que antes."
+      ]
+    },
+    {
       "id": "2026-12-01-modpack-Los-Pokemon-con-skin-ya-no-salen-planos-en-los-menus",
       "fecha": "2026-12-01",
       "tipo": "modpack",
