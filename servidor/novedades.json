@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-El-pase-avisa-cuando-tienes-todos-los-cofres-de-excedente",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "El pase avisa cuando tienes todos los cofres de excedente",
+      "puntos": [
+        "Con los 10 cofres de excedente de la temporada ganados, el pase pone «10 / 10» con la barra llena en vez de seguir contando hacia otro que no iba a llegar."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Los-minijuegos-te-dicen-por-que-no-te-toco-el-premio",
       "fecha": "2026-12-01",
       "tipo": "servidor",
