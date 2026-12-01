@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-modpack-Escribe-el-IV-o-EV-exacto-en-el-PokeBuilder",
+      "fecha": "2026-12-01",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Escribe el IV o EV exacto en el PokéBuilder",
+      "puntos": [
+        "En el PokéBuilder del PokéNav, haz clic en el número de un IV o un EV y escribe el valor que quieras. Si buscas 29 IV, pones 29 y listo.",
+        "Enter o un clic fuera lo aplica, y Esc lo cancela."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Mas-formas-de-ganar-tokens",
       "fecha": "2026-12-01",
       "tipo": "servidor",
