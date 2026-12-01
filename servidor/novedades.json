@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-modpack-Los-Pokemon-con-skin-ya-no-salen-planos-en-los-menus",
+      "fecha": "2026-12-01",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Los Pokémon con skin ya no salen planos en los menús",
+      "puntos": [
+        "En /fidelidad, las tiendas y el inventario, algunos Pokémon con skin (Reshiram, Lugia o Rayquaza, entre otros) se veían como una tira oscura y plana. Ahora salen enteros y con su textura.",
+        "Te llega solo al abrir el launcher o la app del móvil."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Criador-Pro-vuelve-a-ver-como-saldra-cada-huevo",
       "fecha": "2026-12-01",
       "tipo": "servidor",
