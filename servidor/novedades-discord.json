@@ -471,7 +471,18 @@
     "2026-12-01-servidor-Nuevas-normas-en-Ranked-individuales",
     "2026-12-01-modpack-Escribe-el-IV-o-EV-exacto-en-el-PokeBuilder",
     "2026-12-01-servidor-Mas-formas-de-ganar-tokens",
-    "2026-12-01-servidor-Pide-en-la-GTS-el-Pokemon-exacto-que-buscas"
+    "2026-12-01-servidor-Pide-en-la-GTS-el-Pokemon-exacto-que-buscas",
+    "2026-12-01-servidor-Fuera-el-mensaje-rojo-Comando-desconocido-del-chat",
+    "2026-12-01-servidor-Vuelven-la-cola-de-minijuegos-de-la-red-y-las-sorpresas",
+    "2026-12-01-servidor-Los-alfa-ya-no-pierden-su-tamano",
+    "2026-12-01-servidor-Zacian-Zamazenta-Rotom-y-Silvally-arreglados",
+    "2026-12-01-servidor-Ranked-mas-ELO-por-partida-y-rangos-mas-cerca",
+    "2026-12-01-servidor-Envia-a-otros-todos-los-tokens-que-quieras",
+    "2026-12-01-servidor-Temporada-19-de-gimnasios-con-premios-de-skin",
+    "2026-12-01-pack-SC-3.3.59",
+    "2026-12-01-servidor-El-pase-avisa-cuando-tienes-todos-los-cofres-de-excedente",
+    "2026-12-01-servidor-Los-minijuegos-te-dicen-por-que-no-te-toco-el-premio",
+    "2026-12-01-modpack-Cambia-el-precio-en-la-GTS-sin-pasar-por-el-chat"
   ],
   "mensajes": [
     {
@@ -1359,6 +1370,23 @@
         "2026-12-01-modpack-Escribe-el-IV-o-EV-exacto-en-el-PokeBuilder",
         "2026-12-01-servidor-Mas-formas-de-ganar-tokens",
         "2026-12-01-servidor-Pide-en-la-GTS-el-Pokemon-exacto-que-buscas"
+      ]
+    },
+    {
+      "fecha": "2026-12-01",
+      "mensaje": "1577332754905960622",
+      "entradas": [
+        "2026-12-01-servidor-Fuera-el-mensaje-rojo-Comando-desconocido-del-chat",
+        "2026-12-01-servidor-Vuelven-la-cola-de-minijuegos-de-la-red-y-las-sorpresas",
+        "2026-12-01-servidor-Los-alfa-ya-no-pierden-su-tamano",
+        "2026-12-01-servidor-Zacian-Zamazenta-Rotom-y-Silvally-arreglados",
+        "2026-12-01-servidor-Ranked-mas-ELO-por-partida-y-rangos-mas-cerca",
+        "2026-12-01-servidor-Envia-a-otros-todos-los-tokens-que-quieras",
+        "2026-12-01-servidor-Temporada-19-de-gimnasios-con-premios-de-skin",
+        "2026-12-01-pack-SC-3.3.59",
+        "2026-12-01-servidor-El-pase-avisa-cuando-tienes-todos-los-cofres-de-excedente",
+        "2026-12-01-servidor-Los-minijuegos-te-dicen-por-que-no-te-toco-el-premio",
+        "2026-12-01-modpack-Cambia-el-precio-en-la-GTS-sin-pasar-por-el-chat"
       ]
     }
   ]
