@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Envia-a-otros-todos-los-tokens-que-quieras",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Envía a otros todos los tokens que quieras",
+      "puntos": [
+        "Se acabó el límite de tokens que podías enviar a otros jugadores cada día.",
+        "Para enviar sigues necesitando las mismas horas de juego que antes."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Temporada-19-de-gimnasios-con-premios-de-skin",
       "fecha": "2026-12-01",
       "tipo": "servidor",
