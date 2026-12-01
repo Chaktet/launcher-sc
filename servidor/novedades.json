@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Ranked-mas-ELO-por-partida-y-rangos-mas-cerca",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ranked: más ELO por partida y rangos más cerca",
+      "puntos": [
+        "Hasta 1700 de ELO, cada partida mueve más puntos, y los rangos están más cerca: Pseudo Legendario, por ejemplo, se consigue con 1540.",
+        "Los premios por ELO bajan: el de 1600 pasa a 1500 y el de 1800 a 1650. Si ya los has pasado, puedes reclamarlos.",
+        "La cola ya no te junta con un rival con el que ya jugaste tus 3 partidas en 24 horas, que acababan en «Partida sin premios». Si se salta a alguien por eso, a los 30 segundos te avisa."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Envia-a-otros-todos-los-tokens-que-quieras",
       "fecha": "2026-12-01",
       "tipo": "servidor",
