@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Los-minijuegos-te-dicen-por-que-no-te-toco-el-premio",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Los minijuegos te dicen por qué no te tocó el premio",
+      "puntos": [
+        "Si ganas y el premio no te toca, el chat te lo explica: cuántos jugadores reales había, qué probabilidad tenías y cuántos hacen falta para que sea seguro."
+      ]
+    },
+    {
       "id": "2026-12-01-modpack-Cambia-el-precio-en-la-GTS-sin-pasar-por-el-chat",
       "fecha": "2026-12-01",
       "tipo": "modpack",
