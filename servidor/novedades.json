@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-La-Navidad-llega-completa-regalos-arbol-y-minijuegos",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "La Navidad llega completa: regalos, árbol y minijuegos",
+      "puntos": [
+        "Busca los regalos escondidos por la zona de Navidad, completa el álbum de cromos y llena tu pasaporte de sellos.",
+        "Cuatro minijuegos navideños entran en la rueda: guerra de bolas de nieve, carrera de trineos, parkour y salvar al muñeco de nieve.",
+        "Entre todos hacen crecer el árbol de la red. También hay amigo invisible, carta a Santa y concurso de casas.",
+        "En la isla llueven regalos con huevos de Pokémon de invierno, y hay historia semanal, códigos y regalos en Nochebuena, Año Nuevo y Reyes.",
+        "A la isla vas con /adviento ir."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Llega-la-Navidad-calendario-de-adviento-y-tienda-de-copos",
       "fecha": "2026-12-01",
       "tipo": "servidor",
