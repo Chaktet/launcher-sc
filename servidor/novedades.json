@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-modpack-Cambia-el-precio-en-la-GTS-sin-pasar-por-el-chat",
+      "fecha": "2026-12-01",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "titulo": "Cambia el precio en la GTS sin pasar por el chat",
+      "puntos": [
+        "En Cobros › Anuncios, el botón «Precio» ya no te manda al chat: escribes la cifra en el mismo botón y pulsas Enter.",
+        "Si lo bajas a menos de la mitad, te pide pulsar otra vez para confirmarlo.",
+        "En el móvil, descarga el pack nuevo para tenerlo."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Fuera-el-mensaje-rojo-Comando-desconocido-del-chat",
       "fecha": "2026-12-01",
       "tipo": "servidor",
