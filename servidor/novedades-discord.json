@@ -461,7 +461,13 @@
     "2026-11-28-servidor-Crianza-formas-PokeWiki-PokeBuilder-y-Herreria",
     "2026-11-28-servidor-Premios-tiendas-e-intercambios-tambien-renovados",
     "2026-11-28-servidor-El-PokeNav-se-maneja-mejor",
-    "2026-11-28-servidor-Pantallas-que-no-cargaban-o-se-cortaban"
+    "2026-11-28-servidor-Pantallas-que-no-cargaban-o-se-cortaban",
+    "2026-12-01-modpack-Los-Pokemon-con-skin-ya-no-salen-planos-en-los-menus",
+    "2026-12-01-servidor-Criador-Pro-vuelve-a-ver-como-saldra-cada-huevo",
+    "2026-12-01-servidor-Nuevas-normas-en-Ranked-individuales",
+    "2026-12-01-modpack-Escribe-el-IV-o-EV-exacto-en-el-PokeBuilder",
+    "2026-12-01-servidor-Mas-formas-de-ganar-tokens",
+    "2026-12-01-servidor-Pide-en-la-GTS-el-Pokemon-exacto-que-buscas"
   ],
   "mensajes": [
     {
@@ -1337,6 +1343,18 @@
         "2026-11-28-servidor-Premios-tiendas-e-intercambios-tambien-renovados",
         "2026-11-28-servidor-El-PokeNav-se-maneja-mejor",
         "2026-11-28-servidor-Pantallas-que-no-cargaban-o-se-cortaban"
+      ]
+    },
+    {
+      "fecha": "2026-12-01",
+      "mensaje": "1577327895188349059",
+      "entradas": [
+        "2026-12-01-modpack-Los-Pokemon-con-skin-ya-no-salen-planos-en-los-menus",
+        "2026-12-01-servidor-Criador-Pro-vuelve-a-ver-como-saldra-cada-huevo",
+        "2026-12-01-servidor-Nuevas-normas-en-Ranked-individuales",
+        "2026-12-01-modpack-Escribe-el-IV-o-EV-exacto-en-el-PokeBuilder",
+        "2026-12-01-servidor-Mas-formas-de-ganar-tokens",
+        "2026-12-01-servidor-Pide-en-la-GTS-el-Pokemon-exacto-que-buscas"
       ]
     }
   ]
