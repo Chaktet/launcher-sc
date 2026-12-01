@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Fuera-el-mensaje-rojo-Comando-desconocido-del-chat",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Fuera el mensaje rojo «Comando desconocido» del chat",
+      "puntos": [
+        "A veces salía en el chat de todos un error rojo de «Comando desconocido» que nombraba la ruleta. Ya no aparece."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Vuelven-la-cola-de-minijuegos-de-la-red-y-las-sorpresas",
       "fecha": "2026-12-01",
       "tipo": "servidor",
