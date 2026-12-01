@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Criador-Pro-vuelve-a-ver-como-saldra-cada-huevo",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Criador Pro vuelve a ver cómo saldrá cada huevo",
+      "puntos": [
+        "Con Criador Pro, cada huevo de la pestaña Huevos de Crianza vuelve a enseñar la naturaleza y los IVs con los que saldrá el Pokémon.",
+        "Antes solo se veía uno; ahora sale en todos tus huecos, en los que están incubando y en los que ya puedes recoger.",
+        "Si no te aparece, cierra el juego y dale otra vez a JUGAR en el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Nuevas-normas-en-Ranked-individuales",
       "fecha": "2026-12-01",
       "tipo": "servidor",
