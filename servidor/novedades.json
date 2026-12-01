@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-01-servidor-Zacian-Zamazenta-Rotom-y-Silvally-arreglados",
+      "fecha": "2026-12-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Zacian, Zamazenta, Rotom y Silvally, arreglados",
+      "puntos": [
+        "Al darle la Espada Oxidada a Zacian o el Escudo Oxidado a Zamazenta, sus movimientos ya no se descolocan: ninguno se pierde ni se repite, y cada uno recibe su ataque propio.",
+        "Si le quitas el objeto, recupera el ataque que tenía antes.",
+        "Rotom tampoco se queda con un movimiento repetido al volver a su forma normal.",
+        "Con el disco Acero o el disco Agua, Multiataque de Silvally ya es del tipo del disco, aunque el botón del ataque puede seguir diciendo Normal."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Ranked-mas-ELO-por-partida-y-rangos-mas-cerca",
       "fecha": "2026-12-01",
       "tipo": "servidor",
