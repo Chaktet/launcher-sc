@@ -1,6 +1,10 @@
 # SC Launcher · historial
 
 ## Estado actual
+- **PRO sin Distant Horizons, con Bobby (02-12 ~00:40 RD, Felix: «Quitar DH, poner Bobby»).** distribution.json en
+  vivo md5 e0495a3… (copia `distribution.json.bak-dhabobby-20261202`), Bobby por Cloudflare = manifiesto. El launcher
+  arma la lista de mods desde la distribución, así que DH deja de cargarse solo. `scdhajuste.js` queda inerte (sin
+  toml de la distribución); se puede quitar en la próxima versión del launcher. Lo de abajo sobre DH queda como historia.
 - **1.17.28 publicada (01-12 ~23:55 RD, Felix: «Publicar ya los dos»): DH sin cave culling y calidad vertical HIGH.**
   Para el spawn de Kanto (y=-50, bajo techo) y la ciudad pintados como paredes/columnas de lejos. Toml en vivo (1394 B,
   md5 abe29ed…) y marcador `.sc-dh-ajuste-2` (llega también a quien tenía el -1). **Sin probar en un cliente** (sin RAM
@@ -179,6 +183,19 @@
   «diseño-pruebas» (mensaje 1564857375410757703). **Publicada en el launcher el 28-10 15:55 UTC** con la de las
   misiones de escanear (OK de Felix: launcher sí, Discord no). El modpack móvil SC-Movil no lo lleva.
 
+
+## 2026-12-02 ~00:40 (hora RD) · PRO: fuera Distant Horizons, entra Bobby
+- Pedido: con la 1.17.28 los jugadores siguen viendo partes transparentes («x-ray») y bloques falsos (captura: terreno
+  que acaba en pared vertical sobre el río). Felix: «demasiados bugs», quiere algo que cargue los chunks bien.
+- Causa: DH solo en cliente únicamente tiene datos de los chunks que el servidor mandó alguna vez (radio 6); lo demás
+  sale vacío y lo antiguo sale como quedó. Voxy no tiene versión oficial para 1.21.1. Bobby dibuja los chunks reales
+  ya recibidos, sin inventar nada (ya en LITE desde 01-12).
+- Cambio: `E:/tmp/dh-a-bobby/cambia.js` (re-ejecutable) quita del perfil PRO el módulo DH y `DistantHorizons.toml` y
+  pone Bobby 5.2.4.1 (mismo jar que LITE, copiado a la carpeta de PRO). Local: jar y toml de DH a
+  `sc-distribution/servers/_retirados/dh-20261202/`; `distribution.json` local = vivo.
+- Verificado: md5 del json en vivo y por Cloudflare = local; Bobby por Cloudflare 863.337 B y md5 = manifiesto. Bobby
+  con los mods de PRO ya se probó el 01-12 (cliente de pruebas con DH + Bobby, 0 errores). Sin cliente nuevo (RAM 16 %).
+- Cierre: cerrada (la novedad la sube Felix).
 
 ## 2026-12-01 ~23:55 (hora RD) · DH: spawn y ciudad pintados como paredes de lejos (1.17.28)
 - Pedido: capturas del spawn de Kanto (y=-50 bajo techo) y la ciudad con LODs mal pintados. Felix: «Publicar ya los dos».
