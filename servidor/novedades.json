@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-modpack-El-panel-ya-no-tapa-el-marcador-de-pesca",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "El /panel ya no tapa el marcador de pesca",
+      "puntos": [
+        "Si tienes el /panel y el marcador de pesca activados a la vez, el panel se coloca encima, debajo o al lado del marcador, según el espacio que haya en tu pantalla."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Esc-cierra-el-PokeNav-y-Volver-te-lleva-donde-toca",
       "fecha": "2026-12-02",
       "tipo": "servidor",
