@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Avisos-del-servidor-en-un-cartel-arriba-de-la-pantalla",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Avisos del servidor en un cartel arriba de la pantalla",
+      "puntos": [
+        "Cuando el equipo avise de un evento, un regalo o un reinicio, lo verás en un cartel arriba de la pantalla, con una barra que marca cuánto le queda.",
+        "Si tienes un menú abierto, el cartel espera a que lo cierres para que no te lo pierdas.",
+        "Llega a todas las regiones a la vez. Si juegas sin nuestro launcher, el aviso te sale como título en pantalla y en el chat."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Marcos-del-PokeNav-enteros-otra-vez",
       "fecha": "2026-12-02",
       "tipo": "servidor",
