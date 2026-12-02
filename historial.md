@@ -2,8 +2,8 @@
 
 ## Estado actual
 - **Distant Horizons 3.3.3 en PRO y Bobby 5.2.4.1 en LITE (01-12 ~20:30 hora RD), los dos en `optionalon`.** Sin
-  novedad publicada todavía (pendiente del OK de Felix). Solo dibujan chunks que el servidor ya mandó (view-distance
-  Kanto 6, Kalos 5): para ver más lejos en terreno nuevo haría falta subir el view-distance de las regiones.
+  Vista previa de la novedad en «diseño-pruebas»; la publica Felix. Solo dibujan chunks que el servidor ya mandó:
+  la distancia del servidor la lleva el plugin SCVistaDinamica (`E:/PROYECTOS-MC/SCVistaDinamica/historial.md`).
 - **1.17.26 publicada para Windows, Mac y Linux (27-11 ~17:55 hora RD): «Regiones en línea» al día.** Pide
   estado.json ~6 s después de cada escritura del servidor, también con el juego abierto si la ventana tiene el foco, y
   al volver a ella. Estables siguen en la 1.17.24. Sin novedad (Felix 27-11).
@@ -177,7 +177,13 @@
   LITE con Bobby, SUPER LITE sin ninguno), SC-Mods 1.1.131, Móvil PRO r9 sin DH; local = publicado.
 - Límite: ningún mod de cliente ve chunks que el servidor no manda (view-distance Kanto 6, Kalos 5, Pruebas 6); DH
   y Bobby solo alargan lo ya recorrido.
-- Cierre: queda abierta — novedad para jugadores y posible subida de view-distance, las decide Felix.
+- Novedad: vista previa enviada a «diseño-pruebas» (msg 1577485307442499636, «Ver más lejos en PRO y LITE», modpack,
+  clase nuevo); la publica Felix con el resto de tarjetas.
+- Distancia del servidor: plugin nuevo `E:/PROYECTOS-MC/SCVistaDinamica` (sube/baja view-distance en caliente según
+  MSPT y jugadores; Felix eligió máximo 10, mínimo = la de arranque). Seguimiento en su propio historial.
+- Visto 01-12: captura de un jugador con columnas estiradas cerca = LOD de DH antes de llegar los chunks reales (Felix
+  lo ve bien). Si se repite: F3+A / «Overdraw prevention» / drivers (Intel integrada → desactivar DH).
+- Cierre: queda abierta — publicar la novedad (Felix).
 
 ## 2026-11-27 ~17:55 (hora RD) · Jugadores en línea que no se actualizan (1.17.26)
 - Pedido (Felix, captura): «Regiones en línea» no se actualiza sola.
