@@ -482,7 +482,28 @@
     "2026-12-01-pack-SC-3.3.59",
     "2026-12-01-servidor-El-pase-avisa-cuando-tienes-todos-los-cofres-de-excedente",
     "2026-12-01-servidor-Los-minijuegos-te-dicen-por-que-no-te-toco-el-premio",
-    "2026-12-01-modpack-Cambia-el-precio-en-la-GTS-sin-pasar-por-el-chat"
+    "2026-12-01-modpack-Cambia-el-precio-en-la-GTS-sin-pasar-por-el-chat",
+    "2026-12-02-servidor-Futbol-libre-entra-cuando-quieras-y-juega-con-amigos",
+    "2026-12-02-servidor-Cuatro-campos-de-futbol-nuevos",
+    "2026-12-02-servidor-La-rueda-de-minijuegos-sale-mas-a-menudo",
+    "2026-12-02-servidor-Nuevo-minijuego-en-la-rueda-el-Coliseo",
+    "2026-12-02-servidor-Sumo-luchadores-nuevos-y-combates-en-grupo",
+    "2026-12-02-servidor-Quien-es-Quien-se-renueva-fallar-ya-no-te-elimina",
+    "2026-12-02-modpack-Nuevas-pantallas-del-PokeNav-y-buscador-de-placas",
+    "2026-12-02-servidor-Juegos-del-dia-6-juegos-nuevos",
+    "2026-12-02-servidor-Recoge-todos-los-premios-del-pase-de-una-vez",
+    "2026-12-02-servidor-Nuevo-Ranking-juega-y-gana-premios-cada-semana",
+    "2026-12-02-servidor-Mas-limites-en-Ranked-dobles",
+    "2026-12-02-servidor-Expediciones-mas-puntos-en-solitario-y-sin-tope-diario",
+    "2026-12-02-servidor-Criar-con-Sirfetch-d-ya-da-la-cria-correcta",
+    "2026-12-02-servidor-Bloques-de-terreno-compartidos-entre-Kanto-y-Kalos",
+    "2026-12-02-pack-SC-3.3.66",
+    "2026-12-02-servidor-La-lluvia-de-regalos-ya-suelta-regalos",
+    "2026-12-02-servidor-La-caza-de-regalos-te-avisa-y-te-da-pistas",
+    "2026-12-02-pack-SC-3.3.67",
+    "2026-12-02-pack-SC-3.3.60",
+    "2026-12-02-pack-SC-3.3.65",
+    "2026-12-02-modpack-PRO-y-LITE-ven-mas-lejos-con-Bobby"
   ],
   "mensajes": [
     {
@@ -1387,6 +1408,24 @@
         "2026-12-01-servidor-El-pase-avisa-cuando-tienes-todos-los-cofres-de-excedente",
         "2026-12-01-servidor-Los-minijuegos-te-dicen-por-que-no-te-toco-el-premio",
         "2026-12-01-modpack-Cambia-el-precio-en-la-GTS-sin-pasar-por-el-chat"
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "mensaje": "1577680537118703688",
+      "entradas": [
+        "2026-12-02-servidor-Futbol-libre-entra-cuando-quieras-y-juega-con-amigos",
+        "2026-12-02-servidor-Cuatro-campos-de-futbol-nuevos"
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "mensaje": "1577680625983557733",
+      "entradas": [
+        "2026-12-02-servidor-La-rueda-de-minijuegos-sale-mas-a-menudo",
+        "2026-12-02-servidor-Nuevo-minijuego-en-la-rueda-el-Coliseo",
+        "2026-12-02-servidor-Sumo-luchadores-nuevos-y-combates-en-grupo",
+        "2026-12-02-servidor-Quien-es-Quien-se-renueva-fallar-ya-no-te-elimina"
       ]
     }
   ]

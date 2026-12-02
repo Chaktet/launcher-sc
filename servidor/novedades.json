@@ -2,6 +2,278 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-modpack-PRO-y-LITE-ven-mas-lejos-con-Bobby",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "PRO y LITE ven más lejos con Bobby",
+      "puntos": [
+        "Fuera Distant Horizons de PRO: se acabaron las partes transparentes y los bloques falsos a lo lejos.",
+        "PRO lleva ahora Bobby, el mismo que ya tenía LITE. Guarda los chunks por los que has pasado y los sigue dibujando cuando te alejas, con los bloques de verdad.",
+        "Lo coge solo el launcher la próxima vez que le des a JUGAR."
+      ]
+    },
+    {
+      "id": "2026-12-02-pack-SC-3.3.65",
+      "fecha": "2026-12-02",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.65",
+      "titulo": "Vuelven a verse skins que salían normales",
+      "puntos": [
+        "La skin de San Valentín de Arbok y una treintena más se veían con el aspecto normal en muchos Pokémon, según su patrón, forma, sexo u objeto. Ya se ven bien.",
+        "Afectaba a skins de Arbok, Delphox y Braixen con pañuelo, Pikachu y Raichu con objeto, Torterra con cerezo, Lycanroc, Minior, Pumpkaboo, Zoroark, Meowth, Wooper, Meowstic, Alcremie y Treecko.",
+        "El arreglo llega solo al abrir el launcher y pulsar JUGAR."
+      ]
+    },
+    {
+      "id": "2026-12-02-pack-SC-3.3.60",
+      "fecha": "2026-12-02",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.60",
+      "titulo": "Cientos de skins de Pokémon ya se ven bien",
+      "puntos": [
+        "Más de 500 Pokémon tenían alguna skin con la textura rota, sin animación o con el modelo equivocado. Ya se ven como tienen que verse.",
+        "Entre otros: Charizard mega, Marowak, Scizor, Lopunny, Emboar, Pyroar, Sliggoo, Cresselia, Gholdengo y las eeveevoluciones con skin dorada.",
+        "Las skins navideñas de los Rotom electrodomésticos y de Golisopod mega ya brillan.",
+        "El pack nuevo se descarga solo al pulsar JUGAR en el launcher."
+      ]
+    },
+    {
+      "id": "2026-12-02-pack-SC-3.3.67",
+      "fecha": "2026-12-02",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.67",
+      "titulo": "Emojis kawaii en el chat",
+      "puntos": [
+        "Escribe uwu, owo, :3, xd, <3, nya, gg o zzz en el chat y se ven como iconos dibujados para el servidor.",
+        "Algunos emojis del teclado también cambian: 😃, 😭, 😍, 😴, 🌸, 🐾 y más.",
+        "Solo cambian cuando van sueltos: si escribes «suwuper» o «eggs», se queda tal cual."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-La-caza-de-regalos-te-avisa-y-te-da-pistas",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "La caza de regalos te avisa y te da pistas",
+      "puntos": [
+        "Al entrar al servidor, y luego cada 30 o 45 minutos, te recuerda la caza de regalos y cuántos llevas.",
+        "Con [Ver premios] o /adviento caza ves lo que puedes ganar.",
+        "Cuando pasas a menos de 8 bloques de un regalo bueno, te sale una pista y suena una campanita."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-La-lluvia-de-regalos-ya-suelta-regalos",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La lluvia de regalos ya suelta regalos",
+      "puntos": [
+        "La lluvia de regalos de Navidad no soltaba ninguno. Ya los suelta.",
+        "Te avisa 5 minutos antes, 1 minuto antes y al empezar. Cae en la zona de Navidad: pulsa [Ir a la lluvia] o escribe /adviento ir.",
+        "Los recoges pasando por encima, hasta 5 por lluvia.",
+        "Los copos de cada regalo van directos a tu saldo y no ocupan sitio en el inventario. Al acabar te sale un resumen con un botón [Abrir tienda]."
+      ]
+    },
+    {
+      "id": "2026-12-02-pack-SC-3.3.66",
+      "fecha": "2026-12-02",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.66",
+      "titulo": "Packs de Navidad por tiempo limitado",
+      "puntos": [
+        "Llegan 9 packs de muebles navideños a la Tienda de aspecto: bolas de nieve de Pokémon y de legendarios (con shiny), cuadros, abetos, regalos, el taller de Santa, dulces, un salón y una plaza helada.",
+        "Están en «Ediciones limitadas» y se pueden comprar hasta el 6 de enero.",
+        "Comprar el pack entero sale más barato que ir pieza a pieza, y cada pack regala una placa animada que solo se consigue con él.",
+        "Para ver las placas pulsa JUGAR en el launcher: el pack de texturas se actualiza solo."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Bloques-de-terreno-compartidos-entre-Kanto-y-Kalos",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Bloques de terreno compartidos entre Kanto y Kalos",
+      "puntos": [
+        "Los bloques para proteger terrenos son ahora un solo saldo que vale en Kanto y en Kalos.",
+        "Empiezas con la suma de lo que tenías en las dos regiones."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Criar-con-Sirfetch-d-ya-da-la-cria-correcta",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Criar con Sirfetch'd ya da la cría correcta",
+      "puntos": [
+        "Al criar con un Sirfetch'd de Galar salía un Farfetch'd normal. Ahora sale el Farfetch'd de Galar.",
+        "Los nombres de Farfetch'd, Sirfetch'd y Oricorio Pa'u ya no salen con letras raras."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Expediciones-mas-puntos-en-solitario-y-sin-tope-diario",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Expediciones: más puntos en solitario y sin tope diario",
+      "puntos": [
+        "Si terminas una expedición tú solo, cobras lo mismo que el que más aporta en un grupo: ganar Extrema solo da 32 puntos en vez de 22.",
+        "La energía para entrar depende de la dificultad: Fácil 1, Normal 2, Difícil 3, Experto 4 y Extrema 5. Cada grado muestra lo que cuesta antes de elegirlo.",
+        "Se acabó el máximo de 6 expediciones al día: puedes hacer todas las que te permita tu energía."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Mas-limites-en-Ranked-dobles",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Más límites en Ranked dobles",
+      "puntos": [
+        "Xerneas, Yveltal y Zygarde pasan a ser Pokémon restringidos. Solo cabe un restringido por equipo, así que ya no puedes juntarlos entre ellos ni con otros como Mewtwo, Kyogre o Rayquaza.",
+        "El Orbe Rojo y el Orbe Azul quedan prohibidos como objeto equipado."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Nuevo-Ranking-juega-y-gana-premios-cada-semana",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Nuevo Ranking: juega y gana premios cada semana",
+      "puntos": [
+        "Abre /ranking o la tarjeta «Ranking» del PokéNav para ver el top 10 de horas jugadas de la semana, del mes y de siempre.",
+        "Solo cuenta el tiempo activo en Kanto y Kalos: si pasas 5 minutos sin hacer nada, ese rato no suma.",
+        "Los 10 primeros de la semana y del mes se llevan premios, y con 5 horas jugadas en la semana también ganas uno.",
+        "En la pantalla ves tu puesto, lo que te falta para subir uno y cuánto queda para que cierre cada ranking.",
+        "La pestaña Apoyo ordena a quienes apoyan al servidor en la tienda este mes, sin mostrar cantidades. Puedes salir como Anónimo.",
+        "Si entre todos llegamos a la meta del mes, hay un fin de semana con shiny x2 para todo el servidor."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Recoge-todos-los-premios-del-pase-de-una-vez",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Recoge todos los premios del pase de una vez",
+      "puntos": [
+        "En el pase de batalla hay un botón nuevo, «Recoger todo», que te da de golpe todos los premios que ya tienes desbloqueados. Lo tienes en Recompensas del PokéNav, en el menú de /bp y con /bp recoger.",
+        "Los premios en los que eliges una opción se quedan sin recoger: al acabar te dice cuántos te faltan y los eliges en su casilla.",
+        "Si se te llena el inventario, lo que no cabe va a tu buzón (/buzon)."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Juegos-del-dia-6-juegos-nuevos",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Juegos del día: 6 juegos nuevos",
+      "puntos": [
+        "Llegan Supereficaz, Ahorcado, Memotest, PokéGrilla, Rosco y El intruso.",
+        "Entran en el sorteo de cada día junto a ¿Quién es?, Pokédle y Pokéwordle.",
+        "Tienen su propia pantalla en el PokéNav, en Juegos del día, y también entras con /jd.",
+        "Necesitas el launcher o el pack móvil al día."
+      ]
+    },
+    {
+      "id": "2026-12-02-modpack-Nuevas-pantallas-del-PokeNav-y-buscador-de-placas",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Nuevas pantallas del PokéNav y buscador de placas",
+      "puntos": [
+        "Busca placas por tipo o rareza: escribe fuego, legendario o singular. Aguanta faltas, así que artcuno encuentra a Articuno.",
+        "En la Tienda de aspecto cada Pokémon sale en una sola tarjeta con todos sus estilos, y los peluches ya se ven de pie.",
+        "Las peleas de SnorSumo tienen su propio marcador en pantalla.",
+        "En la sala de combate de ranked ya puedes irte con el botón «Salir»."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Quien-es-Quien-se-renueva-fallar-ya-no-te-elimina",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "¿Quién es Quién? se renueva: fallar ya no te elimina",
+      "puntos": [
+        "Si fallas al adivinar, sigues en la partida: pierdes el turno, esa pieza queda descartada y tu rival recibe una respuesta gratis.",
+        "Tras cada respuesta salen partículas rojas sobre las piezas que ya no encajan, y con [DESCARTARLAS] las quitas todas de golpe. ¿Prefieres hacerlo a mano? Usa /qq descarte off.",
+        "Las piezas descartadas ya no desaparecen: se quedan pequeñas y marcadas con una ✘, así sabes siempre cuáles quitaste.",
+        "En la barra y en el menú ves cuántas piezas te quedan a ti y cuántas a tu rival.",
+        "Al acabar, los dos secretos brillan unos segundos en el tablero y te sale un botón [REVANCHA] para jugar otra vez contra la misma persona."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Sumo-luchadores-nuevos-y-combates-en-grupo",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Sumo: luchadores nuevos y combates en grupo",
+      "puntos": [
+        "Combates gratis con premio: /sumo grupo 2v2 por parejas al mejor de 3, y /sumo grupo ffa de 6 a 8 jugadores, donde gana el último que queda dentro.",
+        "Makuhita, Munchlax, Hariyama y Hippowdon se suman como luchadores. Los desbloqueas ganando combates o con SCC, y los eliges en /sumo luchador para los combates sin apuesta.",
+        "Cada golpe que recibes sube tu %, y con más % sales más lejos. Lo ves encima de la cabeza de cada luchador.",
+        "La Contra (tecla F) sustituye a Descanso: púlsala justo antes del choque y le devuelves el golpe al rival. El entrenamiento (/sumo train) te lo enseña paso a paso.",
+        "En los combates sin apuesta puedes llevar Restos, Baya Zidra o Banda Focus.",
+        "Algunos combates salen con suelo de hielo, de noche o con losas que se rompen bajo tus pies."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Nuevo-minijuego-en-la-rueda-el-Coliseo",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Nuevo minijuego en la rueda: el Coliseo",
+      "puntos": [
+        "El Coliseo se suma a la rueda de minijuegos: combates PvP en un coliseo con gradas y cuatro fosos de duelo.",
+        "Con menos de 8 jugadores se juega un torneo 1 contra 1 en los fosos. Con 8 o más, todos contra todos en la arena.",
+        "Todos pelean con el mismo kit. Tu inventario se queda guardado y lo recuperas entero al salir.",
+        "Si llevas puesta una espada o una armadura cosmética, el kit copia su aspecto y te da un pequeño extra, como quemar o envenenar al golpear.",
+        "Cuando salga en la rueda, pulsa [Unirme] en el chat o escribe /coliseo unirse.",
+        "Los tres primeros ganan dinero y tokens, y el premio crece cuanta más gente juegue. Hacen falta al menos 4 jugadores para que haya premio."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-La-rueda-de-minijuegos-sale-mas-a-menudo",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "La rueda de minijuegos sale más a menudo",
+      "puntos": [
+        "En las horas con más gente sale un minijuego cada media hora.",
+        "La tarjeta de la rueda del PokéNav te enseña el juego de la red que tiene la inscripción abierta. Te apuntas con el botón «Apuntarme»."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Cuatro-campos-de-futbol-nuevos",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Cuatro campos de fútbol nuevos",
+      "puntos": [
+        "Hay 4 campos más pequeños que el estadio: Pradera y Playa para 3 contra 3, Nevado y Nocturno para 5 contra 5.",
+        "Con /futbol campos ves cuánta gente hay en cada uno y entras en el que pulses.",
+        "«Jugar ahora» te lleva al campo con más gente, o a uno al azar si están vacíos. Si vas en grupo, busca uno donde quepáis todos.",
+        "En el PokéNav el fútbol tiene su propia pantalla, con botones de iconos y «Jugar ahora»."
+      ]
+    },
+    {
+      "id": "2026-12-02-servidor-Futbol-libre-entra-cuando-quieras-y-juega-con-amigos",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Fútbol libre: entra cuando quieras y juega con amigos",
+      "puntos": [
+        "Escribe /futbol join y entras al campo con más gente, aunque el partido ya haya empezado. Te pone en el equipo que tenga menos jugadores.",
+        "Cada partido dura 5 minutos o hasta 5 goles. Al acabar eliges [Jugar otro] o [Salir], y con /futbol salir te vas cuando quieras.",
+        "No hay porteros ni saques de banda: todos juegan por todo el campo y el balón rebota en los bordes sin que se pare el juego.",
+        "Clic para tirar, Shift + clic para un tiro potente, clic derecho para pasar, Shift + clic derecho para un globo y doble espacio para saltar. Si corres contra el balón, lo llevas pegado al pie.",
+        "Cuando alguien está esperando en un campo, sale un aviso en el chat con un botón para unirte. Para no verlos, usa /futbol avisos.",
+        "El premio se gana jugando la mayor parte del partido contra otros jugadores."
+      ]
+    },
+    {
       "id": "2026-12-01-servidor-Ranked-mas-ELO-por-partida-y-rangos-mas-cerca",
       "fecha": "2026-12-01",
       "tipo": "servidor",
