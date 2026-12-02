@@ -2970,6 +2970,25 @@ function scApagarNarradorUnaVez(){
 }
 
 /**
+ * Ajuste único de Distant Horizons en PRO (ver scdhajuste.js). Con el juego
+ * abierto no se toca: DH reescribe su fichero al cerrarse.
+ */
+function scAjustarDistantHorizonsUnaVez(){
+    if(sc$juegoAbierto()){
+        return
+    }
+    try {
+        const nodePath = require('path')
+        const dir = nodePath.join(ConfigManager.getInstanceDirectory(), ConfigManager.getSelectedServer() || '')
+        if(require('./assets/js/scdhajuste').aplicarUnaVez(dir)){
+            loggerLanding.info('Distant Horizons ajustado (una sola vez)')
+        }
+    } catch(e){
+        loggerLanding.warn('No se pudo ajustar Distant Horizons', e)
+    }
+}
+
+/**
  * Comprobaciones previas al arranque. Detectan las causas más habituales antes
  * de que el juego falle con un error incomprensible.
  *
@@ -4307,6 +4326,7 @@ async function scDlAsyncInterno(login = true) {
             scAplicarPantallaCompleta()
             scCorregirTeclasEnConflicto()
             scApagarNarradorUnaVez()
+            scAjustarDistantHorizonsUnaVez()
             scActivarPacksInternosDeMods()
             sc$quitarPacksScViejos()
             sc$asegurarPackOficial()
