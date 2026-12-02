@@ -130,6 +130,8 @@ la distribución con hash ningún fichero que el juego reescriba.
 Desde el 04-11-2026 van también sin hash los ajustes que el jugador puede cambiar dentro del juego:
 `sodium-extra-options.json` (LITE y SUPER LITE), `inventoryprofiles.json` y `soundphysics.properties` (PRO) y
 `malilib.json` y `toomanyplayers.json` (todos). Un cambio en ellos solo llega a instalaciones nuevas.
+Desde el 01-12-2026 también `DistantHorizons.toml` (PRO): solo trae `overdrawPrevention`; DH completa el resto
+según el PC (hilos, memoria), por eso no se distribuye el fichero entero.
 Siguen con hash a propósito, por ser técnicos o de protección: `lithium.properties`, `modernfix-mixins.properties`
 y `immediatelyfast.json`. ImmediatelyFast y ModernFix reescriben el suyo al arrancar, así que se
 descargan en cada JUGAR (pocos KB).

@@ -6,7 +6,9 @@
   la distancia del servidor la lleva el plugin SCVistaDinamica (`E:/PROYECTOS-MC/SCVistaDinamica/historial.md`).
   Glitch de columnas estiradas de un jugador (RTX 4060, Complementary r5.6.1 HIGH, DH 3.3.3, D:6): **no reproducido**
   el 01-12 ~22:00 RD en Pruebas con DH + Complementary, distancia 6, de noche en hierba alta (capturas en
-  `E:/tmp/vista-lejana/dh/`). Sin config de DH publicada; lo decide Felix (esta conversación).
+  `E:/tmp/vista-lejana/dh/`). Felix eligió «config prudente»: `config/DistantHorizons.toml` en PRO desde el 01-12
+  ~22:20 RD (solo `overdrawPrevention = 0.4`, sin hash: llega a instalaciones nuevas y a quien no tenga el fichero).
+  No está probado que quite el glitch (entrada de abajo).
 - **1.17.26 publicada para Windows, Mac y Linux (27-11 ~17:55 hora RD): «Regiones en línea» al día.** Pide
   estado.json ~6 s después de cada escritura del servidor, también con el juego abierto si la ventana tiene el foco, y
   al volver a ella. Estables siguen en la 1.17.24. Sin novedad (Felix 27-11).
@@ -169,6 +171,19 @@
   «diseño-pruebas» (mensaje 1564857375410757703). **Publicada en el launcher el 28-10 15:55 UTC** con la de las
   misiones de escanear (OK de Felix: launcher sí, Discord no). El modpack móvil SC-Movil no lo lleva.
 
+
+## 2026-12-01 ~22:20 (hora RD) · Config de Distant Horizons por defecto en PRO (glitch de columnas)
+- Pedido: el jugador de la RTX 4060 (Complementary HIGH, D:6) ve columnas estiradas cerca. No reproducido en Pruebas
+  (DH + Complementary, distancia 6, noche, hierba alta). Felix: «Publicar config prudente».
+- Hecho: `files/config/DistantHorizons.toml` mínimo (`_version = 5` + `overdrawPrevention = "0.4"`; DH rellena el resto
+  según el PC) como módulo `File` SIN MD5 en PRO, y en `untrackedFiles` de su servermeta. distribution.json en OVH-A
+  85aa9882… → 6962bff5… (copia `distribution.json.bak-dhconfig-20261202`); diff = solo ese módulo en PRO.
+- Verificado por Cloudflare: toml 200, 248 B, md5 e296d738… = local; la distro publicada lo lleva; local = publicado
+  (`sincroniza_distro_completa.js --aplicar`). `auto.log` 02:23 UTC: .mrpack 1.1.265 APTO en los tres
+  perfiles; el de PRO lleva `overrides/config/DistantHorizons.toml`.
+- Límite: no pisa la config de quien ya tiene DH instalado (el jugador del glitch debe poner «Overdraw prevention» a
+  mano); no está probado que lo arregle. Sin novedad (el jugador no lo ve).
+- Cierre: cerrada
 
 ## 2026-12-01 ~20:30 (hora RD) · Más distancia de visión: Distant Horizons (PRO) y Bobby (LITE)
 - Pedido: Felix quiere que los jugadores vean más lejos; eligió DH en PRO + Bobby en LITE.
