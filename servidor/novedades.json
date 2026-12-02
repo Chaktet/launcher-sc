@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Portada-nueva-en-la-Tienda-de-aspecto-y-muebles-derechos",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Portada nueva en la Tienda de aspecto y muebles derechos",
+      "puntos": [
+        "En Tienda SCC, dentro de Estilo y luego Cosméticos, pulsa Ver y entras en una portada con la ropa, los muebles y peluches, las skins, las placas y los packs de edición limitada.",
+        "Los muebles y peluches ya no salen boca abajo en la vista previa de la tienda.",
+        "Llega solo al abrir el launcher y pulsar JUGAR."
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-PRO-y-LITE-ven-mas-lejos-con-Bobby",
       "fecha": "2026-12-02",
       "tipo": "modpack",
