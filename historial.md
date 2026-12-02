@@ -4,6 +4,9 @@
 - **Distant Horizons 3.3.3 en PRO y Bobby 5.2.4.1 en LITE (01-12 ~20:30 hora RD), los dos en `optionalon`.** Sin
   Vista previa de la novedad en «diseño-pruebas»; la publica Felix. Solo dibujan chunks que el servidor ya mandó:
   la distancia del servidor la lleva el plugin SCVistaDinamica (`E:/PROYECTOS-MC/SCVistaDinamica/historial.md`).
+  Glitch de columnas estiradas de un jugador (RTX 4060, Complementary r5.6.1 HIGH, DH 3.3.3, D:6): **no reproducido**
+  el 01-12 ~22:00 RD en Pruebas con DH + Complementary, distancia 6, de noche en hierba alta (capturas en
+  `E:/tmp/vista-lejana/dh/`). Sin config de DH publicada; lo decide Felix (esta conversación).
 - **1.17.26 publicada para Windows, Mac y Linux (27-11 ~17:55 hora RD): «Regiones en línea» al día.** Pide
   estado.json ~6 s después de cada escritura del servidor, también con el juego abierto si la ventana tiene el foco, y
   al volver a ella. Estables siguen en la 1.17.24. Sin novedad (Felix 27-11).
