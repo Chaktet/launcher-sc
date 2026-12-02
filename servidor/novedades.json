@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-pack-SC-3.3.72",
+      "fecha": "2026-12-02",
+      "tipo": "pack",
+      "clase": "retoque",
+      "version": "SC-3.3.72",
+      "titulo": "Nombres en español para las habilidades de las megas nuevas",
+      "puntos": [
+        "Piel Dragontina, Megasolar, Turbotaladro y Salpicante salían con su nombre en inglés. Ya aparecen en español.",
+        "Caparazón tiene ahora su propia descripción; antes repetía la de Armadura Batalla."
+      ]
+    },
+    {
       "id": "2026-12-02-pack-SC-3.3.71",
       "fecha": "2026-12-02",
       "tipo": "pack",
