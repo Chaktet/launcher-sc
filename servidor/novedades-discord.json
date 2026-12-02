@@ -1427,6 +1427,23 @@
         "2026-12-02-servidor-Sumo-luchadores-nuevos-y-combates-en-grupo",
         "2026-12-02-servidor-Quien-es-Quien-se-renueva-fallar-ya-no-te-elimina"
       ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "mensaje": "1577725787262423173",
+      "entradas": [
+        "2026-12-02-modpack-Nuevas-pantallas-del-PokeNav-y-buscador-de-placas",
+        "2026-12-02-servidor-Juegos-del-dia-6-juegos-nuevos",
+        "2026-12-02-servidor-Recoge-todos-los-premios-del-pase-de-una-vez"
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "mensaje": "1577725873191395461",
+      "entradas": [
+        "2026-12-02-servidor-Nuevo-Ranking-juega-y-gana-premios-cada-semana",
+        "2026-12-02-servidor-Mas-limites-en-Ranked-dobles"
+      ]
     }
   ]
 }
