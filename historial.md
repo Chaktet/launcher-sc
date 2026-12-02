@@ -5,6 +5,10 @@
   vivo md5 e0495a3… (copia `distribution.json.bak-dhabobby-20261202`), Bobby por Cloudflare = manifiesto. El launcher
   arma la lista de mods desde la distribución, así que DH deja de cargarse solo. `scdhajuste.js` queda inerte (sin
   toml de la distribución); se puede quitar en la próxima versión del launcher. Lo de abajo sobre DH queda como historia.
+  **Felix 02-12: ninguna novedad de Distant Horizons se publica.** Vistas previas descartadas en «diseño-pruebas»:
+  1577485307442499636 («Ver más lejos en PRO y LITE»), 1577528797530427613 (1.17.27), 1577532654381834303 (1.17.28),
+  1577544729686704149 («PRO: Bobby en lugar de DH»). Ninguna llegó a `novedades.json`. Notas de las releases
+  v1.17.27/v1.17.28 en GitHub cambiadas a «Mejoras internas del launcher» + aviso (sin DH).
 - **1.17.28 publicada (01-12 ~23:55 RD, Felix: «Publicar ya los dos»): DH sin cave culling y calidad vertical HIGH.**
   Para el spawn de Kanto (y=-50, bajo techo) y la ciudad pintados como paredes/columnas de lejos. Toml en vivo (1394 B,
   md5 abe29ed…) y marcador `.sc-dh-ajuste-2` (llega también a quien tenía el -1). **Sin probar en un cliente** (sin RAM
