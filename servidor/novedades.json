@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Marcos-del-PokeNav-enteros-otra-vez",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Marcos del PokéNav enteros otra vez",
+      "puntos": [
+        "Huecos, botones dorados, filas y barras de varias pantallas del PokéNav salían con un recuadro de fondo que tapaba el borde y parecían cortados. Ya se ven enteros.",
+        "En «Entre jugadores», algunas casillas y botones se veían como cajas lisas. Ahora tienen su diseño."
+      ]
+    },
+    {
       "id": "2026-12-02-pack-SC-3.3.72",
       "fecha": "2026-12-02",
       "tipo": "pack",
