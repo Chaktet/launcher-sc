@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Esc-cierra-el-PokeNav-y-Volver-te-lleva-donde-toca",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Esc cierra el PokéNav y «Volver» te lleva donde toca",
+      "puntos": [
+        "Pulsa Esc en cualquier pantalla del PokéNav y se cierra entero; antes te hacía retroceder pestaña a pestaña.",
+        "Para ir atrás está el botón «Volver»: desde una sub-pantalla te devuelve a la portada de su sección, no al inicio del PokéNav.",
+        "Las listas largas del PokéNav se dibujan con menos trabajo y van más fluidas."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Basculin-de-raya-blanca-ya-cria-bien",
       "fecha": "2026-12-02",
       "tipo": "servidor",
