@@ -12,7 +12,7 @@
 - **1.17.27 publicada (01-12 ~23:25 RD, Felix: «Sí, sácala ahora»): DH más ligero en PRO.** Toml de la distribución
   en vivo (973 B, `?v=f206bad…`, comprobado por Cloudflare; copias `*.bak-dhligero-20261201`) y parche
   `scdhajuste.js` una vez a las instalaciones existentes. Release firmada (publisher ok), aviso puesto, exe versionado
-  en OVH-A (sha512 = build, por Cloudflare 93.754.144 B). Estables siguen en la 1.17.24. Novedad: sin publicar.
+  en OVH-A (sha512 = build, por Cloudflare 93.754.144 B). Estables siguen en la 1.17.24. Novedad: vista previa en «diseño-pruebas» (mensaje 1577528797530427613), la sube Felix.
 - **1.17.26 publicada para Windows, Mac y Linux (27-11 ~17:55 hora RD): «Regiones en línea» al día.** Pide
   estado.json ~6 s después de cada escritura del servidor, también con el juego abierto si la ventana tiene el foco, y
   al volver a ella. Estables siguen en la 1.17.24. Sin novedad (Felix 27-11).
