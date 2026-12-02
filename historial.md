@@ -9,6 +9,10 @@
   `E:/tmp/vista-lejana/dh/`). Felix eligió «config prudente»: `config/DistantHorizons.toml` en PRO desde el 01-12
   ~22:20 RD (solo `overdrawPrevention = 0.4`, sin hash: llega a instalaciones nuevas y a quien no tenga el fichero).
   No está probado que quite el glitch (entrada de abajo).
+- **DH más ligero, preparado y SIN publicar (01-12 ~23:20 RD, Felix: «Low impact + parche»).** Toml de la
+  distribución cambiado (hilos al 50 %, overdraw 0.2, TWO_BLOCKS, radio 128, SINGLE_PASS) y el parche `scdhajuste.js`
+  ya en commit en master (sin subir, sin versión). Falta: publicar la distribución y sacar la versión del launcher
+  (firma SimplySign de Felix).
 - **1.17.26 publicada para Windows, Mac y Linux (27-11 ~17:55 hora RD): «Regiones en línea» al día.** Pide
   estado.json ~6 s después de cada escritura del servidor, también con el juego abierto si la ventana tiene el foco, y
   al volver a ella. Estables siguen en la 1.17.24. Sin novedad (Felix 27-11).
@@ -171,6 +175,15 @@
   «diseño-pruebas» (mensaje 1564857375410757703). **Publicada en el launcher el 28-10 15:55 UTC** con la de las
   misiones de escanear (OK de Felix: launcher sí, Discord no). El modpack móvil SC-Movil no lo lleva.
 
+
+## 2026-12-01 ~23:20 (hora RD) · DH: «se inventa chunks», PC muy cargado, huecos que marean
+- Pedido: Felix. Chunks inventados (spawn de Kanto «cerrado»), PC muy cargado al cargar y mundo a medias.
+- Chunks: DH ya separa la caché por mundo (ids distintos para Lobby, Kanto y Kalos, comprobado con cliente). Pruebas
+  comparte id con Kanto (su mundo es copia del de Kanto): quien entra en los dos ve terreno de uno en el otro. El
+  plugin DHSupport no vale con DH 3.3.3 («Server is outdated»): retirado (`E:/PROYECTOS-MC/SCDhSqlite/historial.md`).
+- Carga y huecos: DH venía con sus valores máximos y nuestro overdraw 0.4. Toml más ligero en la distribución y
+  parche `app/assets/js/scdhajuste.js` (una vez por instalación; prueba `E:/tmp/dh-clave/ajuste/prueba.js`: 7 casos OK).
+- Cierre: queda abierta — publicar distribución + versión del launcher con firma (esta conversación, espera a Felix).
 
 ## 2026-12-01 ~22:20 (hora RD) · Config de Distant Horizons por defecto en PRO (glitch de columnas)
 - Pedido: el jugador de la RTX 4060 (Complementary HIGH, D:6) ve columnas estiradas cerca. No reproducido en Pruebas
