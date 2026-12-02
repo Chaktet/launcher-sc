@@ -15,16 +15,25 @@
 const fs = require('fs')
 const path = require('path')
 
-const MARCADOR = '.sc-dh-ajuste-1'
+// -2 (01-12, 1.17.28): el spawn de Kanto está en y=-50 bajo techo. Con el cave
+// culling de DH (quita lo que no ve el cielo por debajo de y=60) y la calidad
+// vertical MEDIUM se pintaba como paredes y columnas hasta que llegaban los
+// chunks normales. Marcador nuevo para que lo reciban también quienes ya
+// tenían el -1.
+const MARCADOR = '.sc-dh-ajuste-2'
 
 // Mismos valores que files/config/DistantHorizons.toml de la distribución.
 const AJUSTES = {
     'common.multiThreading': { threadRunTimeRatio: '"0.5"' },
-    'client.advanced.graphics.culling': { overdrawPrevention: '"0.2"' },
+    'client.advanced.graphics.culling': {
+        overdrawPrevention: '"0.2"',
+        enableCaveCulling: 'false'
+    },
     'client.advanced.graphics.quality': {
         maxHorizontalResolution: '"TWO_BLOCKS"',
         lodChunkRenderDistanceRadius: '128',
-        vanillaFadeMode: '"SINGLE_PASS"'
+        vanillaFadeMode: '"SINGLE_PASS"',
+        verticalQuality: '"HIGH"'
     }
 }
 
