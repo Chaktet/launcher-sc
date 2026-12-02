@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-modpack-Boton-de-la-tienda-en-tu-armario",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "titulo": "Botón de la tienda en tu armario",
+      "puntos": [
+        "El botón «Ir a la tienda» del armario ahora te lleva a la portada de la Tienda de aspecto."
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-El-panel-ya-no-tapa-el-marcador-de-pesca",
       "fecha": "2026-12-02",
       "tipo": "modpack",
