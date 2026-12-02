@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Mi-perfil-tus-estadisticas-en-el-PokeNav",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Mi perfil: tus estadísticas en el PokéNav",
+      "puntos": [
+        "Hay una pantalla nueva, Mi perfil. La encuentras en el PokéNav, en Mis cosas, o escribiendo /perfil.",
+        "Muestra desde cuándo juegas en la red, tus horas, los shinys y legendarios que tienes, tus victorias en minijuegos y en la Torre, y más datos de tu cuenta.",
+        "La racha de días seguidos y tu criatura más usada en combate empiezan a contar desde hoy.",
+        "Cierra el juego y vuelve a abrirlo desde el launcher para recibirla. En el móvil, actualiza el pack."
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-1.21.52",
       "fecha": "2026-12-02",
       "tipo": "modpack",
