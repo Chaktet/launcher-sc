@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-pack-SC-3.3.68",
+      "fecha": "2026-12-02",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.68",
+      "titulo": "Textos de las bayas corregidos",
+      "puntos": [
+        "La Baya Grana decía que bajaba la Velocidad. En realidad baja los EVs de PS, y ahora lo pone bien.",
+        "También se han corregido los textos de las bayas Íspero, Lansat y Micle."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Portada-nueva-en-la-Tienda-de-aspecto-y-muebles-derechos",
       "fecha": "2026-12-02",
       "tipo": "servidor",
