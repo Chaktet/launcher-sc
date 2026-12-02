@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-pack-SC-3.3.69",
+      "fecha": "2026-12-02",
+      "tipo": "pack",
+      "clase": "retoque",
+      "version": "SC-3.3.69",
+      "titulo": "Textos de objetos más claros",
+      "puntos": [
+        "Las estadísticas y los tipos se escriben siempre igual en las descripciones de los objetos (Velocidad, Ataque Especial, tipo Fuego…).",
+        "Las gemas tienen su nombre de siempre: Gema Psíquica, Gema Eléctrica, Gema Voladora…"
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-Bingo-semanal-vuelven-los-iconos-de-tipo",
       "fecha": "2026-12-02",
       "tipo": "modpack",
