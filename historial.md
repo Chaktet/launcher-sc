@@ -1,6 +1,9 @@
 # SC Launcher · historial
 
 ## Estado actual
+- **Distant Horizons 3.3.3 en PRO y Bobby 5.2.4.1 en LITE (01-12 ~20:30 hora RD), los dos en `optionalon`.** Sin
+  novedad publicada todavía (pendiente del OK de Felix). Solo dibujan chunks que el servidor ya mandó (view-distance
+  Kanto 6, Kalos 5): para ver más lejos en terreno nuevo haría falta subir el view-distance de las regiones.
 - **1.17.26 publicada para Windows, Mac y Linux (27-11 ~17:55 hora RD): «Regiones en línea» al día.** Pide
   estado.json ~6 s después de cada escritura del servidor, también con el juego abierto si la ventana tiene el foco, y
   al volver a ella. Estables siguen en la 1.17.24. Sin novedad (Felix 27-11).
@@ -163,6 +166,18 @@
   «diseño-pruebas» (mensaje 1564857375410757703). **Publicada en el launcher el 28-10 15:55 UTC** con la de las
   misiones de escanear (OK de Felix: launcher sí, Discord no). El modpack móvil SC-Movil no lo lleva.
 
+
+## 2026-12-01 ~20:30 (hora RD) · Más distancia de visión: Distant Horizons (PRO) y Bobby (LITE)
+- Pedido: Felix quiere que los jugadores vean más lejos; eligió DH en PRO + Bobby en LITE.
+- Hecho: jars de Modrinth (sha512 ok) en `fabricmods/optionalon/` de cada perfil (OVH-A y sc-distribution local);
+  `distribution.json` = el publicado + 2 módulos (copia `distribution.json.bak-vista-lejana-20261202` en OVH-A);
+  `movil_pro.js` QUITAR + DistantHorizons (copia `.bak-vista-lejana`). Script: `E:/tmp/vista-lejana/anade_mods.js`.
+- Verificado: cliente de pruebas con los dos mods entra al Hub y a Pruebas, DH arranca en cada mundo, 0 errores de
+  DH/Bobby; jars por Cloudflare con md5 y tamaño = manifiesto; `auto.log` 00:33 UTC: .mrpack 1.1.263 APTO (PRO con DH,
+  LITE con Bobby, SUPER LITE sin ninguno), SC-Mods 1.1.131, Móvil PRO r9 sin DH; local = publicado.
+- Límite: ningún mod de cliente ve chunks que el servidor no manda (view-distance Kanto 6, Kalos 5, Pruebas 6); DH
+  y Bobby solo alargan lo ya recorrido.
+- Cierre: queda abierta — novedad para jugadores y posible subida de view-distance, las decide Felix.
 
 ## 2026-11-27 ~17:55 (hora RD) · Jugadores en línea que no se actualizan (1.17.26)
 - Pedido (Felix, captura): «Regiones en línea» no se actualiza sola.
