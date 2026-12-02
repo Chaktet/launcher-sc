@@ -1444,6 +1444,24 @@
         "2026-12-02-servidor-Nuevo-Ranking-juega-y-gana-premios-cada-semana",
         "2026-12-02-servidor-Mas-limites-en-Ranked-dobles"
       ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "mensaje": "1577771085573791755",
+      "entradas": [
+        "2026-12-02-servidor-Expediciones-mas-puntos-en-solitario-y-sin-tope-diario",
+        "2026-12-02-servidor-Criar-con-Sirfetch-d-ya-da-la-cria-correcta",
+        "2026-12-02-servidor-Bloques-de-terreno-compartidos-entre-Kanto-y-Kalos"
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "mensaje": "1577771171846557748",
+      "entradas": [
+        "2026-12-02-pack-SC-3.3.66",
+        "2026-12-02-servidor-La-lluvia-de-regalos-ya-suelta-regalos",
+        "2026-12-02-servidor-La-caza-de-regalos-te-avisa-y-te-da-pistas"
+      ]
     }
   ]
 }
