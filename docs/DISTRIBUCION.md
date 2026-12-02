@@ -131,9 +131,10 @@ Desde el 04-11-2026 van también sin hash los ajustes que el jugador puede cambi
 `sodium-extra-options.json` (LITE y SUPER LITE), `inventoryprofiles.json` y `soundphysics.properties` (PRO) y
 `malilib.json` y `toomanyplayers.json` (todos). Un cambio en ellos solo llega a instalaciones nuevas.
 Desde el 01-12-2026 también `DistantHorizons.toml` (PRO): trae solo los valores ligeros nuestros (`threadRunTimeRatio`,
-`overdrawPrevention`, calidad, radio 128, `SINGLE_PASS`); DH completa el resto según el PC (número de hilos, memoria),
-por eso no se distribuye el fichero entero. A las instalaciones existentes les llega una vez por `scdhajuste.js`
-(marcador `.sc-dh-ajuste-1`), con los mismos valores.
+`overdrawPrevention`, calidad, radio 128, `SINGLE_PASS`, sin cave culling y calidad vertical `HIGH` desde la 1.17.28);
+DH completa el resto según el PC (número de hilos, memoria), por eso no se distribuye el fichero entero. A las
+instalaciones existentes les llega una vez por `scdhajuste.js` (marcador `.sc-dh-ajuste-2`; cambiar un valor = subir
+el número del marcador), con los mismos valores.
 Siguen con hash a propósito, por ser técnicos o de protección: `lithium.properties`, `modernfix-mixins.properties`
 y `immediatelyfast.json`. ImmediatelyFast y ModernFix reescriben el suyo al arrancar, así que se
 descargan en cada JUGAR (pocos KB).

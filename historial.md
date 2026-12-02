@@ -1,6 +1,10 @@
 # SC Launcher · historial
 
 ## Estado actual
+- **1.17.28 publicada (01-12 ~23:55 RD, Felix: «Publicar ya los dos»): DH sin cave culling y calidad vertical HIGH.**
+  Para el spawn de Kanto (y=-50, bajo techo) y la ciudad pintados como paredes/columnas de lejos. Toml en vivo (1394 B,
+  md5 abe29ed…) y marcador `.sc-dh-ajuste-2` (llega también a quien tenía el -1). **Sin probar en un cliente** (sin RAM
+  para el cliente de pruebas). Un jugador dice que lo arregló él en el menú de DH (botón junto al FOV): falta saber qué cambió.
 - **Distant Horizons 3.3.3 en PRO y Bobby 5.2.4.1 en LITE (01-12 ~20:30 hora RD), los dos en `optionalon`.** Sin
   Vista previa de la novedad en «diseño-pruebas»; la publica Felix. Solo dibujan chunks que el servidor ya mandó:
   la distancia del servidor la lleva el plugin SCVistaDinamica (`E:/PROYECTOS-MC/SCVistaDinamica/historial.md`).
@@ -175,6 +179,16 @@
   «diseño-pruebas» (mensaje 1564857375410757703). **Publicada en el launcher el 28-10 15:55 UTC** con la de las
   misiones de escanear (OK de Felix: launcher sí, Discord no). El modpack móvil SC-Movil no lo lleva.
 
+
+## 2026-12-01 ~23:55 (hora RD) · DH: spawn y ciudad pintados como paredes de lejos (1.17.28)
+- Pedido: capturas del spawn de Kanto (y=-50 bajo techo) y la ciudad con LODs mal pintados. Felix: «Publicar ya los dos».
+- Causa probable (hipótesis, sin probar): el cave culling de DH quita lo que no ve el cielo por debajo de y=60, y la
+  calidad vertical MEDIUM rellena el hueco bajo techos y copas → paredes y columnas hasta que llegan los chunks normales.
+- Cambio: `enableCaveCulling = false` y `verticalQuality = "HIGH"` en el toml de la distribución y en `scdhajuste.js`
+  (marcador `.sc-dh-ajuste-2`). `prueba.js` → «AJUSTE DH OK (8 casos)».
+- Verificado: release firmada (publisher ok), exe por Cloudflare 93.754.216 B, latest.yml 1.17.28, toml/json en vivo.
+  NO verificado en un cliente (guardia-ram). El jugador de las capturas dice que lo arregló él en el menú de DH.
+- Cierre: queda abierta — Felix: preguntar al jugador qué ajuste de DH cambió, para compararlo.
 
 ## 2026-12-01 ~23:20 (hora RD) · DH: «se inventa chunks», PC muy cargado, huecos que marean
 - Pedido: Felix. Chunks inventados (spawn de Kanto «cerrado»), PC muy cargado al cargar y mundo a medias.
