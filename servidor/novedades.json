@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Basculin-de-raya-blanca-ya-cria-bien",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Basculin de raya blanca ya cría bien",
+      "puntos": [
+        "Al criar un Basculin de raya blanca o azul, la cría sale con la misma raya que su padre. Antes salían siempre de raya roja."
+      ]
+    },
+    {
       "id": "2026-12-02-pack-SC-3.3.68",
       "fecha": "2026-12-02",
       "tipo": "pack",
