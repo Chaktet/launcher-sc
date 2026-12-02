@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-modpack-Bingo-semanal-vuelven-los-iconos-de-tipo",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "titulo": "Bingo semanal: vuelven los iconos de tipo",
+      "puntos": [
+        "Las casillas del cartón que piden Pokémon de un tipo vuelven a mostrar su icono. Se ve al abrir el juego de nuevo."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Mi-perfil-tus-estadisticas-en-el-PokeNav",
       "fecha": "2026-12-02",
       "tipo": "servidor",
