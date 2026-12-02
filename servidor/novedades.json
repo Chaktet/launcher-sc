@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-modpack-1.21.52",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.21.52",
+      "titulo": "Bingo semanal: ya ves la misión de cada casilla",
+      "puntos": [
+        "Al pulsar una casilla del cartón sale su misión, también con la ventana pequeña. Antes la casilla se quedaba vacía y no se veía nada.",
+        "Vuelve a pulsarla para ver otra vez los premios."
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-Boton-de-la-tienda-en-tu-armario",
       "fecha": "2026-12-02",
       "tipo": "modpack",
