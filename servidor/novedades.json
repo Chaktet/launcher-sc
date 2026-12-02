@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-pack-SC-3.3.71",
+      "fecha": "2026-12-02",
+      "tipo": "pack",
+      "clase": "retoque",
+      "version": "SC-3.3.71",
+      "titulo": "Corregida la descripción de Profecía y Rastreo",
+      "puntos": [
+        "Profecía y Rastreo decían que dejaban golpear a los Pokémon de tipo Fantasma con cualquier movimiento. Ahora explican lo que hacen de verdad: solo los movimientos de tipo Normal y Lucha."
+      ]
+    },
+    {
       "id": "2026-12-02-pack-SC-3.3.69",
       "fecha": "2026-12-02",
       "tipo": "pack",
