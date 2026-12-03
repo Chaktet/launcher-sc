@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-El-boton-Apuntarme-de-los-minijuegos-ya-no-engana",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El botón Apuntarme de los minijuegos ya no engaña",
+      "puntos": [
+        "Antes, en el PokéNav, apartado Eventos, el botón Apuntarme salía antes de que se pudiera apuntar nadie, y al pulsarlo te mandaba a otra partida.",
+        "Ahora el botón aparece solo cuando ya puedes apuntarte: 15 minutos antes de que empiece el minijuego. Si no lo ves, toca esperar."
+      ]
+    },
+    {
       "id": "2026-12-03-modpack-Ya-no-sale-el-aviso-en-ingles-de-set-6-GB",
       "fecha": "2026-12-03",
       "tipo": "modpack",
