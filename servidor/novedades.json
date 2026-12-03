@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-modpack-Ya-no-sale-el-aviso-en-ingles-de-set-6-GB",
+      "fecha": "2026-12-03",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Ya no sale el aviso en inglés de «set 6 GB»",
+      "puntos": [
+        "Desde hoy, muchos jugadores veían en el chat, al entrar, un aviso en inglés que les pedía poner 6 GB de memoria en el launcher.",
+        "Ya no sale. No hace falta cambiar la memoria: el juego va bien con la que pone el launcher en cada versión (normal, LITE o SUPER LITE).",
+        "Solo verás un aviso, en español, si el juego está a punto de quedarse sin memoria. En ese caso el juego baja solo la distancia de visión para no cerrarse.",
+        "Cómo se usa: no tienes que hacer nada. El arreglo se descarga solo la próxima vez que pulses JUGAR, en el PC y en el móvil."
+      ]
+    },
+    {
       "id": "2026-12-03-movil-2.4.208",
       "fecha": "2026-12-03",
       "tipo": "movil",
