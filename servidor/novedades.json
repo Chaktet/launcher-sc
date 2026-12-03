@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Tiendas-de-cofre-en-el-PokeNav",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Tiendas de cofre en el PokéNav",
+      "puntos": [
+        "Qué es: una tienda de cofre es un cofre con un cartel donde un jugador vende objetos a los demás, o se los compra. Ahora se manejan con pantallas del PokéNav.",
+        "Cómo se usa: haz clic derecho en el cartel de una tienda. Verás el precio y cuántas unidades quedan, y eliges cuántas compras o vendes.",
+        "Dónde: abre el PokéNav y entra en Tiendas › Entre jugadores › Tiendas de cofre. Escribe un objeto para ver qué jugadores lo venden y pulsa Ir para viajar gratis a su tienda.",
+        "Para montar la tuya, pon tus objetos en un cofre normal (no doble) y haz clic derecho sobre él con un papel de Minecraft en la mano (se hace con caña de azúcar).",
+        "Ahí eliges el objeto, el precio y cuántas unidades puede comprarte cada jugador al día.",
+        "En Tiendas de cofre › Mis tiendas, Gestionar cambia el precio o borra la tienda; con Recargar y Retirar pones o sacas los Pokédólares con los que tu tienda paga a quien le vende."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Arreglado-Pokemon-que-desaparecian-al-cambiar-de-region",
       "fecha": "2026-12-03",
       "tipo": "servidor",
