@@ -950,6 +950,19 @@ body::before {
     color: var(--pk-blue-deeper) !important;
 }
 .sc2CalEventoDesc { font: 400 17px/25px var(--pk-font-body) !important; color: var(--pk-ink) !important; }
+/* Eventos anteriores (1.17.29): pestañas en la cabecera, podio y lista a todo el ancho. */
+#sc2CalSwitch { display: flex; gap: 8px; margin-left: auto; flex: none; }
+.sc2CalEvento { flex: none; }
+.sc2CalEventoPasado { border-left-color: var(--pk-blue) !important; }
+.sc2CalEventoPodio { font: 700 17px/25px var(--pk-font-body) !important; color: var(--pk-ink) !important; overflow-wrap: anywhere; }
+.sc2CalSoloPasados::after { background: var(--pk-blue) !important; }
+.sc2CalDiaBtn[aria-selected="true"].sc2CalSoloPasados::after { background: #fff !important; }
+#sc2EventosFrame.sc2VerAnteriores #sc2CalPrev,
+#sc2EventosFrame.sc2VerAnteriores #sc2CalNext,
+#sc2EventosFrame.sc2VerAnteriores #sc2CalGrid,
+#sc2EventosFrame.sc2VerAnteriores #sc2CalDiaTitulo { display: none !important; }
+#sc2EventosFrame.sc2VerAnteriores #sc2CalDia { padding-left: 0; border-left: 0; }
+#sc2EventosFrame.sc2VerAnteriores #sc2CalLista { gap: 18px !important; }
 
 /* ---- Novedades: subpestañas, artículo y listas de notas ----------------- */
 #sc2NewsSwitch {

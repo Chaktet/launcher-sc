@@ -4,18 +4,21 @@
  *
  * Source: launcher/estado.json, written every minute on OVH-A by
  * servidor/sc-launcher-estado.py (status ping of each region + SCEventos'
- * table + /etc/sc-launcher/aviso.json). Unknown is never shown as zero: a
- * region that does not answer says "Sin conexión", and if the file cannot be
- * read (or is older than 5 minutes) the landing falls back to the single
- * total ping and the calendar says it could not check.
+ * table + /etc/sc-launcher/aviso.json), and launcher/historial.json (finished
+ * events, 1.17.29). Unknown is never shown as zero: a region that does not
+ * answer says "Sin conexión", and if estado.json cannot be read (or is older
+ * than 5 minutes) the landing falls back to the single total ping. The events
+ * list is different: the last one read is kept for a day.
  *
  * Horas: el fichero trae ms epoch. Al jugador NUNCA se le enseña una hora fija ni «hora de España» (Felix 22-10:
  * juegan desde muchos países): solo cuánto falta («Empieza en 2 h 10 min», «termina en 35 min») y, para agrupar el
  * calendario, el día en la zona horaria del propio jugador (sin hora).
  */
 const SC_ESTADO_URL = `https://${require('./assets/js/distromanager').SC_HOST_PRINCIPAL}/launcher/estado.json`
+const SC_HISTORIAL_URL = SC_ESTADO_URL.replace(/estado\.json$/, 'historial.json')
 const SC_ZONA = undefined   // zona del PC del jugador: los días del calendario son los suyos
 const SC_ESTADO_CADUCA = 5 * 60 * 1000
+const SC_AGENDA_CADUCA = 24 * 60 * 60 * 1000
 const SC_AVISO_ANTES = 15 * 60 * 1000
 
 let scEstado = null          // last valid estado.json
@@ -25,6 +28,27 @@ let scPidiendo = false       // a fetch is in flight
 let scEventosAbierto = false
 let scCalMes = null          // {y, m} shown in the calendar
 let scCalDia = null          // 'YYYY-MM-DD' selected
+let scCalElegido = false     // the player picked a day or month since opening the view
+let scCalVista = 'mes'       // 'mes' | 'anteriores'
+let scAgenda = scLeer('scAgendaEventos')   // last events read: {actualizado, eventos, staffEn, fijos}
+let scHistorial = null       // finished events
+let scHistorialVersion = 0
+let scHistorialError = false
+let scPidiendoHistorial = false
+let scUltimoHistorial = -Infinity   // performance.now(): correcting the PC clock must not freeze the retries
+let scDesfase = 0            // server clock minus PC clock, when the PC's is wrong
+{
+    const g = scLeer('scHistorialEventos')
+    if(g && Array.isArray(g.eventos)){
+        scHistorial = g.eventos
+        scHistorialVersion = Number(g.version) || 0
+    }
+}
+
+/** Now, by the server's clock: with a PC clock a few minutes off, estado.json looked expired and nothing showed. */
+function scAhora(){
+    return Date.now() + scDesfase
+}
 
 const scElem = id => document.getElementById(id)
 
@@ -35,7 +59,7 @@ function scJugando(){
 
 /** Valid and not stale. */
 function scEstadoVigente(){
-    return scEstado != null && Date.now() - scEstado.actualizado <= SC_ESTADO_CADUCA
+    return scEstado != null && scAhora() - scEstado.actualizado <= SC_ESTADO_CADUCA
 }
 
 /** Live per-region numbers available (landing.js stops writing the single total). */
@@ -60,19 +84,24 @@ function scMayus(s){
 
 /** "Hoy", "Mañana" or "Sábado 17 oct". */
 function scNombreDia(ms){
-    const h = scPartes(Date.now())
+    const h = scPartes(scAhora())
     const hoy = h.clave
-    const m = new Date(Date.UTC(h.y, h.m - 1, h.d + 1))
-    const manana = `${m.getUTCFullYear()}-${String(m.getUTCMonth() + 1).padStart(2, '0')}-${String(m.getUTCDate()).padStart(2, '0')}`
+    const vecino = n => {
+        const d = new Date(Date.UTC(h.y, h.m - 1, h.d + n))
+        return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`
+    }
     const p = scPartes(ms)
     if(p.clave === hoy){
         return Lang.queryJS('landing.sc2.today')
     }
-    if(p.clave === manana){
+    if(p.clave === vecino(1)){
         return Lang.queryJS('landing.sc2.tomorrow')
     }
+    if(p.clave === vecino(-1)){
+        return Lang.queryJS('landing.sc2.yesterday')
+    }
     const mes = new Intl.DateTimeFormat('es-ES', { timeZone: SC_ZONA, month: 'short' }).format(new Date(ms)).replace('.', '')
-    return `${scMayus(p.diaSemana)} ${p.d} ${mes}`
+    return `${scMayus(p.diaSemana)} ${p.d} ${mes}${p.y !== h.y ? ' ' + p.y : ''}`
 }
 
 /** "2 h" / "45 min" / "3 d" / "1 d 6 h": cuánto dura un evento (sin hora fija). */
@@ -107,6 +136,14 @@ function scCuentaAtras(ms){
 }
 
 /**
+ * The staff events were read within the last day. They age from their own read (`staffEn`): replies that arrive with a
+ * failed query must not keep a cancelled or moved event alive.
+ */
+function scStaffLeido(){
+    return scAgenda != null && Array.isArray(scAgenda.eventos) && scAhora() - scAgenda.staffEn <= SC_AGENDA_CADUCA
+}
+
+/**
  * Events to show: the staff ones (/eventos) plus, since 1.16.12, the fixed ones (`fijos`: legendary raids and
  * Community Days, read by the server from the plugin configs). The calendar was empty most weeks while Discord
  * listed ten events. `soloStaff` is for the Windows notices: the fixed raids are almost daily (01:00 in Spain on
@@ -114,16 +151,19 @@ function scCuentaAtras(ms){
  * null = the staff events could not be read and there are no fixed ones either.
  */
 function scEventosValidos(soloStaff = false){
-    if(!scEstadoVigente()){
+    // Windows notices need a fresh read (a cancelled event must not notify); the lists live a day.
+    const fuente = soloStaff ? (scEstadoVigente() ? scEstado : null)
+        : scAgenda && scAhora() - scAgenda.actualizado <= SC_AGENDA_CADUCA ? scAgenda : null
+    if(fuente == null){
         return null
     }
-    const staff = Array.isArray(scEstado.eventos) ? scEstado.eventos : null
-    const fijos = !soloStaff && Array.isArray(scEstado.fijos) ? scEstado.fijos.map(e => ({ ...e, fijo: true })) : []
+    const staff = Array.isArray(fuente.eventos) && (soloStaff || scStaffLeido()) ? fuente.eventos : null
+    const fijos = !soloStaff && Array.isArray(fuente.fijos) ? fuente.fijos.map(e => ({ ...e, fijo: true })) : []
     if(staff == null && fijos.length === 0){
         return null
     }
     return (staff || []).filter(e => e && !e.fijo).concat(fijos)
-        .filter(e => e && typeof e.nombre === 'string' && Number.isFinite(e.inicio) && Number.isFinite(e.fin) && e.fin > Date.now())
+        .filter(e => e && typeof e.nombre === 'string' && Number.isFinite(e.inicio) && Number.isFinite(e.fin) && e.fin > scAhora())
         .sort((a, b) => a.inicio - b.inicio)
 }
 
@@ -187,7 +227,7 @@ function scPintarTarjeta(){
         card.hidden = true
         return
     }
-    const ahora = Date.now()
+    const ahora = scAhora()
     const enCurso = ev.inicio <= ahora
     card.classList.toggle('sc2EventLive', enCurso)
     scElem('sc2EventKicker').textContent = Lang.queryJS(enCurso ? 'landing.sc2.liveEvent' : 'landing.sc2.nextEvent')
@@ -203,10 +243,14 @@ function scPintarTarjeta(){
 
 /* ---- Calendar view ------------------------------------------------------- */
 
+function scClave(y, m, d){
+    return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+}
+
 function scPorDia(lista){
     const mapa = new Map()
     for(const e of lista || []){
-        // Every Madrid day the event touches (an event over midnight shows on both).
+        // Every day (player's zone) the event touches: an event over midnight shows on both.
         const ultimo = scPartes(Math.max(e.inicio, e.fin - 1)).clave
         let p = scPartes(e.inicio)
         for(let i = 0; i < 31; i++){
@@ -219,27 +263,137 @@ function scPorDia(lista){
             }
             const sig = new Date(Date.UTC(p.y, p.m - 1, p.d + 1))
             p = { y: sig.getUTCFullYear(), m: sig.getUTCMonth() + 1, d: sig.getUTCDate(),
-                clave: `${sig.getUTCFullYear()}-${String(sig.getUTCMonth() + 1).padStart(2, '0')}-${String(sig.getUTCDate()).padStart(2, '0')}` }
+                clave: scClave(sig.getUTCFullYear(), sig.getUTCMonth() + 1, sig.getUTCDate()) }
         }
     }
     return mapa
+}
+
+/** Finished events from historial.json, newest first. null = never read. */
+function scEventosPasados(){
+    if(scHistorial == null){
+        return null
+    }
+    const ahora = scAhora()
+    return scHistorial.filter(e => e && typeof e.nombre === 'string' && Number.isFinite(e.inicio) && Number.isFinite(e.fin) && e.fin <= ahora)
+        .sort((a, b) => b.fin - a.fin)
+        .map(e => ({ ...e, pasado: true }))
+}
+
+/** Past and upcoming together, for the month grid. */
+function scEventosCalendario(){
+    const proximos = scEventosValidos() || []
+    const ids = new Set(proximos.map(e => String(e.id)))
+    return (scEventosPasados() || []).filter(e => !ids.has(String(e.id))).reverse().concat(proximos)
+}
+
+/** Texts written by staff can carry Minecraft colour codes. */
+function scSinColores(s){
+    return String(s || '').replace(/[&§][0-9a-fk-or]/gi, '').trim()
+}
+
+function scTarjetaEvento(e, conFecha){
+    const ahora = scAhora()
+    const art = document.createElement('div')
+    art.className = 'sc2CalEvento' + (e.pasado ? ' sc2CalEventoPasado' : e.inicio <= ahora ? ' sc2EventLive' : '')
+    const linea = (clase, texto) => {
+        const s = document.createElement('span')
+        s.className = clase
+        s.textContent = texto
+        art.append(s)
+    }
+    linea('sc2CalEventoNombre', scSinColores(e.nombre))
+    // cuánto falta y cuánto dura, nunca la hora (los jugadores están en muchas zonas horarias)
+    if(e.pasado){
+        const partes = [Lang.queryJS('landing.sc2.calTerminado')]
+        if(conFecha){
+            partes.push(scNombreDia(e.inicio))
+        }
+        if(e.region){
+            partes.push(String(e.region))
+        }
+        if(e.torneo){
+            partes.push(Lang.queryJS('landing.sc2.calTorneo'))
+        }
+        if(e.participantes === 1){
+            partes.push(Lang.queryJS('landing.sc2.calParticipanteUno'))
+        } else if(e.participantes > 1){
+            partes.push(Lang.queryJS('landing.sc2.calParticipantes', { n: Number(e.participantes) }))
+        }
+        linea('sc2CalEventoHora', partes.join(' · '))
+        const podio = (Array.isArray(e.podio) ? e.podio : []).filter(p => p && typeof p.nombre === 'string')
+        if(podio.length === 1 && podio[0].puesto === 1){
+            linea('sc2CalEventoPodio', Lang.queryJS('landing.sc2.calGanador', { n: podio[0].nombre }))
+        } else if(podio.length > 0){
+            linea('sc2CalEventoPodio', podio.map(p => Lang.queryJS('landing.sc2.calPuesto', { p: Number(p.puesto), n: p.nombre })).join('  ·  '))
+        }
+    } else {
+        linea('sc2CalEventoHora', e.inicio <= ahora
+            ? Lang.queryJS('landing.sc2.calEnCurso', { t: scCuentaAtras(e.fin - ahora), region: String(e.region || '') })
+            : Lang.queryJS('landing.sc2.calEmpieza', { t: scCuentaAtras(e.inicio - ahora), d: scDuracion(e.fin - e.inicio),
+                region: String(e.region || '') }))
+    }
+    let desc = typeof e.descripcion === 'string' ? scSinColores(e.descripcion) : ''
+    // SCTorneos' fixed text invites to sign up: pointless once it is over.
+    if(e.pasado && desc.startsWith('Torneo: apúntate')){
+        desc = ''
+    }
+    if(desc){
+        linea('sc2CalEventoDesc', desc)
+    }
+    return art
 }
 
 function scPintarCalendario(){
     if(!scEventosAbierto){
         return
     }
-    const lista = scEventosValidos()
-    const porDia = scPorDia(lista)
-    const hoy = scPartes(Date.now())
-    if(scCalMes == null){
-        const primero = lista && lista[0] ? scPartes(lista[0].inicio) : hoy
-        scCalMes = { y: primero.y, m: primero.m }
-        scCalDia = primero.clave
+    const anteriores = scCalVista === 'anteriores'
+    scElem('sc2EventosFrame').classList.toggle('sc2VerAnteriores', anteriores)
+    scElem('sc2CalTabMes').setAttribute('aria-selected', String(!anteriores))
+    scElem('sc2CalTabAnteriores').setAttribute('aria-selected', String(anteriores))
+
+    const proximos = scEventosValidos()
+    const pasados = scEventosPasados()
+    const porDia = scPorDia(scEventosCalendario())
+    const hoy = scPartes(scAhora())
+    // Until the player picks a day or a month, follow the data: today if it has something, else the next event.
+    if(!scCalElegido || scCalMes == null){
+        const siguiente = porDia.has(hoy.clave) || !proximos || !proximos[0] ? hoy : scPartes(proximos[0].inicio)
+        scCalMes = { y: siguiente.y, m: siguiente.m }
+        scCalDia = siguiente.clave
     }
     const { y, m } = scCalMes
-    scElem('sc2CalMes').textContent = scMayus(new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' })
-        .format(new Date(Date.UTC(y, m - 1, 15))))
+    scElem('sc2CalMes').textContent = anteriores ? Lang.queryJS('landing.sc2.calAnterioresTitulo')
+        : scMayus(new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+            .format(new Date(Date.UTC(y, m - 1, 15))))
+
+    const caja = scElem('sc2CalLista')
+    const msg = clave => {
+        const p = document.createElement('p')
+        p.className = 'sc2CalMsg'
+        p.textContent = Lang.queryJS(clave)
+        caja.append(p)
+    }
+
+    if(anteriores){
+        scElem('sc2CalDiaTitulo').textContent = ''
+        // Repainted every few seconds: only rebuild when the list changes, so the scroll stays where the player left it.
+        const firma = pasados == null ? `?${scHistorialError}` : `${pasados.length}:${scHistorialVersion}:${hoy.clave}`
+        if(caja.dataset.firma === firma){
+            return
+        }
+        caja.replaceChildren()
+        caja.dataset.firma = firma
+        if(pasados == null){
+            msg(scHistorialError ? 'landing.sc2.calHistError' : 'landing.sc2.calLoading')
+        } else if(pasados.length === 0){
+            msg('landing.sc2.calSinHistorial')
+        } else {
+            caja.append(...pasados.map(e => scTarjetaEvento(e, true)))
+        }
+        return
+    }
 
     const grid = scElem('sc2CalGrid')
     grid.replaceChildren()
@@ -255,14 +409,18 @@ function scPintarCalendario(){
         grid.append(document.createElement('span'))
     }
     for(let d = 1; d <= diasMes; d++){
-        const clave = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+        const clave = scClave(y, m, d)
         const b = document.createElement('button')
         b.type = 'button'
         b.className = 'sc2CalDiaBtn'
         b.textContent = String(d)
-        if(porDia.has(clave)){
+        const eventos = porDia.get(clave)
+        if(eventos){
             b.classList.add('sc2CalConEvento')
-            b.setAttribute('aria-label', `${d}: ${porDia.get(clave).length} evento(s)`)
+            if(eventos.every(e => e.pasado)){
+                b.classList.add('sc2CalSoloPasados')
+            }
+            b.setAttribute('aria-label', `${d}: ${eventos.length} evento(s)`)
         }
         if(clave === hoy.clave){
             b.classList.add('sc2CalHoy')
@@ -272,60 +430,32 @@ function scPintarCalendario(){
         }
         b.addEventListener('click', () => {
             scCalDia = clave
+            scCalElegido = true
             scPintarCalendario()
         })
         grid.append(b)
     }
 
     // Selected day's list (or the general state).
-    const caja = scElem('sc2CalLista')
+    const scroll = scElem('sc2CalDia').scrollTop
     caja.replaceChildren()
-    const msg = texto => {
-        const p = document.createElement('p')
-        p.className = 'sc2CalMsg'
-        p.textContent = texto
-        caja.append(p)
-    }
-    if(lista == null){
-        scElem('sc2CalDiaTitulo').textContent = ''
-        msg(Lang.queryJS(scEstadoError || scEventosError ? 'landing.sc2.calError' : 'landing.sc2.calLoading'))
-        return
-    }
+    delete caja.dataset.firma
+    const delDia = porDia.get(scCalDia) || []
     const [cy, cm, cd] = (scCalDia || hoy.clave).split('-').map(Number)
     scElem('sc2CalDiaTitulo').textContent = scMayus(new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
         .format(new Date(Date.UTC(cy, cm - 1, cd, 12))))
-    if(lista.length === 0){
-        msg(Lang.queryJS('landing.sc2.calNone'))
-        return
+    if(delDia.length > 0){
+        caja.append(...delDia.map(e => scTarjetaEvento(e, false)))
     }
-    const delDia = porDia.get(scCalDia) || []
-    if(delDia.length === 0){
-        msg(Lang.queryJS('landing.sc2.calEmptyDay'))
-        return
+    // An unread list is never shown as an empty one.
+    if((proximos == null || !scStaffLeido()) && scCalDia >= hoy.clave){
+        msg(scEstadoError || scEventosError ? 'landing.sc2.calError' : 'landing.sc2.calLoading')
+    } else if(delDia.length === 0 && pasados == null && scCalDia < hoy.clave){
+        msg(scHistorialError ? 'landing.sc2.calHistError' : 'landing.sc2.calLoading')
+    } else if(delDia.length === 0){
+        msg(scCalDia >= hoy.clave && proximos.length === 0 ? 'landing.sc2.calNone' : 'landing.sc2.calEmptyDay')
     }
-    for(const e of delDia){
-        const art = document.createElement('div')
-        art.className = 'sc2CalEvento' + (e.inicio <= Date.now() ? ' sc2EventLive' : '')
-        const t = document.createElement('span')
-        t.className = 'sc2CalEventoNombre'
-        t.textContent = e.nombre
-        const w = document.createElement('span')
-        w.className = 'sc2CalEventoHora'
-        // cuánto falta y cuánto dura, nunca la hora (los jugadores están en muchas zonas horarias)
-        const ahora = Date.now()
-        w.textContent = e.inicio <= ahora
-            ? Lang.queryJS('landing.sc2.calEnCurso', { t: scCuentaAtras(e.fin - ahora), region: String(e.region || '') })
-            : Lang.queryJS('landing.sc2.calEmpieza', { t: scCuentaAtras(e.inicio - ahora), d: scDuracion(e.fin - e.inicio),
-                region: String(e.region || '') })
-        art.append(t, w)
-        if(typeof e.descripcion === 'string' && e.descripcion.trim()){
-            const d = document.createElement('span')
-            d.className = 'sc2CalEventoDesc'
-            d.textContent = e.descripcion
-            art.append(d)
-        }
-        caja.append(art)
-    }
+    scElem('sc2CalDia').scrollTop = scroll
 }
 
 function scAbrirEventos(){
@@ -336,10 +466,17 @@ function scAbrirEventos(){
         scCerrarGaleria()
     }
     scEventosAbierto = true
+    scCalElegido = false
+    scCalVista = 'mes'
     scElem('landingContainer').classList.add('sc2EventosOpen')
     scElem('sc2EventosView').setAttribute('aria-hidden', 'false')
     scMarcarPestana('sc2TabEventos')
     scPintarCalendario()
+    // Ask again on opening: what was read a minute ago may already be old.
+    scPedirHistorial()
+    if(performance.now() - scUltimaPeticion > 10000){
+        scPedirEstado()
+    }
 }
 
 function scCerrarEventos(){
@@ -352,17 +489,30 @@ function scCerrarEventos(){
     scMarcarPestana('sc2TabJugar')
 }
 
+function scCambiarVista(vista){
+    scCalVista = vista
+    delete scElem('sc2CalLista').dataset.firma
+    scPintarCalendario()
+    scElem('sc2CalDia').scrollTop = 0
+}
+
 scElem('sc2TabEventos').addEventListener('click', () => scAbrirEventos())
 scElem('sc2EventCalendar').addEventListener('click', () => scAbrirEventos())
+scElem('sc2CalTabMes').addEventListener('click', () => scCambiarVista('mes'))
+scElem('sc2CalTabAnteriores').addEventListener('click', () => scCambiarVista('anteriores'))
 function scCambiarMes(delta){
     if(scCalMes == null){
         return
     }
     const d = new Date(Date.UTC(scCalMes.y, scCalMes.m - 1 + delta, 1))
     scCalMes = { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1 }
+    scCalElegido = true
     const prefijo = `${scCalMes.y}-${String(scCalMes.m).padStart(2, '0')}-`
-    const conEvento = [...scPorDia(scEventosValidos()).keys()].filter(k => k.startsWith(prefijo)).sort()[0]
-    scCalDia = conEvento || prefijo + '01'
+    const conEvento = [...scPorDia(scEventosCalendario()).keys()].filter(k => k.startsWith(prefijo)).sort()
+    const hoy = scPartes(scAhora()).clave
+    // Going back, the latest day with something; going forward, the first.
+    scCalDia = (hoy.startsWith(prefijo) && conEvento.includes(hoy) ? hoy
+        : prefijo < hoy.slice(0, 8) ? conEvento[conEvento.length - 1] : conEvento[0]) || prefijo + '01'
     scPintarCalendario()
 }
 scElem('sc2CalPrev').addEventListener('click', () => scCambiarMes(-1))
@@ -402,7 +552,7 @@ function scAvisosEscritorio(){
     if(lista == null || scJugando()){
         return
     }
-    const ahora = Date.now()
+    const ahora = scAhora()
     for(const e of lista){
         const falta = e.inicio - ahora
         let tipo = null
@@ -439,43 +589,101 @@ function scAvisosEscritorio(){
 
 /* ---- Fetch loop ------------------------------------------------------------ */
 
+/** JSON from the downloads host, with an 8 s limit. Also measures the PC clock against the server's. */
+async function scBajarJson(url){
+    const ctrl = new AbortController()
+    const t = setTimeout(() => ctrl.abort(), 8000)
+    try {
+        const res = await fetch(url + '?t=' + Date.now(), { signal: ctrl.signal, cache: 'no-store' })
+        if(!res.ok){
+            throw new Error('HTTP ' + res.status)
+        }
+        const hora = Date.parse(res.headers.get('date') || '')
+        if(Number.isFinite(hora)){
+            // The header has no milliseconds: under a minute of difference is noise, not a wrong clock.
+            const desfase = hora - Date.now()
+            scDesfase = Math.abs(desfase) > 60000 ? desfase : 0
+        }
+        return await res.json()
+    } finally {
+        clearTimeout(t)
+    }
+}
+
+function scGuardar(clave, valor){
+    try {
+        localStorage.setItem(clave, JSON.stringify(valor))
+    } catch(_e){ /* no storage: it is read again next time */ }
+}
+
+function scLeer(clave){
+    try {
+        return JSON.parse(localStorage.getItem(clave) || 'null')
+    } catch(_e){
+        return null
+    }
+}
+
 async function scRefrescarEstado(){
     if(scPidiendo){
         return
     }
     scPidiendo = true
     try {
-        const ctrl = new AbortController()
-        const t = setTimeout(() => ctrl.abort(), 8000)
-        let datos
-        try {
-            const res = await fetch(SC_ESTADO_URL + '?t=' + Date.now(), { signal: ctrl.signal, cache: 'no-store' })
-            if(!res.ok){
-                throw new Error('HTTP ' + res.status)
-            }
-            datos = await res.json()
-        } finally {
-            clearTimeout(t)
-        }
+        const datos = await scBajarJson(SC_ESTADO_URL)
         if(datos == null || datos.version !== 1 || !Number.isFinite(datos.actualizado)){
             throw new Error('formato desconocido')
         }
         // A stopped cron would leave old numbers: treat as unknown.
-        if(Date.now() - datos.actualizado > SC_ESTADO_CADUCA){
+        if(scAhora() - datos.actualizado > SC_ESTADO_CADUCA){
             throw new Error('estado caducado')
         }
         scEstado = datos
         scEstadoError = false
         scEventosError = !Array.isArray(datos.eventos)
+        // The last events read stay: one failed request or query must not empty the calendar.
+        scAgenda = { actualizado: datos.actualizado,
+            eventos: Array.isArray(datos.eventos) ? datos.eventos : scAgenda && scAgenda.eventos,
+            staffEn: Array.isArray(datos.eventos) ? datos.actualizado : scAgenda && scAgenda.staffEn,
+            fijos: Array.isArray(datos.fijos) ? datos.fijos : [] }
+        scGuardar('scAgendaEventos', scAgenda)
     } catch(err){
         loggerLanding.debug('Estado del servidor no disponible', err)
-        scEstado = null
+        // scEstado is kept: regions and notice expire by themselves after 5 minutes.
         scEstadoError = true
     } finally {
         scPidiendo = false
     }
     scPintarTodo()
     scAvisosEscritorio()
+    if(scEventosAbierto){
+        scPedirHistorial()
+    }
+}
+
+/** historial.json is only read while the Events tab is open, at most every two minutes (retry after 10 s). */
+async function scPedirHistorial(){
+    if(scPidiendoHistorial || performance.now() - scUltimoHistorial < (scHistorialError ? 10000 : 120000)){
+        return
+    }
+    scPidiendoHistorial = true
+    scUltimoHistorial = performance.now()
+    try {
+        const datos = await scBajarJson(SC_HISTORIAL_URL)
+        if(datos == null || datos.version !== 1 || !Array.isArray(datos.eventos)){
+            throw new Error('formato desconocido')
+        }
+        scHistorial = datos.eventos
+        scHistorialVersion = Number(datos.actualizado) || 0
+        scHistorialError = false
+        scGuardar('scHistorialEventos', { version: scHistorialVersion, eventos: scHistorial })
+    } catch(err){
+        loggerLanding.debug('Historial de eventos no disponible', err)
+        scHistorialError = true
+    } finally {
+        scPidiendoHistorial = false
+    }
+    scPintarCalendario()
 }
 
 function scPintarTodo(){
@@ -496,20 +704,24 @@ function scPintarTodo(){
  *   Ahora se pide si la ventana tiene el foco (son ~2 KB: no compite con el juego), y al volver a ella.
  */
 const SC_ESTADO_TRAS_ESCRITURA = 6000
-let scUltimaPeticion = 0
+let scUltimaPeticion = -Infinity
 
 function scPedirEstado(){
-    scUltimaPeticion = Date.now()
+    scUltimaPeticion = performance.now()
     return scRefrescarEstado()
 }
 
 /** Ms hasta unos segundos después de la próxima escritura del servidor (entre 10 y 60 s, por si el reloj del PC va mal). */
 function scEsperaHastaEstado(){
+    // After a failure, try again soon instead of waiting a whole minute.
+    if(scEstadoError){
+        return 15000
+    }
     const base = scEstado != null && Number.isFinite(scEstado.actualizado) ? scEstado.actualizado : null
     if(base == null){
         return 60000
     }
-    const falta = (60000 - ((Date.now() - base - SC_ESTADO_TRAS_ESCRITURA) % 60000 + 60000) % 60000)
+    const falta = (60000 - ((scAhora() - base - SC_ESTADO_TRAS_ESCRITURA) % 60000 + 60000) % 60000)
     return Math.min(60000, Math.max(10000, falta))
 }
 
@@ -526,7 +738,7 @@ function scProgramarEstado(){
 }
 
 window.addEventListener('focus', () => {
-    if(Date.now() - scUltimaPeticion > 15000){
+    if(performance.now() - scUltimaPeticion > 15000){
         scPedirEstado()
     }
 })

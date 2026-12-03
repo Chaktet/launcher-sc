@@ -110,7 +110,10 @@
                 <button id="sc2CalPrev" type="button" aria-label="<%- lang('landing.sc2.calPrev') %>"></button>
                 <span id="sc2CalMes"></span>
                 <button id="sc2CalNext" type="button" aria-label="<%- lang('landing.sc2.calNext') %>"></button>
-                <span id="sc2CalZona"><%- lang('landing.sc2.calZona') %></span>
+                <div id="sc2CalSwitch" role="tablist">
+                    <button class="sc2NewsSwitchBtn" id="sc2CalTabMes" type="button" role="tab" aria-selected="true"><%- lang('landing.sc2.calTabMes') %></button>
+                    <button class="sc2NewsSwitchBtn" id="sc2CalTabAnteriores" type="button" role="tab" aria-selected="false"><%- lang('landing.sc2.calTabAnteriores') %></button>
+                </div>
             </div>
             <div id="sc2CalBody">
                 <div id="sc2CalGrid" role="grid"></div>

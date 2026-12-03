@@ -8,6 +8,7 @@ Runs every minute from cron on OVH-A (/etc/cron.d/sc-launcher-estado) and writes
 Read-only on everything it touches:
 - players: Minecraft status ping to each region on localhost (the same ping the server list does);
 - events: SELECT on SCEventos' table, with the credentials of Kanto's SCEventos config (never printed);
+- past events: historial.json beside estado.json (SCEventos' tables + SCTorneos' champion);
 - notice: /etc/sc-launcher/aviso.json, edited by hand when there is maintenance, e.g.
   {"activo": true, "tipo": "mantenimiento", "titulo": "Mantenimiento", "texto": "Kalos vuelve a las 18:00."}
   ("tipo": "mantenimiento" or "info"; "activo": false or deleting the file hides it).
@@ -22,6 +23,12 @@ import yaml
 SALIDA = '/var/www/packs/launcher/estado.json'
 CONFIG_EVENTOS = '/home/ubuntu/Kanto/plugins/SCEventos/config.yml'
 AVISO = '/etc/sc-launcher/aviso.json'
+# Finished events for the launcher's «Anteriores» list (1.17.29).
+HISTORIAL = '/var/www/packs/launcher/historial.json'
+TABLA_TORNEOS = 'trn_torneo'
+DIAS_HISTORIAL = 365
+MAX_HISTORIAL = 300
+OCULTOS = {78}            # staff test events that were never cancelled
 # Next wheel turns written once a minute by SCRueda 0.8.4 on Kanto (title screen v2, Felix 27-10)
 RUEDA = '/home/ubuntu/Kanto/plugins/SCRueda/proximos.json'
 CERROJO = '/run/sc-launcher-estado.lock'
@@ -123,15 +130,8 @@ def opcion_cnf(valor):
     return '"' + v + '"'
 
 
-def eventos():
-    mysql, prefijo = credenciales()
-    if not prefijo or not all(c.isalnum() or c == '_' for c in prefijo):
-        raise ValueError('prefijo raro')
-    ahora = int(time.time() * 1000)
-    sql = ("SELECT COALESCE(JSON_ARRAYAGG(JSON_OBJECT('id', id, 'nombre', nombre, 'descripcion', descripcion,"
-           " 'servidor', servidor, 'inicio', inicio, 'fin', fin)), '[]') FROM (SELECT * FROM {p}evento"
-           " WHERE cancelado = 0 AND fin > {a} AND inicio < {h} ORDER BY inicio, id LIMIT 60) e").format(
-        p=prefijo, a=ahora, h=ahora + DIAS * 86400000)
+def consulta(mysql, sql):
+    """Runs a SELECT that returns one JSON value."""
     # Password through a 0600 defaults file, never on the command line (ps would show it).
     fd, defaults = tempfile.mkstemp(prefix='sc-estado-', suffix='.cnf')
     try:
@@ -139,14 +139,31 @@ def eventos():
             f.write('[client]\nhost={}\nport={}\nuser={}\npassword={}\n'.format(
                 opcion_cnf(mysql.get('host') or '127.0.0.1'), int(mysql.get('port') or 3306),
                 opcion_cnf(mysql.get('username') or ''), opcion_cnf(mysql.get('password') or '')))
-        r = subprocess.run(['mysql', '--defaults-extra-file=' + defaults, '-N', '-B', '--raw',
-                            '--connect-timeout=5', str(mysql.get('database') or 'sccoins'), '-e', sql],
-                           capture_output=True, text=True, timeout=15)
+        r = subprocess.run(['mysql', '--defaults-extra-file=' + defaults, '--default-character-set=utf8mb4',
+                            '-N', '-B', '--raw', '--connect-timeout=5', str(mysql.get('database') or 'sccoins'),
+                            '-e', sql], capture_output=True, encoding='utf-8', timeout=15)
     finally:
         os.unlink(defaults)
     if r.returncode != 0:
         raise RuntimeError('consulta de eventos: codigo {}'.format(r.returncode))
-    lista = json.loads(r.stdout.strip() or '[]')
+    return json.loads(r.stdout.strip() or '[]')
+
+
+def base_eventos():
+    mysql, prefijo = credenciales()
+    if not prefijo or not all(c.isalnum() or c == '_' for c in prefijo):
+        raise ValueError('prefijo raro')
+    return mysql, prefijo
+
+
+def eventos():
+    mysql, prefijo = base_eventos()
+    ahora = int(time.time() * 1000)
+    sql = ("SELECT COALESCE(JSON_ARRAYAGG(JSON_OBJECT('id', id, 'nombre', nombre, 'descripcion', descripcion,"
+           " 'servidor', servidor, 'inicio', inicio, 'fin', fin)), '[]') FROM (SELECT * FROM {p}evento"
+           " WHERE cancelado = 0 AND fin > {a} AND inicio < {h} ORDER BY inicio, id LIMIT 60) e").format(
+        p=prefijo, a=ahora, h=ahora + DIAS * 86400000)
+    lista = consulta(mysql, sql)
     for e in lista:
         e['region'] = NOMBRES.get(e.pop('servidor', ''), '')
     return lista
@@ -279,6 +296,85 @@ def rueda(ahora_ms):
         return []
 
 
+def historial(ahora):
+    """Finished events (newest first) with podium, tournament champion and how many players earned attendance.
+    Only public facts: never prizes, commands, organiser or uuids."""
+    mysql, p = base_eventos()
+    base = consulta(mysql, (
+        "SELECT COALESCE(JSON_ARRAYAGG(JSON_OBJECT('id', id, 'nombre', nombre, 'descripcion', descripcion,"
+        " 'servidor', servidor, 'inicio', inicio, 'fin', fin)), '[]') FROM (SELECT * FROM {p}evento"
+        " WHERE cancelado = 0 AND fin <= {a} AND fin > {d} ORDER BY fin DESC, id DESC LIMIT {n}) e").format(
+        p=p, a=ahora, d=ahora - DIAS_HISTORIAL * 86400000, n=MAX_HISTORIAL))
+    base = [e for e in base if e['id'] not in OCULTOS]
+    if not base:
+        return []
+    ids = ','.join(str(int(e['id'])) for e in base)
+    podios = consulta(mysql, (
+        "SELECT COALESCE(JSON_ARRAYAGG(JSON_OBJECT('e', evento, 'p', puesto, 'n', nombre)), '[]')"
+        " FROM {p}entrega WHERE puesto BETWEEN 1 AND 3 AND evento IN ({i})").format(p=p, i=ids))
+    gente = consulta(mysql, (
+        "SELECT COALESCE(JSON_ARRAYAGG(JSON_OBJECT('e', evento, 'n', n)), '[]') FROM (SELECT evento,"
+        " COUNT(*) n FROM {p}asistencia WHERE premiado = 1 AND quitado = 0 AND evento IN ({i})"
+        " GROUP BY evento) a").format(p=p, i=ids))
+    try:
+        # SCTorneos' own table: a tournament has a champion even when nobody filled the event's podium.
+        campeones = consulta(mysql, (
+            "SELECT COALESCE(JSON_ARRAYAGG(JSON_OBJECT('e', evento, 'n', campeon_nombre)), '[]') FROM {t}"
+            " WHERE estado = 'TERMINADO' AND campeon_nombre <> '' AND evento IN ({i})").format(t=TABLA_TORNEOS, i=ids))
+    except Exception as e:
+        print('campeones:', type(e).__name__, file=sys.stderr)
+        campeones = []
+    return montar_historial(base, podios, gente, campeones)
+
+
+def montar_historial(base, podios, gente, campeones):
+    puestos = {}
+    for x in podios:
+        nombres = puestos.setdefault(x['e'], {}).setdefault(int(x['p']), [])
+        if x['n'] not in nombres:
+            nombres.append(x['n'])
+    for x in campeones:
+        puestos.setdefault(x['e'], {}).setdefault(1, [x['n']])
+    cuantos = {x['e']: int(x['n']) for x in gente}
+    torneos = {x['e'] for x in campeones}
+    salida = []
+    for e in base:
+        podio = puestos.get(e['id'], {})
+        salida.append({'id': e['id'], 'nombre': e['nombre'], 'descripcion': e['descripcion'], 'inicio': e['inicio'],
+                       'fin': e['fin'], 'region': NOMBRES.get(e.get('servidor', ''), ''),
+                       'podio': [{'puesto': n, 'nombre': ', '.join(sorted(podio[n]))} for n in sorted(podio)],
+                       'participantes': cuantos.get(e['id'], 0),
+                       'torneo': e['id'] in torneos or 'torneo' in e['nombre'].lower()})
+    return salida
+
+
+def escribir(ruta, datos):
+    """Atomic replace from a unique temporary file."""
+    fd, tmp = tempfile.mkstemp(prefix='.estado-', suffix='.json', dir=os.path.dirname(ruta))
+    try:
+        with os.fdopen(fd, 'w', encoding='utf8') as f:
+            json.dump(datos, f, ensure_ascii=False, separators=(',', ':'))
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, ruta)
+    except Exception:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def publicar_historial(ahora):
+    """historial.json is its own file (tens of KB, read only when the Events tab opens) and is rewritten only when it
+    changes. A failed query keeps the previous file."""
+    lista = historial(ahora)
+    try:
+        with open(HISTORIAL, encoding='utf8') as f:
+            if json.load(f).get('eventos') == lista:
+                return
+    except Exception:
+        pass
+    escribir(HISTORIAL, {'version': 1, 'actualizado': ahora, 'eventos': lista})
+
+
 def main():
     cerrojo = open(CERROJO, 'w')
     try:
@@ -298,16 +394,11 @@ def main():
     # near-daily legendary raids; the new launcher shows them in the calendar and the card without notifying.
     estado['fijos'] = eventos_fijos(estado['actualizado'])
     estado['rueda'] = rueda(estado['actualizado'])
-    fd, tmp = tempfile.mkstemp(prefix='.estado-', suffix='.json', dir=os.path.dirname(SALIDA))
+    escribir(SALIDA, estado)
     try:
-        with os.fdopen(fd, 'w', encoding='utf8') as f:
-            json.dump(estado, f, ensure_ascii=False, separators=(',', ':'))
-        os.chmod(tmp, 0o644)
-        os.replace(tmp, SALIDA)
-    except Exception:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        raise
+        publicar_historial(estado['actualizado'])
+    except Exception as e:
+        print('historial:', type(e).__name__, file=sys.stderr)
 
 
 if __name__ == '__main__':
