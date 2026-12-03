@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-modpack-Juegos-del-dia-arreglos-en-Intruso-Ahorcado-y-Rosco",
+      "fecha": "2026-12-03",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Juegos del día: arreglos en Intruso, Ahorcado y Rosco",
+      "puntos": [
+        "Los Juegos del día son minijuegos nuevos cada día: escribe /jd y elige uno.",
+        "El intruso (adivinas qué Pokémon no encaja con los otros): las cinco bolitas de arriba a la derecha, una por pregunta, no aparecían. Ya aparecen: verde si acertaste, roja si fallaste.",
+        "Si juegas en Práctica (partidas de entrenamiento sin premio), la etiqueta azul «Práctica · sin premio» de arriba tapaba la pregunta. Ya no la tapa.",
+        "Ahorcado: la bomba dibujada perdía su cuerda (la mecha) tras el primer fallo. Ahora la cuerda se ve siempre y se acorta con cada letra que fallas.",
+        "Rosco (una rueda de letras con una pregunta por letra): las letras que te saltabas con el botón «Pasapalabra» y las que dejabas sin responder desaparecían de la rueda. Ahora se ven con su color."
+      ]
+    },
+    {
       "id": "2026-12-03-modpack-El-panel-de-la-derecha-ahora-es-transparente",
       "fecha": "2026-12-03",
       "tipo": "modpack",
