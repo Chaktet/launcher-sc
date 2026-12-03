@@ -31,7 +31,10 @@
   - Publicado PC: Sodium 0.8.13, Iris 1.8.14-beta.1, Sodium Extra 0.9.4, Reese's 2.2.6, MoreCulling 1.0.11 y los 3 forks (15 jars). Manifiesto 78a33671 por Cloudflare, 15 jars sin fallos; copia `_backup-sodium08-20261203-184058`. Vuelta atrás: restaurar esa copia.
   - .mrpack 1.1.328 (PRO/LITE/SUPER LITE) APTO con la pila 0.8; Móvil PRO r12 sigue con su pila 0.6 del móvil.
   - Novedad `2026-12-03-modpack-Ya-no-sale-el-aviso-en-ingles-de-set-6-GB` (lector CLARO). El paso a Sodium 0.8 no lleva novedad (rendimiento invisible, sin FPS medidos).
-  - Pendiente: tope de 16 chunks de Bobby en LITE no se aplica con Sodium 0.8 (portar `SodiumConfigEntrypoint`); FPS sin medir.
+  - FPS sin medir.
+- 15:45 RD · Tope de 16 chunks de Bobby en LITE con Sodium 0.8 (Felix): Bobby 5.2.4.1-sc.2 (`Chaktet/bobby-sc` d48e5c1) trae el `SodiumConfigEntrypoint` de 5.2.11.1 en un source set `sodium08` (compila contra Sodium 0.8.13). Sin el salto de Iris ≤ 1.10 de upstream: con nuestro Iris 1.8.14-beta.1 la pantalla de vídeo abre sin errores.
+  - Verificado en cliente: con `bobby.conf` de LITE el deslizador de Sodium pasa de `Range[2,32]` a `Range[2,16]`. Publicado en PRO y LITE (manifiesto 4bce51ba, 2 jars por Cloudflare sin fallos, copia `_backup-bobby2-20261203-194552`).
+  - Ojo pruebas: `lanza.js` sobrescribe `config/bobby.conf` del cliente al arrancar; para probar el tope, escribirlo con el juego abierto (Bobby lo recarga solo).
 - Cierre: cerrada
 
 ## 2026-12-03 ~10:05 RD · Novedades compactas y pestañas repartidas (1.17.30)
