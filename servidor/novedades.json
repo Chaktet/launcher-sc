@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-modpack-Retira-tus-ventas-del-GTS-desde-Cobros",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Retira tus ventas del GTS desde Cobros",
+      "puntos": [
+        "En GTS › Cobros › Anuncios, cada Pokémon u objeto que tienes a la venta trae su propio botón «Retirar». Ya no hace falta buscarlo en el mercado para quitarlo.",
+        "Cuesta lo mismo que retirarlo desde su ficha y te pide confirmación antes."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Avisos-del-servidor-en-un-cartel-arriba-de-la-pantalla",
       "fecha": "2026-12-02",
       "tipo": "servidor",
