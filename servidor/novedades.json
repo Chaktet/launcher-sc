@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Las-tiendas-de-cofre-cambian-de-sistema-en-Kanto-y-Kalos",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Las tiendas de cofre cambian de sistema en Kanto y Kalos",
+      "puntos": [
+        "Todas las tiendas de cofre siguen en su sitio, con sus precios y su dueño.",
+        "Si tenías dinero acumulado en una tienda, ya está en tu cuenta.",
+        "Las tolvas, vagonetas y pistones ya no pueden sacar objetos de una tienda ajena."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Expediciones-mas-faciles-desde-el-PokeNav",
       "fecha": "2026-12-03",
       "tipo": "servidor",
