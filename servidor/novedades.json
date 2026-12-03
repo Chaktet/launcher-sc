@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-PokeNav-letras-que-salian-cortadas",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "PokéNav: letras que salían cortadas",
+      "puntos": [
+        "En algunas pantallas del PokéNav faltaba la primera letra de un título («ara recoger» en vez de «Para recoger»). Ya se lee entero.",
+        "En la fila «Hoy» del inicio, el dibujo ya no tapa el principio del texto."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Novedades-ahora-tambien-en-Mis-cosas-del-PokeNav",
       "fecha": "2026-12-03",
       "tipo": "servidor",
