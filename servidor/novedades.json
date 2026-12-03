@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Bonus-del-10-en-tiendas-para-jugadores-nuevos",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Bonus del 10 % en tiendas para jugadores nuevos",
+      "puntos": [
+        "Qué es: Si tu tienda de cofre vende y tiene «Solo jugadores nuevos» en sí, el servidor te regala un 10 % extra cuando alguien con menos de 14 días en el servidor te compra ahí por primera vez.",
+        "Cómo se usa: Escribe /tiendacofre, toca tu tienda y pulsa «Solo jugadores nuevos» hasta que diga «sí». El bonus en pokedólares (₽) llega solo a tu saldo y lo ves en «Registro de ventas».",
+        "Ojo: Al comprador no le cuesta nada extra. Solo cuenta su primera compra en cada tienda, y no hay bonus si juega desde tu misma casa (la misma red de internet).",
+        "Ojo: Entre todas tus tiendas recibes como máximo 50.000 ₽ de bonus al día."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Ranked-individual-maximo-2-restringidos-por-equipo",
       "fecha": "2026-12-03",
       "tipo": "servidor",
