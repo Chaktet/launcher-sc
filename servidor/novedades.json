@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Ves-mas-lejos-cuando-el-servidor-va-fluido",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ves más lejos cuando el servidor va fluido",
+      "puntos": [
+        "Cómo lo notas: no tienes que hacer nada. Cuando el servidor va fluido, ves el mundo más lejos. Cuando va cargado, la distancia vuelve a la normal para que no vaya a tirones.",
+        "Arreglado un fallo que dejaba zonas en negro, sin terreno, a tu alrededor. Si aún te pasa, sal y vuelve a entrar; si sigue, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Los-packs-de-Navidad-de-la-Tienda-de-aspecto-separados",
       "fecha": "2026-12-03",
       "tipo": "servidor",
