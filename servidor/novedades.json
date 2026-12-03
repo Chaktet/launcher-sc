@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Torre-de-Batalla-ya-puedes-jugar-en-cooperativo",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Torre de Batalla: ya puedes jugar en cooperativo",
+      "puntos": [
+        "Sube la Torre con un amigo: los combates son dobles, dos contra dos, y los BP se reparten a medias.",
+        "Para empezar, abre la Torre de Batalla en el PokéNav, entra en la pestaña Cooperativo e invita a tu pareja.",
+        "Tu pareja acepta la invitación; luego uno propone la zona y el otro la acepta. Si perdéis, perdéis los dos.",
+        "En la Torre del PokéNav también tienes ahora la Tienda, y la Pokédex está en Mi progreso."
+      ]
+    },
+    {
       "id": "2026-12-02-pack-SC-3.3.74",
       "fecha": "2026-12-02",
       "tipo": "pack",
