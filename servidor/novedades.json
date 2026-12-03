@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-modpack-Torneos-a-un-toque-desde-el-PokeNav",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Torneos, a un toque desde el PokéNav",
+      "puntos": [
+        "En el PokéNav, Jugar › Con otros tiene ahora su casilla Torneos. Desde ahí ves los torneos abiertos y te apuntas, sin tener que buscarlo."
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-Retira-tus-ventas-del-GTS-desde-Cobros",
       "fecha": "2026-12-02",
       "tipo": "modpack",
