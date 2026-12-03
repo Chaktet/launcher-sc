@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-movil-La-app-del-movil-ya-no-se-queda-en-negro",
+      "fecha": "2026-12-03",
+      "tipo": "movil",
+      "clase": "arreglo",
+      "titulo": "La app del móvil ya no se queda en negro",
+      "puntos": [
+        "Si juegas con la app del servidor en el móvil, cambias a otra app (WhatsApp, por ejemplo) y vuelves, ya no se queda la pantalla en negro.",
+        "A veces el móvil cierra el juego mientras usas otra app. Ahora la app te avisa con «El juego se cerró» y vuelves al inicio para entrar otra vez al servidor.",
+        "Al pulsar «Actualizar» ves un mensaje con cada paso. Si se queda parado 20 segundos, se abre el instalador del móvil para que pulses Instalar.",
+        "Si algo falla, abre Ajustes en la app del servidor y pulsa el botón «Informe para soporte». Crea un archivo que puedes adjuntar en un ticket de nuestro Discord."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Ves-mas-lejos-cuando-el-servidor-va-fluido",
       "fecha": "2026-12-03",
       "tipo": "servidor",
