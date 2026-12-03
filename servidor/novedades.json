@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Vuelves-a-ver-tus-propias-alas",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Vuelves a ver tus propias alas",
+      "puntos": [
+        "Antes casi nadie veía sus propias alas, aunque los demás sí las veían. Ahora las ves siempre.",
+        "Si no las quieres ver, desactívalo en tu armario de cosméticos, el mismo donde te pones la ropa."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Los-personajes-del-spawn-se-quedan-en-su-sitio",
       "fecha": "2026-12-03",
       "tipo": "servidor",
