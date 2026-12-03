@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Clanes-y-ruleta-el-PokeNav-ya-no-se-cierra-solo",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Clanes y ruleta: el PokéNav ya no se cierra solo",
+      "puntos": [
+        "Al comprar una mejora o expulsar a alguien desde tu clan en el PokéNav, la ventana con el resultado cerraba el PokéNav.",
+        "Ahora el resultado sale en el chat y sigues en la pantalla del clan.",
+        "Si en el Casino del PokéNav pulsas «Ruleta» y te sale un error (por ejemplo, que esperes unos segundos), «Aceptar» te devuelve al Casino."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Pase-de-batalla-ya-no-se-cierra-al-elegir-un-premio",
       "fecha": "2026-12-03",
       "tipo": "servidor",
