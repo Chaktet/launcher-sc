@@ -26,7 +26,13 @@
   - sc-memoria-cliente 1.9.3 (PC, b522c37) y 1.8.3 (móvil, 77f181a): `CobbleBoostMemoryGuardMixin` anula `allocationAdvice()` y pasa sus otros dos mensajes a claves propias en español. La liberación de memoria sigue igual.
   - Verificado: reproducido con 1.9.2 a 3 GB; con 1.9.3 «CobbleBoostMemoryGuardMixin active» y sin aviso. Manifiesto PC 9b344c98 + jars por Cloudflare (0 fallos; copia `_backup-memoria193-20261203-181321`). Móvil 2.4.210, Lite r2 y PRO r12 llevan la versión nueva, tamaño igual por Cloudflare.
   - Sin ver en vivo: los dos mensajes en español (solo salen con la RAM casi llena).
-- Cierre: queda abierta — Claude/Felix, decidir publicar Sodium 0.8 con las 3 adaptaciones (y su código fuente)
+- 14:41 RD · Felix: «Publicar código y subir 0.8». Código en GitHub público, forks enlazados a los originales con su licencia: `Chaktet/bobby-sc` (GPL-3.0), `Chaktet/ebe-sc` (LGPL-3.0), `Chaktet/borderless-sc` (GPL-3.0), rama por defecto `sc/1.21.1-sodium08`.
+  - Probado en Pruebas con cliente (Sodium 0.8 + 3 adaptaciones + sc-memoria 1.9.3): cofre abierto y cerrado se sigue dibujando (EBE); F11 pasa a pantalla completa sin bordes y vuelve (Borderless, log `[FullscreenFix]`); sin errores. La plataforma de prueba (2000,199,2000) se quitó.
+  - Publicado PC: Sodium 0.8.13, Iris 1.8.14-beta.1, Sodium Extra 0.9.4, Reese's 2.2.6, MoreCulling 1.0.11 y los 3 forks (15 jars). Manifiesto 78a33671 por Cloudflare, 15 jars sin fallos; copia `_backup-sodium08-20261203-184058`. Vuelta atrás: restaurar esa copia.
+  - .mrpack 1.1.328 (PRO/LITE/SUPER LITE) APTO con la pila 0.8; Móvil PRO r12 sigue con su pila 0.6 del móvil.
+  - Novedad `2026-12-03-modpack-Ya-no-sale-el-aviso-en-ingles-de-set-6-GB` (lector CLARO). El paso a Sodium 0.8 no lleva novedad (rendimiento invisible, sin FPS medidos).
+  - Pendiente: tope de 16 chunks de Bobby en LITE no se aplica con Sodium 0.8 (portar `SodiumConfigEntrypoint`); FPS sin medir.
+- Cierre: cerrada
 
 ## 2026-12-03 ~10:05 RD · Novedades compactas y pestañas repartidas (1.17.30)
 - Pedido (Felix): ver más novedades a la vez y que cada cosa salga en su pestaña (servidor / launcher y modpack).
