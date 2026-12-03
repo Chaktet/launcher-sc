@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-movil-2.4.206",
+      "fecha": "2026-12-03",
+      "tipo": "movil",
+      "clase": "cambio",
+      "version": "2.4.206",
+      "titulo": "Móvil PRO ya no trae hojas que caen ni chispas",
+      "puntos": [
+        "Qué pasaba: en la app del móvil eliges entre tres versiones del juego: Móvil, Móvil Lite y Móvil PRO. Móvil PRO traía adornos de ordenador que pesan mucho al teléfono.",
+        "Qué cambia: Móvil PRO ya no trae hojas que caen de los árboles, chispas al golpear, polvo flotando ni sonidos que retumban. En el ordenador todo sigue igual.",
+        "Cómo lo notas: no tienes que hacer nada. Al pulsar JUGAR, la app descarga sola lo nuevo y ya no verás esos adornos."
+      ]
+    },
+    {
       "id": "2026-12-03-pack-SC-3.3.75",
       "fecha": "2026-12-03",
       "tipo": "pack",
