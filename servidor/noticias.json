@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "_nota": "Master copy of the news shown in the launcher's Noticias tab (launcher/news.xml) and in the in-game PokéNav Novedades (menu/novedades/*.md + indice.json). Publish with: node E:/RESOURCE-MC/herramientas/publica_noticias.js. The first entry is the featured one. 'ir' is an id of nav3/indice.tsv. 'texto' paragraphs: the first one is the short text (max 240 chars) the menu card shows.",
+  "noticias": [
+    {
+      "id": "navidad",
+      "fecha": "2026-12-01",
+      "color": "C52E3E",
+      "etiqueta": "NAVIDAD",
+      "titulo": "La Navidad ya está en el servidor",
+      "ir": "navidad",
+      "boton": "Abrir Navidad",
+      "texto": [
+        "Abre cada día una casilla del calendario de adviento, gana copos de nieve jugando y cámbialos en la tienda de Navidad.",
+        "Del 1 al 31 de diciembre abres una casilla al día con un premio sorpresa. La casilla que no abras ese día se pierde, y abrir las 31 tiene premio extra.",
+        "Los copos de nieve se ganan jugando y con las misiones: tres nuevas cada día y una semanal. Lo que vende la tienda de Navidad cambia de un día a otro.",
+        "En la isla de Navidad hay regalos escondidos, un álbum de cromos y un pasaporte de sellos. También llueven regalos con huevos de Pokémon de invierno. Para ir, escribe /adviento ir.",
+        "La rueda de minijuegos trae cuatro navideños: guerra de bolas de nieve, carrera de trineos, parkour y salvar al muñeco de nieve.",
+        "Lo tienes todo en el PokéNav, en Jugar → Con otros → Navidad, o con /adviento."
+      ]
+    },
+    {
+      "id": "expediciones",
+      "fecha": "2026-12-03",
+      "color": "A8812A",
+      "etiqueta": "EXPEDICIONES",
+      "titulo": "Expediciones: botín, clases y TOP del mes",
+      "ir": "expediciones",
+      "boton": "Ver expediciones",
+      "texto": [
+        "Los monstruos sueltan orbes con dinero, tokens y mejoras. Elige ser Sanador, Tanque o Ataque y compite en el TOP del mes.",
+        "Los orbes se recogen al pasar por encima. Si ganas te llevas todo lo recogido; si el grupo pierde o se acaba el tiempo, la mitad; si te sales antes, nada.",
+        "En la cola eliges tu papel con los botones del chat o con /expedicion clase. El Sanador cura a los compañeros cercanos, el Tanque aguanta más y atrae a los monstruos, y Ataque pega más fuerte pero recibe más daño.",
+        "El TOP del mes puntúa las victorias en Difícil, Experto y Extrema, y los diez primeros tienen premio. En Récords ves los 10 mejores tiempos de cada expedición, y en Logros lo que te falta para cada premio."
+      ]
+    },
+    {
+      "id": "torre_coop",
+      "fecha": "2026-12-02",
+      "color": "3B6EA5",
+      "etiqueta": "TORRE",
+      "titulo": "Sube la Torre de Batalla con un amigo",
+      "ir": "torre",
+      "boton": "Abrir la Torre",
+      "texto": [
+        "La Torre tiene modo cooperativo: combates dobles, dos contra dos, y los BP se reparten a medias.",
+        "Abre la Torre de Batalla en el PokéNav, entra en la pestaña Cooperativo e invita a tu pareja. Cuando acepte, uno propone la zona y el otro la acepta.",
+        "Si perdéis, perdéis los dos. En la misma pantalla tienes ahora la tienda de BP."
+      ]
+    },
+    {
+      "id": "ranking",
+      "fecha": "2026-12-02",
+      "color": "4F6F53",
+      "etiqueta": "RANKING",
+      "titulo": "Ranking de horas jugadas con premios",
+      "ir": "ranking",
+      "boton": "Ver el ranking",
+      "texto": [
+        "Los 10 que más juegan cada semana y cada mes ganan premio, y con 5 horas jugadas en la semana también te llevas uno.",
+        "Solo cuenta el tiempo activo en Kanto y Kalos: si pasas 5 minutos sin hacer nada, ese rato no suma.",
+        "Ábrelo con /ranking o con la tarjeta Ranking del PokéNav. Ves tu puesto, lo que te falta para subir uno y cuánto queda para que cierre cada ranking.",
+        "Si entre todos llegamos a la meta del mes, hay un fin de semana con shiny x2 para todo el servidor."
+      ]
+    },
+    {
+      "id": "juegos_dia",
+      "fecha": "2026-12-02",
+      "color": "7A4FA0",
+      "etiqueta": "JUEGOS DEL DÍA",
+      "titulo": "Seis juegos del día nuevos",
+      "ir": "juegosdia",
+      "boton": "Jugar hoy",
+      "texto": [
+        "Llegan Supereficaz, Ahorcado, Memotest, PokéGrilla, Rosco y El intruso. Entra desde el PokéNav o con /jd.",
+        "Entran en el sorteo de cada día junto a ¿Quién es?, Pokédle y Pokéwordle.",
+        "Necesitas el launcher o el pack móvil al día para ver su pantalla."
+      ]
+    },
+    {
+      "id": "gimnasios_t19",
+      "fecha": "2026-12-01",
+      "color": "C52E3E",
+      "etiqueta": "GIMNASIOS",
+      "titulo": "Temporada 19 de gimnasios",
+      "ir": "gimnasios",
+      "boton": "Ver gimnasios",
+      "texto": [
+        "Con 5 medallas te llevas un Beedrill, con 15 un Zygarde y con 25 un Kingambit, a nivel 50 y con la skin de gimnasio nueva.",
+        "En el móvil, descarga el pack nuevo para ver la skin."
+      ]
+    }
+  ]
+}
