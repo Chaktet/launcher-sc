@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Torre-cooperativa-el-combate-ya-no-se-queda-parado",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Torre cooperativa: el combate ya no se queda parado",
+      "puntos": [
+        "En la Torre de Batalla en pareja (PokéNav, Torre, pestaña Cooperativo), si caían a la vez los dos Pokémon rivales el combate se quedaba esperando sin fin.",
+        "Ya está arreglado: los dos entrenadores rivales sacan su siguiente Pokémon y la partida sigue sola."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Emojis-del-chat-arreglados",
       "fecha": "2026-12-03",
       "tipo": "servidor",
