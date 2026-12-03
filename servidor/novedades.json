@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Torre-de-Batalla-nuevo-icono-en-el-cooperativo",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Torre de Batalla: nuevo icono en el cooperativo",
+      "puntos": [
+        "En la pantalla Cooperativo de la Torre, la regla de que si perdéis, perdéis los dos, ahora lleva un corazón roto."
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-La-armadura-de-cuero-se-ve-bien-con-shaders",
       "fecha": "2026-12-02",
       "tipo": "modpack",
