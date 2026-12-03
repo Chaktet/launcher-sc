@@ -19,7 +19,14 @@
   - Verificado: firmas de `ChunkTracker`/`ChunkTrackerHolder` iguales en 0.8.13; cliente con Sodium 0.8 y 209 mods, sin errores de mixin, dentro en 63 s.
   - Sin probar: que dibuje chunks guardados al moverse (en el Lobby no se puede mover al jugador de pruebas).
   - En Sodium 0.8 el tope de distancia de `bobby.conf` (16 en LITE) no se aplica: haría falta portar `SodiumConfigEntrypoint`.
-- Cierre: queda abierta — Claude/Felix, decidir el siguiente paso de Sodium 0.8 (EBE, Borderless, prueba de Bobby al moverse)
+- 14:00 RD: EBE (`E:/PROYECTOS-MC/ebe-sc`, 478f86e, 0.10.2-sc.1) y Borderless (`borderless-sc`, c3276ce, 2.4.1-sc.1) adaptados a Sodium 0.8, ramas `sc/1.21.1-sodium08` sin subir.
+  - Cliente local con las 3 adaptaciones (212 mods): sin errores. Bobby guarda terreno al moverse con Sodium 0.8 (11 ficheros, 3,8 MB en `.bobby`).
+  - Sin probar: abrir un cofre (EBE) y F11 (Borderless). El código fuente modificado (LGPL/GPL) debe publicarse antes de repartir los jars: preguntar a Felix.
+- 14:25 RD · Aviso «set 6 GB» de CobbleBoost (Felix: «el pack lite tiene 4 gb de ram es lo que hay»): lo trajo CobbleBoost 1.3.2 (MemoryGuard), en inglés, a todo el que tenga < 6 GB.
+  - sc-memoria-cliente 1.9.3 (PC, b522c37) y 1.8.3 (móvil, 77f181a): `CobbleBoostMemoryGuardMixin` anula `allocationAdvice()` y pasa sus otros dos mensajes a claves propias en español. La liberación de memoria sigue igual.
+  - Verificado: reproducido con 1.9.2 a 3 GB; con 1.9.3 «CobbleBoostMemoryGuardMixin active» y sin aviso. Manifiesto PC 9b344c98 + jars por Cloudflare (0 fallos; copia `_backup-memoria193-20261203-181321`). Móvil 2.4.210, Lite r2 y PRO r12 llevan la versión nueva, tamaño igual por Cloudflare.
+  - Sin ver en vivo: los dos mensajes en español (solo salen con la RAM casi llena).
+- Cierre: queda abierta — Claude/Felix, decidir publicar Sodium 0.8 con las 3 adaptaciones (y su código fuente)
 
 ## 2026-12-03 ~10:05 RD · Novedades compactas y pestañas repartidas (1.17.30)
 - Pedido (Felix): ver más novedades a la vez y que cada cosa salga en su pestaña (servidor / launcher y modpack).
