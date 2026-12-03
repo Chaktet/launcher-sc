@@ -2,6 +2,22 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-pack-SC-3.3.76",
+      "fecha": "2026-12-03",
+      "tipo": "pack",
+      "clase": "cambio",
+      "version": "SC-3.3.76",
+      "titulo": "Placas de rango con movimiento",
+      "puntos": [
+        "La placa de rango es el dibujo con el nombre de tu rango que sale delante de tu nombre en el chat y en la lista de jugadores (tecla TAB).",
+        "Las placas de Pro, As, Ultra, Legendario, Élite, Maestro, Mega, Partner y Streamer ahora tienen animación: cada 3 segundos les pasa un efecto de luz y vuelven a quedarse quietas.",
+        "Cuanto más alto el rango, más vistoso el efecto: en Pro es un destello que cruza la placa de izquierda a derecha y en Mega la placa entera se pinta de arcoíris.",
+        "La placa de Mega es nueva y ahora tiene el mismo tamaño y las mismas letras que las demás.",
+        "Cómo se usa: No tienes que hacer nada: entra al juego con el botón «Jugar» del launcher y el cambio se descarga solo.",
+        "Ojo: La placa que sale encima de la cabeza de los jugadores se queda quieta."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Clanes-y-ruleta-el-PokeNav-ya-no-se-cierra-solo",
       "fecha": "2026-12-03",
       "tipo": "servidor",
