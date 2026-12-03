@@ -214,7 +214,7 @@ function scPintarTarjetaNovedades(){
         sub = Lang.queryJS('landing.sc2.destacadaSee')
         abre = 'noticias'
     } else if(nueva){
-        const delLauncher = nueva.tipo === 'launcher'
+        const delLauncher = SC_NOVSERV_DEL_LAUNCHER.has(nueva.tipo)
         kicker = Lang.queryJS(delLauncher ? 'landing.sc2.launcherKicker' : 'landing.sc2.novServKicker')
         titulo = nueva.titulo
         sub = Lang.queryJS('landing.sc2.novServSee')
@@ -327,11 +327,28 @@ document.getElementById('newsButton').addEventListener('click', () => {
  */
 const SC_NOVSERV_URL = `https://${require('./assets/js/distromanager').SC_HOST_PRINCIPAL}/launcher/novedades.json`
 const SC_NOVSERV_CADA = 10 * 60 * 1000
-const SC_NOVSERV_MAX = 40
-const SC_NOVSERV_MAX_BYTES = 512 * 1024
+// 1.17.30 (Felix 03-12): 40 entries were less than two days of history (136 notes in 14 days) and a file over
+// 512 KB was refused as a whole (it was 308 KB and grows ~10 KB a day): keep many more, shown as a compact list.
+const SC_NOVSERV_MAX = 600
+const SC_NOVSERV_MAX_BYTES = 4 * 1024 * 1024
 const SC_NOVSERV_NUEVO_DIAS = 60      // older entries are never marked as new
 const SC_NOVSERV_PRIMERA_DIAS = 7     // first run: only the last week counts as new
-const SC_LAUNCHER_MAX = 6             // launcher versions shown above the modpack changes
+const SC_NOVSERV_DIAS_VISTA = 21      // days listed at first; «Ver más» adds the same again
+const SC_LAUNCHER_MAX = 60            // entries of the "Launcher y modpack" tab
+// 1.17.30 (Felix 03-12): what comes with an update of the launcher (launcher, mods, resource pack, mobile pack) lives
+// in "Launcher y modpack"; "Novedades del servidor" only shows what changes on the server by itself.
+const SC_NOVSERV_DEL_LAUNCHER = new Set(['launcher', 'modpack', 'pack', 'movil'])
+const SC_NOVSERV_CLASES = { nuevo: 'nuevo', cambio: 'cambio', arreglo: 'arreglo', retoque: 'retoque' }
+// Filters of the server tab: retoques (small touches) go with the fixes
+const SC_NOVSERV_FILTROS = [
+    ['todo', 'novFiltroTodo', null],
+    ['nuevo', 'novFiltroNuevo', ['nuevo']],
+    ['cambio', 'novFiltroCambio', ['cambio']],
+    ['arreglo', 'novFiltroArreglo', ['arreglo', 'retoque']]
+]
+let scNovServFiltro = 'todo'
+let scNovServDias = SC_NOVSERV_DIAS_VISTA
+const scNovServAbiertas = new Set()   // ids unfolded by the player (kept across repaints of this session)
 const SC_NOVSERV_TIPOS = {
     pack: 'novServTipoPack',
     launcher: 'novServTipoLauncher',
@@ -382,6 +399,7 @@ function scNovServLimpiar(datos){
             fecha: e.fecha,
             tipo: Object.hasOwn(SC_NOVSERV_TIPOS, e.tipo) ? e.tipo : 'servidor',
             version: typeof e.version === 'string' ? e.version.trim().slice(0, 40) : '',
+            clase: Object.hasOwn(SC_NOVSERV_CLASES, e.clase) ? e.clase : 'cambio',
             titulo,
             puntos
         })
@@ -413,7 +431,7 @@ function scNovServNuevas(categoria){
 }
 
 function scNovServDeCategoria(e, categoria){
-    return categoria == null || (categoria === 'launcher') === (e.tipo === 'launcher')
+    return categoria == null || (categoria === 'launcher') === SC_NOVSERV_DEL_LAUNCHER.has(e.tipo)
 }
 
 /** First run: what is older than a week counts as already seen. */
@@ -505,56 +523,167 @@ function scPintarNovServ(){
         msg(Lang.queryJS('landing.sc2.novServNone'))
         return
     }
-    for(const e of delServidor){
-        lista.append(scNovServArticulo(e))
+    lista.append(scNovServFiltros(delServidor))
+    const filtro = SC_NOVSERV_FILTROS.find(f => f[0] === scNovServFiltro)[2]
+    const filtradas = filtro == null ? delServidor : delServidor.filter(e => filtro.includes(e.clase))
+    if(filtradas.length === 0){
+        msg(Lang.queryJS('landing.sc2.novFiltroVacio'))
+        return
+    }
+    // The newest entry's day is the reference, so an old cached copy still shows something.
+    const limite = scNovServDia(filtradas[0].fecha) - (scNovServDias - 1) * 86400000
+    const visibles = filtradas.filter(e => scNovServDia(e.fecha) >= limite)
+    scNovServPorDias(lista, visibles, false)
+    if(visibles.length < filtradas.length){
+        const mas = document.createElement('button')
+        mas.type = 'button'
+        mas.className = 'sc2NovVerMas'
+        mas.textContent = Lang.queryJS('landing.sc2.novVerMas', { n: filtradas.length - visibles.length })
+        mas.addEventListener('click', () => {
+            scNovServDias += SC_NOVSERV_DIAS_VISTA
+            scPintarNovServ()
+        })
+        lista.append(mas)
     }
 }
 
-/** One release note as shown in both tabs (server notes and launcher notes). */
-function scNovServArticulo(e){
+/** Filter buttons of the server tab (Todo · Lo nuevo · Cambios · Arreglos), each with its count. */
+function scNovServFiltros(entradas){
+    const barra = document.createElement('div')
+    barra.className = 'sc2NovFiltros'
+    barra.setAttribute('role', 'tablist')
+    for(const [id, clave, clases] of SC_NOVSERV_FILTROS){
+        const n = clases == null ? entradas.length : entradas.filter(e => clases.includes(e.clase)).length
+        const b = document.createElement('button')
+        b.type = 'button'
+        b.className = 'sc2NovFiltro'
+        b.setAttribute('role', 'tab')
+        b.setAttribute('aria-selected', id === scNovServFiltro ? 'true' : 'false')
+        const nombre = document.createElement('span')
+        nombre.textContent = Lang.queryJS('landing.sc2.' + clave)
+        const cuenta = document.createElement('span')
+        cuenta.className = 'sc2NovFiltroN'
+        cuenta.textContent = String(n)
+        b.append(nombre, cuenta)
+        b.addEventListener('click', () => {
+            scNovServFiltro = id
+            scNovServDias = SC_NOVSERV_DIAS_VISTA
+            scPintarNovServ()
+        })
+        barra.append(b)
+    }
+    return barra
+}
+
+/** «Hoy · 3 de diciembre», «Ayer · 2 de diciembre», «lunes, 1 de diciembre». */
+function scNovServNombreDia(fecha){
+    const dia = scNovServDia(fecha)
+    const hoy = new Date()
+    const hoyMs = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()).getTime()
+    const corto = new Date(dia).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })
+    if(dia === hoyMs){
+        return Lang.queryJS('landing.sc2.novHoy', { fecha: corto })
+    }
+    if(dia === hoyMs - 86400000){
+        return Lang.queryJS('landing.sc2.novAyer', { fecha: corto })
+    }
+    const largo = new Date(dia).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
+    return largo.charAt(0).toUpperCase() + largo.slice(1)
+}
+
+/** Appends the entries grouped by day: a day heading with its count, then one row per entry. */
+function scNovServPorDias(lista, entradas, conTipo){
+    let dia = null
+    let grupo = null
+    let cuenta = null
+    for(const e of entradas){
+        if(e.fecha !== dia){
+            dia = e.fecha
+            const cab = document.createElement('h4')
+            cab.className = 'sc2NovDia'
+            const nombre = document.createElement('span')
+            nombre.textContent = scNovServNombreDia(e.fecha)
+            cuenta = document.createElement('span')
+            cuenta.className = 'sc2NovDiaN'
+            cuenta.textContent = '0'
+            cab.append(nombre, cuenta)
+            grupo = document.createElement('div')
+            grupo.className = 'sc2NovGrupo'
+            lista.append(cab, grupo)
+        }
+        cuenta.textContent = String(Number(cuenta.textContent) + 1)
+        grupo.append(scNovServArticulo(e, conTipo))
+    }
+}
+
+/**
+ * One release note as a compact row: label, title and a dot while it is new; a click unfolds its points.
+ * conTipo: the "Launcher y modpack" tab labels the row by what it updates (Launcher 1.17.30, Modpack…), the server
+ * tab by its class (Nuevo, Cambio, Arreglo, Retoque).
+ */
+function scNovServArticulo(e, conTipo){
     const item = document.createElement('article')
-    item.className = 'sc2NovServItem sc2NovServ-' + e.tipo
-    const cab = document.createElement('div')
-    cab.className = 'sc2NovServCab'
-    const tipo = document.createElement('span')
-    tipo.className = 'sc2NovServTipo'
-    tipo.textContent = Lang.queryJS('landing.sc2.' + SC_NOVSERV_TIPOS[e.tipo]) + (e.version ? ' · ' + e.version : '')
-    const fecha = document.createElement('span')
-    fecha.className = 'sc2NovServFecha'
-    fecha.textContent = new Date(scNovServDia(e.fecha)).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
-    cab.append(tipo, fecha)
+    item.className = 'sc2NovFila sc2NovServ-' + e.tipo + ' sc2NovClase-' + e.clase
+    const cab = document.createElement('button')
+    cab.type = 'button'
+    cab.className = 'sc2NovFilaCab'
+    const abierta = scNovServAbiertas.has(e.id)
+    cab.setAttribute('aria-expanded', abierta ? 'true' : 'false')
+    const etiqueta = document.createElement('span')
+    etiqueta.className = 'sc2NovEtiqueta'
+    etiqueta.textContent = conTipo
+        ? Lang.queryJS('landing.sc2.' + SC_NOVSERV_TIPOS[e.tipo]) + (e.version ? ' ' + e.version : '')
+        : Lang.queryJS('landing.sc2.novClase' + e.clase.charAt(0).toUpperCase() + e.clase.slice(1))
+    const titulo = document.createElement('span')
+    titulo.className = 'sc2NovFilaTitulo'
+    titulo.textContent = e.titulo
+    cab.append(etiqueta, titulo)
     if(scNovServResaltadas.has(e.id)){
         item.classList.add('sc2NovServNueva')
         const nuevo = document.createElement('span')
-        nuevo.className = 'sc2NovServNuevo'
-        nuevo.textContent = Lang.queryJS('landing.sc2.novServNew')
+        nuevo.className = 'sc2NovSinVer'
+        nuevo.title = Lang.queryJS('landing.sc2.novSinVer')
         cab.append(nuevo)
     }
-    const titulo = document.createElement('h3')
-    titulo.className = 'sc2NovServItemTitulo'
-    titulo.textContent = e.titulo
-    item.append(cab, titulo)
+    item.append(cab)
     if(e.puntos.length > 0){
+        const flecha = document.createElement('span')
+        flecha.className = 'sc2NovFlecha'
+        flecha.setAttribute('aria-hidden', 'true')
+        cab.append(flecha)
         const ul = document.createElement('ul')
         ul.className = 'sc2NovServPuntos'
+        ul.hidden = !abierta
         for(const p of e.puntos){
             const li = document.createElement('li')
             li.textContent = p
             ul.append(li)
         }
         item.append(ul)
+        cab.addEventListener('click', () => {
+            const abrir = ul.hidden
+            ul.hidden = !abrir
+            cab.setAttribute('aria-expanded', abrir ? 'true' : 'false')
+            if(abrir){
+                scNovServAbiertas.add(e.id)
+            } else {
+                scNovServAbiertas.delete(e.id)
+            }
+        })
+    } else {
+        cab.disabled = true
     }
     return item
 }
 
-/** Launcher release notes, on top of the "Launcher y modpack" tab (1.16.13). */
+/** "Launcher y modpack": launcher, modpack, resource pack and mobile notes, grouped by day (1.17.30). */
 function scPintarLauncher(){
     const lista = document.getElementById('sc2LauncherLista')
     if(lista == null){
         return
     }
     lista.replaceChildren()
-    const entradas = scNovServ == null ? null : scNovServ.entradas.filter(e => e.tipo === 'launcher').slice(0, SC_LAUNCHER_MAX)
+    const entradas = scNovServ == null ? null : scNovServ.entradas.filter(e => scNovServDeCategoria(e, 'launcher')).slice(0, SC_LAUNCHER_MAX)
     if(entradas == null || entradas.length === 0){
         const p = document.createElement('p')
         p.className = 'sc2CalMsg'
@@ -564,9 +693,7 @@ function scPintarLauncher(){
         lista.append(p)
         return
     }
-    for(const e of entradas){
-        lista.append(scNovServArticulo(e))
-    }
+    scNovServPorDias(lista, entradas, true)
 }
 
 /** Repaints the section, the dots and the landing card after any change. */

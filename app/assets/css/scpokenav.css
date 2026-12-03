@@ -1076,6 +1076,116 @@ body::before {
 .sc2Mp-quitado { border-left-color: var(--pk-red) !important; }
 #sc2NewsCard[data-servidor] .sc2CardKicker, #sc2NewsCard[data-destacada] .sc2CardKicker { color: var(--pk-red) !important; }
 
+/* 1.17.30 (Felix 03-12) · compact release notes: filters, one heading per day, one row per note that unfolds its
+   points. About 14 rows fit where one big card did. */
+.sc2NovFiltros {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 0 10px;
+    background: var(--pk-paper);
+}
+.sc2NovFiltro {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 0;
+    background: var(--pk-tab);
+    box-shadow: var(--pk-sh-tab);
+    clip-path: var(--pk-corner-4);
+    font: 700 15px/20px var(--pk-font-body);
+    color: var(--pk-ink);
+    cursor: pointer;
+}
+.sc2NovFiltro:hover { background: var(--pk-tab-hover); }
+.sc2NovFiltro[aria-selected="true"] { background: var(--pk-blue-deeper); color: #fff; box-shadow: var(--pk-sh-tab-on); }
+.sc2NovFiltroN { font-weight: 600; opacity: .75; }
+.sc2NovDia {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 14px 0 0;
+    padding: 0 4px 4px 0;
+    border-bottom: 2px solid var(--pk-tab);
+    font: 800 14px/20px var(--pk-font-body);
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--pk-blue-deeper);
+}
+.sc2NovFiltros + .sc2NovDia { margin-top: 2px; }
+.sc2NovDiaN { font-weight: 600; color: var(--pk-muted); }
+.sc2NovGrupo { display: flex; flex-direction: column; }
+.sc2NovFila { border-bottom: 1px solid var(--pk-line); }
+.sc2NovFilaCab {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto 14px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 6px 6px 2px;
+    border: 0;
+    background: none;
+    text-align: left;
+    font: 600 16px/22px var(--pk-font-body);
+    color: var(--pk-ink);
+    cursor: pointer;
+}
+.sc2NovFilaCab:hover { background: var(--pk-line); }
+.sc2NovFilaCab:disabled { cursor: default; }
+.sc2NovFilaCab:disabled:hover { background: none; }
+.sc2NovFilaCab:focus-visible { outline: 3px solid var(--pk-gold); outline-offset: -3px; }
+.sc2NovEtiqueta {
+    padding: 4px 0;
+    text-align: center;
+    clip-path: var(--pk-corner-4);
+    font: 800 11px/14px var(--pk-font-body);
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    background: #DCE8F7;
+    color: var(--pk-blue-deeper);
+}
+.sc2NovClase-nuevo .sc2NovEtiqueta { background: var(--pk-offer-bg); color: var(--pk-offer); }
+.sc2NovClase-arreglo .sc2NovEtiqueta { background: #F6E3C2; color: #7A5A17; }
+.sc2NovClase-retoque .sc2NovEtiqueta { background: var(--pk-disabled); color: var(--pk-muted); }
+/* "Launcher y modpack" labels the row by what it updates, not by its class */
+#sc2LauncherLista .sc2NovFilaCab { grid-template-columns: 180px minmax(0, 1fr) auto 14px; }
+#sc2LauncherLista .sc2NovEtiqueta { background: #DCE8F7; color: var(--pk-blue-deeper); }
+#sc2LauncherLista .sc2NovServ-pack .sc2NovEtiqueta,
+#sc2LauncherLista .sc2NovServ-movil .sc2NovEtiqueta { background: var(--pk-offer-bg); color: var(--pk-offer); }
+#sc2LauncherLista .sc2NovServ-launcher .sc2NovEtiqueta { background: var(--pk-gold); color: var(--pk-ink); }
+.sc2NovFilaTitulo { overflow-wrap: anywhere; }
+.sc2NovServNueva .sc2NovFilaTitulo { font-weight: 800; }
+.sc2NovSinVer { width: 9px; height: 9px; border-radius: 50%; background: var(--pk-red); }
+.sc2NovFilaCab:not(:has(.sc2NovSinVer)) { grid-template-columns: 84px minmax(0, 1fr) 14px; }
+#sc2LauncherLista .sc2NovFilaCab:not(:has(.sc2NovSinVer)) { grid-template-columns: 180px minmax(0, 1fr) 14px; }
+.sc2NovFlecha::before { content: '\25B8'; display: inline-block; color: var(--pk-blue); transition: transform .15s ease; }
+.sc2NovFilaCab[aria-expanded="true"] .sc2NovFlecha::before { transform: rotate(90deg); }
+.sc2NovFila .sc2NovServPuntos { margin: 0 8px 10px 96px !important; padding-left: 18px !important; font: 400 15px/22px var(--pk-font-body) !important; }
+#sc2LauncherLista .sc2NovFila .sc2NovServPuntos { margin-left: 192px !important; }
+.sc2NovServPuntos[hidden] { display: none !important; }
+.sc2NovVerMas {
+    align-self: center;
+    margin: 14px 0 6px;
+    min-height: 40px;
+    padding: 8px 18px;
+    border: 0;
+    background: var(--pk-tab);
+    box-shadow: var(--pk-sh-btn);
+    clip-path: var(--pk-corner-4);
+    font: 700 15px/20px var(--pk-font-body);
+    color: var(--pk-ink);
+    cursor: pointer;
+}
+.sc2NovVerMas:hover { background: var(--pk-tab-hover); }
+/* the tab already names the section: its big title only took the room of two rows */
+#sc2NovServTitulo { display: none !important; }
+
 /* ---- Galería -------------------------------------------------------------- */
 #sc2GaleriaHeader {
     padding: 0 0 14px !important;
