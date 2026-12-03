@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-modpack-PC-el-juego-deja-de-forzar-el-ordenador-al-minimizarlo",
+      "fecha": "2026-12-03",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "PC: el juego deja de forzar el ordenador al minimizarlo",
+      "puntos": [
+        "Cómo se usa: no tienes que hacer nada. La próxima vez que abras el launcher y pulses JUGAR, el cambio se instala solo.",
+        "Antes, el juego seguía trabajando a tope aunque lo tuvieras minimizado o estuvieras en otra ventana.",
+        "Ahora casi se para mientras no lo miras: el ordenador se calienta menos y el ventilador hace menos ruido.",
+        "Al volver a la ventana del juego, todo sigue exactamente como lo dejaste."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-PokeNav-botones-y-marcos-ya-no-se-ven-cortados",
       "fecha": "2026-12-03",
       "tipo": "servidor",
