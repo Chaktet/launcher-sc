@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-launcher-1.17.29",
+      "fecha": "2026-12-02",
+      "tipo": "launcher",
+      "version": "1.17.29",
+      "titulo": "Los eventos anteriores, en el launcher",
+      "puntos": [
+        "Pestaña Eventos: nuevo apartado «Anteriores» con los eventos y torneos terminados y quién ganó.",
+        "En el calendario puedes abrir los días pasados y ver qué hubo.",
+        "Arreglado: a veces los eventos no salían. Ya no desaparecen cuando falla una consulta."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Torre-de-Batalla-cada-Pokemon-en-su-lado",
       "fecha": "2026-12-02",
       "tipo": "servidor",
