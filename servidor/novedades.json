@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Nuevas-habilidades-para-Mega-Heatran-y-Mega-Tatsugiri",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Nuevas habilidades para Mega Heatran y Mega Tatsugiri",
+      "puntos": [
+        "Mega Heatran ahora tiene Hidrorrefuerzo: si le golpea un ataque de Agua, su Defensa sube mucho.",
+        "Mega Tatsugiri estrena la habilidad Menú Especial: cada vez que entra en combate sube su Ataque Especial."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Las-barras-de-arriba-estrenan-diseno",
       "fecha": "2026-12-03",
       "tipo": "servidor",
