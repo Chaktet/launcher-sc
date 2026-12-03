@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Tu-xd-vuelve-a-ser-xd",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Tu xd vuelve a ser xd",
+      "puntos": [
+        "Qué es: cuando escribías xd, :3, gg o uwu en el chat, se cambiaba solo por un dibujito. Ya no pasa: se queda tal cual lo escribes.",
+        "Cómo se usa: si quieres el dibujito, escríbelo entre dos puntos, por ejemplo :xd:, :gg:, :3:, :uwu: o :corazon:.",
+        "Con /emojis ves la lista completa. Si pulsas uno, se escribe solo en tu barra del chat."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Torre-cooperativa-la-recompensa-pendiente-se-vuelve-a-abrir",
       "fecha": "2026-12-03",
       "tipo": "servidor",
