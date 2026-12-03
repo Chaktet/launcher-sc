@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Novedades-ahora-tambien-en-Mis-cosas-del-PokeNav",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Novedades, ahora también en Mis cosas del PokéNav",
+      "puntos": [
+        "Cómo se usa: abre el PokéNav, entra en Mis cosas y pulsa Novedades, al lado de Ajustes.",
+        "Cuando publicamos algo nuevo sale un punto rojo en Mis cosas y en la tarjeta Novedades. Se quita al abrirla.",
+        "Sigue estando también en el botón ? de arriba del PokéNav."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Los-puntos-rojos-del-PokeNav-arreglados",
       "fecha": "2026-12-03",
       "tipo": "servidor",
