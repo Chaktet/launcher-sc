@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Torre-de-Batalla-cada-Pokemon-en-su-lado",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Torre de Batalla: cada Pokémon en su lado",
+      "puntos": [
+        "Tus Pokémon salen delante de ti y los del rival delante de él. Antes a veces aparecían al otro lado y no se sabía cuál era tuyo.",
+        "Tú y el entrenador rival aparecen más cerca, así el combate se ve entero."
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-Torneos-a-un-toque-desde-el-PokeNav",
       "fecha": "2026-12-02",
       "tipo": "modpack",
