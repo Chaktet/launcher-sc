@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Las-barras-de-arriba-estrenan-diseno",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Las barras de arriba estrenan diseño",
+      "puntos": [
+        "Las barras de arriba de la pantalla ahora tienen el diseño de las alertas, con un icono para cada cosa.",
+        "Lo verás en jefes, raids, Torre, minijuegos, eventos, pesca, avisos de reinicio e inicio de sesión.",
+        "Si entras sin nuestro launcher, las verás como siempre."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Menos-chat-al-acabar-los-juegos-de-Navidad",
       "fecha": "2026-12-03",
       "tipo": "servidor",
