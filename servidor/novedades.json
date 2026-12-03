@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Emojis-del-chat-arreglados",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Emojis del chat, arreglados",
+      "puntos": [
+        "Escribe /emojis y verás en español la lista de emojis que puedes usar. Pulsa una palabra de la lista y se escribe en tu barra de chat; al enviar el mensaje, esa palabra sale como el dibujo del emoji.",
+        "Antes, al pulsar una palabra de esa lista se escribía un código largo en inglés en vez de la palabra.",
+        "Si ves algo raro en el chat, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-03-movil-La-app-del-movil-ya-no-se-queda-en-negro",
       "fecha": "2026-12-03",
       "tipo": "movil",
