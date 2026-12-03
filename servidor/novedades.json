@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Expediciones-botin-en-el-suelo-TOP-del-mes-y-logros",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Expediciones: botín en el suelo, TOP del mes y logros",
+      "puntos": [
+        "Los monstruos de las expediciones sueltan orbes que recoges al pasar por encima: dinero, tokens, fragmentos, mejoras temporales y vida extra.",
+        "Si ganas te llevas todo lo recogido. Si el grupo pierde o se acaba el tiempo, la mitad; si te sales antes, nada.",
+        "Hay un TOP del mes que puntúa las victorias en Difícil, Experto y Extrema, con premios para los diez primeros.",
+        "En el PokéNav tienes los nuevos «Logros de Expedición», cada uno con su premio.",
+        "Récords muestra los 10 mejores tiempos de cada expedición y Premios lo que da cada grado, los dos con pantalla nueva."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Las-tiendas-de-cofre-cambian-de-sistema-en-Kanto-y-Kalos",
       "fecha": "2026-12-03",
       "tipo": "servidor",
