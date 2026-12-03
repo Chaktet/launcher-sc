@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Menos-chat-al-acabar-los-juegos-de-Navidad",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Menos chat al acabar los juegos de Navidad",
+      "puntos": [
+        "Al terminar un juego de Navidad ya no le sale a todo el mundo «hace falta jugar 1440 min».",
+        "El parkour enseña los 3 mejores tiempos en una sola línea; tu récord personal te lo decimos al llegar a la meta.",
+        "Cuando una partida de otro minijuego no cuenta para el premio por jugar, el mensaje te dice el motivo de verdad: que faltaban jugadores o que jugaste poco tiempo."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Apuntarte-a-los-minijuegos-de-la-red-ya-no-se-te-pasa",
       "fecha": "2026-12-03",
       "tipo": "servidor",
