@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-El-arbol-de-Navidad-del-spawn-ya-no-da-lag",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El árbol de Navidad del spawn ya no da lag",
+      "puntos": [
+        "Acercarte al árbol gigante de Navidad del spawn de Kanto hacía que el juego fuera a tirones. Ya no pasa.",
+        "Si aún lo notas, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Vuelves-a-ver-tus-propias-alas",
       "fecha": "2026-12-03",
       "tipo": "servidor",
