@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-modpack-La-armadura-de-cuero-se-ve-bien-con-shaders",
+      "fecha": "2026-12-02",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "La armadura de cuero se ve bien con shaders",
+      "puntos": [
+        "Si juegas con shaders, la armadura de cuero normal, teñida o sin teñir, ya no sale llena de rayas rojas y negras. Ahora se ve como siempre, con su color."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Torre-de-Batalla-ya-puedes-jugar-en-cooperativo",
       "fecha": "2026-12-02",
       "tipo": "servidor",
