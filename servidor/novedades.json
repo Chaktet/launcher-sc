@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Torre-de-Batalla-premios-que-se-leen-bien",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Torre de Batalla: premios que se leen bien",
+      "puntos": [
+        "En la Torre de Batalla, al ganar un combate eliges un premio. Algunos perdían el signo %: los puntos de la Torre (BP) salían como «+25» en vez de «+25 %».",
+        "Otras explicaciones de los premios quedaban cortadas. Ya se leen enteras.",
+        "Cuando luego eliges un objeto para tu equipo, la pantalla dice bien qué piso acabas de ganar, no el siguiente."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Tiendas-de-cofre-en-el-PokeNav",
       "fecha": "2026-12-03",
       "tipo": "servidor",
