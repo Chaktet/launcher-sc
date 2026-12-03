@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Juegos-del-dia-los-cofres-ya-se-abren",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Juegos del día: los cofres ya se abren",
+      "puntos": [
+        "Al pulsar «Abrir cofre» en la pantalla de Juegos del día (escribe /jd para abrirla), el botón se quedaba en «Enviando…» y no recibías el premio. Ya te llega.",
+        "Si no pudiste abrir tus cofres estos días, siguen guardados: pulsa «Abrir cofre» y te llegan todos."
+      ]
+    },
+    {
       "id": "2026-12-03-pack-SC-3.3.76",
       "fecha": "2026-12-03",
       "tipo": "pack",
