@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-modpack-Pixelado-ya-muestra-los-colores-reales-del-Pokemon",
+      "fecha": "2026-12-03",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Pixelado ya muestra los colores reales del Pokémon",
+      "puntos": [
+        "En Pixelado, de los Juegos del día, el Pokémon salía con colores oscuros (Mew se veía malva en vez de rosa).",
+        "Ahora cada cuadro tiene su color de verdad, así que adivinarlo es más justo."
+      ]
+    },
+    {
       "id": "2026-12-02-servidor-Torre-de-Batalla-nuevo-icono-en-el-cooperativo",
       "fecha": "2026-12-02",
       "tipo": "servidor",
