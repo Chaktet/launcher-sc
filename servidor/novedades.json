@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Tu-terreno-protegido-tambien-por-debajo",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Tu terreno protegido, también por debajo",
+      "puntos": [
+        "Tu terreno protegido llega ahora hasta el fondo del mundo. Antes, si lo marcaste en la superficie, lo que tenías más abajo (por ejemplo, una base bajo el agua) quedaba sin proteger.",
+        "Las herramientas que rompen muchos bloques de golpe ya no pueden romper nada dentro del terreno de otro jugador.",
+        "Si ves algo raro en tu terreno, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-03-launcher-1.17.30",
       "fecha": "2026-12-03",
       "tipo": "launcher",
