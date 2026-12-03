@@ -1,5 +1,12 @@
 # SC Launcher · historial
 
+## 2026-12-03 ~10:05 RD · Novedades compactas y pestañas repartidas (1.17.30)
+- Pedido (Felix): ver más novedades a la vez y que cada cosa salga en su pestaña (servidor / launcher y modpack).
+- Causas: solo se guardaban las 40 últimas (136 en 14 días = menos de 2 días) en tarjetas grandes (1-2 a la vista); un `novedades.json` de más de 512 KB se rechazaba entero (hoy ~310 KB y creciendo); modpack, pack y móvil caían en «Novedades del servidor».
+- Cambios (`novedades.js`, `scpokenav.css`, `_custom.toml`): hasta 600 entradas y 4 MB; una fila por novedad agrupada por día, se despliega al pulsar; filtros Todo / Lo nuevo / Cambios / Arreglos (retoque va con arreglos); «Ver N más antiguas» (21 días por tanda); «Launcher y modpack» = launcher + modpack + pack + móvil.
+- Verificado: launcher de prueba por CDP a 1100x700: 7 filas a la vista, 0 desbordes, filtros y despliegue bien, cada pestaña con sus tipos. Release firmada v1.17.30 (publisher OK; Mac/Linux/Catalina de la ejecución de `main` bc765d8, la de la etiqueta canceló build-mac), los 4 `latest*.yml` = 1.17.30, exe versionado en el VPS (sha512 OK, Content-Length = local), aviso de launcher viejo puesto. Novedad `2026-12-03-launcher-1.17.30`.
+- Ojo: los launchers < 1.17.30 siguen rechazando el fichero cuando pase de 512 KB (se ponen al día solos al abrirlos).
+- Cierre: cerrada
 ## 2026-12-02 ~23:00 RD · Eventos anteriores en el launcher y «a veces no salen» (1.17.29)
 - Pedido (Felix): ver los eventos y torneos antiguos y que la pestaña se actualice mejor.
 - Causas: lo terminado se quitaba al momento; una consulta fallida vaciaba todo; reloj del PC adelantado = sin datos; al abrir la pestaña no se volvía a pedir.
@@ -9,6 +16,7 @@
 - Cierre: cerrada
 
 ## Estado actual
+- **1.17.30 publicada (03-12 ~10:05 RD): Novedades en lista compacta por día con filtros; pack/modpack/móvil en «Launcher y modpack».**
 - **1.17.29 publicada (02-12 ~23:00 RD): pestaña Eventos con «Anteriores» (`launcher/historial.json`, lo escribe el cron de OVH-A cada minuto si cambia).**
 - **PRO sin Distant Horizons, con Bobby (02-12 ~00:40 RD, Felix: «Quitar DH, poner Bobby»).** distribution.json en
   vivo md5 e0495a3… (copia `distribution.json.bak-dhabobby-20261202`), Bobby por Cloudflare = manifiesto. El launcher
