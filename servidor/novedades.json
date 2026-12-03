@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Ya-puedes-encantar-tu-pico-de-mineria",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ya puedes encantar tu pico de minería",
+      "puntos": [
+        "La Forja de minería (escribe /mineria forja) es donde fabricas y mejoras tus picos. Su pestaña Encantar salía con \"El servidor no ha contestado\" y ya abre.",
+        "Con el pico en la mano pagas SCC, las monedas del servidor, y cada nivel de Encantar hace que ese pico pique un 2 % más rápido, hasta el nivel 5.",
+        "La pantalla te enseña el precio antes de pagar."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Torre-de-Batalla-en-pareja-arreglo-al-rendirse",
       "fecha": "2026-12-03",
       "tipo": "servidor",
