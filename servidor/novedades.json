@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Los-packs-de-Navidad-de-la-Tienda-de-aspecto-separados",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Los packs de Navidad de la Tienda de aspecto, separados",
+      "puntos": [
+        "En la Tienda de aspecto, el pack «Navidad» trae ahora solo los peluches.",
+        "El gorro y las orejeras van en otro pack, «Ropa de Navidad», que se vende hasta el 6 de enero.",
+        "Si ya compraste el pack de Navidad entero, conservas todas sus piezas."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-El-arbol-de-Navidad-del-spawn-ya-no-da-lag",
       "fecha": "2026-12-03",
       "tipo": "servidor",
