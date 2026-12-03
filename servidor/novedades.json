@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-movil-2.4.208",
+      "fecha": "2026-12-03",
+      "tipo": "movil",
+      "clase": "cambio",
+      "version": "2.4.208",
+      "titulo": "Móvil: la app nueva viene sin nubes para ir más suave",
+      "puntos": [
+        "Solo para quien instala ahora la app del servidor en Android por primera vez: el juego empieza con las nubes apagadas, y los Pokémon y jugadores que están lejos solo aparecen cuando te acercas.",
+        "Así el móvil se traba menos.",
+        "Cómo se usa: si quieres ver las nubes, entra en Opciones → Gráficos y activa «Nubes». Para ver a los Pokémon desde más lejos, sube la barra «Distancia de entidades».",
+        "Si ya tenías la app instalada antes de hoy, no cambia nada en tu juego."
+      ]
+    },
+    {
       "id": "2026-12-03-modpack-PC-el-juego-deja-de-forzar-el-ordenador-al-minimizarlo",
       "fecha": "2026-12-03",
       "tipo": "modpack",
