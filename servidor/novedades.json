@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Pesca-ves-cuanto-llevas-vendido-hoy",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Pesca: ves cuánto llevas vendido hoy",
+      "puntos": [
+        "En la pantalla principal de Pesca, la tarjeta Mochila dice cuánto llevas vendido hoy y cuánto puedes vender al día.",
+        "Si ya llegaste al tope del día, te dice cuánto falta para poder vender otra vez."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Tu-terreno-protegido-tambien-por-debajo",
       "fecha": "2026-12-03",
       "tipo": "servidor",
