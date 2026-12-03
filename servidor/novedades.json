@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Ranked-individual-maximo-2-restringidos-por-equipo",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ranked individual: máximo 2 restringidos por equipo",
+      "puntos": [
+        "En Ranked individual solo puedes llevar 2 Pokémon restringidos por equipo. Entre ellos hay legendarios como Mewtwo, Kyogre o Rayquaza y otros como Chien-Pao, Palafin o Urshifu.",
+        "Nuevos movimientos prohibidos: Relevo, Doble Equipo, Fisura, Guillotina, Perforador, Reducción y Canto.",
+        "La Raichunita Y y la Máscara Horno ya se pueden equipar. La Zeraorita, la Darkranita y la Magearnita quedan prohibidas.",
+        "Dónde: abre el PokéNav, entra en Ranked y mira la lista negra de individual. Los restringidos llevan la marca «Restringido»."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Coliseo-duelos-al-mejor-de-3-y-3-vidas",
       "fecha": "2026-12-03",
       "tipo": "servidor",
