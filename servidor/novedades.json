@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-pack-SC-3.3.75",
+      "fecha": "2026-12-03",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.75",
+      "titulo": "24 emotes nuevos para el chat",
+      "puntos": [
+        "Qué es: dibujitos nuevos para reaccionar en el chat, como en los directos: :pog:, :kekw:, :sus:, :copium:, :hype:, :facepalm:, :bonk:…",
+        "También hay de Pokémon: :shiny:, :pokeball:, :masterball:, :legendario:, :huevo:, :critico:, :caramelo:…",
+        "Cómo se usa: escribe el nombre entre dos puntos, por ejemplo :pog: o :shiny:. Escrito sin los dos puntos se queda como texto normal.",
+        "Con /emojis ves todos. Si pulsas uno, se escribe solo en tu barra del chat.",
+        "Ojo: para verlos tienes que cerrar el juego y darle otra vez a JUGAR en el launcher. Si no, salen como cuadraditos."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Tu-xd-vuelve-a-ser-xd",
       "fecha": "2026-12-03",
       "tipo": "servidor",
