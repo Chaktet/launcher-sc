@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Las-gemas-de-Polvo-y-el-set-D-ya-dan-mas-Polvo",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las gemas de Polvo y el set D ya dan más Polvo",
+      "puntos": [
+        "Las gemas con la estadística Polvo y el set D del Museo de minería no hacían nada. Ahora sí suben el Polvo de Mina que ganas al picar con tu pico.",
+        "En la Forja de minería (escribe /mineria forja), la pestaña Encantar vuelve a vender Polvo: con el pico en la mano pagas SCC y cada nivel te da más Polvo al picar.",
+        "Si recogías tu pico del suelo, los bloques no daban XP ni Polvo hasta que cambiabas de casilla. Ya cuentan desde el primer bloque.",
+        "Si tu pico ya llegó al tope de velocidad, Encantar te lo dice con «Al tope» y no te deja pagar un nivel que no sumaría nada."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Bonus-del-10-en-tiendas-para-jugadores-nuevos",
       "fecha": "2026-12-03",
       "tipo": "servidor",
