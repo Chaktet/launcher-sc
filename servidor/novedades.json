@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Torre-cooperativa-la-recompensa-pendiente-se-vuelve-a-abrir",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Torre cooperativa: la recompensa pendiente se vuelve a abrir",
+      "puntos": [
+        "En la Torre de Batalla en pareja, si cerrabas sin querer una pantalla de recompensa antes de terminarla, el piso siguiente podía quedarse esperando varios minutos.",
+        "Ahora esa pantalla se vuelve a abrir sola cuando toca seguir: la terminas y empieza el combate."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Torre-cooperativa-el-combate-ya-no-se-queda-parado",
       "fecha": "2026-12-03",
       "tipo": "servidor",
