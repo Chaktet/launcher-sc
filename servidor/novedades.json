@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-PokeNav-botones-y-marcos-ya-no-se-ven-cortados",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "PokéNav: botones y marcos ya no se ven cortados",
+      "puntos": [
+        "En las pantallas del PokéNav, al pasar el ratón por un botón o una tarjeta, se iluminaba un rectángulo que asomaba por fuera de sus esquinas redondeadas. Ahora la luz queda dentro del botón.",
+        "En la Torre de Batalla, al elegir tus 6 Pokémon prestados, los que no puedes coger tenían un recuadro claro que asomaba por las esquinas de su marco. Ya no sale.",
+        "Las filas de colores de los rankings y el marco de la casilla que eliges en el Bingo y en la Recompensa diaria siguen ahora la forma redondeada de la tarjeta."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Torre-de-Batalla-premios-que-se-leen-bien",
       "fecha": "2026-12-03",
       "tipo": "servidor",
