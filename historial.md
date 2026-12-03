@@ -14,7 +14,12 @@
 - Detalle y vuelta atrás: `docs/PLAN-OPTIMIZACION-2026-12.md`.
 - Sin medir: FPS reales en PC y en un móvil de verdad.
 - Pendiente: llevar Bobby (código de 5.2.11.1), EBE y Borderless a Sodium 0.8 para poder volver a 0.8; el A/B de ModernFix `dynamic_resources`.
-- Cierre: queda abierta — Claude, adaptar Bobby/EBE/Borderless a Sodium 0.8
+- 13:35 RD: Bobby adaptado a Sodium 0.8 en `E:/PROYECTOS-MC/bobby-sc`, rama `sc/1.21.1-sodium08` (05a5854), jar `bobby-5.2.4.1-sc.1+mc1.21.jar`.
+  - El cambio: el plugin salta `SodiumGameOptionPagesMixin` cuando Sodium no tiene esa clase.
+  - Verificado: firmas de `ChunkTracker`/`ChunkTrackerHolder` iguales en 0.8.13; cliente con Sodium 0.8 y 209 mods, sin errores de mixin, dentro en 63 s.
+  - Sin probar: que dibuje chunks guardados al moverse (en el Lobby no se puede mover al jugador de pruebas).
+  - En Sodium 0.8 el tope de distancia de `bobby.conf` (16 en LITE) no se aplica: haría falta portar `SodiumConfigEntrypoint`.
+- Cierre: queda abierta — Claude/Felix, decidir el siguiente paso de Sodium 0.8 (EBE, Borderless, prueba de Bobby al moverse)
 
 ## 2026-12-03 ~10:05 RD · Novedades compactas y pestañas repartidas (1.17.30)
 - Pedido (Felix): ver más novedades a la vez y que cada cosa salga en su pestaña (servidor / launcher y modpack).
