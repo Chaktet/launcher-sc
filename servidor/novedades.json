@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Coliseo-duelos-al-mejor-de-3-y-3-vidas",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Coliseo: duelos al mejor de 3 y 3 vidas",
+      "puntos": [
+        "Cómo se usa: Cuando la rueda anuncia el Coliseo, entra con /coliseo unirse. Con menos de 8 jugadores es un torneo 1 contra 1: cada cruce se gana con 2 rondas y entre rondas recuperas la vida y el kit.",
+        "Con 8 jugadores o más es un todos contra todos, y ahora tienes 3 vidas en vez de 2.",
+        "El premio por jugar lo cobras si le haces daño a un rival y sigues hasta caer o hasta el final, aunque la partida dure poco.",
+        "Si llevas un arco cosmético, el arco del kit se ve como el tuyo, con la misma fuerza que el de todos.",
+        "Si sales a mitad de partida, ya te cuenta como partida jugada en tu ranking."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Ya-puedes-encantar-tu-pico-de-mineria",
       "fecha": "2026-12-03",
       "tipo": "servidor",
