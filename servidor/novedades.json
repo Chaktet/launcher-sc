@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Arreglado-Pokemon-que-desaparecian-al-cambiar-de-region",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Arreglado: Pokémon que desaparecían al cambiar de región",
+      "puntos": [
+        "Si movías Pokémon al PC o al equipo y poco después salías del servidor o cambiabas de región, algunos podían desaparecer.",
+        "Ya está arreglado: tu equipo y tu PC se guardan tal como los dejaste al salir."
+      ]
+    },
+    {
       "id": "2026-12-03-movil-2.4.206",
       "fecha": "2026-12-03",
       "tipo": "movil",
