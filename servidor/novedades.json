@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Torre-de-Batalla-en-pareja-arreglo-al-rendirse",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Torre de Batalla en pareja: arreglo al rendirse",
+      "puntos": [
+        "Si subes la Torre de Batalla con un compañero y uno de los dos se rinde (por ejemplo con /torre abandonar), ahora la subida se termina para ambos.",
+        "Antes, el que no se había rendido podía quedarse con la subida abierta, solo y sin poder seguir peleando.",
+        "Ahora le llega un aviso en el chat, deja de tener los Pokémon que le prestó la Torre y vuelve a llevar su equipo de siempre."
+      ]
+    },
+    {
       "id": "2026-12-03-modpack-Juegos-del-dia-arreglos-en-Intruso-Ahorcado-y-Rosco",
       "fecha": "2026-12-03",
       "tipo": "modpack",
