@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-02-servidor-Apuntarte-a-los-minijuegos-de-la-red-ya-no-se-te-pasa",
+      "fecha": "2026-12-02",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Apuntarte a los minijuegos de la red ya no se te pasa",
+      "puntos": [
+        "Mientras la inscripción está abierta te lo recordamos en el chat cada 2 minutos, con los botones [Apuntarme] y [Quién va] y un aviso suave de campana.",
+        "Arriba de la pantalla sale una barra con el juego, los minutos que faltan y cuántos van apuntados.",
+        "¿Esa partida no te interesa? Pulsa [No avisar] y no te lo recordamos más hasta la siguiente.",
+        "Si ya estás apuntado o estás en otro minijuego, no te sale nada."
+      ]
+    },
+    {
       "id": "2026-12-02-modpack-Torneos-a-un-toque-desde-el-PokeNav",
       "fecha": "2026-12-02",
       "tipo": "modpack",
