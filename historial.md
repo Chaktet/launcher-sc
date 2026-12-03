@@ -1,6 +1,15 @@
 # SC Launcher · historial
 
+## 2026-12-02 ~23:00 RD · Eventos anteriores en el launcher y «a veces no salen» (1.17.29)
+- Pedido (Felix): ver los eventos y torneos antiguos y que la pestaña se actualice mejor.
+- Causas: lo terminado se quitaba al momento; una consulta fallida vaciaba todo; reloj del PC adelantado = sin datos; al abrir la pestaña no se volvía a pedir.
+- Cambios: apartado «Anteriores» + días pasados en el calendario (`eventos.js`); `servidor/sc-launcher-estado.py` publica `launcher/historial.json` (desplegado en OVH-A, copia `/home/ubuntu/_backups/sc-launcher-estado/*.20261202`; evento 78 «prueba insana» oculto).
+- Verificado: launcher de prueba por CDP (99 eventos, fallos de red/consulta/reloj), Codex 9 hallazgos (5 arreglados, 4 aceptados), release firmada v1.17.29 con Win/Mac/Linux/Catalina, `latest*.yml` = 1.17.29, exe versionado en el VPS (sha512 = latest.yml), novedad `2026-12-02-launcher-1.17.29`.
+- No incluido: raids legendarias y Community Days no entran en «Anteriores» (no hay registro de cuáles ocurrieron). Discord: lo decide Felix.
+- Cierre: cerrada
+
 ## Estado actual
+- **1.17.29 publicada (02-12 ~23:00 RD): pestaña Eventos con «Anteriores» (`launcher/historial.json`, lo escribe el cron de OVH-A cada minuto si cambia).**
 - **PRO sin Distant Horizons, con Bobby (02-12 ~00:40 RD, Felix: «Quitar DH, poner Bobby»).** distribution.json en
   vivo md5 e0495a3… (copia `distribution.json.bak-dhabobby-20261202`), Bobby por Cloudflare = manifiesto. El launcher
   arma la lista de mods desde la distribución, así que DH deja de cargarse solo. `scdhajuste.js` queda inerte (sin
