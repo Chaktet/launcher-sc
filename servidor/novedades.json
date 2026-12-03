@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Pase-de-batalla-ya-no-se-cierra-al-elegir-un-premio",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Pase de batalla: ya no se cierra al elegir un premio",
+      "puntos": [
+        "Al elegir un premio del pase desde el PokéNav, el menú se cerraba y había que abrirlo otra vez para el siguiente.",
+        "Ahora vuelves a tus recompensas en la misma página y lo que has elegido sale en el chat."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-El-boton-Apuntarme-de-los-minijuegos-ya-no-engana",
       "fecha": "2026-12-03",
       "tipo": "servidor",
