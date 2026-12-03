@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Los-personajes-del-spawn-se-quedan-en-su-sitio",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Los personajes del spawn se quedan en su sitio",
+      "puntos": [
+        "El camarero, el cocinero, la Alcremie y otros personajes del spawn ya no aparecen en el tejado ni saltan de un lado a otro."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-TNT-y-lava-de-adorno",
       "fecha": "2026-12-03",
       "tipo": "servidor",
