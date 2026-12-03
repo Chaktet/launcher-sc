@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-launcher-1.17.30",
+      "fecha": "2026-12-03",
+      "tipo": "launcher",
+      "version": "1.17.30",
+      "titulo": "Novedades más fáciles de leer en el launcher",
+      "puntos": [
+        "En Novedades del servidor cada novedad ocupa una línea y van agrupadas por día. Haz clic en una para ver los detalles.",
+        "Arriba puedes filtrar: «Lo nuevo» son cosas que antes no existían, «Cambios» es algo que ya había y ahora funciona distinto, y «Arreglos» son fallos que ya están corregidos.",
+        "Lo que el launcher descarga solo al actualizarse (mods, texturas y la versión para móvil) tiene ahora su propia pestaña: «Launcher y modpack»."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-PokeNav-letras-que-salian-cortadas",
       "fecha": "2026-12-03",
       "tipo": "servidor",
