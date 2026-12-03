@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-PokeBuilder-cambio-de-forma-regional",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "PokéBuilder: cambio de forma regional",
+      "puntos": [
+        "En el PokéBuilder (escribe /pokebuilder), si tu Pokémon tiene una skin que no existe en la forma regional que eliges, la tarjeta vuelve a su forma actual yte dice por qué.",
+        "Antes parecía que el cambio se borraba al pulsar «Revisar cambios».",
+        "La forma regional se compra aparte del shiny y del género. Si intentas juntarlos en la misma compra, el PokéBuilder te avisa en ese momento."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Las-gemas-de-Polvo-y-el-set-D-ya-dan-mas-Polvo",
       "fecha": "2026-12-03",
       "tipo": "servidor",
