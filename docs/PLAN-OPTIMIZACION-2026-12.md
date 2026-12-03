@@ -47,3 +47,16 @@ bloques. Ya hecho el 03-12: Móvil/Lite 2.4.206 con Enhanced Block Entities, Mó
   - No se probaron shaders: la distribución no trae ninguno. Tampoco hay FPS medidos.
 - Pendiente: la prueba A/B de ModernFix `dynamic_resources` (bloque D).
 - Vuelta atrás: `launcher/_backup-optim-20261203-163802/distribution.json` y `descargas-auto/*.bak-optim-20261203`.
+
+## Vuelta a Sodium 0.6 en PC (03-12-2026, 17:05Z; Felix: «Volver a Sodium 0.6 con Bobby»)
+- Bobby 5.2.4.1, la última para 1.21.1, solo funciona con Sodium 0.6, y Felix lo había puesto el 02-12.
+- Vuelven a los tres perfiles de PC: Sodium 0.6.13, Iris 1.8.8, Sodium Extra 0.6.0, Reese's 1.8.3, MoreCulling 1.0.7, EBE 0.10.2, Bobby (PRO y LITE) y BorderlessFullscreen (PRO).
+- Se quedan: CobbleBoost 1.3.2, sc-memoria-cliente 1.9.2, EntityCulling 1.12.2, FerriteCore 7.0.3, ImmediatelyFast 1.6.15, EMF/ETF, Xaero 26.6.0/1.47.0, LambDynamicLights 4.8.11 y Dynamic FPS 3.11.4.
+  - Las referencias que faltan contra Sodium 0.6 (ETF, minimapa de Xaero) ya salían igual en los jars de antes.
+- LITE: `config/bobby.conf` sin MD5 (`files/config/bobby-lite-v1.conf`), con 16 chunks como máximo y limpieza a los 14 días. Solo llega a instalaciones nuevas y a quien aún no tiene el archivo.
+- Herramientas: `E:/tmp/movil-optim/vuelve06.cjs` y `anade-bobby-conf.cjs`.
+- Prueba: cliente con el set PRO (212 mods), sin errores de mixin, MoreCulling 1.0.7 con 0 formas distintas, dentro de la red en 63 s.
+- Copia del manifiesto anterior: `launcher/_backup-sodium06-20261203-170552/`.
+- Pendiente: volver a Sodium 0.8 cuando Bobby, EBE y BorderlessFullscreen funcionen con él.
+  - Bobby 5.2.11.1 (MC 1.21.11) ya trae la parte de Sodium nuevo, y se podría llevar a 1.21.1 porque es LGPL.
+- `movil_pro.js` receta 12: `renderClouds` también gana en Móvil PRO.

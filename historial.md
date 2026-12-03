@@ -1,5 +1,21 @@
 # SC Launcher · historial
 
+## 2026-12-03 ~13:05 RD · Optimización de PC y móvil (bloques A-D), con vuelta a Sodium 0.6 por Bobby
+- Pedido (Felix): optimizar de verdad PC (PRO, LITE, SUPER LITE) y móvil, con todo compatible. Eligió los 4 bloques.
+- Publicado (12:38 RD) con `tools/cambia_mods.js`: 29 jars, Sodium 0.8.13, CobbleBoost 1.3.2, sc-memoria-cliente 1.9.2/1.8.2 (mixin `shouldSkipSpawn`), Dynamic FPS y actualizaciones.
+  - Móviles: siguen en Sodium 0.6. 2.4.208, Lite r2 y PRO r12 llevan options.txt más ligero (nubes, AO, distancia de entidades).
+- 13:05 RD, Felix: «Volver a Sodium 0.6 con Bobby», porque Bobby no tiene versión para Sodium 0.8. Vuelve la pila 0.6 con EBE, Bobby y Borderless, y el resto de mejoras se queda.
+  - LITE lleva `bobby.conf` sin MD5 (16 chunks, 14 días).
+- Verificado:
+  - Cliente con 212 mods: sin errores de mixin, en la red en 63 s.
+  - Manifiesto y jars por Cloudflare: 29 + 16 sin fallos.
+  - Los 3 mrpack del móvil revisados con script: 0 fallos y hash igual por Cloudflare.
+  - Novedades `…modpack-PC-el-juego-deja-de-forzar…` y `2026-12-03-movil-2.4.208`, con lector CLARO.
+- Detalle y vuelta atrás: `docs/PLAN-OPTIMIZACION-2026-12.md`.
+- Sin medir: FPS reales en PC y en un móvil de verdad.
+- Pendiente: llevar Bobby (código de 5.2.11.1), EBE y Borderless a Sodium 0.8 para poder volver a 0.8; el A/B de ModernFix `dynamic_resources`.
+- Cierre: queda abierta — Claude, adaptar Bobby/EBE/Borderless a Sodium 0.8
+
 ## 2026-12-03 ~10:05 RD · Novedades compactas y pestañas repartidas (1.17.30)
 - Pedido (Felix): ver más novedades a la vez y que cada cosa salga en su pestaña (servidor / launcher y modpack).
 - Causas: solo se guardaban las 40 últimas (136 en 14 días = menos de 2 días) en tarjetas grandes (1-2 a la vista); un `novedades.json` de más de 512 KB se rechazaba entero (hoy ~310 KB y creciendo); modpack, pack y móvil caían en «Novedades del servidor».
