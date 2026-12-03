@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Expediciones-mas-faciles-desde-el-PokeNav",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Expediciones más fáciles desde el PokéNav",
+      "puntos": [
+        "Sales de la cola, cancelas la partida o deshaces tu grupo con un botón, sin escribir comandos.",
+        "Las invitaciones y el aviso de coste aparecen en el PokéNav y las aceptas desde ahí.",
+        "Ves las salas abiertas de Kanto y de Kalos, y con «Ir y unirme» viajas y entras.",
+        "Cada pestaña enseña tu energía real y si hoy aún te llevas premio; si no puedes entrar, te dice por qué.",
+        "El líder puede expulsar a alguien del grupo antes de empezar.",
+        "Nuevo botón «Ayudar sin premio» para acompañar a tus amigos."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Nuevas-habilidades-para-Mega-Heatran-y-Mega-Tatsugiri",
       "fecha": "2026-12-03",
       "tipo": "servidor",
