@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-Los-puntos-rojos-del-PokeNav-arreglados",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los puntos rojos del PokéNav, arreglados",
+      "puntos": [
+        "El PokéNav marca con un punto rojo los botones donde tienes algo por recoger. En Premios de hoy, Vídeos, Kits y Buzón no salía. Ahora sale.",
+        "Antes el botón Tiendas tenía punto rojo y dentro no había ninguno. Ahora, al entrar, otros puntos rojos te marcan el camino hasta la tienda que tiene algo nuevo, y se quitan cuando la abres.",
+        "En Clanes y en Vídeos el punto rojo podía quedarse puesto cuando ya no tenías nada que recoger. Ahora se quita.",
+        "En el botón Bodas ahora sale si no has recogido los objetos que te regalaron al casarte. En el botón Navidad, si no has recogido un premio de Navidad.",
+        "En el botón Ranked (combates contra otros jugadores por puntos) también sale si subiste de rango y no has cobrado el premio."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Expediciones-botin-en-el-suelo-TOP-del-mes-y-logros",
       "fecha": "2026-12-03",
       "tipo": "servidor",
