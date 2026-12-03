@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-servidor-TNT-y-lava-de-adorno",
+      "fecha": "2026-12-03",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "TNT y lava de adorno",
+      "puntos": [
+        "Qué es: el TNT de la tienda y la lava que pones con un cubo ya se pueden colocar, y son solo de adorno.",
+        "Cómo se usa: coloca el TNT como cualquier bloque. Si se enciende, no explota ni rompe nada. La lava que echas con un cubo no quema, no hace daño y no se extiende.",
+        "Ojo: la lava natural del mundo quema como siempre. Cerca del spawn no se pueden usar cubos.",
+        "Si algo no funciona así, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Pesca-ves-cuanto-llevas-vendido-hoy",
       "fecha": "2026-12-03",
       "tipo": "servidor",
