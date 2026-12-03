@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-03-modpack-El-panel-de-la-derecha-ahora-es-transparente",
+      "fecha": "2026-12-03",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "El panel de la derecha ahora es transparente",
+      "puntos": [
+        "El cuadro «Tu cuenta» de la derecha deja ver el mundo detrás. Si pasan 10 segundos sin que cambie nada se pone casi invisible, y vuelve a verse en cuanto cambia un número o abres el chat.",
+        "Al lado de cada número pone su nombre, así sabes qué es cada uno sin adivinar por el dibujo.",
+        "Líneas nuevas: tu rango del servidor (Joven, Pro…) y el terreno donde estás (Bosque, Desierto, Océano…), con un sol de día o una luna de noche.",
+        "También sale tu tarea diaria del PokéNav, por ejemplo «Captura 5 Pokémon», con cuántas llevas: 3/5.",
+        "Cómo se usa: escribe /panel una vez para verlo pequeño (solo las cuatro primeras líneas), otra vez para ocultarlo y otra más para verlo entero.",
+        "En los combates Pokémon se esconde solo para no taparte nada."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-Juegos-del-dia-los-cofres-ya-se-abren",
       "fecha": "2026-12-03",
       "tipo": "servidor",
