@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-modpack-1.23.12",
+      "fecha": "2026-12-04",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "1.23.12",
+      "titulo": "Al escribir @ en el chat te salen los nombres",
+      "puntos": [
+        "Qué es: al escribir @ en el chat sale una lista con los jugadores conectados en Kanto y Kalos, también por el apodo que se ponen con /nick.",
+        "Cómo se usa: escribe @ y las primeras letras, muévete con las flechas y pulsa Tab. Le llega el aviso de que lo nombras aunque uses su apodo."
+      ]
+    },
+    {
       "id": "2026-12-04-modpack-Los-avisos-de-la-GTS-salen-debajo-de-Tu-cuenta",
       "fecha": "2026-12-04",
       "tipo": "modpack",
