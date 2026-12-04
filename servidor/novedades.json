@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Torre-de-Batalla-ya-puedes-cambiar-y-equipar-en-la-espera",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Torre de Batalla: ya puedes cambiar y equipar en la espera",
+      "puntos": [
+        "Entre combates salía «No se pudo leer el objeto de tu equipo» y no podías meter Pokémon de la banca ni equipar objetos. Ya funciona."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Tu-clan-vuelve-a-acelerar-los-huevos",
       "fecha": "2026-12-04",
       "tipo": "servidor",
