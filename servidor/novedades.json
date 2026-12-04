@@ -2,6 +2,22 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-modpack-1.23.6",
+      "fecha": "2026-12-04",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "1.23.6",
+      "titulo": "Chat nuevo con pestañas",
+      "puntos": [
+        "Qué es: el chat tiene pestañas arriba (Chat, Privados, Clan, Avisos y más) y cada tipo de mensaje va a la suya.",
+        "Cómo se usa: abre el chat con la T y pulsa una pestaña. La cápsula ámbar cuenta lo que no has leído; si sale roja, alguien te ha nombrado.",
+        "Escribe @ y el nick de un jugador para avisarle: le suena una campana y le sale tu nombre, aunque esté en otra región.",
+        "Pulsa el nombre de alguien en el chat y elige «Ver perfil» para ver su perfil.",
+        "En el botón ☰ y luego «Más opciones» eliges el ancho, el alto y la letra del chat, la hora en cada mensaje y el modo compacto.",
+        "Ojo: si no ves las pestañas, cierra Minecraft y vuelve a entrar con «Jugar» en el launcher."
+      ]
+    },
+    {
       "id": "2026-12-04-modpack-La-barra-de-legendarios-ya-no-sale-con-letra-diminuta",
       "fecha": "2026-12-04",
       "tipo": "modpack",
