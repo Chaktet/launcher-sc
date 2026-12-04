@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Viaja-a-tiendas-de-la-otra-region",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Viaja a tiendas de la otra región",
+      "puntos": [
+        "Qué es: si una tienda está en la otra región, el buscador ya te lleva hasta ella y apareces delante de su cartel.",
+        "Cómo se usa: escribe /tiendacofre buscar y pulsa el botón azul «Ir a Kalos» o «Ir a Kanto». El viaje es gratis.",
+        "Ojo: el botón sale en PC al entrar con «Jugar» en el launcher. En la versión de móvil todavía no está."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Mensajes-privados-aunque-no-este-conectado",
       "fecha": "2026-12-04",
       "tipo": "servidor",
