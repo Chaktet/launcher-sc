@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Tu-clan-vuelve-a-acelerar-los-huevos",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Tu clan vuelve a acelerar los huevos",
+      "puntos": [
+        "En Crianza, la mejora de clan que acorta la eclosión a veces dejaba de aplicarse y los huevos tardaban el tiempo completo.",
+        "Ya funciona otra vez en Kanto y Kalos, también en los huevos que estabas incubando."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Ranked-individual-Koraidon-queda-prohibido",
       "fecha": "2026-12-04",
       "tipo": "servidor",
