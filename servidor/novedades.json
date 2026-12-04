@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Torre-de-Batalla-nuevo-aspecto-en-el-resto-de-sus-menus",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Torre de Batalla: nuevo aspecto en el resto de sus menús",
+      "puntos": [
+        "La tienda, las estadísticas, los logros, la clasificación, la Pokédex de la Torre, tu tarjeta, los salones y la ayuda cambian de diseño y tienen dibujos propios.",
+        "Cuando la Torre te pide confirmar algo, como rendirte o pagar una entrada, la tecla Esc te devuelve atrás sin aceptar.",
+        "Cómo se usa: abre la Torre desde tu PokéNav, como siempre. Los botones hacen lo mismo que antes. Reinicia el launcher para recibir el cambio."
+      ]
+    },
+    {
       "id": "2026-12-04-modpack-Torre-de-Batalla-pantallas-nuevas-durante-la-partida",
       "fecha": "2026-12-04",
       "tipo": "modpack",
