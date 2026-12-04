@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-modpack-Torre-de-Batalla-pantallas-nuevas-durante-la-partida",
+      "fecha": "2026-12-04",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Torre de Batalla: pantallas nuevas durante la partida",
+      "puntos": [
+        "Dónde: escribe /torre y empieza una partida. Tu equipo y los premios de cada piso salen solos, con un diseño nuevo y tus Pokémon en 3D.",
+        "En la pantalla de tu equipo ves la vida de tus tres Pokémon que pelean y el objeto que lleva cada uno. Pulsa uno y luego otro para cambiarlos.",
+        "Los premios entre pisos también cambian de aspecto: elegir quién lleva un objeto, quedarte un Pokémon del rival, intercambiar, aprender un movimiento o evolucionar."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Ya-puedes-retar-a-alguien-escribiendo-su-nick",
       "fecha": "2026-12-04",
       "tipo": "servidor",
