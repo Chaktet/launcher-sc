@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Mensajes-privados-aunque-no-este-conectado",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Mensajes privados aunque no esté conectado",
+      "puntos": [
+        "Qué es: si escribes por privado a alguien que no está en ninguna región, se le guarda el mensaje y lo lee cuando entra.",
+        "Cómo se usa: abre vuestra conversación en la pestaña Privados del chat y escribe, o usa /msg y su nick si ya habíais hablado antes.",
+        "Puedes dejarle hasta 5 mensajes al día. Si tiene los privados apagados, no le llega.",
+        "Nuevo en ☰ → Más opciones: «Mostrar mis Pokémon a otros». Si lo apagas, los demás no ven tus Pokémon en tu ficha del chat ni en tu perfil; tú y el staff sí.",
+        "Ojo: si no ves ese interruptor, cierra Minecraft y entra con JUGAR en el launcher. También puedes escribir /chatglobal equipo off."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-El-buscador-de-tiendas-ya-entiende-espanol",
       "fecha": "2026-12-04",
       "tipo": "servidor",
