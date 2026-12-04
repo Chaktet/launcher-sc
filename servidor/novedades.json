@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Ya-puedes-retar-a-alguien-escribiendo-su-nick",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ya puedes retar a alguien escribiendo su nick",
+      "puntos": [
+        "Qué es: en la pantalla «Retar a un jugador» del PokéNav (o con /retos) hay un campo «Escribe un nick» encima de la gente que tienes cerca.",
+        "Cómo se usa: escribe parte del nick, queda solo esa persona y pulsas «Retar». Con /challenge y su nick la pantalla ya se abre filtrada.",
+        "La lista de jugadores cercanos va por orden alfabético: ya no se cambian de sitio cuando alguien camina."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Torre-de-Batalla-ya-puedes-cambiar-y-equipar-en-la-espera",
       "fecha": "2026-12-04",
       "tipo": "servidor",
