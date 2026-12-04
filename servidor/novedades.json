@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-modpack-La-barra-de-legendarios-ya-no-sale-con-letra-diminuta",
+      "fecha": "2026-12-04",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "La barra de legendarios ya no sale con letra diminuta",
+      "puntos": [
+        "Los mensajes largos de la barra de arriba, como el de la captura final de un legendario, salían tan pequeños que no se podían leer.",
+        "Ahora la letra mantiene su tamaño: el cartel se ensancha y, si el mensaje aún no cabe, lo reparte en dos líneas."
+      ]
+    },
+    {
       "id": "2026-12-04-pack-SC-3.3.81",
       "fecha": "2026-12-04",
       "tipo": "pack",
