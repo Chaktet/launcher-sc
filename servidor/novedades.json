@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Ranked-individual-Koraidon-queda-prohibido",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ranked individual: Koraidon queda prohibido",
+      "puntos": [
+        "Koraidon ya no puede entrar en combates de ranked individual.",
+        "Terapagos pasa a ser restringido en individual. Puedes llevar como máximo 2 restringidos por equipo.",
+        "Dónde: abre el PokéNav, entra en Ranked y mira la lista negra de individual. Ahí salen todos los restringidos."
+      ]
+    },
+    {
       "id": "2026-12-03-servidor-PokeBuilder-cambio-de-forma-regional",
       "fecha": "2026-12-03",
       "tipo": "servidor",
