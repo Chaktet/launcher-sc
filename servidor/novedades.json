@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-El-buscador-de-tiendas-ya-entiende-espanol",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El buscador de tiendas ya entiende español",
+      "puntos": [
+        "Antes, buscar «caramelo raro» y otros nombres en español no daba resultados. Ahora salen las tiendas que lo tienen.",
+        "Cada MT se llama como su movimiento: puedes buscar, por ejemplo, «MT Fuerza Lunar».",
+        "La pestaña «Buscar» ya muestra tiendas de Kanto y Kalos nada más abrirla, sin escribir nada.",
+        "Cómo se usa: escribe /tiendacofre buscar. Con «Ir» viajas gratis a las tiendas de tu región; las otras dicen en cuál están."
+      ]
+    },
+    {
       "id": "2026-12-04-modpack-1.23.12",
       "fecha": "2026-12-04",
       "tipo": "modpack",
