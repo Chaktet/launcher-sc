@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-pack-SC-3.3.81",
+      "fecha": "2026-12-04",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.81",
+      "titulo": "Mega Latios y Mega Latias del zodiaco arreglados",
+      "puntos": [
+        "Con la skin del zodiaco de diciembre, Latios y Latias salían de un azul liso, sin dibujo, al megaevolucionar.",
+        "Ahora su Mega se ve como la Mega normal. Sin megaevolucionar siguen con la skin del zodiaco."
+      ]
+    },
+    {
       "id": "2026-12-04-pack-SC-3.3.80",
       "fecha": "2026-12-04",
       "tipo": "pack",
