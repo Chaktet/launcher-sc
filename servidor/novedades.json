@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-pack-SC-3.3.80",
+      "fecha": "2026-12-04",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.80",
+      "titulo": "Latios y Latias navideños ya se mueven",
+      "puntos": [
+        "Las skins navideñas de Latios y Latias, también en su forma Mega, se veían quietas como estatuas. Ahora flotan, mueven la cola, ondean sus capas y cintas y parpadean."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Torre-de-Batalla-nuevo-aspecto-en-el-resto-de-sus-menus",
       "fecha": "2026-12-04",
       "tipo": "servidor",
