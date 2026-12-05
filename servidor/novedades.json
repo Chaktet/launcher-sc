@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Pesca-vuelven-botones-que-no-se-veian",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Pesca: vuelven botones que no se veían",
+      "puntos": [
+        "Cómo llegar: abre el PokéNav y entra en Pesca. En tu mochila de pesca vuelve el botón Vender inventario, para vender los peces que llevas encima.",
+        "En Pesca, en el gachapón, vuelven las pestañas Forja de mascotas y Comprar llaves."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Raids-marcador-en-vivo-jefes-que-huyen-y-titulos",
       "fecha": "2026-12-04",
       "tipo": "servidor",
