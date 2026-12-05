@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-servidor-Ranked-misiones-diarias-y-mas-comandos-bloqueados",
+      "fecha": "2026-12-05",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ranked: misiones diarias y más comandos bloqueados",
+      "puntos": [
+        "Las misiones diarias de Ranked ahora se renuevan poco después del reinicio diario del servidor.",
+        "Dentro de un combate de ranked se bloquean más comandos: los que cambian tu equipo, curan, sacan o compran objetos o te llevan a otro sitio.",
+        "Cómo se usa: no tienes que hacer nada, ya funciona así."
+      ]
+    },
+    {
       "id": "2026-12-05-servidor-Los-carteles-de-arriba-se-ajustan-a-lo-que-dicen",
       "fecha": "2026-12-05",
       "tipo": "servidor",
