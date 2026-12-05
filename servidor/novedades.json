@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-servidor-Raids-cinco-pestanas-siempre-arriba-y-tienda-a-un-clic",
+      "fecha": "2026-12-05",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Raids: cinco pestañas siempre arriba y tienda a un clic",
+      "puntos": [
+        "Cómo se usa: abre el PokéNav y entra en Raids. Arriba tienes siempre las pestañas Jefe, Progreso, Premios, Tienda y Calendario.",
+        "La tienda de raids ahora tiene su propia pestaña, Tienda.",
+        "En Progreso hay una segunda fila con Misiones, Logros, Colección, Títulos y Top.",
+        "El botón Volver ya no te saca de Raids: desde cualquier pestaña te lleva a Jefe, y desde Jefe al PokéNav. El botón Última raid y el de avisos de chat están abajo en Jefe.",
+        "Arreglado: el Calendario daba un aviso de error y no abría, y en Top el filtro Semana no cambiaba la lista."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Pesca-vuelven-botones-que-no-se-veian",
       "fecha": "2026-12-04",
       "tipo": "servidor",
