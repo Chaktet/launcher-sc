@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-servidor-Raids-barra-de-aviso-en-Kanto-y-en-Kalos",
+      "fecha": "2026-12-05",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Raids: barra de aviso en Kanto y en Kalos",
+      "puntos": [
+        "Qué es: cuando falta poco para una raid, o ya está en marcha, ves arriba una barra con el jefe y la región, estés en Kanto o en Kalos.",
+        "Cómo se usa: escribe /raid ir y vas a esa raid, aunque esté en la otra región.",
+        "En Discord sale además un aviso 5 minutos antes de las raids.",
+        "Ojo: si sales de un combate de raid con tu equipo herido (con un comando, huyendo o desconectándote), cuenta como si tu equipo hubiera caído."
+      ]
+    },
+    {
       "id": "2026-12-05-modpack-1.23.21",
       "fecha": "2026-12-05",
       "tipo": "modpack",
