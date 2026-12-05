@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-modpack-1.23.17",
+      "fecha": "2026-12-04",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.23.17",
+      "titulo": "Fichas de Pokémon y objetos en los privados",
+      "puntos": [
+        "Al compartir un Pokémon o un objeto por privado, la otra persona no podía ver su ficha. Ya se ve.",
+        "Cómo verla: en la pestaña Privados, el nombre compartido sale en azul; pasa el ratón por encima y aparece la ficha.",
+        "Ojo: cierra Minecraft y entra con JUGAR en el launcher para tenerlo."
+      ]
+    },
+    {
       "id": "2026-12-04-modpack-1.23.16",
       "fecha": "2026-12-04",
       "tipo": "modpack",
