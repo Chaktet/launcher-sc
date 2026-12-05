@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-modpack-1.23.16",
+      "fecha": "2026-12-04",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "version": "1.23.16",
+      "titulo": "Pestañas Todo y Chat sin el 99+",
+      "puntos": [
+        "Las pestañas Todo y Chat ya no enseñan el número de mensajes sin leer, que siempre marcaba 99+. Solo se ponen en rojo cuando alguien te menciona con @.",
+        "Las demás pestañas (Privados, Clan, Comercio…) siguen contando lo que no has leído."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Viaja-a-tiendas-de-la-otra-region",
       "fecha": "2026-12-04",
       "tipo": "servidor",
