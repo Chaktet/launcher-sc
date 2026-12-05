@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-servidor-Los-carteles-de-arriba-se-ajustan-a-lo-que-dicen",
+      "fecha": "2026-12-05",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Los carteles de arriba se ajustan a lo que dicen",
+      "puntos": [
+        "Los carteles de la parte de arriba de la pantalla, como el de la raid o la ruleta, ahora miden lo que ocupa su texto, con un poco de aire a los lados."
+      ]
+    },
+    {
       "id": "2026-12-05-servidor-Raids-cinco-pestanas-siempre-arriba-y-tienda-a-un-clic",
       "fecha": "2026-12-05",
       "tipo": "servidor",
