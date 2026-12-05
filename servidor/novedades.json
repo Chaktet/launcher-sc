@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-servidor-Ranked-individual-mas-Megas-restringidas",
+      "fecha": "2026-12-05",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ranked individual: más Megas restringidas",
+      "puntos": [
+        "En Ranked individual solo puedes llevar 2 Pokémon restringidos por equipo. Ahora estas Megas cuentan como restringidas si llevan su megapiedra.",
+        "Alakazam, Blastoise, Blaziken, Kangaskhan, Lucario (también la Z), Metagross, Salamence, Starmie, Baxcalibur y Raichu Y.",
+        "Si tu Greninja Ash salió de la Herrería, con «Vínculo», puedes usarlo en ranked. Cualquier otro Ash-Greninja ya no entra, ni en individual ni en dobles.",
+        "Cómo se usa: abre el PokéNav, entra en Ranked y mira la lista negra de individual antes de armar tu equipo."
+      ]
+    },
+    {
       "id": "2026-12-05-servidor-Los-combates-de-gimnasio-abandonados-ya-cuentan",
       "fecha": "2026-12-05",
       "tipo": "servidor",
