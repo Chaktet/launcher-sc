@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Raids-fases-del-jefe-MVP-top-semanal-y-raid-6",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Raids: fases del jefe, MVP, top semanal y raid 6★",
+      "puntos": [
+        "Qué es: las raids son jefes Pokémon muy fuertes que se derrotan entre varios jugadores. Ahora tienen fases, un premio para el que más daño hace, un top semanal y una raid especial cada mes.",
+        "Cómo se usa: abre el PokéNav y entra en Raids. En la pestaña Calendario ves cuánto falta para la próxima raid, y el botón Ir te lleva a la que está en curso.",
+        "En las raids más difíciles (nivel 4, 5 y 6★), cuando el jefe pierde vida se vuelve más fuerte y el combate se para 5 segundos antes de seguir.",
+        "El jugador que más daño hace en una raid es el MVP y gana puntos raid de más. Con los puntos raid compras en la tienda de raids (/raid shop).",
+        "En Raids, pestaña Top, la vista Semana suma tu daño de toda la semana. Los 3 primeros ganan puntos raid.",
+        "El primer sábado de cada mes sale en Kanto un jefe de 6★, el más difícil. Además, los ayudantes que llama el jefe ahora son menos y más débiles."
+      ]
+    },
+    {
       "id": "2026-12-04-modpack-1.23.17",
       "fecha": "2026-12-04",
       "tipo": "modpack",
