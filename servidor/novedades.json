@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-servidor-Entrenadores-NPC-sus-cambios-ya-no-tardan-tanto",
+      "fecha": "2026-12-05",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Entrenadores NPC: sus cambios ya no tardan tanto",
+      "puntos": [
+        "Contra entrenadores NPC, como en la Torre de Batalla y los gimnasios, el Pokémon rival a menudo tardaba en salir después de un cambio. Ahora sale antes."
+      ]
+    },
+    {
       "id": "2026-12-05-servidor-Barra-de-aviso-legendarios-en-la-otra-region",
       "fecha": "2026-12-05",
       "tipo": "servidor",
