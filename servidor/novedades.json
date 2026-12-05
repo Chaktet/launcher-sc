@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-modpack-1.23.21",
+      "fecha": "2026-12-05",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "1.23.21",
+      "titulo": "Chat: adiós a la pestaña Amigos y hora en cada mensaje",
+      "puntos": [
+        "La pestaña Amigos del chat ya no está. Para hablar con un amigo, escríbele en la pestaña Privados.",
+        "Los avisos de tus amigos (cuando entran, las solicitudes de amistad) salen ahora en la pestaña Avisos.",
+        "Cómo lo notas: cada mensaje lleva a la derecha cuánto hace que llegó («hace 3 min»), en todas las pestañas.",
+        "Si no lo quieres, apágalo en ☰ → Más opciones → «Hora en cada mensaje».",
+        "Ojo: si sigues viendo la pestaña Amigos, cierra Minecraft y entra con JUGAR en el launcher."
+      ]
+    },
+    {
       "id": "2026-12-05-servidor-Ranked-individual-mas-Megas-restringidas",
       "fecha": "2026-12-05",
       "tipo": "servidor",
