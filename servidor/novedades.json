@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-servidor-Barra-de-aviso-legendarios-en-la-otra-region",
+      "fecha": "2026-12-05",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Barra de aviso: legendarios en la otra región",
+      "puntos": [
+        "Qué es: cuando aparece un legendario en Kanto o en Kalos y estás en la otra región, te sale arriba una barra que te avisa.",
+        "Cómo se usa: escribe /lgd ir kanto o /lgd ir kalos, según diga la barra, y vas a cazarlo."
+      ]
+    },
+    {
       "id": "2026-12-05-servidor-Ranked-misiones-diarias-y-mas-comandos-bloqueados",
       "fecha": "2026-12-05",
       "tipo": "servidor",
