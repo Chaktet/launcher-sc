@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-05-servidor-Los-combates-de-gimnasio-abandonados-ya-cuentan",
+      "fecha": "2026-12-05",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los combates de gimnasio abandonados ya cuentan",
+      "puntos": [
+        "Si un retador se desconecta o cambia de región en pleno combate de gimnasio, a partir del turno 3 cuenta como victoria del líder y el retador no se lleva la medalla."
+      ]
+    },
+    {
       "id": "2026-12-05-servidor-Entrenadores-NPC-sus-cambios-ya-no-tardan-tanto",
       "fecha": "2026-12-05",
       "tipo": "servidor",
