@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-04-servidor-Raids-marcador-en-vivo-jefes-que-huyen-y-titulos",
+      "fecha": "2026-12-04",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Raids: marcador en vivo, jefes que huyen y títulos",
+      "puntos": [
+        "Qué es: en plena raid ves en pantalla a los 5 que más daño hacen, tu puesto y cuánto falta para que el jefe huya. Cada jefe que vences entra en tu colección y hay 16 títulos que ganar.",
+        "Cómo se usa: abre el PokéNav y entra en Raids. En la pestaña Colección ves los jefes que ya venciste de cada nivel. En Logros, pestaña Títulos, el botón Equipar pone su emblema junto a tu nombre.",
+        "El jefe huye si no cae a tiempo (de 10 min en nivel 1 a 20 en nivel 5): nadie cobra ni gasta energía. La raid 6★ no huye. Si sois pocos, el jefe tiene menos vida.",
+        "Cuando sale una raid en Kanto o en Kalos, el chat te avisa con el botón [Unirse], que te lleva a ella aunque estés en la otra región.",
+        "En Raids, el botón de avisos cambia lo que te llega por chat: todos los avisos, solo los de nivel 4 o más y los jefes de la semana y del mes, o ninguno.",
+        "El botón Última raid enseña tus 5 últimas raids: cuánto duraron, tu daño y tu puesto. En la más reciente también ves lo que ganaste."
+      ]
+    },
+    {
       "id": "2026-12-04-servidor-Raids-fases-del-jefe-MVP-top-semanal-y-raid-6",
       "fecha": "2026-12-04",
       "tipo": "servidor",
