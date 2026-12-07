@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Parkour-navideno-ya-cuenta-al-saltar-rapido",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Parkour navideño: ya cuenta al saltar rápido",
+      "puntos": [
+        "En el parkour navideño, si saltabas nada más caer, a veces el bloque o el punto de control no contaba. Ahora cuenta aunque encadenes los saltos."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-La-ruleta-legendaria-ya-no-te-anula-el-giro",
       "fecha": "2026-12-07",
       "tipo": "servidor",
