@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Zygarde-ya-no-se-queda-fijo-en-una-forma",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Zygarde ya no se queda fijo en una forma",
+      "puntos": [
+        "Algunos Zygarde no salían de la forma 10 % o Completa. Ponlo en tu equipo, guardado en su Poké Ball, abre /zygarde menu y aplica otra forma."
+      ]
+    },
+    {
       "id": "2026-12-05-servidor-Raids-barra-de-aviso-en-Kanto-y-en-Kalos",
       "fecha": "2026-12-05",
       "tipo": "servidor",
