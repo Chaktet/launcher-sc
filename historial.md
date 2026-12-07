@@ -1,5 +1,15 @@
 # SC Launcher · historial
 
+## 2026-12-07 ~17:20 RD · 1.17.31: el login de Microsoft reintenta los fallos pasajeros
+- Pedido (Felix): ticket 0211, Norty_666 veía «Error desconocido al entrar» con su cuenta Microsoft; al reabrir el launcher entró. Eligió arreglar y publicar.
+- Causa: falló uno de los 5 pasos del login (no se sabe cuál: no hay registro suyo). got no reintenta los POST (4 de los 5), el aviso no decía qué falló y «Reintentar» solo cerraba el aviso.
+- Cambios: `scConReintento` (2 reintentos; el canje del código o del refresh_token solo si la petición no llegó a salir; el 429 no se repite); aviso con paso y código; «Reintentar» reabre el login; si falla el primer login se vuelve a las opciones; cancelar anula el intento (Codex).
+- Verificado: 14 casos en el launcher con servidor HTTP falso, y «Reintentar» abre login.live.com. Codex CERRADO. Release firmada con 19 ficheros, los 4 `.yml` públicos = 1.17.31, exe en OVH-A con sha512 y tamaño por Cloudflare iguales. Novedad `2026-12-07-launcher-1.17.31`.
+- Sin probar: un login real completo con una cuenta Microsoft ni la actualización automática desde la 1.17.30 instalada.
+- Mejoras menores de Codex sin hacer: respetar `Retry-After`, avisar de esperar con un 429 y decir el paso en el aviso de los 60 s.
+- PC nuevo: hubo que instalar SimplySign Desktop y preparar la caché de electron-builder (`docs/DISTRIBUCION.md`, paso 2 de la firma).
+- Cierre: cerrada
+
 ## 2026-12-03 ~13:05 RD · Optimización de PC y móvil (bloques A-D), con vuelta a Sodium 0.6 por Bobby
 - Pedido (Felix): optimizar de verdad PC (PRO, LITE, SUPER LITE) y móvil, con todo compatible. Eligió los 4 bloques.
 - Publicado (12:38 RD) con `tools/cambia_mods.js`: 29 jars, Sodium 0.8.13, CobbleBoost 1.3.2, sc-memoria-cliente 1.9.2/1.8.2 (mixin `shouldSkipSpawn`), Dynamic FPS y actualizaciones.

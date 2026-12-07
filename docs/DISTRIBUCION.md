@@ -232,6 +232,10 @@ GitHub Actions siguen compilando sin firmar.
 2. `npm run dist:win:firmado` en lugar de `npm run dist:win`, **desde PowerShell** (desde Git Bash signtool no ve el
    certificado: «No certificates were found», 02-11) (firma solo SHA-256, sello de tiempo de Certum). Si
    SimplySign no está conectado falla con `Cannot find certificate BCC98A…`.
+   Antes, `$env:ELECTRON_BUILDER_CACHE='E:\cache\electron-builder'`. En un PC nuevo, si falla con «Cannot create symbolic
+   link» (07-12), no es la firma: `winCodeSign-2.6.0.7z` trae enlaces de Mac que Windows no deja crear. Se descomprime a
+   mano con `node_modules/7zip-bin/win/x64/7za.exe x <7z> -oE:/cache/electron-builder/winCodeSign/winCodeSign-2.6.0 "-xr!darwin"`.
+   SimplySign Desktop se baja de https://support.certum.eu/en/cert-offer-software-and-libraries/
 3. **`node tools/comprueba-publisher.js`** (sale con 1 → NO publicar): firma `Valid` y que el `publisherName` de
    `dist/win-unpacked/resources/app-update.yml` sea EXACTAMENTE el CN del firmante, sin caracteres rotos.
    Desde PowerShell 7 falla con «Get-AuthenticodeSignature … el módulo no pudo cargarse» (el `powershell.exe` 5 que
