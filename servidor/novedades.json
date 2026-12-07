@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-modpack-Casillas-para-marcar-al-vender-Pokemon-del-PC",
+      "fecha": "2026-12-07",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Casillas para marcar al vender Pokémon del PC",
+      "puntos": [
+        "Al vender Pokémon desde /sts, cada Pokémon de tus cajas del PC tiene ahora una casilla, como ya pasaba en el equipo.",
+        "Cómo se usa: en la pestaña PC pulsa la casilla de arriba a la izquierda para marcarlo. En pantallas grandes, tocar el resto del recuadro enseña su precio.",
+        "Los shiny, legendarios o con skin siguen protegidos y sin casilla. Para venderlos, pulsa antes el botón «Incluir», abajo a la derecha de la lista."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Un-aviso-en-pantalla-cuando-hay-video-con-premio",
       "fecha": "2026-12-07",
       "tipo": "servidor",
