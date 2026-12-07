@@ -1,6 +1,8 @@
+const { LoggerUtil } = require('helios-core')
 const { DistributionAPI } = require('helios-core/common')
 
 const ConfigManager = require('./configmanager')
+const ScLista = require('./sclista')
 
 // PRODUCCIÓN: distribución servida desde descargas.servidorcobblemon.es (origen ovh-a /var/www/packs/launcher)
 exports.SC_HOST_PRINCIPAL = 'descargas.servidorcobblemon.es'
@@ -33,5 +35,11 @@ const api = new DistributionAPI(
     exports.REMOTE_DISTRO_URL,
     false
 )
+
+// Solo se aceptan listas firmadas por nosotros (sclista.js). De remoteUrl se usa la carpeta.
+ScLista.instalar(api, {
+    carpeta: ConfigManager.getLauncherDirectory(),
+    log: LoggerUtil.getLogger('ScLista')
+})
 
 exports.DistroAPI = api

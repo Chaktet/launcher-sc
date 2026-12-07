@@ -123,6 +123,9 @@ const DEFAULT_CONFIG = {
 
 let config = null
 
+// Las sesiones de Microsoft se cifran al escribir y se descifran al leer (scsesion.js).
+const scSesion = require('./scsesion').crear(require('@electron/remote').safeStorage, process.platform, logger)
+
 // Persistance Utility Functions
 
 /**
@@ -132,9 +135,10 @@ exports.save = function(){
     // Escritura atómica: fichero temporal + rename. Escribiendo encima, un apagón, un
     // cierre a la fuerza o el antivirus a mitad dejaban config.json cortado, y al
     // abrir el launcher se perdían cuentas, RAM, Java y la elección de versión.
-    const datos = JSON.stringify(config, null, 4)
+    const datos = JSON.stringify(scSesion.cifrar(config), null, 4)
     const tmp = configPath + '.tmp'
-    const fd = fs.openSync(tmp, 'w')
+    // 600: en Mac y Linux, solo el dueño puede leer las sesiones. Windows lo ignora.
+    const fd = fs.openSync(tmp, 'w', 0o600)
     try {
         fs.writeSync(fd, datos, null, 'utf8')
         fs.fsyncSync(fd)
@@ -227,7 +231,18 @@ exports.load = function(){
         }
         if(doValidate){
             config = validateKeySet(DEFAULT_CONFIG, config)
+            const sinCifrar = scSesion.pendiente(config)
+            config = scSesion.descifrar(config)
             exports.save()
+            if(sinCifrar){
+                // save() acaba de dejar en la copia el fichero anterior, con las sesiones en
+                // claro: se sustituye por el recién cifrado.
+                try {
+                    fs.copyFileSync(configPath, configPathBak)
+                } catch(err){
+                    logger.warn('No se pudo renovar config.json.bak con las sesiones cifradas.', err)
+                }
+            }
         }
     }
     logger.info('Successfully Loaded')
