@@ -31,7 +31,9 @@ HIST = '/var/www/packs/launcher/historico.json'
 OUT = '/var/www/packs/launcher/stats.json'
 OUT_MOVIL = '/var/www/packs/movil/stats.json'
 
-CAMPOS = ('exe', 'movil', 'arranques', 'directo', 'unicos')
+# 'arranques' se queda en el historico como estaba hasta el 07-12-2026: contaba cada peticion de la lista,
+# tambien la revision de cada 10 minutos. Lo que se ensena ahora es 'aperturas' (contar_aperturas).
+CAMPOS = ('exe', 'movil', 'arranques', 'directo', 'unicos', 'aperturas')
 
 MESES = {'Jan': '01', 'Feb': '02', 'Mar': '03', 'Apr': '04', 'May': '05', 'Jun': '06',
          'Jul': '07', 'Aug': '08', 'Sep': '09', 'Oct': '10', 'Nov': '11', 'Dec': '12'}
@@ -67,6 +69,48 @@ def abrir(ruta):
     return open(ruta, 'r', errors='ignore')
 
 
+def pide_lista(linea):
+    """El launcher pidiendo la lista: distribution.json hasta la 1.17, lista.json desde la 1.18."""
+    return ('GET /launcher/distribution.json' in linea or 'GET /launcher/lista.json?inicio=' in linea
+            or 'GET /launcher/lista.json?revision=' in linea)
+
+
+RE_HORA = re.compile(r':(\d{2}):(\d{2}):\d{2} ')
+
+
+def contar_aperturas():
+    """Veces que se abre el launcher, por dia. Las IPs solo viven en memoria (ver contar_unicos).
+
+    La 1.18 lo dice (?inicio=). Las anteriores piden lo mismo al abrir y cada 10 minutos: cuenta como
+    apertura la primera peticion de una IP tras 15 minutos sin ninguna. Dos launchers a la vez en la
+    misma casa cuentan como uno.
+    """
+    por_dia = {}
+    ultima = {}
+    ordinales = {}
+    for ruta in sorted(glob.glob(LOG_CF_GLOB) + glob.glob(LOG_DIRECTO), key=os.path.getmtime):
+        try:
+            with abrir(ruta) as f:
+                for linea in f:
+                    if not pide_lista(linea):
+                        continue
+                    m = RE_HORA.search(linea)
+                    d = fecha_de(linea)
+                    if m is None or d is None:
+                        continue
+                    if d not in ordinales:
+                        ordinales[d] = datetime.strptime(d, '%Y-%m-%d').toordinal() * 1440
+                    minuto = ordinales[d] + int(m.group(1)) * 60 + int(m.group(2))
+                    ip = linea.split(' ', 1)[0]
+                    vieja = 'GET /launcher/distribution.json' in linea
+                    if '?inicio=' in linea or (vieja and minuto - ultima.get(ip, 0) > 15):
+                        por_dia[d] = por_dia.get(d, 0) + 1
+                    ultima[ip] = max(minuto, ultima.get(ip, 0))
+        except Exception:
+            continue
+    return por_dia
+
+
 def vacio():
     return {c: 0 for c in CAMPOS}
 
@@ -89,12 +133,10 @@ def contar():
                         e['exe'] += 1
                     elif 'GET /movil/SC-Movil' in linea and '.mrpack' in linea:
                         e['movil'] += 1
-                    elif 'GET /launcher/distribution.json' in linea:
-                        e['arranques'] += 1
-                        # Un arranque servido por la ruta directa es un jugador
+                    elif por_la_directa and pide_lista(linea):
+                        # Una peticion servida por la ruta directa es un jugador
                         # al que su operador le esta bloqueando el camino normal.
-                        if por_la_directa:
-                            e['directo'] += 1
+                        e['directo'] += 1
         except Exception:
             return
 
@@ -105,6 +147,9 @@ def contar():
 
     for d, n in contar_unicos().items():
         dias.setdefault(d, vacio())['unicos'] = n
+
+    for d, n in contar_aperturas().items():
+        dias.setdefault(d, vacio())['aperturas'] = n
 
     for d, campos in contar_informes().items():
         dias.setdefault(d, vacio()).update(campos)
@@ -134,7 +179,7 @@ def contar_unicos():
             try:
                 with abrir(ruta) as f:
                     for linea in f:
-                        if 'GET /launcher/distribution.json' not in linea:
+                        if not pide_lista(linea):
                             continue
                         d = fecha_de(linea)
                         if d is None:
@@ -361,7 +406,7 @@ def launchers_activos():
         try:
             with open(ruta, 'r', errors='ignore') as f:
                 for linea in f:
-                    if 'GET /launcher/distribution.json' not in linea:
+                    if not pide_lista(linea):
                         continue
                     if not any(h in linea for h in horas):
                         continue
@@ -426,9 +471,9 @@ def main():
             'hoy': hist.get(hoy, {}).get('movil', 0),
         },
         'arranques': {
-            'total': suma('arranques'),
-            'mes': suma('arranques', limite_mes),
-            'hoy': hist.get(hoy, {}).get('arranques', 0),
+            'total': suma('aperturas'),
+            'mes': suma('aperturas', limite_mes),
+            'hoy': hist.get(hoy, {}).get('aperturas', 0),
         },
         # Arranques servidos por la ruta directa: cuanta gente esta esquivando
         # el bloqueo. Si 'hoy' se dispara, es que hay bloqueo activo.
