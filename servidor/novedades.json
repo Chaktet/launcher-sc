@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-pack-SC-3.3.83",
+      "fecha": "2026-12-07",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.83",
+      "titulo": "Arreglo de monturas con skin y tres skins rotas",
+      "puntos": [
+        "Algunas monturas con skin echaban a andar solas al subirte, como Jolteon Snowfated o Hydrapple navideño. Les faltaba el asiento y ya lo tienen.",
+        "Chimecho RGB ya se ve entero.",
+        "Sableye Wild West camina con los brazos bajados en vez de en cruz.",
+        "El retrato del Miraidon alienígena en tu equipo ya enseña la cabeza.",
+        "Cómo te llega: abre el launcher y pulsa JUGAR. Si una montura sigue yéndose sola, avísanos en un ticket."
+      ]
+    },
+    {
       "id": "2026-12-07-modpack-PRO-fuera-el-recuadro-con-el-nombre-del-bloque",
       "fecha": "2026-12-07",
       "tipo": "modpack",
