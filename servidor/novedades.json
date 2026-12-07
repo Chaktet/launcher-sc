@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Mira-como-te-queda-una-estela-antes-de-comprarla",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Mira cómo te queda una estela antes de comprarla",
+      "puntos": [
+        "Qué es: las estelas son las partículas que dejas al andar. Ahora ves a tu propio personaje caminando con la estela que elijas, sin comprarla ni ponértela.",
+        "Cómo se usa: escribe /cosmetics menu y pulsa «Ir a la tienda». En Placas, categoría Estelas, pulsa una. Con las flechas ves las demás; también puedes girar a tu personaje.",
+        "Las que ya tienes están en esa misma pantalla, el Armario: pulsa «Mis estelas» para verlas, ponértelas o quitártelas. Antes no había ningún botón que llevara ahí.",
+        "Ojo: cierra el juego y ábrelo otra vez desde el launcher para que aparezca."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Ruleta-Legendaria-el-giro-ya-termina-solo",
       "fecha": "2026-12-07",
       "tipo": "servidor",
