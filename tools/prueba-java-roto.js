@@ -4,13 +4,13 @@
  *
  *   node tools/prueba-java-roto.js [carpeta-temporal]
  *
- * La carpeta temporal por defecto es E:/tmp/prueba-java-roto (nunca en C:).
+ * La carpeta temporal es SC_PRUEBA_TMP o la del sistema (en el PC de Felix, E:/tmp: nunca en C:).
  */
 const fs = require('fs')
 const path = require('path')
 const ScJava = require('../app/assets/js/scjava')
 
-const base = process.argv[2] || 'E:/tmp/prueba-java-roto'
+const base = process.argv[2] || path.join(process.env.SC_PRUEBA_TMP || require('os').tmpdir(), 'prueba-java-roto')
 let fallos = 0
 const ok = (cond, nombre) => {
     console.log(`${cond ? 'OK   ' : 'FALLA'} ${nombre}`)
