@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-pack-SC-3.3.84",
+      "fecha": "2026-12-07",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.84",
+      "titulo": "La skin Kitsune ya se ve en 15 Pokémon",
+      "puntos": [
+        "Con la skin Kitsune puesta, estos Pokémon se veían como si no la tuvieran. Ahora salen con ella.",
+        "Charizard, Clefable, Flareon, Gengar, Golduck, Jirachi, Jolteon, Lopunny, Lucario, Mewtwo, Mightyena, Pinsir, Thievul, Vaporeon y Victini.",
+        "Cómo te llega: abre el launcher y pulsa JUGAR. Si ya tenías uno con la skin, no tienes que hacer nada más."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Ruleta-Legendaria-el-giro-ya-termina-solo",
       "fecha": "2026-12-07",
       "tipo": "servidor",
