@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-launcher-1.17.31",
+      "fecha": "2026-12-07",
+      "tipo": "launcher",
+      "version": "1.17.31",
+      "titulo": "Iniciar sesión con Microsoft: el launcher reintenta solo",
+      "puntos": [
+        "Si Microsoft, Xbox o Minecraft fallan un momento al iniciar sesión, el launcher lo vuelve a intentar solo.",
+        "Si aun así no puedes entrar, el aviso dice qué ha fallado y «Reintentar» abre otra vez el inicio de sesión. Antes solo cerraba el aviso.",
+        "Si cancelas mientras se conecta, la cuenta ya no se añade después."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Parkour-navideno-ya-cuenta-al-saltar-rapido",
       "fecha": "2026-12-07",
       "tipo": "servidor",
