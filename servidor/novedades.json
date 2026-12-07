@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-El-Royale-ya-no-borra-tu-equipo-si-vienes-de-la-Torre",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Royale ya no borra tu equipo si vienes de la Torre",
+      "puntos": [
+        "Si te apuntabas al Royale con una partida de la Torre de Batalla a medias, podías perder los Pokémon de tu equipo. Ya está arreglado.",
+        "Mientras estés en una partida de la Torre de Batalla no podrás apuntarte al Royale. Termínala o abandónala y ya podrás entrar."
+      ]
+    },
+    {
       "id": "2026-12-07-modpack-Arreglos-en-Crianza-Trayectoria-y-Juegos-del-dia",
       "fecha": "2026-12-07",
       "tipo": "modpack",
