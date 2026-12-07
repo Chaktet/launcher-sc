@@ -410,6 +410,9 @@ document.getElementById('settingsAddMicrosoftAccount').onclick = (e) => {
  * sin cerrarla, se quedaba encerrado ahí sin un solo botón que pulsar.
  */
 let scVistaVueltaEspera = VIEWS.loginOptions
+// Login de Microsoft en curso, ya con la ventana cerrada: cancelar tiene que pararlo, o la
+// cuenta se añadía (o salía el aviso de error) con el jugador ya en otra pantalla.
+let scIntentoLogin = null
 
 /**
  * Le pone un tiempo límite a una promesa que no lo trae de fábrica.
@@ -436,6 +439,10 @@ document.getElementById('waitingCancelButton').onclick = () => {
     // Cerrar la ventana dispara su evento 'close', que ya devuelve al launcher a
     // la pantalla anterior. Se prefiere ese camino para no tener dos salidas.
     ipcRenderer.send(MSFT_OPCODE.CANCEL)
+    if(scIntentoLogin != null){
+        scIntentoLogin.anulado = true
+        scIntentoLogin.cancelado = true
+    }
     // Red de seguridad: si la ventana ya no existía, nadie va a responder.
     setTimeout(() => {
         if(getCurrentView() === VIEWS.waiting){
@@ -500,21 +507,31 @@ ipcRenderer.on(MSFT_OPCODE.REPLY_LOGIN, (_, ...arguments_) => {
             msftLoginLogger.info('Acquired authCode, proceeding with authentication.')
 
             const authCode = queryMap.code
+            // Si falla se vuelve a donde se vuelve al cancelar, no a la vista de éxito: en el
+            // primer login esa es la principal, y el jugador acababa en ella sin cuenta.
+            const vistaVuelta = scVistaVueltaEspera
+            const intento = { anulado: false, cancelado: false }
+            scIntentoLogin = intento
             // El intercambio de tokens (Microsoft → Xbox → XSTS → Minecraft) son
             // cuatro peticiones encadenadas sin ningún tiempo límite. Una conexión
             // COLGADA (no cortada: colgada) dejaba la pantalla de espera puesta
             // para siempre. Con esto el jugador recibe un error y vuelve atrás.
-            scConTiempoLimite(AuthManager.addMicrosoftAccount(authCode), 60000, 'login de Microsoft').then(value => {
+            scConTiempoLimite(AuthManager.addMicrosoftAccount(authCode, intento), 60000, 'login de Microsoft').then(value => {
                 updateSelectedAccount(value)
                 switchView(getCurrentView(), viewOnClose, 500, 500, async () => {
                     await prepareSettings()
                 })
             })
                 .catch((displayableError) => {
+                    intento.anulado = true
+                    if(intento.cancelado){
+                        msftLoginLogger.info('Login cancelado por el jugador mientras se conectaba.')
+                        return
+                    }
 
                     let actualDisplayableError
                     if(isDisplayableError(displayableError)) {
-                        msftLoginLogger.error('Error while logging in.', displayableError)
+                        msftLoginLogger.error(`Error while logging in (${displayableError.scDetalle || 'sin detalle'}).`, displayableError)
                         actualDisplayableError = displayableError
                     } else {
                         // Uh oh.
@@ -522,12 +539,25 @@ ipcRenderer.on(MSFT_OPCODE.REPLY_LOGIN, (_, ...arguments_) => {
                         actualDisplayableError = Lang.queryJS('login.error.unknown')
                     }
 
-                    switchView(getCurrentView(), viewOnClose, 500, 500, () => {
-                        setOverlayContent(actualDisplayableError.title, actualDisplayableError.desc, Lang.queryJS('login.tryAgain'))
+                    // El detalle (paso · código) va en el aviso para que una captura ya diga qué falló.
+                    const detalle = actualDisplayableError.scDetalle
+                    const desc = actualDisplayableError.desc
+                        + (detalle ? `<br><br><span class="sc-cod-error">${sc$escapeHtml(detalle)}</span>` : '')
+
+                    switchView(getCurrentView(), vistaVuelta, 500, 500, () => {
+                        setOverlayContent(actualDisplayableError.title, desc,
+                            Lang.queryJS('login.tryAgain'), Lang.queryJS('settings.msftLogin.cerrar'))
+                        scTipoAviso('error')
+                        // «Reintentar» abre otra vez el login: antes solo cerraba el aviso.
                         setOverlayHandler(() => {
                             toggleOverlay(false)
+                            scVistaVueltaEspera = vistaVuelta
+                            switchView(getCurrentView(), VIEWS.waiting, 500, 500, () => {
+                                ipcRenderer.send(MSFT_OPCODE.OPEN_LOGIN, viewOnClose, vistaVuelta)
+                            })
                         })
-                        toggleOverlay(true)
+                        setDismissHandler(null)
+                        toggleOverlay(true, true)
                     })
                 })
         }

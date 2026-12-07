@@ -659,6 +659,7 @@ checkingForUpdatesButton = "Buscando actualizaciones.."
 errorTitle = "Fallo al entrar con Microsoft"
 errorMessage = "No pudimos autenticar tu cuenta Microsoft. Inténtalo de nuevo."
 okButton = "OK"
+cerrar = "Cerrar"
 tiempoAgotadoTitulo = "Microsoft no responde"
 tiempoAgotadoTexto = "La conexión con Microsoft se ha quedado a medias y no ha llegado respuesta.<br><br>Suele pasar con el wifi de colegios y trabajos, con VPN, o con antivirus que revisan el tráfico. Prueba con otra red o desactiva un momento el antivirus y vuelve a intentarlo."
 
@@ -749,8 +750,8 @@ xblBannedTitle = "Error al entrar:<br>Xbox Live no disponible"
 xblBannedDesc = "Tu cuenta Microsoft es de un país donde Xbox Live no está disponible."
 under18Title = "Error al entrar:<br>se necesita aprobación parental"
 under18Desc = "Las cuentas de menores de 18 años deben añadirse a una Familia por un adulto."
-unknownTitle = "Error desconocido al entrar"
-unknownDesc = "Ha ocurrido un error desconocido. Mira la consola para más detalles."
+unknownTitle = "No hemos podido iniciar sesión"
+unknownDesc = "Ha fallado la conexión con Microsoft, Xbox o Minecraft. Suele ser algo pasajero: pulsa <strong>Reintentar</strong>.<br><br>Si sigue saliendo, revisa tu conexión a internet, que la fecha y la hora del PC estén en automático y que el antivirus o una VPN no bloqueen el launcher."
 
 [js.auth.mojang.error]
 methodNotAllowedTitle = "Error interno:<br>método no permitido"

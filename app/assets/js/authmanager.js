@@ -77,6 +77,46 @@ function scRechazoMicrosoft(response, paso){
     }
 }
 
+// Fallos en los que la petición NO llegó a salir (sin DNS, sin ruta, conexión rechazada).
+const SC_RED_SIN_ENVIAR = new Set(['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'ENETUNREACH', 'EHOSTUNREACH', 'ENETDOWN'])
+// Cortes a mitad: la petición pudo llegar, aunque no tengamos la respuesta.
+const SC_RED_A_MEDIAS = new Set(['ECONNRESET', 'ETIMEDOUT', 'EPIPE', 'ECONNABORTED'])
+const SC_HTTP_PASAJERO = new Set([500, 502, 503, 504])
+const SC_ESPERAS_REINTENTO = [1000, 2500]
+
+/**
+ * Repite un paso del login de Microsoft si el fallo es pasajero. got no reintenta los
+ * POST, y cuatro de los cinco pasos lo son: un corte de un segundo acababa en «Error
+ * desconocido al entrar» (ticket 0211, 07-12). El perfil es un GET y ya lo reintenta got.
+ *
+ * soloSinEnviar: para el canje del código o del refresh_token. El código es de un solo
+ * uso: si Microsoft lo recibió y se cortó la respuesta, repetirlo da invalid_grant, que
+ * taparía el motivo real y, al renovar, haría que se quitase la cuenta del jugador.
+ * El 429 no se repite: insistir alarga el bloqueo.
+ * intento: el del login interactivo; anulado (cancelado o fuera de plazo) ya no se repite.
+ */
+async function scConReintento(paso, peticion, intento, soloSinEnviar = false){
+    for(let i = 0; ; i++){
+        const response = await peticion()
+        if(response.responseStatus !== RestResponseStatus.ERROR || i >= SC_ESPERAS_REINTENTO.length){
+            return response
+        }
+        const error = response.error
+        const status = error != null && error.response != null ? error.response.statusCode : null
+        const codigo = error != null ? error.code : null
+        const pasajero = SC_RED_SIN_ENVIAR.has(codigo)
+            || (!soloSinEnviar && (SC_HTTP_PASAJERO.has(status) || SC_RED_A_MEDIAS.has(codigo)))
+        if(!pasajero || (intento != null && intento.anulado)){
+            return response
+        }
+        log.warn(`Login de Microsoft: fallo pasajero en ${paso} (${status != null ? 'HTTP ' + status : codigo}); reintento ${i + 1} de ${SC_ESPERAS_REINTENTO.length}.`)
+        await new Promise(resolve => setTimeout(resolve, SC_ESPERAS_REINTENTO[i]))
+        if(intento != null && intento.anulado){
+            return response
+        }
+    }
+}
+
 function mojangErrorDisplayable(errorCode) {
     switch(errorCode) {
         case MojangErrorCode.ERROR_METHOD_NOT_ALLOWED:
@@ -243,13 +283,14 @@ const AUTH_MODE = { FULL: 0, MS_REFRESH: 1, MC_REFRESH: 2 }
  * @param {*} authMode The auth mode.
  * @returns An object with all auth data. AccessToken object will be null when mode is MC_REFRESH.
  */
-async function fullMicrosoftAuthFlow(entryCode, authMode) {
+async function fullMicrosoftAuthFlow(entryCode, authMode, intento = null) {
     try {
 
         let accessTokenRaw
         let accessToken
         if(authMode !== AUTH_MODE.MC_REFRESH) {
-            const accessTokenResponse = await MicrosoftAuth.getAccessToken(entryCode, authMode === AUTH_MODE.MS_REFRESH, AZURE_CLIENT_ID)
+            const accessTokenResponse = await scConReintento('Microsoft',
+                () => MicrosoftAuth.getAccessToken(entryCode, authMode === AUTH_MODE.MS_REFRESH, AZURE_CLIENT_ID), intento, true)
             if(accessTokenResponse.responseStatus === RestResponseStatus.ERROR) {
                 return Promise.reject(scRechazoMicrosoft(accessTokenResponse, 'Microsoft'))
             }
@@ -259,15 +300,15 @@ async function fullMicrosoftAuthFlow(entryCode, authMode) {
             accessTokenRaw = entryCode
         }
         
-        const xblResponse = await MicrosoftAuth.getXBLToken(accessTokenRaw)
+        const xblResponse = await scConReintento('Xbox', () => MicrosoftAuth.getXBLToken(accessTokenRaw), intento)
         if(xblResponse.responseStatus === RestResponseStatus.ERROR) {
             return Promise.reject(scRechazoMicrosoft(xblResponse, 'Xbox'))
         }
-        const xstsResonse = await MicrosoftAuth.getXSTSToken(xblResponse.data)
+        const xstsResonse = await scConReintento('XSTS', () => MicrosoftAuth.getXSTSToken(xblResponse.data), intento)
         if(xstsResonse.responseStatus === RestResponseStatus.ERROR) {
             return Promise.reject(scRechazoMicrosoft(xstsResonse, 'XSTS'))
         }
-        const mcTokenResponse = await MicrosoftAuth.getMCAccessToken(xstsResonse.data)
+        const mcTokenResponse = await scConReintento('Minecraft', () => MicrosoftAuth.getMCAccessToken(xstsResonse.data), intento)
         if(mcTokenResponse.responseStatus === RestResponseStatus.ERROR) {
             return Promise.reject(scRechazoMicrosoft(mcTokenResponse, 'Minecraft'))
         }
@@ -309,11 +350,17 @@ function calculateExpiryDate(nowMs, epiresInS) {
  * The resultant data will be stored as an auth account in the configuration database.
  * 
  * @param {string} authCode The authCode obtained from microsoft.
+ * @param {{anulado: boolean}} intento Optional. Si se marca anulado, no se guarda la cuenta.
  * @returns {Promise.<Object>} Promise which resolves the resolved authenticated account object.
  */
-exports.addMicrosoftAccount = async function(authCode) {
+exports.addMicrosoftAccount = async function(authCode, intento = null) {
 
-    const fullAuth = await fullMicrosoftAuthFlow(authCode, AUTH_MODE.FULL)
+    const fullAuth = await fullMicrosoftAuthFlow(authCode, AUTH_MODE.FULL, intento)
+
+    // El jugador canceló o ya vio «Microsoft no responde»: no se le añade la cuenta después.
+    if(intento != null && intento.anulado) {
+        throw new Error('Login de Microsoft anulado antes de terminar.')
+    }
 
     // Advance expiry by 10 seconds to avoid close calls.
     const now = new Date().getTime()
