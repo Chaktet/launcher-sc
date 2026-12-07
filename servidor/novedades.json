@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Un-aviso-en-pantalla-cuando-hay-video-con-premio",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Un aviso en pantalla cuando hay vídeo con premio",
+      "puntos": [
+        "Cuando sale un vídeo con pregunta y premio, te aparece un aviso debajo del panel «Tu cuenta», además del mensaje del chat.",
+        "También lo verás al entrar, cada cierto rato si te queda alguno y cuando esté a punto de cerrarse.",
+        "Cómo se usa: escribe /videos, mira el vídeo y acierta la pregunta para llevarte una llave."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Zygarde-ya-no-se-queda-fijo-en-una-forma",
       "fecha": "2026-12-07",
       "tipo": "servidor",
