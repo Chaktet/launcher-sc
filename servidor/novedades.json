@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Ruleta-Legendaria-el-giro-ya-termina-solo",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ruleta Legendaria: el giro ya termina solo",
+      "puntos": [
+        "Al girar en /tradelegendario, la pantalla se quedaba en «Girando…» hasta que pulsabas «Saltar». Ahora, cuando la ruleta se para, el resultado se abre solo. «Saltar» sigue ahí si no quieres esperar.",
+        "La fila de Pokémon que pasa por la ruleta se quedaba vacía por la derecha al pararse. Ya se ve completa durante todo el giro.",
+        "Mientras giraba salía un aviso diciendo que el menú se había cerrado, y no era verdad. Ya no sale."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Mira-como-te-queda-una-estela-antes-de-comprarla",
       "fecha": "2026-12-07",
       "tipo": "servidor",
@@ -12,17 +24,6 @@
         "Cómo se usa: escribe /cosmetics menu y pulsa «Ir a la tienda». En Placas, categoría Estelas, pulsa una. Con las flechas ves las demás; también puedes girar a tu personaje.",
         "Las que ya tienes están en esa misma pantalla, el Armario: pulsa «Mis estelas» para verlas, ponértelas o quitártelas. Antes no había ningún botón que llevara ahí.",
         "Ojo: cierra el juego y ábrelo otra vez desde el launcher para que aparezca."
-      ]
-    },
-    {
-      "id": "2026-12-07-servidor-Ruleta-Legendaria-el-giro-ya-termina-solo",
-      "fecha": "2026-12-07",
-      "tipo": "servidor",
-      "clase": "arreglo",
-      "titulo": "Ruleta Legendaria: el giro ya termina solo",
-      "puntos": [
-        "Al girar en /tradelegendario, la pantalla se quedaba en «Girando…» hasta que pulsabas «Saltar». Ahora, cuando la ruleta se para, el resultado se abre solo. «Saltar» sigue ahí si no quieres esperar.",
-        "La fila de Pokémon que pasa por la ruleta se quedaba vacía por la derecha al pararse. Ya se ve completa durante todo el giro."
       ]
     },
     {
