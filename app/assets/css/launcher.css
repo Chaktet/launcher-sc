@@ -77,8 +77,7 @@ body, button {
 
 /* Flexbox to wrap the main frame content. */
 #frameMain {
-    display: flex;
-    height: 20px
+    display: flex
 }
 
 /* Undraggable region on the left and right of the frame. */
@@ -105,25 +104,12 @@ body, button {
 }
 
 /* Frame logo (windows only). */
-#frameTitleDock {
-    padding: 0px 10px;
-}
-#frameTitleText {
-    font-size: 14px;
-    font-family: 'Avenir Medium';
-    letter-spacing: 0.5px;
-}
 
 /* Windows frame button dock. */
 #frameButtonDockWin {
     -webkit-app-region: no-drag !important;
     position: relative;
-    top: -2px;
     right: -2px;
-    height: 22px;
-}
-#frameButtonDockWin > .frameButton:not(:first-child) {
-    margin-left: -4px;
 }
 
 /* Darwin frame button dock: NaN; */
@@ -136,10 +122,7 @@ body, button {
 
 /* Windows Frame Button Styles. */
 .frameButton {
-    background: none;
     border: none;
-    height: 22px;
-    width: 39px;
     cursor: pointer;
 }
 .frameButton:hover,
@@ -216,23 +199,13 @@ body, button {
  ******************************************************************************/
 
 #welcomeContainer {
-    position: relative;
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100%;
-    width: 100%;
-    background: rgba(0, 0, 0, 0.50);
 }
 
 #welcomeContent {
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    width: 50%;
     top: -10%;
-    position: relative;
 }
 
 /*
@@ -274,52 +247,20 @@ body, button {
 
 #welcomeImageSeal {
     border-radius: 50%;
-    border: 2px solid #cad7e1;
-    background: rgba(1, 2, 1, 0.5);
     height: 125px;
     width: 125px;
-    box-shadow: 0px 0px 10px 0px rgb(0, 0, 0);
     margin-bottom: 5%;
-    margin-top: 10%;
 }
 
 #welcomeHeader {
     font-family: 'Avenir Medium';
-    text-align: center;
-    color: white;
     margin-bottom: 25px;
-    letter-spacing: 1px;
-    font-size: 20px;
-    text-shadow: white 0px 0px 0px;
-}
-
-#welcomeDescription {
-    text-align: justify;
-    font-size: 13px;
-    font-weight: 100;
-    text-shadow: rgba(255, 255, 255, 0.75) 0px 0px 20px
-}
-
-#welcomeDescCTA {
-    text-align: center;
-    font-size: 14px;
-    font-weight: 100;
-    text-shadow: rgba(255, 255, 255, 0.75) 0px 0px 20px
 }
 
 /* Login button styles. */
 #welcomeButton {
-    background: none;
-    font-weight: bold;
     letter-spacing: 2px;
-    border: none;
-    padding: 15px 5px;
-    margin: 10px 0px;
-    cursor: pointer;
-    position: relative;
     right: -20px;
-    transition: 0.5s ease;
-    margin-top: 5%;
     margin-bottom: -5%;
 }
 #welcomeButton:disabled {
@@ -328,11 +269,9 @@ body, button {
 }
 #welcomeButton:hover,
 #welcomeButton:focus {
-    text-shadow: 0px 0px 20px #fff;
     outline: none;
 }
 #welcomeButton:active {
-    color: #c7c7c7;
     text-shadow: 0px 0px 20px #c7c7c7;
 }
 #welcomeSVG {
@@ -358,11 +297,6 @@ body, button {
     stroke: rgba(255, 255, 255, 0.75);
 }
 
-#welcomeButtonContent {
-    display: flex;
-    align-items: center;
-}
-
 /*******************************************************************************
  *                                                                             *
  * Login View (login.ejs)                                                      *
@@ -378,29 +312,20 @@ body, button {
 
 /* Main login container. */
 #loginContainer {
-    position: relative;
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100%;
-    width: 100%;
     transition: filter 0.25s ease;
-    background: rgba(0, 0, 0, 0.50);
 }
 
 /* Login cancel button styles. */
 #loginCancelContainer {
-    position: absolute;
     top: 5%;
     right: 5%;
 }
 
 /* Login cancel button styles. */
 #loginCancelButton {
-    background: none;
-    border: none;
     outline: none;
-    cursor: pointer;
     transition: 0.25s ease;
 }
 #loginCancelButton:hover #loginCancelIcon,
@@ -452,19 +377,12 @@ body, button {
 
 /* Login content wrapper. */
 #loginContent {
-    display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100%;
-    padding: 0px 25px;
 }
 
 /* Login form. */
 #loginForm {
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
 }
 
 /* Login form anchor styles. */
@@ -486,7 +404,6 @@ body, button {
 
 /* Logo on login form. */
 #loginImageSeal {
-    border-radius: 50%;
     border: 2px solid #cad7e1;
     background: rgba(1, 2, 1, 0.5);
     height: 125px;
@@ -498,15 +415,10 @@ body, button {
 /* Header on login view. */
 #loginSubheader {
     font-family: 'Avenir Medium';
-    margin-bottom: 25px;
-    font-size: 12px;
-    letter-spacing: 1px;
-    font-weight: bold;
 }
 
 /* Container to organize login field elements. */
 .loginFieldContainer {
-    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -514,22 +426,14 @@ body, button {
 }
 
 /* SVG icons on the login view. */
-.loginSVG {
-    fill: #fff;
-    height: 20px;
-    width: 20px;
-}
 
 /* Span which displays errors related to login field content. */
 .loginErrorSpan {
     font-family: 'Avenir Medium';
     font-weight: bold;
-    font-size: 8px;
     color: #ff1b0c;
     width: 100%;
     text-align: right;
-    position: absolute;
-    top: 7px;
     opacity: 0;
     transition: 0.25s ease;
 }
@@ -559,19 +463,11 @@ body, button {
 /* Login text input styles. */
 .loginField {
     font-family: 'Avenir Book';
-    background: none;
     border-width: 1.5px 0px 0px 0px;
     border-style: solid;
-    width: 250px;
     margin-bottom: 20px;
     border-color: #fff;
-    color: rgba(255, 255, 255, 0.75);
     font-weight: bold;
-    text-align: center;
-    box-sizing: border-box;
-    padding: 7.5px;
-    font-size: 10px;
-    letter-spacing: 1px;
 }
 .loginField:focus {
     outline: none;
@@ -591,16 +487,8 @@ body, button {
 }
 
 /* Add spacing between password field and options bar. */
-#labelPassword {
-    margin-bottom: 13px;
-}
 
 /* Container which contains the forgot and remember options. */
-#loginOptions {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-}
 
 /* Remember option text. */
 #loginRememberText {
@@ -610,20 +498,7 @@ body, button {
 
 /* Login button styles. */
 #loginButton {
-    background: none;
-    font-weight: bold;
-    letter-spacing: 2px;
-    border: none;
-    padding: 15px 5px;
-    margin: 10px 0px;
-    cursor: pointer;
-    position: relative;
     right: -20px;
-    transition: 0.5s ease;
-}
-#loginButton:disabled {
-    color: rgba(255, 255, 255, 0.75);
-    pointer-events: none;
 }
 #loginButton[loading] {
     color: #fff;
@@ -658,11 +533,6 @@ body, button {
 }
 #loginButton:disabled #loginSVG .arrowLine {
     stroke: rgba(255, 255, 255, 0.75);
-}
-
-#loginButtonContent {
-    display: flex;
-    align-items: center;
 }
 
 #loginButton .circle-loader,
@@ -776,7 +646,6 @@ body, button {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
 }
 
 /* Add spacing between register anchor and disclaimer. */
@@ -880,32 +749,20 @@ body, button {
  ******************************************************************************/
 
 #waitingContainer {
-    position: relative;
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100%;
-    width: 100%;
     transition: filter 0.25s ease;
-    background: rgba(0, 0, 0, 0.50);
 }
 
 #waitingContent {
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    align-items: center;
-    width: 50%;
     top: -10%;
-    position: relative;
 }
 
 .waitingSpinner:before {
-    transform: rotateX(60deg) rotateY(45deg) rotateZ(45deg);
     animation: 750ms rotateBefore infinite linear reverse;
 }
 .waitingSpinner:after {
-    transform: rotateX(240deg) rotateY(45deg) rotateZ(45deg);
     animation: 750ms rotateAfter infinite linear;
 }
 .waitingSpinner:before,
@@ -959,57 +816,30 @@ body, button {
  ******************************************************************************/
 
 #loginOptionsContainer {
-    position: relative;
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100%;
-    width: 100%;
     transition: filter 0.25s ease;
-    background: rgba(0, 0, 0, 0.50);
 }
 
 #loginOptionsContent {
-    border-radius: 3px;
-    position: relative;
     top: -5%;
 }
 
-.loginOptionsMainContent {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
 .loginOptionActions {
-    display: flex;
     flex-direction: column;
     row-gap: 10px;
 }
 
-.loginOptionButtonContainer {
-    width: 16em;
-}
-
 .loginOptionButton {
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(126, 126, 126, 0.57);
-    border-radius: 3px;
     height: 50px;
     width: 100%;
     text-align: left;
-    padding: 0px 25px;
     cursor: pointer;
     outline: none;
     transition: 0.25s ease;
     display: flex;
     align-items: center;
     column-gap: 5px;
-}
-.loginOptionButton:hover,
-.loginOptionButton:focus {
-    background: rgba(54, 54, 54, 0.25);
-    text-shadow: 0px 0px 20px white;
 }
 
 #loginOptionCancelContainer {
@@ -1018,13 +848,6 @@ body, button {
 }
 
 #loginOptionCancelButton {
-    background: none;
-    border: none;
-    padding: 2px 0px;
-    font-size: 16px;
-    font-weight: bold;
-    color: lightgrey;
-    cursor: pointer;
     outline: none;
     transition: 0.25s ease;
 }
@@ -1050,9 +873,6 @@ body, button {
 
 /* Main settings container. */
 #settingsContainer {
-    position: relative;
-    height: 100%;
-    display: flex;
     background-color: rgba(0, 0, 0, 0.50);
     transition: background-color 0.25s cubic-bezier(.02, .01, .47, 1);
 }
@@ -1072,24 +892,11 @@ body, button {
 }
 
 /* Left hand side of the settings UI, for navigation. */
-#settingsContainerLeft {
-    padding-top: 4%;
-    height: 100%;
-    width: 25%;
-    box-sizing: border-box;
-}
 
 /* Settings navigation container. */
-#settingsNavContainer {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
 
 /* Navigation header styles. */
 #settingsNavHeader {
-    height: 15%;
-    display: flex;
     justify-content: center;
 }
 #settingsNavHeaderText {
@@ -1098,41 +905,23 @@ body, button {
 
 /* Navigation items outer container. */
 #settingsNavItemsContainer {
-    height: 85%;
-    display: flex;
     justify-content: center;
     box-sizing: border-box;
 }
 
 /* Navigation items content container. */
 #settingsNavItemsContent {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
     position: relative;
 }
 
 /* Navigation item shared styles. */
 .settingsNavItem {
-    background: none;
-    border: none;
-    text-align: left;
-    margin: 5px 0px;
-    padding: 0px 20px;
-    color: grey;
-    cursor: pointer;
     outline: none;
-    transition: 0.25s ease;
 }
 .settingsNavItem:hover,
 .settingsNavItem:focus {
     color: #c1c1c1;
     text-shadow: 0px 0px 20px #c1c1c1;
-}
-.settingsNavItem[selected] {
-    cursor: default;
-    color: white;
-    text-shadow: none;
 }
 
 /* Div to add some space between nav items. */
@@ -1141,31 +930,15 @@ body, button {
 }
 
 /* Content container for the done button. */
-#settingsNavContentBottom {
-    position: absolute;
-    top: 65%;
-}
 
 /* Settings navigational divider. */
 .settingsNavDivider {
-    width: 75%;
     height: 1px;
-    background: rgba(126, 126, 126, 0.57);
-    margin-left: auto;
-    margin-bottom: 25px;
 }
 
 /* Settings done button styles. */
 #settingsNavDone {
-    background: none;
-    border: none;
     text-align: left;
-    margin: 5px 0px;
-    padding: 0px 20px;
-    color: white;
-    cursor: pointer;
-    outline: none;
-    transition: 0.25s ease;
 }
 #settingsNavDone:hover,
 #settingsNavDone:focus {
@@ -1173,17 +946,10 @@ body, button {
 }
 #settingsNavDone:active {
     text-shadow: 0px 0px 20px rgba(255, 255, 255, 0.75), 0px 0px 20px rgba(255, 255, 255, 0.75), 0px 0px 20px rgba(255, 255, 255, 0.75);
-    color: rgba(255, 255, 255, 0.75);
-}
-#settingsNavDone:disabled {
-    color: rgba(255, 255, 255, 0.75);
-    pointer-events: none;
 }
 
 /* Right hand side of the settings container, for tabs. */
 #settingsContainerRight {
-    height: 100%;
-    width: 75%;
     box-sizing: border-box;
 }
 
@@ -1193,39 +959,15 @@ body, button {
     height: 100%;
     overflow-y: auto;
 }
-.settingsTab::-webkit-scrollbar {
-    width: 2px;
-}
-.settingsTab::-webkit-scrollbar-track {
-    display: none;
-}
-.settingsTab::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.50);
-}
 
 /* Add spacing to the top of each settings tab. */
-.settingsTab > *:first-child {
-    margin-top: 5%;
-}
 
 /* Add spacing to the bottom of each settings tab. */
-.settingsTab > *:last-child {
-    margin-bottom: 20%;
-}
 
 /* Tab header shared styles. */
 .settingsTabHeader {
-    display: flex;
     flex-direction: column;
     margin-bottom: 20px;
-}
-.settingsTabHeaderText {
-    font-size: 20px;
-    font-family: 'Avenir Medium';
-}
-.settingsTabHeaderDesc {
-    font-size: 12px;
 }
 
 /* Selected server content container */
@@ -1255,16 +997,7 @@ body, button {
 
 /* Button to switch server configurations on the mods tab. */
 .settingsSwitchServerButton {
-    opacity: 0;
-    border: 1px solid rgb(255, 255, 255);
-    color: rgb(255, 255, 255);
-    background: none;
-    font-size: 12px;
-    border-radius: 3px;
     font-family: 'Avenir Medium';
-    transition: 0.25s ease;
-    cursor: pointer;
-    outline: none;
 }
 .settingsSwitchServerButton:hover,
 .settingsSwitchServerButton:focus {
@@ -1289,16 +1022,11 @@ body, button {
 /* Default styles for text/number inputs. */
 #settingsContainer input[type=number],
 #settingsContainer input[type=text] {
-    color: white;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 3px;
-    border: 1px solid rgba(126, 126, 126, 0.57);
     font-family: 'Avenir Book';
     transition: 0.25s ease;
 }
 #settingsContainer input[type=number]:focus,
 #settingsContainer input[type=text]:focus {
-    outline: none;
     border-color: rgba(126, 126, 126, 0.87);
 }
 #settingsContainer input[type=number][error] {
@@ -1321,19 +1049,7 @@ body, button {
     flex-direction: column;
 }
 .settingsFieldTitle {
-    font-size: 14px;
     font-family: 'Avenir Medium';
-    color: rgba(255, 255, 255, 0.95);
-}
-.settingsFieldDesc {
-    font-size: 12px;
-    color: rgba(255, 255, 255, .95);
-    margin-top: 5px;
-}
-.settingsDivider {
-    height: 1px;
-    width: 75%;
-    background: rgba(255, 255, 255, 0.25);
 }
 
 /* Toggle Switch */
@@ -1355,56 +1071,32 @@ body, button {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(255, 255, 255, 0.35);
-    transition: .4s;
     border-radius: 50px;
-    border: 1px solid rgba(126, 126, 126, 0.57);
 }
 .toggleSwitchSlider:before {
     position: absolute;
     content: "";
-    height: 13px;
-    width: 16px;
-    left: 3px;
-    bottom: 3px;
     background-color: white;
-    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.75);
-    border-radius: 50px;
-    transition: .4s;
 }
 input:checked + .toggleSwitchSlider {
-    background-color: rgb(31, 140, 11);
     /* box-shadow: inset 2px 1px 20px black; */
     border: 1px solid rgb(31, 140, 11);
-}
-input:checked + .toggleSwitchSlider:before {
-    transform: translateX(15px);
 }
 
 /* Range Slider styles. */
 .rangeSlider {
     width: 35%;
-    height: 5px;
     margin: 15px 0px;
-    background: grey;
-    border-radius: 3px;
     position: relative;
 }
 .rangeSliderBar {
     position: absolute;
-    background: #8be88b;
     width: 50%;
-    height: 5px;
-    border-radius: 3px 0px 0px 3px;
     transition: background 0.25s ease;
 }
 .rangeSliderTrack {
     position: absolute;
     top: -7.5px;
-    width: 7px;
-    height: 20px;
-    background: white;
-    border-radius: 3px;
     left: 50%;
     cursor: ew-resize;
 }
@@ -1457,17 +1149,6 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* File selection button. */
-.settingsFileSelButton {
-    border: 0px;
-    border-radius: 0px 3px 3px 0px;
-    font-size: 12px;
-    padding: 0px 5px;
-    cursor: pointer;
-    background: rgba(126, 126, 126, 0.57);
-    transition: 0.25s ease;
-    white-space: nowrap;
-    outline: none;
-}
 .settingsFileSelButton:hover,
 .settingsFileSelButton:focus {
     text-shadow: 0px 0px 20px white;
@@ -1479,9 +1160,7 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Description for the file selector. */
 .settingsFileSelDesc {
-    font-size: 10px;
     margin: 20px 0px;
-    color: lightgrey;
     width: 89%;
 }
 .settingsFileSelDesc strong {
@@ -1494,35 +1173,22 @@ input:checked + .toggleSwitchSlider:before {
 
 .settingsAuthAccountTypeContainer {
     display: flex;
-    width: 75%;
     flex-direction: column;
 }
 
 .settingsAuthAccountTypeHeader {
-    display: flex;
-    align-items: center;
     width: 100%;
-    justify-content: space-between;
-    padding: 10px 0px;
     border-bottom: 1px solid #ffffff85;
     margin-bottom: 30px;
 }
 
 .settingsAuthAccountTypeHeaderLeft {
-    display: flex;
     column-gap: 5px;
 }
 
 /* Settings add account button styles. */
 .settingsAddAuthAccount {
-    background: none;
-    border: none;
     text-align: left;
-    padding: 2px 0px;
-    color: white;
-    cursor: pointer;
-    outline: none;
-    transition: 0.25s ease;
 }
 .settingsAddAuthAccount:hover,
 .settingsAddAuthAccount:focus {
@@ -1549,12 +1215,6 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* Auth account shared styles. */
-.settingsAuthAccount {
-    display: flex;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 3px;
-    border: 1px solid rgba(126, 126, 126, 0.57);
-}
 
 /* Left hand side of an auth account element, for the skin image. */
 .settingsAuthAccountLeft {
@@ -1562,15 +1222,8 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* Image of the auth account's skin. */
-.settingsAuthAccountImage {
-    height: 115px;
-}
 
 /* Right hand side of the auth account, for info + actions. */
-.settingsAuthAccountRight {
-    display: flex;
-    width: 100%;
-}
 
 /* Account details container. */
 .settingsAuthAccountDetails {
@@ -1596,22 +1249,16 @@ input:checked + .toggleSwitchSlider:before {
     font-family: 'Avenir Medium';
 }
 .settingsAuthAccountDetailValue {
-    font-size: 14px;
     -webkit-user-select: initial;
 }
 
 /* Account actions container. */
 .settingsAuthAccountActions {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-end;
     padding: 10px;
 }
 
 /* Account select button shared styles. */
 .settingsAuthAccountSelect {
-    opacity: 0;
     border: none;
     white-space: nowrap;
     background: none;
@@ -1634,21 +1281,11 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Account logout button shared styles. */
 .settingsAuthAccountLogOut {
-    opacity: 0;
-    border: 1px solid rgb(241, 55, 55);
-    color: rgb(241, 55, 55);
-    background: none;
-    font-size: 12px;
-    border-radius: 3px;
     font-family: 'Avenir Medium';
-    transition: 0.25s ease;
-    cursor: pointer;
-    outline: none;
 }
 .settingsAuthAccountLogOut:hover,
 .settingsAuthAccountLogOut:focus {
     box-shadow: 0px 0px 20px rgb(241, 55, 55);
-    background: rgba(241, 55, 55, 0.25);
 }
 .settingsAuthAccountLogOut:active {
     box-shadow: 0px 0px 20px rgb(185, 47, 47);
@@ -1666,19 +1303,14 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Game resolution UI elements. */
 #settingsGameResolutionContainer {
-    display: flex;
     flex-direction: column;
     padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.50);
     width: 75%;
 }
 #settingsGameResolutionContent {
-    display: flex;
-    align-items: center;
     padding-top: 10px;
 }
 #settingsGameResolutionCross {
-    color: grey;
     padding: 0px 15px;
 }
 #settingsGameWidth,
@@ -1692,9 +1324,6 @@ input:checked + .toggleSwitchSlider:before {
 * * */
 
 /* Main content container for the mod elements. */
-#settingsModsContainer {
-    width: 75%;
-}
 
 /* Mod sub-container header text. */
 .settingsModsHeader {
@@ -1715,8 +1344,6 @@ input:checked + .toggleSwitchSlider:before {
 #settingsOptModsContent,
 #settingsDropinModsContent {
     font-size: 12px;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 3px;
     color: white;
 }
 
@@ -1762,10 +1389,6 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* The version of the mod. */
-.settingsModVersion {
-    color: grey;
-    font-size: 10px;
-}
 
 /* Disabled toggleswitch for required mods. */
 .toggleSwitch[reqmod] {
@@ -1822,22 +1445,12 @@ input:checked + .toggleSwitchSlider:before {
 }
 /* Refresh instructions on the file system button. */
 #settingsDropinRefreshNote {
-    font-size: 10px;
     pointer-events: none;
 }
 
 /* Button to remove drop-in mods. */
 .settingsDropinRemoveButton {
-    background: none;
-    border: none;
-    font-size: 10px;
     text-align: left;
-    padding: 0px;
-    color: #c32625;
-    font-weight: bold;
-    cursor: pointer;
-    outline: none;
-    transition: 0.25s ease;
 }
 .settingsDropinRemoveButton:hover,
 .settingsDropinRemoveButton:focus {
@@ -1849,18 +1462,8 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* Shaderpack settings description. */
-#settingsShaderpackDesc {
-    font-size: 10px;
-    margin: 10px 0px;
-    color: lightgrey;
-    font-weight: bold;
-    width: 89%;
-}
 
 /* Wrapper container. */
-#settingsShaderpackWrapper {
-    display: flex;
-}
 
 /* Button to add shaderpacks. */
 #settingsShaderpackButton {
@@ -1889,10 +1492,8 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Div which displays the selected option. */
 .settingsSelectSelected {
-    border-radius: 3px;
     border-width: 1px;
     font-size: 14px;
-    padding: 6px 16px;
 }
 
 /* Style the arrow inside the select element. */
@@ -1947,10 +1548,7 @@ input:checked + .toggleSwitchSlider:before {
 /* Shared styles between options and selection div. */
 .settingsSelectOptions div,
 .settingsSelectSelected {
-    background: rgba(0, 0, 0, 0.25);
     border-style: solid;
-    border-color: rgba(126, 126, 126, 0.57);
-    color: #ffffff;
     cursor: pointer;
 }
 .settingsSelectOptions div {
@@ -1974,7 +1572,6 @@ input:checked + .toggleSwitchSlider:before {
 /* Style links on the Java tab. */
 #settingsTabJava a,
 .settingsChangelogText a {
-    color: rgba(202, 202, 202, 0.75);
     transition: 0.25s ease;
     outline: none;
 }
@@ -1991,10 +1588,8 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Main container for memory management. */
 #settingsMemoryContainer {
-    width: 75%;
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.50);
     margin-bottom: 20px;
 }
 
@@ -2007,12 +1602,8 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Memory management content. */
 #settingsMemoryContent {
-    display: flex;
     justify-content: space-between;
     width: 100%;
-}
-#settingsMemoryContentLeft {
-    width: 69%;
 }
 #settingsMemoryContentRight {
     display: flex;
@@ -2021,20 +1612,14 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* Header for memory sliders. */
-.settingsMemoryHeader {
-    font-size: 14px;
-}
 
 /* Wrapper container for a memory slider and label. */
 .settingsMemoryActionContainer {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
 }
 
 /* Label which displays a memory slider's value. */
 .settingsMemoryLabel {
-    font-size: 14px;
     margin-right: 2%;
 }
 
@@ -2046,46 +1631,27 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Memory status elements. */
 #settingsMemoryStatus {
-    display: flex;
     flex-direction: column;
 }
 #settingsMemoryStatus > .settingsMemoryStatusContainer:not(:last-child){
     margin-bottom: 50%;
 }
 .settingsMemoryStatusContainer {
-    display: flex;
     flex-direction: column;
     align-items: center;
 }
 .settingsMemoryStatusTitle {
-    font-size: 12px;
-    color: grey;
     font-weight: bold;
-}
-.settingsMemoryStatusValue {
-    color: lightgrey;
-    font-size: 16px;
 }
 
 /* Description for memory management. */
-#settingsMemoryDesc {
-    font-size: 10px;
-    margin: 20px 0px;
-    color: lightgrey;
-    font-weight: bold;
-}
 
 /* Status text which displays details on the selected executable. */
 #settingsJavaExecDetails {
     font-weight: bold;
-    color: grey;
-    font-size: 12px;
 }
 
 /* Main container for the JVM options setting. */
-#settingsJVMOptsContainer {
-    width: 75%;
-}
 
 /* JVM options title. */
 #settingsJVMOptsTitle {
@@ -2094,7 +1660,6 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Wrapper container for the actionable elements. */
 #settingsJVMOptsContent {
-    display: flex;
     width: 90%;
 }
 
@@ -2105,16 +1670,10 @@ input:checked + .toggleSwitchSlider:before {
     padding: 5px 10px;
     font-size: 12px;
 }
-#settingsJVMOptsContent:focus-within > .settingsJavaIcon {
-    background: rgba(126, 126, 126, 0.87);
-}
 
 /* Description for the JVM options setting. */
 #settingsJVMOptsDesc {
-    font-size: 10px;
     margin: 20px 0px;
-    color: lightgrey;
-    font-weight: bold;
     width: 89%;
 }
 
@@ -2135,56 +1694,33 @@ input:checked + .toggleSwitchSlider:before {
 #settingsAboutCurrentContainer {
     display: flex;
     flex-direction: column;
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(126, 126, 126, 0.57);
-    border-radius: 3px;
-    width: 75%;
     margin-bottom: 20px;
 }
 
 /* About content. */
 #settingsAboutCurrentContent {
-    display: flex;
     flex-direction: column;
-    padding: 15px;
 }
 
 /* About header elements. */
 #settingsAboutCurrentHeadline {
-    display: flex;
     align-items: center;
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(126, 126, 126, 0.57);
 }
 #settingsAboutLogo {
-    width: 30px;
-    height: 30px;
     padding: 5px;
-}
-#settingsAboutTitle {
-    font-size: 23px;
-    padding-left: 10px;
 }
 
 /* Current version container. */
 #settingsAboutCurrentVersion {
-    display: flex;
-    align-items: center;
     padding-top: 10px;
 }
 
 /* Checkmark next to the version information. */
 #settingsAboutCurrentVersionCheck {
-    border-radius: 50%;
-    background: #23aa23;
     text-align: center;
     font-weight: bold;
-    margin: 11px 12px;
-    color: white;
-    height: 15px;
-    width: 15px;
-    font-size: 12px;
-    line-height: 17px;
 }
 
 /* Current version details container. */
@@ -2194,38 +1730,22 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Release type text. */
 #settingsAboutCurrentVersionTitle {
-    font-size: 12px;
     font-family: 'Avenir Medium';
-    color: #23aa23;
-    font-weight: bold;
 }
 
 /* Current version text. */
-#settingsAboutCurrentVersionLine {
-    font-size: 10px;
-    color: grey;
-    font-weight: bold;
-}
 
 /* About information links. */
 #settingsAboutButtons {
-    display: flex;
-    padding: 0px 15px;
     margin-bottom: 5px;
 }
 .settingsAboutButton {
     background: none;
     border: none;
-    font-size: 10px;
-    color: grey;
     padding: 0px 5px;
     transition: 0.25s ease;
     outline: none;
     text-decoration: none;
-}
-.settingsAboutButton:hover,
-.settingsAboutButton:focus {
-    color: rgb(165, 165, 165);
 }
 .settingsAboutButton:active {
     color: rgba(124, 124, 124, 0.75);
@@ -2235,9 +1755,6 @@ input:checked + .toggleSwitchSlider:before {
 .settingsChangelogContainer {
     display: flex;
     flex-direction: column;
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(126, 126, 126, 0.57);
-    border-radius: 3px;
     width: 75%;
     margin-bottom: 20px;
 }
@@ -2246,7 +1763,6 @@ input:checked + .toggleSwitchSlider:before {
 .settingsChangelogContent {
     display: flex;
     flex-direction: column;
-    padding: 15px;
 }
 
 /* Changelog header container. */
@@ -2257,15 +1773,10 @@ input:checked + .toggleSwitchSlider:before {
 }
 /* Changelog header label. */
 .settingsChangelogLabel {
-    font-size: 12px;
-    color: grey;
     font-weight: bold;
 }
 
 /* Changelog text content container. */
-.settingsChangelogText {
-    font-size: 12px;
-}
 
 /* Styles for the changelog elements. */
 .settingsChangelogText p {
@@ -2337,18 +1848,11 @@ input:checked + .toggleSwitchSlider:before {
 #settingsUpdateStatusContainer {
     display: flex;
     flex-direction: column;
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(126, 126, 126, 0.57);
-    border-radius: 3px;
-    width: 75%;
-    margin-bottom: 20px;
 }
 
 /* Update content. */
 #settingsUpdateStatusContent {
-    display: flex;
     flex-direction: column;
-    padding: 15px;
 }
 
 /* Update header elements. */
@@ -2358,32 +1862,16 @@ input:checked + .toggleSwitchSlider:before {
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(126, 126, 126, 0.57);
 }
-#settingsUpdateTitle {
-    font-size: 16px;
-    padding-left: 10px;
-    font-weight: bold;
-}
 
 /* Update version container. */
 #settingsUpdateVersion {
-    display: flex;
-    align-items: center;
-    padding: 10px 0px;
     border-bottom: 1px solid rgba(126, 126, 126, 0.57);
 }
 
 /* Checkmark next to the version information. */
 #settingsUpdateVersionCheck {
-    border-radius: 50%;
-    background: #23aa23;
     text-align: center;
     font-weight: bold;
-    margin: 11px 12px;
-    color: white;
-    height: 15px;
-    width: 15px;
-    font-size: 12px;
-    line-height: 17px;
 }
 
 /* Update version details container. */
@@ -2393,50 +1881,22 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Release type text. */
 #settingsUpdateVersionTitle {
-    font-size: 12px;
     font-family: 'Avenir Medium';
-    color: #23aa23;
-    font-weight: bold;
 }
 
 /* Current version text. */
-#settingsUpdateVersionLine {
-    font-size: 10px;
-    color: grey;
-    font-weight: bold;
-}
 
 /* Update action container. */
 #settingsUpdateActionContainer {
-    padding-top: 10px;
     font-size: 14px;
     font-weight: bold;
 }
 
 /* Update action button styles. */
 #settingsUpdateActionButton {
-    display: flex;
     flex-direction: column;
     padding-left: 10px;
-    background: none;
-    border: none;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    outline: none;
     text-align: left;
-    transition: 0.25s ease;
-}
-#settingsUpdateActionButton:hover,
-#settingsUpdateActionButton:focus {
-    text-shadow: 0px 0px 20px white, 0px 0px 20px white, 0px 0px 20px white;
-}
-#settingsUpdateActionButton:active {
-    text-shadow: 0px 0px 20px #c7c7c7, 0px 0px 20px #c7c7c7, 0px 0px 20px #c7c7c7;
-    color: #c7c7c7;
-}
-#settingsUpdateActionButton:disabled {
-    pointer-events: none;
 }
 
 /*******************************************************************************
@@ -2683,32 +2143,10 @@ input:checked + .toggleSwitchSlider:before {
 
 
 /* X icon colors. */
-#xSVG:hover,
-#xURL:focus #xSVG {
-    fill: #000000;
-}
-#xSVG:active {
-    fill: #090909;
-}
 
 /* Instagram icon colors. */
-#instagramSVG:hover,
-#instagramURL:focus #instagramSVG {
-    fill: url('#instaFill')
-    /*fill: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); */
-}
-#instagramSVG:active {
-    fill: url('#instaFill')
-}
 
 /* Youtube icon colors. */
-#youtubeSVG:hover,
-#youtubeURL:focus #youtubeSVG {
-    fill: #f00;
-}
-#youtubeSVG:active {
-    fill: #ea0202;
-}
 
 /* Discord icon colors. */
 
@@ -2760,25 +2198,10 @@ input:checked + .toggleSwitchSlider:before {
 
 
 /* Wrapper container for mojang service information. */
-.mojangStatusContainer {
-    display: flex;
-}
 
 /* Displays the name of the mojang service. */
-.mojangStatusName {
-    width: 100%;
-    font-size: 10px;
-    letter-spacing: 1px;
-    line-height: 12px;
-    padding: 6px 0px;
-}
 
 /* Displays the status of the mojang service. */
-.mojangStatusIcon {
-    margin-right: 10px;
-    font-size: 18.5px;
-    color: #848484;
-}
 
 /* * *
 * Landing View (Bottom Styles) | Center Content
@@ -2855,28 +2278,20 @@ input:checked + .toggleSwitchSlider:before {
 #overlayContainer {
     position: absolute;
     z-index: 500;
-    top: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: calc(100% - 22px);
-    background: rgba(0, 0, 0, 0.50);
 }
 
 /* Main overlay content. */
 #overlayContent {
     position: relative;
     display: flex;
-    flex-direction: column;
-    align-items: center;
     /*justify-content: space-between;*/
-    width: 300px;
     /*height: 35%;*/
     box-sizing: border-box;
-    padding: 15px 0px;
     /* background-color: #424242; */
-    text-align: center;
 }
 
 /* Main overlay content anchor styles. */
@@ -2902,44 +2317,22 @@ input:checked + .toggleSwitchSlider:before {
 #overlayContent > *:last-child {
     margin-bottom: 0px !important;
 }
-#overlayContent > * {
-    margin: 8px 0px;
-}
 
 /* Overlay title styles. */
 #overlayTitle {
-    font-family: 'Avenir Medium';
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 1px;
     -webkit-user-select: initial;
 }
 
 /* Overlay description styles. */
 #overlayDesc {
-    font-size: 12px;
-    font-weight: bold;
     -webkit-user-select: initial;
 }
 
 /* Div which contains action buttons. */
-#overlayActionContainer {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
 
 /* Overlay acknowledge button styles. */
 #overlayAcknowledge {
-    background: none;
-    border: 1px solid #ffffff;
-    color: white;
     font-family: 'Avenir Medium';
-    font-weight: bold;
-    border-radius: 2px;
-    padding: 0px 8.1px;
-    cursor: pointer;
-    transition: 0.25s ease;
 }
 #overlayAcknowledge:hover,
 #overlayAcknowledge:focus {
@@ -2948,19 +2341,11 @@ input:checked + .toggleSwitchSlider:before {
 }
 #overlayAcknowledge:active {
     border-color: rgba(255, 255, 255, 0.75);
-    color: rgba(255, 255, 255, 0.75);
 }
 
 /* Overlay dismiss option styles. */
 #overlayDismiss {
-    font-weight: bold;
-    font-size: 10px;
-    text-decoration: none;
     padding-top: 2.5px;
-    background: none;
-    border: none;
-    outline: none;
-    cursor: pointer;
 }
 #overlayDismiss:hover {
     color: rgba(255, 255, 255, 0.75);
@@ -2977,39 +2362,23 @@ input:checked + .toggleSwitchSlider:before {
 #serverSelectContent,
 #accountSelectContent {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 75%;
 }
 
 /* Server selection header. */
 #serverSelectHeader,
 #accountSelectHeader {
-    font-family: 'Avenir Medium';
-    font-size: 20px;
-    font-weight: bold;
-    color: #fff;
     margin-bottom: 25px;
 }
 
 /* Wrapper div for the list of available servers. */
 #serverSelectList,
 #accountSelectList {
-    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    max-height: 65%;
-    min-height: 40%;
 }
 
 /* Scrollable div which lists the available servers. */
-#serverSelectListScrollable,
-#accountSelectListScrollable {
-    padding: 0px 5px;
-    overflow-y: scroll;
-}
 #serverSelectListScrollable::-webkit-scrollbar,
 #accountSelectListScrollable::-webkit-scrollbar {
     width: 2px;
@@ -3026,18 +2395,11 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Content container for a server listing. */
 .serverListing {
-    border: none;
-    padding: 0px;
-    width: 375px;
-    min-height: 60px;
     display: flex;
     justify-content: flex-start;
-    align-items: center;
     opacity: 0.6;
-    transition: 0.25s ease;
     cursor: pointer;
     position: relative;
-    background: rgba(131, 131, 131, 0.25);
 }
 .serverListing[selected] {
     cursor: default;
@@ -3096,12 +2458,6 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* Server listing image. */
-.serverListingImg {
-    margin: 0px 10px 0px 5px;
-    border: 1px solid #fff;
-    height: 50px;
-    width: 50px;
-}
 
 /* Content container for the server listing's details. */
 .serverListingDetails {
@@ -3109,20 +2465,15 @@ input:checked + .toggleSwitchSlider:before {
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    height: 50px;
 }
 
 /* The name of the server listing. */
 .serverListingName {
-    font-size: 14px;
     font-weight: bold;
 }
 
 /* Description for the server listing. */
 .serverListingDescription {
-    font-size: 10px;
-    line-height: 10px;
-    font-weight: bold;
     text-align: left;
 }
 
@@ -3142,9 +2493,6 @@ input:checked + .toggleSwitchSlider:before {
     align-items: center;
     line-height: 12px;
     height: 12px;
-    border-radius: 2px;
-    background: rgba(31, 140, 11, 0.8);
-    padding: 0px 2px;
 }
 
 /* The revision version of the server's manifest. */
@@ -3157,7 +2505,6 @@ input:checked + .toggleSwitchSlider:before {
 
 /* Star which indicates the default (main) server. */
 .serverListingStarWrapper {
-    display: flex;
     align-items: center;
     cursor: pointer;
     height: 12px;
@@ -3194,28 +2541,11 @@ input:checked + .toggleSwitchSlider:before {
 }
 
 /* Content container which contains the server select actions. */
-#serverSelectActions,
-#accountSelectActions {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-top: 25px;
-}
 
 /* Server selection confirm button styles. */
 #serverSelectConfirm,
 #accountSelectConfirm {
-    background: none;
-    border: 1px solid #ffffff;
-    color: white;
     font-family: 'Avenir Medium';
-    font-weight: bold;
-    border-radius: 2px;
-    padding: 0px 8.1px;
-    cursor: pointer;
-    transition: 0.25s ease;
-    min-height: 20.67px;
 }
 #serverSelectConfirm:hover,
 #serverSelectConfirm:focus,
@@ -3227,22 +2557,12 @@ input:checked + .toggleSwitchSlider:before {
 #serverSelectConfirm:active,
 #accountSelectConfirm:active {
     border-color: rgba(255, 255, 255, 0.75);
-    color: rgba(255, 255, 255, 0.75);
 }
 
 /* Server selection cancel button styles. */
 #serverSelectCancel,
 #accountSelectCancel {
-    font-weight: bold;
-    font-size: 10px;
-    text-decoration: none;
     padding-top: 2.5px;
-    color: rgba(202, 202, 202, 0.75);
-    transition: 0.25s ease;
-    background: none;
-    border: none;
-    outline: none;
-    cursor: pointer;
 }
 #serverSelectCancel:hover,
 #serverSelectCancel:focus,
@@ -3269,7 +2589,6 @@ input:checked + .toggleSwitchSlider:before {
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: calc(100% - 22px);
 }
 
 /* Loading content container. */
@@ -3292,13 +2611,11 @@ input:checked + .toggleSwitchSlider:before {
 /* Stationary image for the spinner. */
 #loadCenterImage {
     position: absolute;
-    width: 277px;
     height: auto;
 }
 
 /* Rotating image for the spinner. */
 #loadSpinnerImage {
-    width: 280px;
     height: auto;
     z-index: 400;
 }
@@ -3343,9 +2660,6 @@ input:checked + .toggleSwitchSlider:before {
 .loginOptionButton:focus {
     text-shadow: 0px 0px 18px #4fa9de;
 }
-.loginField:focus {
-    border-bottom: 1px solid #4fa9de !important;
-}
 
 
 
@@ -3383,14 +2697,6 @@ body::after {
 }
 
 /* ---- Barra de ventana integrada ---- */
-#frameBar {
-    background: linear-gradient(to bottom, rgba(4, 9, 17, 0.85), rgba(4, 9, 17, 0.35)) !important;
-    backdrop-filter: blur(8px);
-}
-#frameTitleText {
-    letter-spacing: 2px;
-    color: var(--sc-ink-dim);
-}
 
 /* ---- Transiciones globales en interactivos ---- */
 button, .settingsNavItem, .loginField  {
@@ -3435,12 +2741,8 @@ button:focus-visible {
 
 /* ---- Login: tarjeta de cristal ---- */
 #loginContainer #loginContent {
-    background: var(--sc-glass-strong);
     backdrop-filter: blur(22px) saturate(1.2);
-    border: 1px solid var(--sc-line);
     border-radius: 22px;
-    box-shadow: var(--sc-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    padding: 40px 48px;
     animation: sc-rise 0.45s var(--sc-ease) backwards;
 }
 #loginImageSeal {
@@ -3449,21 +2751,9 @@ button:focus-visible {
 }
 .loginField:focus {
     border-bottom: 1px solid var(--sc-accent) !important;
-    box-shadow: 0 12px 18px -14px var(--sc-accent-soft);
 }
-#loginButton:not(:disabled):hover { transform: translateY(-1px); }
-#loginButton:not(:disabled):active { transform: scale(0.97); }
 
 /* ---- Opciones de login: tarjetas ---- */
-#loginOptionsContent {
-    background: var(--sc-glass-strong);
-    backdrop-filter: blur(22px) saturate(1.2);
-    border: 1px solid var(--sc-line);
-    border-radius: 22px;
-    box-shadow: var(--sc-shadow);
-    padding: 40px 52px;
-    animation: sc-rise 0.45s var(--sc-ease) backwards;
-}
 .loginOptionButton {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--sc-line) !important;
@@ -3479,41 +2769,17 @@ button:focus-visible {
 }
 
 /* ---- Bienvenida ---- */
-#welcomeContent {
-    background: var(--sc-glass-strong);
-    backdrop-filter: blur(22px) saturate(1.2);
-    border: 1px solid var(--sc-line);
-    border-radius: 22px;
-    box-shadow: var(--sc-shadow);
-    padding: 42px 56px;
-    width: auto;
-    max-width: 620px;
-    animation: sc-rise 0.45s var(--sc-ease) backwards;
-}
 #welcomeImageSeal {
     border: 1px solid var(--sc-line);
     background: var(--sc-glass);
     box-shadow: var(--sc-shadow);
     margin-top: 0;
 }
-#welcomeDescription { line-height: 1.65; color: var(--sc-ink-dim); }
 #welcomeButton:hover { transform: translateY(-1px); text-shadow: 0 0 18px var(--sc-accent); }
 
 /* ---- Ajustes: navegación con acento ---- */
-.settingsNavItem[selected] {
-    color: var(--sc-accent) !important;
-    text-shadow: 0 0 14px var(--sc-accent-soft);
-}
-.settingsNavItem:hover { color: var(--sc-ink); }
 
 /* ---- Overlay (diálogos) ---- */
-#overlayContent {
-    background: var(--sc-glass-strong) !important;
-    backdrop-filter: blur(22px) saturate(1.2);
-    border: 1px solid var(--sc-line);
-    border-radius: 22px;
-    box-shadow: var(--sc-shadow);
-}
 
 /* ---- Scrollbars finas ---- */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -3548,14 +2814,6 @@ img { -webkit-user-drag: none; }
 
 
 /* ---- Selector de versiones: tarjetas claras ---- */
-#serverSelectContent {
-    background: var(--sc-glass-strong);
-    backdrop-filter: blur(22px) saturate(1.2);
-    border: 1px solid var(--sc-line);
-    border-radius: 22px;
-    box-shadow: var(--sc-shadow);
-    padding: 34px 40px;
-}
 .serverListing {
     background: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid var(--sc-line) !important;
@@ -3565,7 +2823,6 @@ img { -webkit-user-drag: none; }
     transition: transform 0.22s var(--sc-ease), border-color 0.22s var(--sc-ease), box-shadow 0.22s var(--sc-ease);
 }
 .serverListing:hover {
-    transform: translateY(-2px);
     border-color: rgba(79, 169, 222, 0.5) !important;
 }
 .serverListing[selected] {
@@ -3581,8 +2838,6 @@ img { -webkit-user-drag: none; }
 }
 .serverListingDescription {
     color: var(--sc-ink-dim);
-    font-size: 12.5px;
-    line-height: 1.5;
 }
 .serverListingVersion {
     background: rgba(79, 169, 222, 0.18) !important;
@@ -3592,21 +2847,14 @@ img { -webkit-user-drag: none; }
 }
 .serverListingRevision, .serverListingStarWrapper { display: none !important; }
 #serverSelectConfirm {
-    background: var(--sc-accent) !important;
-    color: #06121f !important;
-    border: none !important;
-    border-radius: 999px !important;
-    padding: 10px 34px !important;
     font-family: 'Avenir Medium';
     letter-spacing: 1px;
 }
 #serverSelectConfirm:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -12px var(--sc-accent); }
-#serverSelectCancel { color: var(--sc-ink-dim) !important; }
 #serverSelectCancel:hover { color: var(--sc-ink) !important; }
 
 /* ---- FIX selector: medidas fluidas, sin recortes ni saltos ---- */
 .serverListing {
-    width: min(560px, 78vw) !important;
     min-height: 0 !important;
     height: auto !important;
     align-items: center !important;
@@ -3639,12 +2887,7 @@ img { -webkit-user-drag: none; }
     font-weight: normal !important;
 }
 .serverListingInfo { margin-top: 4px; }
-#serverSelectContent {
-    width: min(640px, 84vw);
-}
 #serverSelectListScrollable {
-    max-height: 52vh;
-    overflow-y: auto;
     padding-right: 6px;
 }
 
@@ -3652,23 +2895,14 @@ img { -webkit-user-drag: none; }
 #serverSelectContent,
 #overlayContent {
     backdrop-filter: none !important;
-    background: rgba(9, 17, 29, 0.94) !important;
 }
 
 /* ---- Login no-premium: campo real, claro y bonito ---- */
-#loginContainer #loginContent { padding: 44px 60px; }
 #loginSubheader {
-    font-size: 21px;
-    letter-spacing: 3px;
     margin-bottom: 4px;
 }
 .sc-login-help {
-    display: block;
-    text-align: center;
-    color: var(--sc-ink-dim);
-    font-size: 12.5px;
     letter-spacing: 0.5px;
-    margin-bottom: 26px;
 }
 .loginFieldContainer {
     position: relative;
@@ -3713,18 +2947,8 @@ img { -webkit-user-drag: none; }
     letter-spacing: 0.5px;
 }
 #loginButton {
-    background: var(--sc-accent) !important;
-    color: #06121f !important;
-    border-radius: 999px !important;
-    padding: 13px 44px !important;
     font-family: 'Avenir Medium';
-    font-size: 16px !important;
     letter-spacing: 3px;
-    margin-top: 8px;
-}
-#loginButton:disabled {
-    background: rgba(255, 255, 255, 0.10) !important;
-    color: var(--sc-ink-dim) !important;
 }
 #loginButton:not(:disabled):hover {
     box-shadow: 0 16px 34px -12px var(--sc-accent);
@@ -3733,47 +2957,25 @@ img { -webkit-user-drag: none; }
 #loginButton .arrowLine { stroke: #06121f !important; }
 
 /* ---- Ajustes: panel sólido legible + navegación clara + botones reales ---- */
-#settingsContainer {
-    background: linear-gradient(120deg, rgba(6, 12, 20, 0.97), rgba(9, 17, 29, 0.93)) !important;
-}
 #settingsNavContainer {
-    background: rgba(255, 255, 255, 0.03);
     border-right: 1px solid var(--sc-line);
 }
 .settingsNavItem {
-    padding: 10px 20px !important;
-    border-radius: 0 999px 999px 0 !important;
     text-align: left !important;
     letter-spacing: 1px;
-    color: var(--sc-ink-dim);
-    transition: background 0.2s var(--sc-ease), color 0.2s var(--sc-ease);
-}
-.settingsNavItem:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--sc-ink) !important;
 }
 .settingsNavItem[selected] {
-    background: rgba(79, 169, 222, 0.15) !important;
-    color: var(--sc-accent) !important;
     border-left: 3px solid var(--sc-accent) !important;
     text-shadow: none !important;
 }
 #settingsNavDone {
-    background: var(--sc-accent) !important;
-    color: #06121f !important;
-    border-radius: 999px !important;
-    padding: 12px 38px !important;
     font-family: 'Avenir Medium';
-    font-size: 15px !important;
-    letter-spacing: 2px;
-    transition: transform 0.2s var(--sc-ease), box-shadow 0.2s var(--sc-ease);
 }
 #settingsNavDone:hover {
     transform: translateY(-1px);
     box-shadow: 0 14px 28px -10px var(--sc-accent);
 }
 .settingsTabHeaderText {
-    font-size: 26px;
     font-family: 'Avenir Medium';
 }
 .settingsAuthAccount {
@@ -3787,38 +2989,20 @@ img { -webkit-user-drag: none; }
     color: var(--sc-accent) !important;
 }
 .settingsAddAuthAccount {
-    border: 1px solid var(--sc-accent) !important;
-    color: var(--sc-accent) !important;
-    border-radius: 999px !important;
-    padding: 9px 20px !important;
-    background: transparent !important;
     letter-spacing: 0.5px;
-    transition: background 0.2s var(--sc-ease), transform 0.2s var(--sc-ease);
 }
 .settingsAddAuthAccount:hover {
-    background: rgba(79, 169, 222, 0.15) !important;
     transform: translateY(-1px);
 }
 .settingsAuthAccountTypeContainer { margin-bottom: 26px; }
 
 /* ---- FIX responsive ajustes: "Listo" anclado abajo sin solapar ---- */
 #settingsNavItemsContainer {
-    height: auto !important;
     flex: 1 1 auto !important;
-    min-height: 0;
     overflow-y: auto;
 }
-#settingsNavItemsContent {
-    display: flex !important;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-}
 #settingsNavContentBottom {
-    position: static !important;
     top: auto !important;
-    margin-top: auto;
-    padding: 16px 0 20px 0;
 }
 
 /* ---- Responsive general: ventanas pequenas ---- */
@@ -3831,23 +3015,14 @@ img { -webkit-user-drag: none; }
     #loginContainer #loginContent { padding: 28px 40px; }
     .sc-login-help { margin-bottom: 18px; }
     .settingsTabHeaderText { font-size: 22px; }
-    #settingsNavDone { padding: 9px 28px !important; font-size: 13px !important; }
-    .settingsNavItem { padding: 7px 16px !important; }
-}
-@media (max-width: 980px) {
-    
-    
-    
-    .serverListing { width: 82vw !important; }
+    #settingsNavDone { font-size: 13px !important; }
 }
 
 /* ---- FIX definitivo selector: tarjetas al 100% del CONTENEDOR, nunca de la ventana ---- */
 #serverSelectContent {
-    width: min(680px, 86vw) !important;
     box-sizing: border-box !important;
 }
 #serverSelectListScrollable {
-    width: 100% !important;
     box-sizing: border-box !important;
 }
 .serverListing {
@@ -3870,10 +3045,6 @@ img { -webkit-user-drag: none; }
 }
 
 /* ---- Selector de version: sin scroll (2 tarjetas caben siempre) ---- */
-#serverSelectListScrollable {
-    max-height: none !important;
-    overflow-y: visible !important;
-}
 @media (max-height: 620px) {
     #serverSelectListScrollable {
         max-height: 58vh !important;
@@ -3929,10 +3100,6 @@ img { -webkit-user-drag: none; }
     padding-right: 6px;
 }
 .settingsAuthAccountSelect { color: var(--sc-accent); }
-.settingsAuthAccountLogOut {
-    padding: 6px 16px !important;
-    border-radius: 999px !important;
-}
 .settingsAuthAccountImage {
     height: 92px !important;
     image-rendering: pixelated;
@@ -4018,49 +3185,25 @@ body { overflow-x: hidden; }
 
 /* ---- Pestana Actualizaciones: mas grande y mas clara ---- */
 #settingsUpdateStatusContainer {
-    background: var(--sc-glass);
-    border: 1px solid var(--sc-line);
-    border-radius: 18px;
-    padding: 22px 26px;
-    width: 75%;
     box-sizing: border-box;
     margin-bottom: 22px;
 }
 #settingsUpdateTitle {
-    font-size: 22px !important;
-    color: var(--sc-ink);
     padding-left: 0 !important;
     letter-spacing: 0.2px;
 }
-#settingsUpdateVersion { margin-top: 14px; align-items: center; }
+#settingsUpdateVersion { margin-top: 14px; }
 #settingsUpdateVersionCheck {
-    height: 24px !important;
-    width: 24px !important;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    margin: 0 14px 0 0 !important;
-    box-shadow: 0 0 14px rgba(35, 170, 35, 0.45);
 }
-#settingsUpdateVersionTitle { font-size: 15px; color: var(--sc-ink); font-weight: 600; }
 #settingsUpdateVersionLine { margin-top: 3px; }
 #settingsUpdateVersionText { font-size: 13px; color: var(--sc-ink-dim); }
 #settingsUpdateVersionValue { font-size: 15px; font-weight: 700; color: var(--sc-accent); }
 #settingsUpdateActionContainer { margin-top: 18px; }
 #settingsUpdateActionButton {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 30px !important;
-    border-radius: 999px !important;
-    background: linear-gradient(180deg, #5cb6e8, var(--sc-accent)) !important;
-    color: #06131f !important;
-    font-size: 15px !important;
-    font-weight: 700 !important;
     letter-spacing: 0.3px;
-    box-shadow: 0 10px 24px -10px var(--sc-accent-soft);
-    transition: transform 0.18s var(--sc-ease), box-shadow 0.18s var(--sc-ease);
 }
 #settingsUpdateActionButton:hover,
 #settingsUpdateActionButton:focus {
@@ -4068,7 +3211,7 @@ body { overflow-x: hidden; }
     transform: translateY(-1px);
     box-shadow: 0 14px 30px -10px var(--sc-accent-soft);
 }
-#settingsUpdateActionButton:active { transform: scale(0.97); color: #06131f !important; text-shadow: none !important; }
+#settingsUpdateActionButton:active { color: #06131f !important; text-shadow: none !important; }
 #settingsUpdateActionButton:disabled { opacity: 0.55; }
 .settingsChangelogContainer {
     background: var(--sc-glass) !important;
@@ -4089,18 +3232,8 @@ body { overflow-x: hidden; }
 /* ---- Boton "Registros del juego" (soporte / tickets) ---- */
 #settingsNavViewLogs,
 #settingsNavViewLauncherLogs {
-    display: block;
-    background: none;
-    border: 1px solid var(--sc-line);
-    border-radius: 999px;
-    color: var(--sc-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
     letter-spacing: 0.3px;
-    padding: 8px 18px;
     margin-bottom: 14px;
-    cursor: pointer;
-    transition: color 0.2s var(--sc-ease), border-color 0.2s var(--sc-ease), transform 0.18s var(--sc-ease);
 }
 #settingsNavViewLogs:hover,
 #settingsNavViewLauncherLogs:hover {
@@ -4108,123 +3241,56 @@ body { overflow-x: hidden; }
     border-color: var(--sc-accent);
     transform: translateY(-1px);
 }
-#settingsNavViewLogs:active,
-#settingsNavViewLauncherLogs:active { transform: scale(0.97); }
 
 /* ---- Pestana Shaders ---- */
-#settingsShadersContent { width: 75%; }
 #settingsShadersNotice {
     width: 75%;
     box-sizing: border-box;
-    background: rgba(232, 170, 60, 0.12);
-    border: 1px solid rgba(232, 170, 60, 0.45);
-    border-radius: 12px;
-    color: #f0c47a;
-    font-size: 13px;
-    line-height: 1.5;
-    padding: 12px 16px;
     margin-bottom: 18px;
 }
 #settingsShadersListHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     margin-bottom: 14px;
 }
-#settingsShadersListTitle { font-size: 17px; font-weight: 700; color: var(--sc-ink); }
-#settingsShadersImport {
-    background: none;
-    border: 1px solid var(--sc-line);
-    border-radius: 999px;
-    color: var(--sc-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 8px 16px;
-    cursor: pointer;
-    transition: color 0.2s var(--sc-ease), border-color 0.2s var(--sc-ease), transform 0.18s var(--sc-ease);
-}
 #settingsShadersImport:hover { color: var(--sc-ink); border-color: var(--sc-accent); transform: translateY(-1px); }
-#settingsShadersImport:active { transform: scale(0.97); }
-#settingsShadersList { display: flex; flex-direction: column; gap: 10px; }
+#settingsShadersList { flex-direction: column; }
 .settingsShaderRow {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: var(--sc-glass);
-    border: 1px solid var(--sc-line);
-    border-radius: 14px;
-    padding: 13px 18px;
-    cursor: pointer;
     transition: border-color 0.2s var(--sc-ease), background 0.2s var(--sc-ease), transform 0.18s var(--sc-ease);
 }
 .settingsShaderRow:hover { border-color: rgba(79, 169, 222, 0.55); transform: translateY(-1px); }
 .settingsShaderRow[selected] {
     border-color: var(--sc-accent);
-    background: rgba(79, 169, 222, 0.10);
 }
 .settingsShaderRadio {
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    border: 2px solid var(--sc-ink-dim);
-    flex-shrink: 0;
     transition: border-color 0.2s var(--sc-ease), box-shadow 0.2s var(--sc-ease);
 }
-.settingsShaderRow[selected] .settingsShaderRadio {
-    border-color: var(--sc-accent);
-    box-shadow: inset 0 0 0 3.5px var(--sc-accent);
-}
-.settingsShaderMeta { min-width: 0; }
-.settingsShaderName { font-size: 14px; font-weight: 700; color: var(--sc-ink); }
-.settingsShaderFile { font-size: 11px; color: var(--sc-ink-dim); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settingsShaderFile { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .settingsShaderActive {
-    margin-left: auto;
     flex-shrink: 0;
-    font-size: 10px;
-    font-weight: 800;
     letter-spacing: 1.2px;
-    color: #06131f;
-    background: linear-gradient(180deg, #5cb6e8, var(--sc-accent));
-    border-radius: 999px;
-    padding: 4px 12px;
 }
-#settingsShadersHint { font-size: 12px; color: var(--sc-ink-dim); line-height: 1.6; margin-top: 16px; }
 
 /* ---- Panel oculto de estadisticas (Acerca de) ---- */
 #settingsAboutStats {
-    width: 75%;
     box-sizing: border-box;
-    background: var(--sc-glass);
-    border: 1px solid var(--sc-accent);
     border-radius: 18px;
-    padding: 20px 24px;
     margin-bottom: 22px;
 }
-#settingsAboutStatsTitle { font-size: 15px; font-weight: 700; color: var(--sc-accent); letter-spacing: 0.5px; margin-bottom: 14px; }
+#settingsAboutStatsTitle { margin-bottom: 14px; }
 #settingsAboutStatsGrid { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-end; }
-.sc-stat-num { font-size: 30px; font-weight: 800; color: var(--sc-ink); line-height: 1; }
-.sc-stat-label { font-size: 11px; color: var(--sc-ink-dim); margin-top: 5px; max-width: 130px; line-height: 1.4; }
+.sc-stat-num { font-weight: 800; line-height: 1; }
+.sc-stat-label { margin-top: 5px; max-width: 130px; line-height: 1.4; }
 .sc-stat-updated { flex-basis: 100%; font-size: 10px; color: var(--sc-ink-dim); opacity: 0.7; }
 .sc-stat-error { font-size: 13px; color: #e08f8f; }
 
 /* ---- Historial de versiones plegable (Acerca de) ---- */
 #settingsAboutHistoryCont {
-    width: 75%;
     box-sizing: border-box;
-    background: var(--sc-glass);
-    border: 1px solid var(--sc-line);
     border-radius: 18px;
-    padding: 18px 24px;
     margin-bottom: 22px;
 }
 #settingsAboutHistoryLabel {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--sc-accent);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
     margin-bottom: 10px;
 }
-.sc-relnote { border-top: 1px solid var(--sc-line); }
 .sc-relnote:first-of-type { border-top: none; }
 .sc-relnote summary {
     cursor: pointer;
@@ -4232,10 +3298,6 @@ body { overflow-x: hidden; }
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 11px 2px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--sc-ink);
     transition: color 0.2s var(--sc-ease);
 }
 .sc-relnote summary::-webkit-details-marker { display: none; }
@@ -4248,102 +3310,43 @@ body { overflow-x: hidden; }
 .sc-relnote[open] summary::before { transform: rotate(90deg); color: var(--sc-accent); }
 .sc-relnote summary:hover { color: var(--sc-accent); }
 .sc-relnote-body {
-    font-size: 13px;
-    line-height: 1.65;
-    color: rgba(236, 244, 251, 0.85);
     padding: 2px 2px 14px 21px;
 }
-.sc-relnote-body a { color: var(--sc-accent); }
 
 /* ---- Pestana Paquetes de recursos ---- */
-#settingsRpContent { width: 75%; }
 #settingsRpListHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
     flex-wrap: wrap;
     margin-bottom: 14px;
 }
-#settingsRpListTitle { font-size: 17px; font-weight: 700; color: var(--sc-ink); }
-#settingsRpActions { display: flex; gap: 8px; }
-#settingsRpImport, #settingsRpFolder {
-    background: none;
-    border: 1px solid var(--sc-line);
-    border-radius: 999px;
-    color: var(--sc-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 8px 16px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.2s var(--sc-ease), border-color 0.2s var(--sc-ease), transform 0.18s var(--sc-ease);
-}
 #settingsRpImport:hover, #settingsRpFolder:hover { color: var(--sc-ink); border-color: var(--sc-accent); transform: translateY(-1px); }
-#settingsRpImport:active, #settingsRpFolder:active { transform: scale(0.97); }
-#settingsRpList { display: flex; flex-direction: column; gap: 10px; }
+#settingsRpList { flex-direction: column; }
 .settingsRpRow {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--sc-glass);
-    border: 1px solid var(--sc-line);
-    border-radius: 14px;
-    padding: 13px 18px;
     transition: border-color 0.2s var(--sc-ease);
 }
 .settingsRpRow:hover { border-color: rgba(79, 169, 222, 0.45); }
 .settingsRpRow .toggleSwitch { flex-shrink: 0; }
-.settingsRpMeta { min-width: 0; flex: 1 1 auto; }
 .settingsRpName {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--sc-ink);
 }
 .settingsRpBadge {
-    font-size: 9px;
-    font-weight: 800;
     letter-spacing: 1.1px;
-    color: #06131f;
-    background: linear-gradient(180deg, #5cb6e8, var(--sc-accent));
-    border-radius: 999px;
-    padding: 3px 9px;
     flex-shrink: 0;
 }
 .settingsRpFile {
-    font-size: 11px;
-    color: var(--sc-ink-dim);
     margin-top: 2px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 .settingsRpDelete {
     flex-shrink: 0;
-    background: none;
-    border: 1px solid rgba(224, 143, 143, 0.4);
-    border-radius: 999px;
-    color: #e08f8f;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 6px 14px;
-    cursor: pointer;
-    transition: background 0.2s var(--sc-ease), border-color 0.2s var(--sc-ease);
 }
-.settingsRpDelete:hover { background: rgba(224, 143, 143, 0.14); border-color: #e08f8f; }
+.settingsRpDelete:hover { border-color: #e08f8f; }
 .settingsRpEmpty {
-    font-size: 13px;
-    color: var(--sc-ink-dim);
     background: var(--sc-glass);
     border: 1px dashed var(--sc-line);
     border-radius: 14px;
-    padding: 22px;
     text-align: center;
 }
-#settingsRpHint { font-size: 12px; color: var(--sc-ink-dim); line-height: 1.6; margin-top: 16px; }
 
 /* ============================================================================
    CAPA DE AUDITORIA — correcciones de responsive, rendimiento y acabado visual
@@ -4362,21 +3365,17 @@ body { overflow-x: hidden; }
     padding: 4px 0 10px;
 }
 #settingsNavItemsContent {
-    height: auto !important;
     min-height: 100%;
 }
 .settingsNavItem { flex-shrink: 0; }
 .settingsNavSpacer { flex: 0 0 22px; }
 #settingsNavContentBottom {
-    position: sticky !important;
     bottom: 0;
     margin-top: auto;
-    background: linear-gradient(to top, rgba(6, 12, 20, 0.97) 62%, rgba(6, 12, 20, 0));
     z-index: 2;
 }
 #settingsContainerLeft {
     padding-top: clamp(10px, 3vh, 30px) !important;
-    height: 100%;
     box-sizing: border-box;
 }
 @media (max-height: 660px) {
@@ -4403,14 +3402,7 @@ body { overflow-x: hidden; }
 /* ---- Selector de version/cuenta: se ajusta al contenido en cualquier pantalla ---- */
 #serverSelectContent,
 #accountSelectContent {
-    height: auto !important;
-    max-height: min(78vh, 640px) !important;
     justify-content: flex-start !important;
-}
-#serverSelectList, #accountSelectList { min-height: 0; max-height: none; }
-#serverSelectListScrollable {
-    max-height: min(52vh, 420px) !important;
-    overflow-y: auto !important;
 }
 
 /* ---- Interruptores: azul del tema en vez del verde heredado ---- */
@@ -4456,7 +3448,6 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
     border-bottom-color: var(--sc-line) !important;
 }
 .settingsSubMod { border-left-color: var(--sc-line) !important; }
-.settingsDivider { background: var(--sc-line) !important; }
 .settingsNavDivider {
     background: var(--sc-line) !important;
     width: 100% !important;
@@ -4466,22 +3457,10 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
 
 /* ---- Tarjeta de "Acerca de": mismo lenguaje que las nuevas ---- */
 #settingsAboutCurrentContainer {
-    background: var(--sc-glass) !important;
-    border: 1px solid var(--sc-line) !important;
-    border-radius: 18px !important;
     overflow: hidden;
 }
-#settingsAboutCurrentContent { padding: 20px 24px !important; }
 #settingsAboutButtons { padding: 0 24px 6px !important; }
-#settingsAboutTitle { font-size: 18px; letter-spacing: 0.2px; padding-left: 12px; }
-#settingsUpdateTitle { font-size: 18px !important; }
-#settingsAboutCurrentVersionCheck,
-#settingsUpdateVersionCheck {
-    background: var(--sc-accent) !important;
-    color: #06131f !important;
-    box-shadow: 0 0 14px var(--sc-accent-soft) !important;
-}
-#settingsAboutCurrentVersionTitle { color: var(--sc-ink) !important; }
+#settingsAboutTitle { letter-spacing: 0.2px; padding-left: 12px; }
 
 /* ---- Textos: jerarquia y legibilidad (adios al gris de 10px) ---- */
 .settingsAboutButton {
@@ -4501,10 +3480,7 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
     line-height: 1.55;
 }
 .settingsTabHeaderDesc {
-    font-size: 13px;
-    color: var(--sc-ink-dim);
     line-height: 1.5;
-    margin-top: 6px;
     max-width: 62ch;
 }
 .settingsFieldTitle { color: var(--sc-ink) !important; font-size: 15px; letter-spacing: 0.2px; }
@@ -4527,15 +3503,10 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
 .settingsAuthAccountSelect,
 .settingsAuthAccountLogOut,
 .settingsSwitchServerButton { opacity: 1 !important; }
-.settingsAuthAccountSelect:not([selected]) { color: var(--sc-ink-dim) !important; }
 .settingsAuthAccountSelect:not([selected]):hover,
 .settingsAuthAccountSelect:not([selected]):focus {
     color: var(--sc-accent) !important;
     text-shadow: none !important;
-}
-.settingsAuthAccountLogOut {
-    border: 1px solid rgba(224, 143, 143, 0.40) !important;
-    color: #e08f8f !important;
 }
 .settingsAuthAccountLogOut:hover, .settingsAuthAccountLogOut:focus {
     background: rgba(224, 143, 143, 0.14) !important;
@@ -4592,26 +3563,17 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
 .settingsRpName { min-width: 0; overflow-wrap: anywhere; }
 .settingsShaderName { min-width: 0; overflow-wrap: anywhere; }
 .settingsShaderMeta { min-width: 0; flex: 1 1 auto; }
-#settingsShadersListHeader { flex-wrap: wrap; gap: 12px; }
+#settingsShadersListHeader { flex-wrap: wrap; }
 
 /* ---- Aviso de juego abierto en la pestana Paquetes ---- */
 #settingsRpGameNotice {
     width: 75%;
     box-sizing: border-box;
-    background: rgba(232, 170, 60, 0.12);
-    border: 1px solid rgba(232, 170, 60, 0.45);
-    border-radius: 12px;
-    color: #f0c47a;
-    font-size: 13px;
-    line-height: 1.5;
-    padding: 12px 16px;
     margin-bottom: 18px;
 }
 
 /* ---- Aviso de actualizacion automatica ---- */
 #settingsUpdateAutoHint {
-    font-size: 12px;
-    color: var(--sc-ink-dim);
     line-height: 1.6;
     margin-top: 14px;
     max-width: 60ch;
@@ -4623,16 +3585,11 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    que salia mas oscuro; y el padding-left de 26px del rail dejaba un borde
    vertical a la izquierda. Ahora rail y pie comparten el MISMO color solido y el
    pie ocupa todo el ancho de la columna, con lo que la costura desaparece. */
-#settingsNavContainer {
-    background: #0d131c !important;
-}
 #settingsNavContentBottom {
-    background: #0d131c !important;
     margin-left: -26px;
     padding-left: 26px;
     padding-right: 12px;
     box-sizing: border-box;
-    width: calc(100% + 26px);
 }
 
 /* ---- Codigo de error en el dialogo de fallo de arranque ---- */
@@ -4676,18 +3633,9 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
 
 /* ---- Pista de la primera eleccion de version ---- */
 #serverSelectPista {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--sc-ink-dim);
-    background: rgba(79, 169, 222, 0.10);
-    border: 1px solid rgba(79, 169, 222, 0.35);
     border-radius: 14px;
-    padding: 12px 18px;
-    margin: 14px 0 4px;
     max-width: 560px;
-    text-align: left;
 }
-#serverSelectPista b { color: var(--sc-ink); }
 
 /* ============================================================================
    DOCK DE JUGAR — rediseno
@@ -4902,23 +3850,6 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    Salia sin fondo (el texto flotaba sobre el artwork), enorme, y listaba
    servicios "no esenciales" que al jugador no le dicen nada. */
 
-
-
-
-.mojangStatusContainer {
-    display: flex !important;
-    align-items: center;
-    gap: 8px;
-    padding: 2px 0 !important;
-    height: auto !important;
-}
-.mojangStatusIcon { font-size: 14px !important; line-height: 1 !important; }
-.mojangStatusName {
-    font-size: 11.5px !important;
-    color: var(--sc-ink-dim) !important;
-    white-space: nowrap;
-}
-
 /* ---------------------------------------------------------------------------
    Salida de la pantalla de espera (1.5.4)
    Antes solo había un spinner: si la ventana de Microsoft se abría detrás del
@@ -4926,27 +3857,13 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    botón que pulsar.
    --------------------------------------------------------------------------- */
 #waitingCancelButton {
-    margin-top: 26px;
-    padding: 10px 26px;
-    border: 1px solid var(--sc-line, rgba(255, 255, 255, 0.18));
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--sc-ink-dim, #cfe0ee);
     font-family: 'Avenir Book', sans-serif;
-    font-size: 14px;
     letter-spacing: 0.4px;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 #waitingCancelButton:hover {
-    background: rgba(255, 255, 255, 0.12);
     color: #fff;
     transform: translateY(-1px);
-}
-
-#waitingCancelButton:active {
-    transform: scale(0.98);
 }
 
 #waitingCancelButton:focus-visible {
@@ -4962,15 +3879,11 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    pulsar nada. Con 540 de alto de ventana minima pasaba enseguida.
    --------------------------------------------------------------------------- */
 #overlayContent {
-    width: min(460px, calc(100vw - 80px)) !important;
-    max-height: calc(100vh - 80px);
     overflow: hidden;
 }
 
 #overlayDesc {
     max-height: calc(100vh - 300px);
-    overflow-y: auto;
-    line-height: 1.55;
     /* Deja aire para la barra de desplazamiento cuando aparece. */
     padding-right: 4px;
 }

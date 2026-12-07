@@ -349,6 +349,23 @@ settingsNavDone.onclick = () => {
     switchView(getCurrentView(), VIEWS.landing)
 }
 
+/* Pestañas de arriba dentro de Ajustes (1.18.0): guardan igual que «Listo» y abren la sección.
+   La sección se cambia antes del fundido, con la portada aún oculta, para que no se vea pasar
+   por Jugar. Con un valor no válido «Listo» está apagado y las pestañas tampoco salen. */
+for(const t of document.querySelectorAll('#scAjustesNav [data-sc-ir]')){
+    t.addEventListener('click', () => {
+        if(settingsNavDone.disabled || getCurrentView() !== VIEWS.settings){
+            return
+        }
+        const destino = document.getElementById(t.dataset.scIr)
+        // Novedades y las demás se cierran al volver a pulsarlas: si ya es la abierta, no se toca.
+        if(!destino.hasAttribute('aria-current')){
+            destino.click()
+        }
+        settingsNavDone.click()
+    })
+}
+
 /* Abre la carpeta de registros de la instancia seleccionada, con latest.log
    resaltado, para que el jugador pueda adjuntarlo en un ticket de soporte. */
 document.getElementById('settingsNavViewLogs').onclick = () => {
@@ -991,20 +1008,20 @@ async function resolveDropinModsForUI(){
 
     let dropinMods = ''
 
-    for(dropin of CACHE_DROPIN_MODS){
-        dropinMods += `<div id="${dropin.fullName}" class="settingsBaseMod settingsDropinMod" ${!dropin.disabled ? 'enabled' : ''}>
+    for(const dropin of CACHE_DROPIN_MODS){
+        dropinMods += `<div id="${sc$escapeHtml(dropin.fullName)}" class="settingsBaseMod settingsDropinMod" ${!dropin.disabled ? 'enabled' : ''}>
                     <div class="settingsModContent">
                         <div class="settingsModMainWrapper">
                             <div class="settingsModStatus"></div>
                             <div class="settingsModDetails">
-                                <span class="settingsModName">${dropin.name}</span>
+                                <span class="settingsModName">${sc$escapeHtml(dropin.name)}</span>
                                 <div class="settingsDropinRemoveWrapper">
-                                    <button class="settingsDropinRemoveButton" remmod="${dropin.fullName}">${Lang.queryJS('settings.dropinMods.removeButton')}</button>
+                                    <button class="settingsDropinRemoveButton" remmod="${sc$escapeHtml(dropin.fullName)}">${Lang.queryJS('settings.dropinMods.removeButton')}</button>
                                 </div>
                             </div>
                         </div>
                         <label class="toggleSwitch">
-                            <input type="checkbox" formod="${dropin.fullName}" dropin ${!dropin.disabled ? 'checked' : ''}>
+                            <input type="checkbox" formod="${sc$escapeHtml(dropin.fullName)}" dropin ${!dropin.disabled ? 'checked' : ''}>
                             <span class="toggleSwitchSlider"></span>
                         </label>
                     </div>
@@ -1074,7 +1091,7 @@ function bindDropinModFileSystemButton(){
  * of adding/removing the .disabled extension.
  */
 function saveDropinModConfiguration(){
-    for(dropin of CACHE_DROPIN_MODS){
+    for(const dropin of CACHE_DROPIN_MODS){
         const dropinUI = document.getElementById(dropin.fullName)
         if(dropinUI != null){
             const dropinUIEnabled = dropinUI.hasAttribute('enabled')

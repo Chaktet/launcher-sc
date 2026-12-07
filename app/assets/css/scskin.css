@@ -116,3 +116,8 @@
 @media(max-height:600px){#scSkinPanel{max-height:calc(100vh - 48px);padding-top:calc(8 * var(--u));padding-bottom:calc(7 * var(--u))}#scSkin .panel-head{padding-bottom:calc(10 * var(--u))}#scSkin .panel-body{padding-top:calc(12 * var(--u));padding-bottom:calc(12 * var(--u))}#scSkin .panel-foot{padding-top:calc(8 * var(--u))}#scSkin .preview-stage{min-height:calc(236 * var(--u))}#scSkin .preview-stage canvas{height:calc(224 * var(--u));width:calc(112 * var(--u))}#scSkin .privacy{margin-top:7px;margin-bottom:10px}#scSkin .method-tabs{margin-bottom:12px}}
 @media(max-width:1000px){#scSkinPanel{width:min(calc(870 * var(--u)),calc(100vw - 32px))}#scSkinPanel.compacto{width:min(600px,calc(100vw - 32px))}}
 @media(prefers-reduced-motion:reduce){#scSkin *,#scSkin *:before,#scSkin *:after{animation:none!important;transition:none!important}#scSkin .progress-track span{transform:translateX(90%)}}
+
+/* La sugerencia de cambiar skin, solo en la pestaña Jugar: seguía al jugador por Ajustes,
+   Novedades y Eventos tapando contenido. Al volver a Jugar sigue ahí. */
+body:has(#sc2TabJugar:not([aria-current])) #scAvisoUpd[data-clave='vincularSkin'],
+body:has(#landingContainer[style*='display: none']) #scAvisoUpd[data-clave='vincularSkin'] { display: none; }

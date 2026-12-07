@@ -111,7 +111,7 @@ async function showMainUI(data){
         const ScFondos = require('./assets/js/scfondos')
         const fondo = ScFondos.efectivo()
         const src = ScFondos.imagen(fondo)
-        ScFondos.ponerEnVentana(src)
+        ScFondos.ponerEnVentana(src, fondo)
         document.body.setAttribute('data-sc-fondo', fondo.id)
         // Si esa imagen no carga (fichero dañado), el incluido: nunca sin fondo.
         const prueba = new Image()

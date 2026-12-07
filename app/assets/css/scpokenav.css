@@ -295,7 +295,7 @@ body::before {
 }
 
 /* Pestañas: la barra de la tienda, a lo ancho. */
-#sc2Nav {
+#sc2Nav, #scAjustesNav {
     position: static !important;
     grid-column: 1 / -1;
     grid-row: 2;
@@ -414,7 +414,7 @@ body::before {
     clip-path: var(--pk-corner-8);
 }
 #landingContainer > #lower::before {
-    background: var(--sc-fondo) center 54% / cover no-repeat, var(--pk-cream);
+    background: var(--sc-fondo) center var(--sc-encuadre, 54%) / cover no-repeat, var(--pk-cream);
     box-shadow: var(--pk-sh-frame);
     z-index: -1;
 }
@@ -1482,7 +1482,7 @@ body::before {
     position: absolute;
     left: 0;
     right: 0;
-    top: 76px;
+    top: calc(var(--pk-cab) + var(--pk-tabs));
     bottom: 0;
     width: auto !important;
     height: auto !important;
@@ -1494,7 +1494,11 @@ body::before {
 }
 #settingsContainer > * { position: relative; }
 #scAjustesCabecera {
-    height: 76px;
+    /* Misma rejilla que la cabecera de la portada: las pestañas no se mueven al entrar. */
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: var(--pk-cab) var(--pk-tabs);
+    height: calc(var(--pk-cab) + var(--pk-tabs));
     margin: 0 -16px 16px !important;
     padding: 0 !important;
     border: 0 !important;
@@ -1534,7 +1538,8 @@ body::before {
 }
 #settingsNavItemsContent { gap: 4px !important; }
 .settingsNavItem {
-    height: 40px !important;
+    /* 35 y no 40: la fila de pestañas de arriba ocupa ese sitio y así caben las nueve sin desplazar. */
+    height: 35px !important;
     flex: none;
     padding: 0 16px !important;
     border: 0 !important;
@@ -1606,6 +1611,8 @@ body::before {
     font-weight: 700 !important;
     clip-path: var(--pk-corner-4);
 }
+/* launcher.css la deja en 12 px de alto: con este texto y relleno salía aplastada. */
+#settingsContainer .settingsSelServContent .serverListingVersion { height: auto !important; line-height: 16px !important; }
 #settingsAboutCurrentVersionCheck, #settingsUpdateVersionCheck,
 #settingsAboutCurrentVersionTitle, #settingsAboutCurrentVersionLine,
 #settingsUpdateVersionTitle, #settingsUpdateVersionLine,
@@ -2311,8 +2318,7 @@ body::before {
     #newsArticleContentScrollable { font-size: 16px !important; line-height: 24px !important; }
 
     #settingsContainer { grid-template-columns: 176px minmax(0, 1fr) !important; column-gap: 12px !important; padding: 0 12px 12px !important; }
-    #settingsContainer::before { top: 68px; }
-    #scAjustesCabecera { height: 68px; margin: 0 -12px 12px !important; }
+    #scAjustesCabecera { margin: 0 -12px 12px !important; }
     #scAjustesTitulo { font-size: 24px !important; }
     #scAjustesDesc { font-size: 14px !important; }
     .settingsTabHeaderText { font-size: 23px !important; line-height: 29px; }

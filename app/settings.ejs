@@ -9,6 +9,14 @@
             <img src="./assets/images/SealCircle.png" alt="">
             <span><small><%- lang('landing.sc2.brandKicker') %></small><b><%- lang('landing.sc2.brandName') %></b></span>
         </div>
+        <!-- Las mismas pestañas de la portada, en el mismo sitio. data-sc-ir: botón de la portada al que llevan. -->
+        <nav id="scAjustesNav" aria-label="<%- lang('landing.sc2.navLabel') %>">
+            <button class="sc2Tab" type="button" data-sc-ir="sc2TabJugar"><%- lang('landing.sc2.tabJugar') %></button>
+            <button class="sc2Tab" type="button" data-sc-ir="sc2TabEventos"><%- lang('landing.sc2.tabEventos') %></button>
+            <button class="sc2Tab" type="button" data-sc-ir="newsButton"><%- lang('landing.sc2.tabNovedades') %></button>
+            <button class="sc2Tab" type="button" data-sc-ir="sc2TabGaleria"><%- lang('landing.sc2.tabGaleria') %></button>
+            <button class="sc2Tab" type="button" aria-current="page"><%- lang('landing.sc2.tabAjustes') %></button>
+        </nav>
     </div>
     <div id="settingsContainerLeft">
         <div id="settingsNavContainer">
@@ -157,16 +165,17 @@
                 </div>
             </div>
             <div id="settingsModsContainer">
-                <div id="settingsReqModsContainer">
-                    <div class="settingsModsHeader"><%- lang('settings.requiredMods') %></div>
-                    <div id="settingsReqModsContent">
-
-                    </div>
-                </div>
+                <!-- Primero los que se pueden tocar: debajo de 57 obligatorios no los encontraba nadie. -->
                 <div id="settingsOptModsContainer">
                     <div class="settingsModsHeader"><%- lang('settings.optionalMods') %></div>
                     <div id="settingsOptModsContent">
                         
+                    </div>
+                </div>
+                <div id="settingsReqModsContainer">
+                    <div class="settingsModsHeader"><%- lang('settings.requiredMods') %></div>
+                    <div id="settingsReqModsContent">
+
                     </div>
                 </div>
                 <div id="settingsDropinModsContainer">

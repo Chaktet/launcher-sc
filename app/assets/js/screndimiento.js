@@ -92,7 +92,7 @@ function infoGpu(){
                 lose.loseContext()
             }
         }
-    } catch(e){
+    } catch(_e){
         // Sin WebGL (aceleración desactivada): se decide solo por RAM y núcleos.
     }
     const integrada = /(intel|uhd graphics|iris|hd graphics|radeon\(tm\) graphics|radeon graphics|vega \d+ graphics)/i.test(renderer)
@@ -201,11 +201,11 @@ function cierrePorMemoria(instancia, desde = 0){
         const b = Buffer.alloc(tam)
         fs.readSync(fd, b, 0, tam, st.size - tam)
         return /java\.lang\.OutOfMemoryError|Java heap space|GC overhead limit exceeded/i.test(b.toString('utf8'))
-    } catch(e){
+    } catch(_e){
         return false
     } finally {
         if(fd != null){
-            try { fs.closeSync(fd) } catch(e){ /* nada */ }
+            try { fs.closeSync(fd) } catch(_e){ /* nada */ }
         }
     }
 }

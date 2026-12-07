@@ -77,7 +77,9 @@ function validar(datos){
             }
         }
         vistos.add(f.id)
-        fondos.push({ id: f.id, nombre: f.nombre.slice(0, 60), fecha: f.fecha, archivos, sha256: sha })
+        fondos.push({ id: f.id, nombre: f.nombre.slice(0, 60), fecha: f.fecha, archivos, sha256: sha,
+            // Altura de la imagen que se ve en la franja de la portada (0 arriba, 100 abajo).
+            encuadre: Number.isFinite(f.encuadre) && f.encuadre >= 0 && f.encuadre <= 100 ? f.encuadre : null })
     }
     return fondos
 }
@@ -168,7 +170,14 @@ function efectivo(){
  * Ruta absoluta: una relativa dentro de una variable CSS se resuelve desde la hoja que la usa
  * (assets/css/), no desde la ventana, y el fondo incluido no cargaría (revisión de Codex).
  */
-function ponerEnVentana(src){
+function ponerEnVentana(src, fondo = null){
+    // La franja de la portada es mucho más baja que la imagen: cada fondo dice qué altura se ve,
+    // para no cortar cabezas (el de Navidad). Sin dato, el 54 % de siempre (scpokenav.css).
+    if(fondo != null && fondo.encuadre != null){
+        document.documentElement.style.setProperty('--sc-encuadre', fondo.encuadre + '%')
+    } else {
+        document.documentElement.style.removeProperty('--sc-encuadre')
+    }
     document.body.style.backgroundImage = `url("${src}")`
     document.documentElement.style.setProperty('--sc-fondo', `url("${new URL(src, document.baseURI).href}")`)
 }
@@ -182,7 +191,7 @@ function aplicar(fondo = efectivo()){
     return new Promise(resolve => {
         const img = new Image()
         img.onload = () => {
-            ponerEnVentana(src)
+            ponerEnVentana(src, fondo)
             document.body.setAttribute('data-sc-fondo', fondo.id)
             // Ajustes repinta sus tarjetas (también cuando el cambio es el automático).
             window.dispatchEvent(new CustomEvent('sc-fondo-cambiado', { detail: fondo.id }))

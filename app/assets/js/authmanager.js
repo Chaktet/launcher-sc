@@ -117,6 +117,8 @@ async function scConReintento(paso, peticion, intento, soloSinEnviar = false){
     }
 }
 
+// De Helios y sin uso (no hay login de Mojang); se queda para no chocar al traer cambios de allí.
+// eslint-disable-next-line no-unused-vars
 function mojangErrorDisplayable(errorCode) {
     switch(errorCode) {
         case MojangErrorCode.ERROR_METHOD_NOT_ALLOWED:
