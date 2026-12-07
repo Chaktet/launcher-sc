@@ -1,0 +1,22 @@
+/**
+ * Todas las pruebas que no necesitan abrir el launcher: npm test
+ *
+ * Se pasan solas antes de compilar el instalador firmado (predist:win:firmado) y en GitHub Actions.
+ * prueba-actualiza-mac.js va aparte: necesita un Mac y el .app ya compilado.
+ */
+const { spawnSync } = require('child_process')
+const path = require('path')
+
+const PRUEBAS = ['prueba-lista.js', 'prueba-candados.js', 'prueba-java-roto.js', 'prueba-carpeta-datos.js']
+let mal = 0
+for(const p of PRUEBAS){
+    const r = spawnSync(process.execPath, [path.join(__dirname, p)], { encoding: 'utf8', timeout: 240000 })
+    const ok = r.status === 0
+    console.log(`${ok ? 'OK  ' : 'MAL '} ${p}`)
+    if(!ok){
+        mal++
+        console.log((r.stdout + r.stderr).trim().split('\n').slice(-40).join('\n'))
+    }
+}
+console.log(mal === 0 ? 'PRUEBAS OK' : `${mal} FICHEROS DE PRUEBA FALLAN`)
+process.exit(mal === 0 ? 0 : 1)

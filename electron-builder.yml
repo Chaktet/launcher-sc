@@ -29,7 +29,11 @@ files:
   - '!.claude{,/**}'
   - '!tools{,/**}'
   - '!diseno*{,/**}'
-  - '!{CLAUDE.md,AGENTS.md,PRIVACY.md}'
+  - '!{CLAUDE.md,AGENTS.md,PRIVACY.md,README.md,historial.md}'
+  # servidor/ son las copias maestras de lo que se publica en el VPS (novedades, noticias): el launcher las baja
+  # de allí. .github es la CI. Se colaban en el app.asar hasta la 1.17.31.
+  - '!servidor{,/**}'
+  - '!.github{,/**}'
   - '!electron-builder.firmado.yml'
 
 # Linux: script de arranque que quita el sandbox solo donde el sistema lo bloquea.

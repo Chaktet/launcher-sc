@@ -1,6 +1,6 @@
 {
   "name": "sclauncher",
-  "version": "1.17.31",
+  "version": "1.18.0",
   "productName": "SC Launcher",
   "description": "Launcher oficial de servidorcobblemon.es — servidor de Minecraft Java con Cobblemon",
   "author": "Servidor Cobblemon (https://servidorcobblemon.es)",
@@ -22,18 +22,21 @@
     "dist:mac": "npm run dist -- -m",
     "dist:linux": "npm run dist -- -l",
     "lint": "eslint .",
+    "test": "node tools/pruebas.js",
+    "comprueba": "npm run lint && npm test",
+    "predist:win:firmado": "npm run comprueba",
     "postinstall": "node tools/parche-helios.js"
   },
   "engines": {
     "node": "22.x.x"
   },
   "dependencies": {
-    "@electron/remote": "^2.1.3",
-    "adm-zip": "^0.5.16",
+    "@electron/remote": "^2.1.4",
+    "adm-zip": "^0.6.1",
     "discord-rpc-patch": "^4.0.1",
     "ejs": "^3.1.10",
     "ejs-electron": "^3.0.0",
-    "electron-updater": "^6.7.3",
+    "electron-updater": "^6.8.11",
     "fs-extra": "^11.3.3",
     "github-syntax-dark": "^0.5.0",
     "got": "^11.8.5",
@@ -42,11 +45,11 @@
     "jquery": "^3.7.1",
     "lodash.merge": "^4.6.2",
     "semver": "^7.7.3",
-    "toml": "^3.0.0"
+    "toml": "^5.0.1"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.6.1",
-    "electron": "^39.2.7",
+    "electron": "~43.9.1",
     "electron-builder": "^26.4.0",
     "eslint": "^9.39.2"
   },

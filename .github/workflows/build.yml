@@ -4,14 +4,44 @@ name: Build
 # SignPath firma el artefacto producido por ESTE flujo, y así queda verificado
 # que el binario procede del código fuente de este repositorio.
 
+# Cada subida pasa el lint y las pruebas. Los instaladores (cuatro máquinas, ~15 min) solo se compilan al
+# preparar una versión: gh workflow run build.yml --ref master, o con una etiqueta v*. Antes se compilaban
+# dos veces en cada subida (master y main), también por un cambio de texto, y sin pasar ninguna prueba.
 on:
   push:
-    branches: [master, main]
+    # main no: se sube siempre junto a master con el mismo commit.
+    branches: [master, 'feat/**', 'fix/**']
     tags: ['v*']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  comprueba:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v6
+
+      - name: Preparar Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint y pruebas
+        run: npm run comprueba
+
+      - name: Fallos de seguridad conocidos en lo que lleva el launcher
+        run: npm audit --omit=dev --audit-level=high
+
   build-windows:
+    needs: comprueba
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     runs-on: windows-latest
 
     permissions:
@@ -78,6 +108,8 @@ jobs:
   # Mac y Linux (desde la 1.17.8). Los runners de GitHub son gratis en repos públicos.
   # Sin firma de Apple ni SignPath: el artefacto de aquí ES el que se publica.
   build-mac:
+    needs: comprueba
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     runs-on: macos-latest
 
     steps:
@@ -128,11 +160,13 @@ jobs:
             dist/latest-mac.yml
           if-no-files-found: error
 
-  # Macs Intel con macOS 10.15 Catalina (iMac 2013 y similares, desde la 1.17.15): Electron 39
+  # Macs Intel con macOS 10.15 Catalina (iMac 2013 y similares, desde la 1.17.15): Electron 43
   # pide macOS 12, así que va aparte con Electron 32 (el último que arranca en 10.15; ya sin
   # parches de seguridad). Canal propio: se actualiza con catalina-mac.yml y nunca baja la
   # versión normal, que en su Mac no abriría.
   build-mac-catalina:
+    needs: comprueba
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     runs-on: macos-15-intel
 
     steps:
@@ -190,6 +224,8 @@ jobs:
           if-no-files-found: error
 
   build-linux:
+    needs: comprueba
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
     runs-on: ubuntu-latest
 
     steps:
