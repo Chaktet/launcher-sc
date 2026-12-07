@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Ruleta-del-casino-apuesta-entre-numeros-y-mira-al-resto",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ruleta del casino: apuesta entre números y mira al resto",
+      "puntos": [
+        "Qué es: en la ruleta del casino ya puedes poner fichas entre dos números, en la esquina de cuatro, en una fila o en una columna, además de números sueltos, colores y docenas.",
+        "Cómo se usa: abre el PokéNav, entra en Casino y pulsa «Ruleta». Elige una ficha, toca una casilla o la línea entre dos números y pulsa «Confirmar».",
+        "Las fichas de los demás jugadores de tu mesa aparecen en el tapete y se apilan mientras apuestan. Con «Ver todos» (o «En la mesa» en ventanas pequeñas) ves quién apuesta y cuánto.",
+        "«Repetir» pone otra vez tu apuesta de la ronda anterior y «Doblar» la sube al doble. Ninguno gasta dinero hasta que confirmas.",
+        "Cuando se cierran las apuestas, ves girar la rueda en la pantalla. Al caer la bola, se quedan en el tapete solo las fichas que ganan.",
+        "Ojo: cierra el juego y ábrelo otra vez desde el launcher para tener la pantalla nueva."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-El-Royale-ya-no-borra-tu-equipo-si-vienes-de-la-Torre",
       "fecha": "2026-12-07",
       "tipo": "servidor",
