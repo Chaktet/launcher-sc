@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-modpack-Arreglos-en-Crianza-Trayectoria-y-Juegos-del-dia",
+      "fecha": "2026-12-07",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Arreglos en Crianza, Trayectoria y Juegos del día",
+      "puntos": [
+        "Crianza: en «Cómo funciona», el texto ya no sale cortado por el lado izquierdo.",
+        "Trayectoria: las metas de horas que ya conseguiste ahora salen marcadas en verde como «Conseguida».",
+        "Juegos del día: «Elige sus tipos» y «Supereficaz» tenían el nombre y el icono cambiados entre sí.",
+        "Cómo lo recibes: entra con el launcher y se actualiza solo. Si tenías el juego abierto, ciérralo antes."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-8-Llaves-Pokemon-por-1-Legendaria-una-vez-cada-7-dias",
       "fecha": "2026-12-07",
       "tipo": "servidor",
