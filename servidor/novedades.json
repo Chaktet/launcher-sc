@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-La-ruleta-legendaria-ya-no-te-anula-el-giro",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La ruleta legendaria ya no te anula el giro",
+      "puntos": [
+        "En la ruleta legendaria (/tradelegendario) apuestas un legendario de tu equipo. Si lo acababas de cambiar por otro desde el PC, el giro se anulaba y te lo devolvía. Ya gira a la primera.",
+        "A veces la ruleta no dejaba girar durante unos minutos aunque Kanto y Kalos estuvieran bien. También está arreglado."
+      ]
+    },
+    {
       "id": "2026-12-07-modpack-Casillas-para-marcar-al-vender-Pokemon-del-PC",
       "fecha": "2026-12-07",
       "tipo": "modpack",
