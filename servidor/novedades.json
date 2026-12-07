@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Ruleta-Legendaria-el-giro-ya-termina-solo",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ruleta Legendaria: el giro ya termina solo",
+      "puntos": [
+        "Al girar en /tradelegendario, la pantalla se quedaba en «Girando…» hasta que pulsabas «Saltar». Ahora, cuando la ruleta se para, el resultado se abre solo. «Saltar» sigue ahí si no quieres esperar.",
+        "La fila de Pokémon que pasa por la ruleta se quedaba vacía por la derecha al pararse. Ya se ve completa durante todo el giro."
+      ]
+    },
+    {
       "id": "2026-12-07-pack-SC-3.3.83",
       "fecha": "2026-12-07",
       "tipo": "pack",
