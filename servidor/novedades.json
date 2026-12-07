@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-modpack-PRO-fuera-el-recuadro-con-el-nombre-del-bloque",
+      "fecha": "2026-12-07",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "PRO: fuera el recuadro con el nombre del bloque",
+      "puntos": [
+        "Al apuntar a un bloque o a una criatura ya no sale arriba el recuadro oscuro con su nombre. Se montaba con avisos como el de «Legendario en Kalos».",
+        "Cómo lo recibes: cierra el juego y pulsa JUGAR en el launcher. Solo cambia en el perfil PRO; LITE y SUPER LITE no lo llevan."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Elige-tu-caja-y-gira-la-llave-para-abrirla",
       "fecha": "2026-12-07",
       "tipo": "servidor",
