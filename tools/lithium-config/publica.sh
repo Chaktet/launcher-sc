@@ -4,9 +4,9 @@
 set -euo pipefail
 D=$(cd "$(dirname "$0")" && pwd)
 T=$(mktemp -d)
-K=/c/Users/Chaktet/.ssh/servers-mc/id_ed25519
-PROXY="ssh -i $K -o BatchMode=yes -o StrictHostKeyChecking=no -W %h:%p ubuntu@15.235.13.90"
-ovh() { ssh -i "$K" -o BatchMode=yes -o ConnectTimeout=30 -o StrictHostKeyChecking=no -o ProxyCommand="$PROXY" ubuntu@100.101.9.93 "$@"; }
+# Public repository: the ssh command to the download server comes from outside (INFRA-MAP.md).
+: "${SC_OVH_SSH:?set SC_OVH_SSH to the ssh command that reaches the download server}"
+ovh() { $SC_OVH_SSH "$@"; }
 L=/var/www/packs/launcher
 FECHA=$(date -u +%Y%m%d-%H%M%S)
 F=$D/lithium.properties
@@ -37,6 +37,7 @@ ovh "set -e; [ \"\$(md5sum < $L/distribution.json | cut -d' ' -f1)\" = $M0 ] || 
        && sudo chmod --reference=$L/distribution.json $L/distribution.json.nuevo && sudo mv -f $L/distribution.json.nuevo $L/distribution.json
      rm -f /tmp/lithium.properties.$MF /tmp/distribution.lithium.json; md5sum $L/distribution.json"
 echo "copia del manifiesto anterior: $L/_backup-lithium-$FECHA/"
+node E:/RESOURCE-MC/herramientas/firma-lista.js "$(cygpath -w "$T/nuevo.json")"   # launchers 1.18.0+ only read the signed list
 
 # 3. verify through Cloudflare (what players get)
 for i in 1 2 3 4 5 6; do

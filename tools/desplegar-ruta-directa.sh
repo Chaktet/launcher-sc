@@ -4,7 +4,7 @@
 #   bash tools/desplegar-ruta-directa.sh
 #
 # REQUISITO PREVIO, y no se puede automatizar desde aqui: el registro DNS
-#   directo.servidorcobblemon.es  A  51.79.83.226   con la nube de Cloudflare
+#   directo.servidorcobblemon.es  A  <IP de OVH-A>   con la nube de Cloudflare
 #   DESACTIVADA (gris). Si esta naranja, el trafico vuelve a pasar por Cloudflare
 #   y todo esto no sirve de nada.
 #
@@ -19,7 +19,7 @@
 set -euo pipefail
 
 HOST=directo.servidorcobblemon.es
-ORIGEN=51.79.83.226
+ORIGEN=${SC_OVH_IP:?pon en SC_OVH_IP la IP publica de OVH-A}
 RAIZ=/var/www/packs
 VHOST=/etc/apache2/sites-available/directo.conf
 

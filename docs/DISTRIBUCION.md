@@ -7,7 +7,7 @@ Hay dos cosas que se publican y siguen caminos distintos:
 | Qué | Se genera con | Acaba en |
 |---|---|---|
 | **El modpack** (`distribution.json` + mods + packs) | Nebula → `sc-distribution` | `descargas.servidorcobblemon.es/launcher/` |
-| **El instalador** (`SC-Launcher-setup.exe`) | GitHub Actions → SignPath | Releases de GitHub + `descargas.servidorcobblemon.es/` |
+| **El instalador** (`SC-Launcher-setup.exe`) | `npm run dist:win:firmado` (Certum); Mac y Linux, GitHub Actions | Releases de GitHub + `descargas.servidorcobblemon.es/` |
 
 Actualizar el modpack **no** requiere publicar un launcher nuevo, y al revés. Son ciclos
 independientes, y conviene tener claro por qué, porque es una confusión fácil:
@@ -33,6 +33,31 @@ tira sola tras cualquier fallo del juego o del arranque y al reparar. El parche 
 
 Lo que **sí** exige versión nueva es tocar el propio launcher — y eso incluye el fondo
 `app/assets/images/backgrounds/0.jpg`, que por convención es la portada del pack vigente.
+
+### La lista firmada (desde la 1.18.0)
+
+**Publicar = cambiar `distribution.json` Y firmarla.** Los launchers 1.18.0 o posteriores no leen `distribution.json`:
+leen `launcher/lista.json` (403 bytes: huella, tamaño, fecha, Java y firma) y, si la huella cambió,
+`launcher/listas/<sha256>.bin` (la misma lista comprimida, 1,4 MB). Así nadie que entre en el servidor de descargas
+puede meter un programa en el PC de los jugadores: la clave privada solo está en el PC de Felix.
+
+```bash
+# justo después de que el script de publicación cambie distribution.json, con el fichero que montaste TÚ
+node E:/RESOURCE-MC/herramientas/firma-lista.js <distribution.nuevo.json>
+node E:/RESOURCE-MC/herramientas/firma-lista.js --estado    # FIRMADA / SIN FIRMAR (sale con 3)
+```
+
+- Imprime cada fichero que cambia frente a la última lista firmada. **Hay que leerlo**: tienen que ser tus cambios.
+- **Nunca** se firma una lista bajada del servidor: sería firmar lo que haya puesto un intruso. Si hace falta una base
+  limpia, `--baja <fichero>` da la última firmada, ya comprobada.
+- Sin firmar no se rompe nada, pero los launchers nuevos se quedan en la lista anterior. Lo avisan el hook `firma-falta`
+  al terminar la conversación y el vigilante `mc-monitor` a Felix si pasa una hora.
+- **Volver atrás:** publicar la `distribution.json` antigua y firmarla otra vez. El launcher rechaza una fecha de firma
+  más vieja que la que ya tiene, no un contenido más viejo.
+- `distribution.json` se sigue publicando igual: la usan los launchers anteriores y las descargas sin launcher.
+- El Java de Windows va dentro de la firma; la herramienta comprueba antes su huella contra la de Adoptium.
+- **Clave:** `~/.sc-secrets/launcher-ed25519.pem` (copia en el respaldo diario). Si se pierde, hay que sacar una versión
+  del launcher con otra clave pública en `sclista.js`; hasta instalarla, los jugadores siguen con la última lista firmada.
 
 ---
 
@@ -295,14 +320,20 @@ se cae y baja el instalador entero.
 
 Subir la versión en [package.json](../package.json) es lo que dispara todo.
 
+### Cada cuánto se publica
+
+**Como mucho una versión por semana**, con todo lo que haya listo, salvo algo urgente: que no se pueda jugar o entrar, un
+fallo de seguridad o la pérdida de datos de un jugador (Felix, 07-12-2026). Cada versión obliga a todos a descargar
+~100 MB y empieza de cero la reputación del fichero en los antivirus. Mods, packs y textos no necesitan versión.
+
 ### Publicar una versión, paso a paso
 
-Verificado publicando la 1.5.9 el 2026-08-05.
-
 ```bash
-# 1. subir version en package.json
-# 2. compilar
-npm run dist:win
+# 1. subir version en package.json, commit y push (master y main)
+# 2. los de Mac y Linux, en GitHub (desde la 1.18.0 NO se compilan en cada subida: hay que pedirlo)
+gh workflow run build.yml -R Chaktet/launcher-sc --ref master
+# 2b. Windows, firmado, desde PowerShell con SimplySign Desktop conectado (pasa antes lint y pruebas)
+npm run dist:win:firmado
 
 # 3. release de GitHub con los TRES ficheros (es lo que alimenta el auto-update)
 gh release create vX.Y.Z --repo Chaktet/launcher-sc \
@@ -373,7 +404,7 @@ gh release upload vX.Y.Z -R Chaktet/launcher-sc dist/ci/*.dmg dist/ci/*.zip dist
   dist/ci/latest-mac.yml dist/ci/SC-Launcher-linux.AppImage dist/ci/latest-linux.yml
 ```
 
-- **Mac Intel con macOS 10.15 Catalina (desde 02-11-2026):** Electron 39 pide macOS 12, así que el trabajo
+- **Mac Intel con macOS 10.15 Catalina (desde 02-11-2026):** el Electron normal pide macOS 12, así que el trabajo
   `build-mac-catalina` (`macos-15-intel`) saca aparte `SC-Launcher-catalina-mac-x64.{dmg,zip}` con Electron 32.3.3 (el
   último que arranca en 10.15; ya sin parches de seguridad) y canal propio `catalina-mac.yml`: esos Mac se actualizan
   entre ellos y nunca bajan la versión normal. **Cada release lleva también estos ficheros** (artefacto
@@ -415,7 +446,7 @@ descargas.servidorcobblemon.es
    Cloudflare  ── termina el TLS ──┐
                                    │  HTTP plano al origen, puerto 80
                                    ▼
-   OVH-A · 51.79.83.226 · ns5000440 · Apache 2
+   OVH-A · Apache 2
         │
         └─ vhost /etc/apache2/sites-enabled/packs.conf
               ServerName packs.vertix.lat   ← ¡no es "descargas"!
@@ -517,14 +548,8 @@ Los `.exe` van con `no-cache`, así que ahí sí se puede reemplazar en sitio.
 
 > Verificado ejecutándolo el 2026-08-05 publicando el pack 2.1.1.
 
-El acceso es encadenado, pero **no por el bastión Hetzner**: se salta por otro OVH y se entra por la
-IP de Tailscale. La clave está en local.
-
-```bash
-K=/c/Users/Chaktet/.ssh/servers-mc/id_ed25519
-PROXY="ssh -i $K -o BatchMode=yes -o StrictHostKeyChecking=no -W %h:%p ubuntu@15.235.13.90"
-ssh -i "$K" -o ProxyCommand="$PROXY" ubuntu@100.101.9.93
-```
+El acceso al servidor está en la documentación interna (`INFRA-MAP.md`), no en este repositorio, que es público.
+`conectar` es esa conexión.
 
 El zip es **idéntico en PRO y LITE**, así que se sube una sola vez y se copia dentro del servidor.
 Subirlo dos veces es tirar 143 MB para nada:
@@ -542,6 +567,9 @@ conectar "sudo cp /home/ubuntu/SC-Pack-nuevo.zip $PRO && sudo cp /home/ubuntu/SC
 
 # 3. el distribution.json (con el ?v= ya repuesto)
 tar czf - distribution.json | conectar "cat > /home/ubuntu/d.tgz && sudo tar xzf /home/ubuntu/d.tgz -C $DEST && rm /home/ubuntu/d.tgz"
+
+# 4. la firma: sin ella no llega a los launchers 1.18.0 o posteriores
+node E:/RESOURCE-MC/herramientas/firma-lista.js distribution.json
 ```
 
 Es solo copiar ficheros estáticos: **no reinicia Apache ni nada más**, y no desconecta a ningún jugador.
@@ -568,6 +596,9 @@ Es solo copiar ficheros estáticos: **no reinicia Apache ni nada más**, y no de
 ### Al publicar, comprobar
 
 ```bash
+# la lista está firmada
+node E:/RESOURCE-MC/herramientas/firma-lista.js --estado
+
 # distribution.json actualizado (mira Last-Modified)
 curl -sI https://descargas.servidorcobblemon.es/launcher/distribution.json
 

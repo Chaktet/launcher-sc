@@ -379,6 +379,7 @@ El texto de SC-04 depende de la causa que resume helios-core (`displayable` en e
 | `ERR_SSL_WRONG_VERSION_NUMBER`, `EPROTO` | Contesta HTTP normal en el 443: portal cautivo (wifi de hotel o tren) o página de bloqueo sin TLS | Igual que `ETIMEDOUT` |
 | Error de certificado | Alguien contesta con un certificado que no es el nuestro | Diagnostica los dos caminos (abajo) |
 | `ENOSPC` | Disco lleno | Mensaje propio |
+| `SC_HASH` (1.18.0) | El fichero llega, pero dañado o cambiado por el camino: su MD5 no es el de la lista | Lo baja hasta 3 veces; si sigue mal, mensaje propio que pide mirar el antivirus y la red. Muchos a la vez con el mismo fichero = lo publicado no coincide con la lista: comprobar el MD5 por Cloudflare |
 
 El cambio a la ruta directa es **automático**: si se arregla solo, el jugador no llega a ver el error, y si has recibido un informe SC-04 es que no se pudo. Una vez cambiada, la ruta directa **se mantiene mientras funcione**; si es ella la que falla **y la normal ya responde**, el launcher vuelve a la normal para el siguiente intento (ver [DISTRIBUCION.md](DISTRIBUCION.md)). Si fallan las dos a la vez, lo más probable es que el jugador se haya quedado sin conexión, y no se toca nada. La línea `Ruta:` del informe dice por cuál fue el intento que falló, por cuál va ahora y cuántos cambios automáticos lleva la sesión. Hasta la 1.6.0 había que pulsar Reintentar y **solo** se probaba con timeouts, así que a los clientes de Digi no les saltaba nunca.
 

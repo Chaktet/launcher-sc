@@ -5,16 +5,14 @@
 # Solo ficheros estaticos: no reinicia nada ni desconecta a nadie.
 set -e
 
-K=/c/Users/Chaktet/.ssh/servers-mc/id_ed25519
-PROXY="ssh -i $K -o BatchMode=yes -o StrictHostKeyChecking=no -W %h:%p ubuntu@15.235.13.90"
-REMOTO=ubuntu@100.101.9.93
+# Repositorio público: la orden ssh del servidor de descargas viene de fuera (INFRA-MAP.md).
+: "${SC_OVH_SSH:?pon en SC_OVH_SSH la orden ssh hasta el servidor de descargas}"
 DEST=/var/www/packs/launcher
 PRO=$DEST/servers/ServidorCobblemon-1.21.1/files/resourcepacks/SC-Pack.zip
 LITE=$DEST/servers/ServidorCobblemonLite-1.21.1/files/resourcepacks/SC-Pack.zip
 
 conectar() {
-    ssh -i "$K" -o BatchMode=yes -o ConnectTimeout=30 -o StrictHostKeyChecking=no \
-        -o ProxyCommand="$PROXY" "$REMOTO" "$@"
+    $SC_OVH_SSH "$@"
 }
 
 cd /e/PROYECTOS-MC/sc-distribution
@@ -42,3 +40,7 @@ echo
 echo "== comprobacion final en el origen =="
 conectar "md5sum $PRO $LITE; ls -l $PRO"
 echo "esperado: $ESPERADO"
+
+echo
+echo "== firma: sin ella no llega a los launchers 1.18.0 o posteriores =="
+node E:/RESOURCE-MC/herramientas/firma-lista.js distribution.json

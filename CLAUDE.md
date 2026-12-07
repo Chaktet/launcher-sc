@@ -58,6 +58,13 @@ Infra del ecosistema: `E:\cobblemon-web\infra\INFRA-MAP.md` (del 22/05/2026, ver
 - **No reemplaces un `.zip` del pack conservando el nombre.** Apache los sirve `immutable` con
   un año de caché: jugadores y Cloudflare seguirían dando el viejo. Versiona el nombre del fichero.
   Ver [docs/DISTRIBUCION.md](docs/DISTRIBUCION.md).
+- **Publicar mods o pack = cambiar `distribution.json` Y firmarla** con
+  `node E:/RESOURCE-MC/herramientas/firma-lista.js <distribution.nuevo.json>`. Sin la firma no llega a los launchers
+  1.18.0 o posteriores. Ver [docs/DISTRIBUCION.md](docs/DISTRIBUCION.md) «La lista firmada».
+- **Como mucho una versión del launcher por semana**, salvo urgencia (no se puede jugar o entrar, seguridad, pérdida de
+  datos). Felix 07-12-2026.
+- **Este repositorio es público.** `historial.md` no se sube (está en `.gitignore`; `commit.mjs` lo guarda en un
+  repositorio local aparte, `.git/privado`). Nada de IP de servidores, claves ni rutas de acceso en docs o scripts.
 - Al añadir un código de error nuevo, actualiza la tabla de [docs/ERRORES.md](docs/ERRORES.md): es la
   que usa soporte.
 
@@ -79,5 +86,6 @@ Infra del ecosistema: `E:\cobblemon-web\infra\INFRA-MAP.md` (del 22/05/2026, ver
 ```bash
 npm install
 npm start          # desarrollo
+npm run comprueba  # lint + pruebas, antes de cada commit
 npm run dist:win   # instalador en dist/
 ```

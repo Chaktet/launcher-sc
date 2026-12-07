@@ -6,3 +6,6 @@
 /dist/
 # Permisos personales de Claude Code (no se comparten)
 .claude/settings.local.json
+
+# Diario interno: este repositorio es publico. Se versiona en local, en .git/privado (commit.mjs)
+/historial.md

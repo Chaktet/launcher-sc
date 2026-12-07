@@ -1,6 +1,6 @@
 # Arquitectura del SC Launcher
 
-> Estado verificado: 2026-08-03 · rama `master`, versión `1.5.8` en `package.json`.
+> Estado verificado: 2026-12-07 · versión `1.18.0`.
 > Actualiza este documento cuando cambie el flujo de arranque o se añada un módulo propio.
 
 ## Qué es
@@ -23,11 +23,14 @@ distinguir de un vistazo el código heredado del propio y hacer merges del upstr
 | [app/assets/js/registro.js](../app/assets/js/registro.js) | **Propio.** Registro a disco + captura de errores globales. |
 | [app/assets/js/sccandado.js](../app/assets/js/sccandado.js) | **Propio.** Candados de fichero (Windows): saber si el juego, el vigilante u otro launcher siguen vivos sin preguntar a Windows por procesos. **Nunca volver a PowerShell, WMI, `tasklist` ni `taskkill`**: los antivirus lo puntúan (1.17.24). Prueba: `node tools/prueba-candados.js`. |
 | [app/assets/js/scjuegoabierto.js](../app/assets/js/scjuegoabierto.js) | **Propio.** PID del juego en `<instancias>/sc-juego.pid`: reconoce un Minecraft abierto de una sesión anterior del launcher. |
-| [app/assets/js/distromanager.js](../app/assets/js/distromanager.js) | URL de la distribución remota. |
+| [app/assets/js/distromanager.js](../app/assets/js/distromanager.js) | URL de la distribución remota y enganche de la lista firmada. |
+| [app/assets/js/sclista.js](../app/assets/js/sclista.js) | **Propio (1.18.0).** Lista de ficheros firmada: baja el puntero, comprueba la firma y la fecha, y solo entonces la lista. Ver [DISTRIBUCION.md](DISTRIBUCION.md) «La lista firmada». Prueba: `tools/prueba-lista.js`. |
 | [app/assets/js/configmanager.js](../app/assets/js/configmanager.js) | Configuración del jugador en disco (RAM, cuentas, servidor elegido, `perfilElegido`). |
+| [app/assets/js/scsesion.js](../app/assets/js/scsesion.js) | **Propio (1.18.0).** Cifra las sesiones de `config.json` con la cuenta de Windows (`safeStorage`). Solo Windows: en Mac sin firma de Apple saldría el aviso del llavero y en Linux depende del escritorio. |
 | [app/assets/js/scripts/uibinder.js](../app/assets/js/scripts/uibinder.js) | `switchView()` — transiciones entre pantallas. Arranque de la UI. |
 | [app/assets/js/scripts/uicore.js](../app/assets/js/scripts/uicore.js) | Auto-actualización del launcher + insignia de versión. |
-| [app/assets/js/scripts/landing.js](../app/assets/js/scripts/landing.js) | Pantalla principal, botón JUGAR, **diagnóstico de errores de arranque**, parches a `options.txt`. |
+| [app/assets/js/scripts/landing.js](../app/assets/js/scripts/landing.js) | Pantalla principal y botón JUGAR. Desde la 1.18.0 el resto vive en los ficheros de la fila siguiente. |
+| `scripts/sc*.js` | Cortados de landing.js: `scfallos` (diagnóstico de errores de arranque), `scinformes` (avisos anónimos), `scrutas` (ruta directa y modo lento), `scprevias` (comprobaciones antes de jugar y parches a `options.txt`), `scdescargajava`, `scarranque` (lanzar el juego), `scnoticiasvista`, `scportada`. **Comparten un solo ámbito global**: el orden de carga está en [landing.ejs](../app/landing.ejs) y un nombre repetido pisa al otro; `npm run lint` avisa de los que no existen. |
 | [app/assets/js/scripts/settings.js](../app/assets/js/scripts/settings.js) | Ajustes: mods, **shaders**, **paquetes de recursos**, cuentas, Java, acerca de. |
 | [app/assets/js/scripts/overlay.js](../app/assets/js/scripts/overlay.js) | Diálogos superpuestos y selector de versión PRO/LITE. |
 | [app/assets/lang/_custom.toml](../app/assets/lang/_custom.toml) | Todos los textos. **Nada de cadenas literales en el JS de UI.** |
@@ -172,6 +175,22 @@ problema, así que:
   (`<launcher>/sc-conexion.json`), se espera 5 s y se reintenta sola, antes que la ruta directa.
   Caduca a los 30 días para volver a probar a toda velocidad.
 
+### Descargas propias ([tools/helios/ScDescarga.js](../tools/helios/ScDescarga.js), 1.18.0)
+
+Sustituye la cola de `helios-core` desde el parche 9 de [tools/parche-helios.js](../tools/parche-helios.js):
+
+- La cola de helios era cuadrática: con ~14.000 ficheros la barra se quedaba quieta unos 45 s antes de empezar.
+- Cada fichero que ya está, idéntico, en el otro perfil se **copia** del disco en vez de bajarlo (PRO y LITE comparten casi todo).
+- Lo bajado se comprueba con su MD5. Si llega dañado se vuelve a bajar, hasta 3 veces; si sigue mal, `SC_HASH` (ver
+  [ERRORES.md](ERRORES.md), SC-04). Antes se daba por bueno y el juego fallaba al abrir.
+
+### Versión de Electron
+
+Windows, Linux y Mac normal: **Electron 43** (desde la 1.18.0). No se salta a la 44 sin más: deja fuera macOS 12 y quita
+`clipboard` de las páginas, que usan `scfallos.js` e `scinformes.js` para copiar el informe. Electron solo mantiene sus
+tres últimas versiones: mirar la fecha de fin de la 43 en <https://endoflife.date/electron> y preparar el salto antes.
+Mac con Catalina: Electron 32.3.3 para siempre (Node 20): nada de funciones de Node más nuevas en el código del launcher.
+
 ### Error fatal de arranque ofrece reintentar
 
 La causa más habitual es un corte pasajero de conexión. Antes la única salida era cerrar y volver a
@@ -182,10 +201,13 @@ abrir a mano; ahora el botón principal hace `reload()` y el secundario cierra.
 ```bash
 npm install
 npm start          # modo desarrollo
+npm run comprueba  # lint + pruebas; pasa solo antes de dist:win:firmado y en cada subida a GitHub
 npm run dist:win   # instalador de Windows en dist/
 ```
 
-Node.js 20+ (CI usa 22). Los instaladores publicados se generan en GitHub Actions —
+Desde Electron 42 `npm install` ya no baja el programa: si `npm start` dice que falta, `npx install-electron`.
+
+Node.js 22. El instalador de Windows se compila y firma en el PC de Felix; los de Mac y Linux, en GitHub Actions —
 ver [DISTRIBUCION.md](DISTRIBUCION.md).
 
 ## Documentos hermanos
