@@ -1,5 +1,7 @@
 # Teclas de los mods del launcher (revisión del 02-11-2026)
 
+> **07-12-2026: Jade ya no se reparte** (quitado de PRO). Sus filas de abajo son de la revisión de noviembre.
+
 Qué teclas añaden, cambian o necesitan los mods que reparte el launcher, y cuáles chocan para un jugador que entra
 **por primera vez** (instalación nueva: tecla de fábrica del mod + lo que impone nuestro `options.txt` + el parche
 `SC_TECLAS_EN_CONFLICTO` del launcher, que pone los mismos valores).
