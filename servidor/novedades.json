@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Elige-tu-caja-y-gira-la-llave-para-abrirla",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Elige tu caja y gira la llave para abrirla",
+      "puntos": [
+        "Qué es: al abrir una caja con una llave eliges una de tres cajas cerradas, giras la llave y ves pasar muchos de los premios que pueden salir antes de que se pare en el tuyo.",
+        "Cómo se usa: en el PokéNav entra en «Llaves y cajas» y abre una caja. Elige una de las tres, mantén pulsado para girar la llave y, al final, toca la carta para ver tu premio.",
+        "Si tienes prisa, elige una caja y pulsa «Abrir ya»: se abre sin tener que girar la llave y el premio te llega igual.",
+        "Si abres 10 llaves a la vez, te salen 10 cartas boca abajo. Puedes tocarlas una a una o pulsar «Girar todas».",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher. Se actualiza solo y ya verás las tres cajas."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Ruleta-Legendaria-15-giros-fallados-eliges-legendario",
       "fecha": "2026-12-07",
       "tipo": "servidor",
