@@ -49,6 +49,10 @@
 //    Solo traducía los errores de red: un EPERM del antivirus o un ENOENT llegaba al
 //    launcher como `displayable: undefined` y el SC-03 salía sin pista. Ahora manda
 //    «Local error (CÓDIGO): mensaje» y landing.js saca de ahí el código del aviso.
+//
+// 9. Descarga propia (1.18.0) · FullRepairReceiver + tools/helios/ScDescarga.js
+//    Sin la espera de hasta 45 s antes de la primera petición, reutilizando los ficheros
+//    del otro perfil y repitiendo los que llegan dañados.
 const fs = require('fs')
 const path = require('path')
 
@@ -135,13 +139,13 @@ const CACHE_REQ = 'require(\'../../common/util/ScCacheValidacion\')'
 
 // El módulo de caché se copia SIEMPRE que haya cambiado, para que una versión nueva de
 // tools/helios/ScCacheValidacion.js llegue aunque los demás parches ya estén puestos.
-{
-    const origen = path.join(__dirname, 'helios', 'ScCacheValidacion.js')
-    const destino = path.join(DIST, 'common', 'util', 'ScCacheValidacion.js')
+for(const [nombre, carpeta] of [['ScCacheValidacion.js', path.join('common', 'util')], ['ScDescarga.js', 'dl']]){
+    const origen = path.join(__dirname, 'helios', nombre)
+    const destino = path.join(DIST, carpeta, nombre)
     const src = fs.readFileSync(origen, 'utf8')
     if(!fs.existsSync(destino) || fs.readFileSync(destino, 'utf8') !== src){
         fs.writeFileSync(destino, src)
-        console.log('[parche-helios] copiado ScCacheValidacion.js')
+        console.log('[parche-helios] copiado ' + nombre)
     }
 }
 
@@ -358,3 +362,35 @@ parchear(path.join('dl', 'receivers', 'FullRepairReceiver.js'), MARCA_LOCAL, s =
     + '        }\n'
     + '        else {\n            return undefined;\n        }\n    }\n    async validate(message) {',
     'FullRepairReceiver.js'), 'texto de los fallos locales (disco, antivirus) en parseError')
+
+// --- 9. Descarga propia: sin espera inicial, reutiliza y comprueba (1.18.0) -----------
+// El porqué de cada cosa está en tools/helios/ScDescarga.js.
+const MARCA_DESCARGA = '/* sc-descarga */'
+parchear(path.join('dl', 'receivers', 'FullRepairReceiver.js'), MARCA_DESCARGA, s => {
+    s = reemplazarLiteral(s,
+        '        this.assets = assets;\n',
+        '        ' + MARCA_DESCARGA + '\n'
+        + '        this.scDistribution = distribution;\n'
+        + '        this.assets = require(\'../ScDescarga\').sinRepetir(assets);\n',
+        'FullRepairReceiver.js')
+    return reemplazarTramo(s,
+        '        const receivedEach = await (0, DownloadEngine_1.downloadQueue)(this.assets, received => {',
+        '        for (const processor of this.processors) {\n            await processor.postDownload();',
+        '        const scRes = await require(\'../ScDescarga\').descargarTodo(this.assets, {\n'
+        + '            distribution: this.scDistribution,\n'
+        + '            bajar: DownloadEngine_1.downloadFile,\n'
+        + '            validar: FileUtils_1.validateLocalFile,\n'
+        + '            log,\n'
+        + '            alRecibir: received => {\n'
+        + '                const nextPercent = Math.min(100, Math.trunc((received / expectedTotalSize) * 100));\n'
+        + '                if (currentPercent !== nextPercent) {\n'
+        + '                    currentPercent = nextPercent;\n'
+        + '                    process.send({ response: \'downloadProgress\', percent: currentPercent });\n'
+        + '                }\n'
+        + '            }\n'
+        + '        });\n'
+        + '        log.info(`descarga: ${scRes.bajados} bajados, ${scRes.copiados} copiados de otro perfil, ${scRes.repetidos} repetidos por llegar dañados`);\n'
+        // Lo recién comprobado queda en la caché: el arranque siguiente no lo relee.
+        + '        await ' + CACHE_REQ + '.guardar();\n',
+        'receivedEach[asset.id]', 'FullRepairReceiver.download')
+}, 'descarga sin espera inicial, con reutilización y comprobación')
