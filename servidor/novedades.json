@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Ruleta-Legendaria-15-giros-fallados-eliges-legendario",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ruleta Legendaria: 15 giros fallados = eliges legendario",
+      "puntos": [
+        "Qué es: cada giro que falles en la Ruleta Legendaria te da 1 esencia. Con 15 esencias eliges un legendario o mítico de una lista de 85.",
+        "Cómo se usa: escribe /tradelegendario y pulsa el contador de esencias, abajo. Elige tu Pokémon y confirma.",
+        "El Pokémon que eliges llega a nivel 50, con IVs al azar, y nunca es shiny. Kanto y Kalos comparten tus esencias.",
+        "También sube la probabilidad de ganar el giro: 20 % si entregas un legendario y 10 % con los demás especiales.",
+        "Ojo: las esencias no se pueden pasar a otro jugador, y los giros que fallaste antes de hoy no cuentan."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Ruleta-del-casino-apuesta-entre-numeros-y-mira-al-resto",
       "fecha": "2026-12-07",
       "tipo": "servidor",
