@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-8-Llaves-Pokemon-por-1-Legendaria-una-vez-cada-7-dias",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "8 Llaves Pokémon por 1 Legendaria, una vez cada 7 días",
+      "puntos": [
+        "El cambio de 8 Llaves Pokémon por 1 Llave Legendaria cuesta lo mismo, pero ahora cada jugador puede hacerlo solo una vez cada 7 días. Kanto y Kalos cuentan juntos.",
+        "Cómo se usa: escribe /llaves y pulsa «Canjear llaves». Si ya hiciste el cambio, ahí verás cuánto falta para repetirlo.",
+        "Ojo: si hiciste este cambio hace menos de 7 días, ya cuenta. Podrás repetirlo cuando se cumplan los 7 días."
+      ]
+    },
+    {
       "id": "2026-12-07-launcher-1.17.31",
       "fecha": "2026-12-07",
       "tipo": "launcher",
