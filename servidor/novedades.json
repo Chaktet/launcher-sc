@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-pack-SC-3.3.90",
+      "fecha": "2026-12-08",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.90",
+      "titulo": "3 packs de Navidad que regalan un Pokémon con skin",
+      "puntos": [
+        "Qué es: tres packs con gorros, cascos, armas, herramientas, muebles y peluches de Navidad. Se llaman Nochebuena, Dulce invierno y Noche de Krampus.",
+        "Si compras un pack entero, recibes además un Pokémon con skin navideña: Archaludon con Nochebuena, Oranguru Cuentacuentos con Dulce invierno y Araquanid con Noche de Krampus.",
+        "Si compras los tres packs enteros, recibes también un cuarto Pokémon: Oranguru Cascanueces.",
+        "Cómo se usa: abre la Tienda de aspecto en el PokéNav y entra en «Ediciones limitadas». Son los tres primeros. Pulsa «Regalo» en un pack para ver su Pokémon en 3D.",
+        "Ojo: están a la venta hasta el 6 de enero. Cierra el juego y pulsa JUGAR en el launcher para que se descarguen. Cada Pokémon de regalo se entrega una sola vez por jugador."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Menos-parones-al-entrar-con-LITE-SUPER-LITE-y-movil",
       "fecha": "2026-12-08",
       "tipo": "modpack",
