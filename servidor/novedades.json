@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-pack-SC-3.3.85",
+      "fecha": "2026-12-07",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.85",
+      "titulo": "Yveltal galaxykrao y botones de /ruleta",
+      "puntos": [
+        "Si tu Yveltal lleva galaxykrao marrón, morado, rojo o rosa, ya no se ve roto en pedazos. No tienes que hacer nada.",
+        "En el catálogo de /ruleta, los botones de rareza (Común, Rara, Épica…) ya tienen las esquinas completas."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Tu-suscripcion-SCC-trae-un-premio-cada-mes",
       "fecha": "2026-12-07",
       "tipo": "servidor",
