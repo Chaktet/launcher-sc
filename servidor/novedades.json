@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Las-barras-de-arriba-ya-no-te-tapan-la-pantalla",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Las barras de arriba ya no te tapan la pantalla",
+      "puntos": [
+        "Cómo lo notas: si coinciden varias barras de eventos (raid, Torre, legendarios…), ves una en grande y las demás como iconos debajo. Se turnan, y lo recién empezado o a punto de acabar va primero.",
+        "Abre el chat (tecla T) para usar el ratón. Pasa por un icono para leer su barra, haz clic para dejarla en grande y haz clic en la grande para abrir el menú de su evento, si tiene.",
+        "Para ocultar una barra hasta que acabe su evento, haz clic derecho en ella o pulsa la X. Con el chat abierto vuelve con un clic. El aviso de reinicio no se puede ocultar.",
+        "Desde 15 minutos antes de empezar, el siguiente evento de la rueda sale a la derecha, debajo del panel «Tu cuenta»: qué evento es, cuánto falta y cuántos se han apuntado.",
+        "Para apuntarte a ese evento, abre el chat y pulsa «Apuntarme» en su tarjeta. Si pulsas en el resto de la tarjeta, se abre la rueda de eventos.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Casino-el-dinero-se-suma-despues-de-ver-el-resultado",
       "fecha": "2026-12-08",
       "tipo": "modpack",
