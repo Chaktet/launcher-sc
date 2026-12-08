@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Mira-por-cuanto-se-ha-vendido-algo-en-la-GTS",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Mira por cuánto se ha vendido algo en la GTS",
+      "puntos": [
+        "Qué es: la GTS, el mercado entre jugadores, tiene una sección «Precios». Busca un Pokémon, una skin o un objeto y verás a cuánto se ha vendido, aunque ahora nadie lo venda.",
+        "Cómo se usa: escribe /gts, pulsa «Precios» en el menú de la izquierda, debajo de «Bolsa», y escribe el nombre. También puedes buscar por el nombre de una skin.",
+        "En cada ficha salen el precio normal, el más barato y el más caro de los últimos 30 días, una gráfica y las últimas ventas. No aparece quién vendió ni quién compró.",
+        "Si nadie lo vende, pulsa «Avisarme si sale» para enterarte cuando alguien lo ponga a la venta, o «Hacer un pedido» para ofrecer tu precio."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Cambia-de-pestana-del-chat-con-las-flechas",
       "fecha": "2026-12-08",
       "tipo": "modpack",
