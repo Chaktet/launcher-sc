@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Pide-objetos-en-la-GTS-sin-escribir-comandos",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Pide objetos en la GTS sin escribir comandos",
+      "puntos": [
+        "Un pedido es una oferta de compra: dices qué objeto buscas, cuántos y a qué precio, y otro jugador te lo vende. Antes tenías que llevar uno igual en la mano y escribir un comando.",
+        "Cómo se usa: escribe /gts, entra en «Precios», busca el objeto y pulsa «Hacer un pedido». Pones la cantidad y el precio en la misma pantalla.",
+        "Si ya tienes uno igual, pulsa «Tu inventario» en «Precios» y elígelo de ahí. Sirve para pedir otro con los mismos encantamientos."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Mira-por-cuanto-se-ha-vendido-algo-en-la-GTS",
       "fecha": "2026-12-08",
       "tipo": "modpack",
