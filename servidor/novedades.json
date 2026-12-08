@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Poker-ya-hay-torneos-de-seis-jugadores",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Póker: ya hay torneos de seis jugadores",
+      "puntos": [
+        "Qué es: seis jugadores de tu región pagan la misma entrada y empiezan con las mismas fichas. Quien se queda sin fichas queda eliminado. El primero y el segundo cobran un premio.",
+        "Cómo se usa: abre el PokéNav, entra en Casino, elige Póker y pulsa la pestaña «Torneos». También puedes escribir /casino poker. Elige una de las tres entradas y pulsa «Apuntarme».",
+        "El torneo empieza cuando se apuntan seis. Si te borras antes de que empiece, te devolvemos la entrada.",
+        "Las ciegas (la apuesta obligatoria de cada mano) suben cada 3 minutos. Las fichas del torneo solo valen en esa mesa: no puedes perder más que la entrada.",
+        "Ojo: si abandonas con el torneo empezado, pierdes la entrada. Para que te salga la pestaña, cierra el juego y vuelve a entrar con el launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Pide-objetos-en-la-GTS-sin-escribir-comandos",
       "fecha": "2026-12-08",
       "tipo": "modpack",
