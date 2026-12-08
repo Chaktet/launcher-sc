@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Casino-Minas-Escalera-y-Piramide-se-juegan-con-animaciones",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Casino: Minas, Escalera y Pirámide se juegan con animaciones",
+      "puntos": [
+        "Cómo lo notas: escribe /casino y abre uno de los tres. En Minas levantas casillas, en Escalera tu personaje sube peldaño a peldaño y en Pirámide ves caer la bola rebote a rebote.",
+        "Si fallas en Escalera, se rompe el peldaño que pisas y caes por el hueco. En Minas, la casilla explota si hay una mina debajo.",
+        "Primero ves el resultado, después el premio y al final sube tu dinero. Suena un solo aviso de victoria por jugada.",
+        "Las apuestas, los premios y las probabilidades son los mismos de antes."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Tienda-nocturna-destapa-las-ofertas-de-la-semana",
       "fecha": "2026-12-08",
       "tipo": "modpack",
