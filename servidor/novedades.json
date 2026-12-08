@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Cosmeticos-para-tus-mesas-de-blackjack",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Cosméticos para tus mesas de blackjack",
+      "puntos": [
+        "Qué es: dorsos de carta, fichas, tapetes, marcos para tu nombre y celebraciones al ganar. Hay seis temas: Llamas, Olas, Bosque, Rayo, Noche estrellada y Nieve.",
+        "Cómo se usa: abre Cosméticos en el PokéNav, entra en «Mesa y cartas» y pulsa «Probar» para verlo antes de comprar. Cuestan 125 o 250 SCC.",
+        "Para cambiarlos en la mesa, pulsa el botón pequeño del pincel, en la esquina del tapete.",
+        "Los demás jugadores de tu mesa los ven. El tapete solo se ve en las mesas privadas que abres tú.",
+        "Los compras una vez y los tienes en Kanto y en Kalos. Son solo adorno: no cambian las cartas ni lo que ganas."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Plinko-y-Gran-Noria-dos-juegos-nuevos-en-el-Casino",
       "fecha": "2026-12-08",
       "tipo": "modpack",
