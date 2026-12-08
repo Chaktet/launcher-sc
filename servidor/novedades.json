@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Tus-compras-llegan-a-la-region-donde-juegas",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Tus compras llegan a la región donde juegas",
+      "puntos": [
+        "Cómo lo recibes: compras en la tienda web y te llega a la región donde estés conectado, Kanto o Kalos, en un par de minutos.",
+        "Si no estás conectado, te llega en la primera región a la que entres.",
+        "La tienda web ya no te pide elegir región antes de pagar.",
+        "Cada compra se entrega una sola vez. Si cambias de región después, no se repite."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-La-animacion-del-Pase-de-Batalla-ya-no-asusta",
       "fecha": "2026-12-08",
       "tipo": "servidor",
