@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-La-barra-de-inscripcion-ya-sale-con-su-diseno",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La barra de inscripción ya sale con su diseño",
+      "puntos": [
+        "La barra de arriba que avisa de la inscripción a un minijuego a veces salía con el aspecto antiguo al elegirla con un clic. Ya se ve con el diseño nuevo."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-El-panel-de-la-derecha-avisa-y-se-puede-pulsar",
       "fecha": "2026-12-08",
       "tipo": "modpack",
