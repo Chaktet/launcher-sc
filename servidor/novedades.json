@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Tienda-nocturna-destapa-las-ofertas-de-la-semana",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Tienda nocturna: destapa las ofertas de la semana",
+      "puntos": [
+        "Cómo se usa: escribe /tiendanocturna. Las skins de la semana salen en cartas boca abajo: pulsa una para darle la vuelta, o «Destapar todas».",
+        "Pulsa una carta destapada para ver la oferta y comprarla. Cuando estén todas, «Ir a la tienda» te lleva a la lista de siempre.",
+        "Las cartas con cadena se ven, pero solo se compran con el rango que pone en la carta.",
+        "Cuando cambian las ofertas, las cartas vuelven a salir tapadas."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Ruleta-de-skins-elige-una-puerta-y-descubre-tu-skin",
       "fecha": "2026-12-08",
       "tipo": "modpack",
