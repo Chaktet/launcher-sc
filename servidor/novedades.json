@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Blackjack-en-vivo-juega-en-la-misma-mesa-que-tus-amigos",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Blackjack en vivo: juega en la misma mesa que tus amigos",
+      "puntos": [
+        "Qué es: mesas de blackjack de hasta 6 jugadores contra el crupier. Ves en directo las fichas, las cartas y el resultado de todos. También puedes jugar solo.",
+        "Cómo se usa: abre el PokéNav, entra en Casino y pulsa Blackjack. Elige «Sentarme» en una mesa abierta o crea la tuya con «Mesa nueva». Pon tus fichas y pulsa «Apostar».",
+        "Para jugar solo con amigos, pulsa «Mesa privada» e invítalos desde la mesa. Nadie más puede entrar.",
+        "Si tus dos primeras cartas valen lo mismo, puedes pulsar «Separar»: pones otra apuesta igual y juegas dos manos.",
+        "Tienes 15 segundos en tu turno. Si se acaban, te plantas con las cartas que tengas.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salgan las mesas."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-152-emotes-buscador-y-respuestas-en-el-chat",
       "fecha": "2026-12-08",
       "tipo": "modpack",
