@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Tragaperras-cuatro-maquinas-nuevas-con-bonus",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Tragaperras: cuatro máquinas nuevas con bonus",
+      "puntos": [
+        "Qué es: ahora hay cinco máquinas tragaperras en el casino. A la clásica se suman Cascada de Bayas, Bóveda Rocket, Pesca de Magikarp y Ruinas de Unown, cada una con su bonus.",
+        "Cómo se usa: abre el PokéNav, entra en Casino y pulsa Tragaperras. Elige una máquina, pon tu apuesta y pulsa Girar. Con el botón «?» ves las reglas de cada una.",
+        "En Cascada de Bayas, las bayas con premio explotan y caen otras. En Pesca de Magikarp, los sombreros recogen el dinero de los Magikarp durante las tiradas gratis.",
+        "En Bóveda Rocket, 6 monedas abren la bóveda. En Ruinas de Unown eliges tu bonus: 12 tiradas gratis, 6 con los premios x2, una ruleta o unas Poké Balls con premio.",
+        "La clásica tiene otro aspecto: los rodillos se paran uno a uno y el premio sube contando. Sus premios son los mismos de siempre.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salgan las máquinas nuevas."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Deja-propina-al-crupier-en-el-blackjack-en-vivo",
       "fecha": "2026-12-08",
       "tipo": "modpack",
