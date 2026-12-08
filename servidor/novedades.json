@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Poker-en-vivo-mesas-de-hasta-6-jugadores-en-el-Casino",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Póker en vivo: mesas de hasta 6 jugadores en el Casino",
+      "puntos": [
+        "Qué es: póker Texas Hold'em contra otros jugadores de tu región. Recibes dos cartas que solo ves tú, salen cinco en la mesa y gana la mejor jugada, o el último que no se retire.",
+        "Cómo se usa: abre el PokéNav, entra en Casino y pulsa Póker. Elige «Sentarme» en una mesa o crea la tuya con «Mesa nueva», decide con cuánto dinero entras y pulsa «Entrar». Hacen falta al menos dos.",
+        "La mesa te dice qué jugada tienes, cuál te puede llegar y qué porcentaje tienes de ganar. No necesitas saberte las jugadas para empezar.",
+        "Para jugar solo con amigos, pulsa «Mesa privada» e invítalos desde la mesa. Nadie más puede entrar.",
+        "Al levantarte recuperas el dinero que te quede en la mesa. La casa no juega: solo se queda una comisión de cada bote, que te sale en pantalla cuando ganas.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salga el póker."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Casino-Minas-Escalera-y-Piramide-se-juegan-con-animaciones",
       "fecha": "2026-12-08",
       "tipo": "modpack",
