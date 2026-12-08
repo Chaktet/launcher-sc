@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Casino-ganas-mas-veces-y-blackjack-sin-comision",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Casino: ganas más veces y blackjack sin comisión",
+      "puntos": [
+        "Cómo lo notas: en Tragaperras, Pirámide, Tambores, Anillo y Rasca te toca premio más a menudo. A cambio, muchos de esos premios son más pequeños.",
+        "El blackjack ya no cobra comisión. En los juegos que sí la cobran, se descuenta solo de lo que ganas y no de la apuesta que recuperas.",
+        "En Carreras puedes apostar a que tu corredor queda 1.º o 2.º. Aciertas más veces que apostando solo al ganador, pero el premio es menor.",
+        "Cuanto más grande es el premio, más grande es la celebración en pantalla.",
+        "En los juegos en los que juegas solo, como Rasca o Tragaperras, la barra espaciadora hace la jugada, y si la pulsas otra vez se salta la animación.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para ver las animaciones y la apuesta nueva de Carreras."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Blackjack-y-poker-mesas-siempre-abiertas",
       "fecha": "2026-12-08",
       "tipo": "servidor",
