@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Ruleta-de-skins-elige-una-puerta-y-descubre-tu-skin",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Ruleta de skins: elige una puerta y descubre tu skin",
+      "puntos": [
+        "Cómo se usa: escribe /ruleta, pulsa «Girar» y elige una de las tres puertas. Cada puerta guarda una skin y te llevas la que hay detrás de la tuya.",
+        "Primero desfilan skins de la ruleta. Luego entras en un pasillo a oscuras y enciendes tres luces: cada una te da una pista de tu Pokémon (tipo, región y skin).",
+        "Al final ves tu skin en 3D y lo que había detrás de las otras dos puertas.",
+        "Si tienes prisa, elige la puerta y pulsa «Saltar» para ver ya tu skin.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Casino-Crash-Doble-y-Carreras-en-vivo-con-otros-jugadores",
       "fecha": "2026-12-08",
       "tipo": "modpack",
