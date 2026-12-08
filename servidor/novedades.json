@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Casino-el-dinero-se-suma-despues-de-ver-el-resultado",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Casino: el dinero se suma después de ver el resultado",
+      "puntos": [
+        "Cómo lo notas: primero ves el resultado y el premio, y unos segundos después sube tu dinero. Hasta ahora subía antes del resultado y te enterabas de si habías ganado.",
+        "En la ruleta, la bola del PokéNav cae a la vez que se para la rueda del casino, y los sonidos son los mismos en los dos sitios.",
+        "Si ganas varias apuestas en la misma tirada, oyes un solo sonido de victoria con el total. Antes sonaba varias veces y parecía que pagaba doble."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Blackjack-en-vivo-juega-en-la-misma-mesa-que-tus-amigos",
       "fecha": "2026-12-08",
       "tipo": "modpack",
