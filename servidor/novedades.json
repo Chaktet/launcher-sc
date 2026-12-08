@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Ruleta-del-casino-rondas-mas-cortas-y-apuestas-al-momento",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ruleta del casino: rondas más cortas y apuestas al momento",
+      "puntos": [
+        "Antes salía un número cada 2 minutos, más o menos. Ahora tienes 35 segundos para apostar y la bola cae unos 10 segundos después.",
+        "Cuando otro jugador confirma su apuesta, la ves en tu pantalla enseguida. Además, la lista «En la mesa» ya te cuenta a ti también, así que todos los que juegan en la misma mesa ven lo mismo.",
+        "Cómo se usa: igual que antes. Abre el Casino en el PokéNav, entra en la Ruleta, pon tus fichas y pulsa «Confirmar» antes de que el reloj llegue a cero."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-comando-chat",
       "fecha": "2026-12-07",
       "tipo": "servidor",
