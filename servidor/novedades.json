@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-pack-SC-3.3.93",
+      "fecha": "2026-12-08",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.93",
+      "titulo": "Zamazenta anime ya no flota",
+      "puntos": [
+        "La skin anime de Zamazenta se quedaba por encima del suelo. Ya pisa bien, parado y caminando. Entra por el launcher para bajar el pack nuevo."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Ranked-un-glow-que-solo-se-gana-en-la-temporada-5",
       "fecha": "2026-12-08",
       "tipo": "servidor",
