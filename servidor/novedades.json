@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Claims-mas-seguros",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Claims más seguros",
+      "puntos": [
+        "Hemos reforzado la protección de los cofres de tus claims frente a otros jugadores."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-El-Cubo-Zygarde-ya-da-Agrupamiento-de-verdad",
       "fecha": "2026-12-08",
       "tipo": "servidor",
