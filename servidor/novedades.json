@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Mineria-cuanto-te-falta-para-el-plano-y-tu-primer-pico",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Minería: cuánto te falta para el plano y tu primer pico",
+      "puntos": [
+        "Qué es: con tu pico de Minería en la mano, el panel de la derecha muestra los bloques que te faltan para el próximo plano garantizado. El plano es lo que necesitas para fabricar el siguiente pico.",
+        "Cómo se usa: saca tu pico y mira a la derecha. Ahí ves también tu nivel, cómo está el pico, tu contrato y cuánto has cobrado hoy. Al guardar el pico vuelve «Tu cuenta».",
+        "Lo que falta para el plano sale además al abrir /mineria y en la Forja. Si lo tocas, te lleva a Planos.",
+        "¿Aún no tienes pico de Minería? Escribe /mineria y pulsa «Recoger gratis»: el primero no cuesta nada.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para ver el panel nuevo."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Casino-ganas-mas-veces-y-blackjack-sin-comision",
       "fecha": "2026-12-08",
       "tipo": "servidor",
