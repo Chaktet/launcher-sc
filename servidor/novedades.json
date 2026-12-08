@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Plinko-y-Gran-Noria-dos-juegos-nuevos-en-el-Casino",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Plinko y Gran Noria: dos juegos nuevos en el Casino",
+      "puntos": [
+        "Qué es: en Plinko sueltas una bola que rebota entre clavos hasta caer en una casilla con premio. La Gran Noria es una rueda gigante que gira a la vez para todos los jugadores de tu región.",
+        "Cómo se usa: abre el PokéNav, entra en Casino y elige Plinko o Gran Noria. También puedes escribir /casino.",
+        "En Plinko pones la apuesta, eliges riesgo bajo, medio o alto y pulsas «Soltar». Con más riesgo, los bordes pagan mucho más, pero la bola cae ahí muy pocas veces.",
+        "En la Gran Noria pones fichas en los números que quieras y pulsas «Apostar». Ves lo que apuestan los demás y también puedes jugar tú solo.",
+        "Para saber lo difícil que es cada premio, pulsa «?» en Plinko. En la Gran Noria lo tienes debajo de cada número: 24/49 son 24 huecos de los 49 de la rueda.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salgan."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Casino-pantallas-nuevas-en-Rasca-Cofre-Tambores-y-Anillo",
       "fecha": "2026-12-08",
       "tipo": "modpack",
