@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Gachapon-de-pesca-gira-la-manivela-y-elige-capsula",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Gachapón de pesca: gira la manivela y elige cápsula",
+      "puntos": [
+        "Qué es: en el gachapón de pesca, donde gastas llaves de gachapón para conseguir mascotas, ahora eliges una de tres cápsulas cerradas y ves pasar otras mascotas antes de que salga la tuya.",
+        "Cómo se usa: busca «gachapón» en el PokéNav, entra en «Gachapón de la pesca» y pulsa «1 tirada». Mantén pulsado para girar la manivela, elige una cápsula y toca la carta.",
+        "Con «10 tiradas» te salen 10 cartas boca abajo. Puedes tocarlas una a una o pulsar «Girar todas».",
+        "La llave no se gasta al girar la manivela, solo cuando eliges la cápsula. Si sales antes, la conservas.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Los-premios-de-Trayectoria-se-distinguen-mejor",
       "fecha": "2026-12-08",
       "tipo": "modpack",
