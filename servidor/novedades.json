@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Trayectoria-dice-cuanto-te-falta-para-cada-premio",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Trayectoria dice cuánto te falta para cada premio",
+      "puntos": [
+        "En el PokéNav, en Premios diarios, pestaña Trayectoria, cada premio por horas que aún no tienes enseña las horas que te faltan, también los que llevan el botón «Ver», como el de 100 h."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Tu-estela-ya-no-te-tapa-la-vista-en-primera-persona",
       "fecha": "2026-12-07",
       "tipo": "servidor",
