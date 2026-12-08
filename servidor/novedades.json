@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Los-mensajes-privados-siguen-apagados-al-cambiar-de-region",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los mensajes privados siguen apagados al cambiar de región",
+      "puntos": [
+        "Si apagabas los mensajes privados, se volvían a encender solos al cambiar de región o tras un reinicio. Ahora se quedan apagados hasta que tú los enciendas.",
+        "Si los tenías apagados, apágalos otra vez: abre el chat, pulsa el botón de las tres rayas, entra en «Más opciones» y cambia «Recibir mensajes privados»."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-19-estelas-estrenan-dibujos",
       "fecha": "2026-12-07",
       "tipo": "servidor",
