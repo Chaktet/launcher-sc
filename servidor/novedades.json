@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Deja-propina-al-crupier-en-el-blackjack-en-vivo",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Deja propina al crupier en el blackjack en vivo",
+      "puntos": [
+        "Qué es: un botón opcional que aparece al ganar una mano en las mesas de blackjack en vivo. El crupier te da las gracias delante de toda la mesa.",
+        "Cómo se usa: abre Casino en el PokéNav, entra en Blackjack y siéntate en una mesa. Si ganas, pulsa «Propina» y elige 100, 1.000 o 10.000 ₽.",
+        "Solo salen las cantidades que no superan lo que has ganado en esa mano.",
+        "La propina sale de tu dinero y no se devuelve. No cambia tu suerte en las manos siguientes."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Cosmeticos-para-tus-mesas-de-blackjack",
       "fecha": "2026-12-08",
       "tipo": "modpack",
