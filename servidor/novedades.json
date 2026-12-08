@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Casino-pantallas-nuevas-en-Rasca-Cofre-Tambores-y-Anillo",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Casino: pantallas nuevas en Rasca, Cofre, Tambores y Anillo",
+      "puntos": [
+        "Cómo lo notas: abre el PokéNav, entra en Casino y pulsa uno de los cuatro. En Rasca una moneda raspa las casillas que tocas, y en Cofre el que eliges sale del montón, tiembla y se abre.",
+        "En Tambores las cinco columnas se paran de izquierda a derecha y se marca la figura que paga. En Anillo gira la rueda entera hasta la casilla que te toca.",
+        "Primero ves el resultado, después el premio y al final sube tu dinero.",
+        "Las apuestas, los premios y las probabilidades son los mismos de antes.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salgan."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Poker-en-vivo-mesas-de-hasta-6-jugadores-en-el-Casino",
       "fecha": "2026-12-08",
       "tipo": "modpack",
