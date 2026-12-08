@@ -13,6 +13,10 @@ The launcher tries this first and falls back to Adoptium if it fails.
 (146 MB on disk instead of 329 MB), and it is all the game needs. "windows-x64" stays the JDK, because older
 launchers only read that key.
 
+Launchers from 1.18.0 on take name and SHA-256 from the signed list, not from this manifest: after running it, sign again
+from Felix's PC (firma-lista.js --baja <f>, then firma-lista.js <f>) within the 7 days of grace below. Until then they
+keep installing the previous build; --estado says JAVA SIN FIRMAR.
+
 Run by hand (sudo) when a new Java update is wanted; safe to re-run: an already mirrored build is skipped
 only if its SHA-256 matches, and builds the manifest no longer names are deleted after 7 days (a launcher that
 read the previous manifest can still download them).

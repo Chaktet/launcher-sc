@@ -108,8 +108,8 @@ exports.crear = function(safeStorage, plataforma, log){
                     hechos.set(claro, t)
                     return claro
                 } catch(err){
-                    // Otro usuario de Windows, otro PC o perfil reinstalado. Con el token vacío
-                    // Microsoft lo rechaza y sale el aviso normal de volver a entrar.
+                    // Otro usuario de Windows, otro PC o perfil reinstalado. Con el token vacío,
+                    // authmanager.js mantiene la cuenta y al pulsar JUGAR se ofrece volver a entrar.
                     log.warn('No se pudo descifrar una sesión guardada: habrá que volver a entrar.', err.message)
                     ilegibles.set(donde, t)
                     return ''

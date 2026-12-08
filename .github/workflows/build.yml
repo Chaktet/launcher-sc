@@ -10,7 +10,7 @@ name: Build
 on:
   push:
     # main no: se sube siempre junto a master con el mismo commit.
-    branches: [master, 'feat/**', 'fix/**']
+    branches: ['**', '!main']
     tags: ['v*']
   workflow_dispatch:
 

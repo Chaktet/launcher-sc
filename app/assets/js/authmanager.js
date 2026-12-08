@@ -514,6 +514,14 @@ function scGuardarRenovacion(antes, intento, ...datos){
 // launcher, así que quien lo dejaba abierto un día entraba con ella muerta (SC-PREMIUM).
 async function validateSelectedMicrosoftAccount(margenMs = 0, intento = null){
     const current = ConfigManager.getSelectedAccount()
+    // Sesión guardada que Windows no deja descifrar (scsesion.js). Ni vale ni se le puede preguntar
+    // a Microsoft por ella: se mantiene la cuenta y JUGAR ofrece volver a entrar (scSesionLista).
+    if(!current.accessToken || !current.microsoft.refresh_token){
+        if(intento != null){
+            intento.fallo = 'sesión guardada ilegible'
+        }
+        return true
+    }
     const now = new Date().getTime()
     const mcExpiresAt = current.expiresAt
     const mcExpired = now + margenMs >= mcExpiresAt

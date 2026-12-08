@@ -294,7 +294,7 @@ async function scSesionLista() {
         return false
     }
     const acc = ConfigManager.getSelectedAccount()
-    if(acc != null && acc.type === 'microsoft' && Date.now() >= acc.expiresAt) {
+    if(acc != null && acc.type === 'microsoft' && (Date.now() >= acc.expiresAt || !acc.accessToken)) {
         const detalle = salida.fallo || 'sin datos'
         loggerLanding.warn(`No se pudo renovar la sesión de Microsoft (${detalle}) y ya está caducada: no se lanza.`)
         // Botón para entrar de nuevo con Microsoft sin pasar por Ajustes → Cuenta (06-11: el
@@ -547,8 +547,11 @@ async function scDlAsyncInterno(login = true) {
         // Si en esta sesión ya se cambió a la ruta directa, se mantiene: el
         // refresco acaba de escribir la copia con las URLs normales, y el proceso
         // que descarga la lee de disco. Ver scActivarRutaDirecta.
-        if(scRutaDirectaActiva){
+        // La ruta la puede haber cambiado también el propio refresco (sclista.js).
+        if(DistroAPI.remoteUrl === distroManager.SC_DISTRO_URL_DIRECTA){
             scActivarRutaDirecta()
+        } else if(scRutaDirectaActiva){
+            scDesactivarRutaDirecta()
         }
         scRutaUltimoIntento = scRutaDirectaActiva ? 'directa' : 'normal'
         onDistroRefresh(distro)

@@ -55,11 +55,11 @@ async function servidor(){
     return s
 }
 
-function nuevaApi(s, nombre){
+function nuevaApi(s, nombre, rutas){
     const carpeta = path.join(DIR, nombre)
     fs.mkdirSync(carpeta, { recursive: true })
     const api = { remoteUrl: s.base + '/launcher/distribution.json', distroPath: path.join(carpeta, 'distribution.json') }
-    ScLista.instalar(api, { carpeta, log, clave: CLAVE })
+    ScLista.instalar(api, { carpeta, log, clave: CLAVE, rutas })
     return { api, carpeta }
 }
 
@@ -111,6 +111,41 @@ prueba('lista: copia guardada dañada = se vuelve a bajar; sin servidor = null',
     await api.writeDistributionToDisk({ servers: [7] })
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(api.distroPath)), { servers: [7] })
     assert.deepStrictEqual(fs.readdirSync(carpeta).filter(f => f.endsWith('.tmp')), [])
+})
+
+prueba('lista: si una ruta no responde o sirve algo sin firmar se sigue por la otra, y se vuelve', async s => {
+    const otra = await servidor()
+    const a = s.base + '/launcher/distribution.json', b = otra.base + '/launcher/distribution.json'
+    const { api } = nuevaApi(s, 'rutas', [a, b])
+    otra.poner(publicar({ servers: ['ok'] }, 100))
+    assert.deepStrictEqual((await api.pullRemote()).data, { servers: ['ok'] })
+    assert.strictEqual(api.remoteUrl, b)
+    s.poner(publicar({ servers: ['ok2'] }, 200))
+    otra.poner(publicar({ servers: ['malo'] }, 300, ajeno.privateKey))
+    assert.deepStrictEqual((await api.pullRemote()).data, { servers: ['ok2'] })
+    assert.strictEqual(api.remoteUrl, a)
+    s.rutas = {}
+    assert.strictEqual((await api.pullRemote()).data, null)
+    assert.strictEqual(api.remoteUrl, a)
+    otra.http.close()
+})
+prueba('lista: sin red solo vale la copia firmada, nunca el distribution.json suelto', async s => {
+    const { api } = nuevaApi(s, 'local')
+    fs.writeFileSync(api.distroPath, '{"servers":["de un launcher viejo"]}')
+    assert.strictEqual(await api.pullLocal(), null)
+    s.poner(publicar({ servers: ['firmada'] }, 100))
+    await api.pullRemote()
+    assert.deepStrictEqual(await api.pullLocal(), { servers: ['firmada'] })
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(api.distroPath)), { servers: ['firmada'] })
+})
+prueba('descarga: si el proceso hijo falla, el aviso llega y el hijo termina', async () => {
+    const { fork } = require('child_process')
+    const hijo = fork(path.join(__dirname, '../node_modules/helios-core/dist/dl/receivers/ReceiverExecutor.js'), ['FullRepairReceiver'], { stdio: 'pipe' })
+    const aviso = new Promise(ok => hijo.on('message', ok)), fin = new Promise(ok => hijo.on('close', ok))
+    hijo.send({ action: 'validate', commonDirectory: DIR, instanceDirectory: DIR, launcherDirectory: path.join(DIR, 'no-existe'), serverId: 'x', devMode: false })
+    const limite = new Promise((_ok, mal) => setTimeout(() => mal(new Error('sin respuesta en 10 s')), 10000).unref())
+    assert.strictEqual((await Promise.race([aviso, limite])).response, 'error')
+    assert.strictEqual(await Promise.race([fin, limite]), 1)
 })
 
 const cuentaMs = () => ({ authenticationDatabase: {

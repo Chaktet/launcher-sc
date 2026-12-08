@@ -53,6 +53,10 @@
 // 9. Descarga propia (1.18.0) · FullRepairReceiver + tools/helios/ScDescarga.js
 //    Sin la espera de hasta 45 s antes de la primera petición, reutilizando los ficheros
 //    del otro perfil y repitiendo los que llegan dañados.
+//
+// 10. El aviso de error llega siempre · ReceiverExecutor (1.18.0)
+//    Antes de avisar hacía fsync de su salida, que en Mac y Linux es un canal y da EINVAL: el
+//    aviso no salía, el proceso no terminaba y la barra se quedaba puesta para siempre.
 const fs = require('fs')
 const path = require('path')
 
@@ -382,8 +386,9 @@ parchear(path.join('dl', 'receivers', 'FullRepairReceiver.js'), MARCA_DESCARGA, 
         + '            validar: FileUtils_1.validateLocalFile,\n'
         + '            log,\n'
         + '            alRecibir: received => {\n'
-        + '                const nextPercent = Math.min(100, Math.trunc((received / expectedTotalSize) * 100));\n'
-        + '                if (currentPercent !== nextPercent) {\n'
+        + '                // 100 lo pone landing cuando todo está comprobado; al repetir un fichero no retrocede.\n'
+        + '                const nextPercent = Math.min(99, Math.trunc((received / expectedTotalSize) * 100));\n'
+        + '                if (nextPercent > currentPercent) {\n'
         + '                    currentPercent = nextPercent;\n'
         + '                    process.send({ response: \'downloadProgress\', percent: currentPercent });\n'
         + '                }\n'
@@ -394,3 +399,19 @@ parchear(path.join('dl', 'receivers', 'FullRepairReceiver.js'), MARCA_DESCARGA, 
         + '        await ' + CACHE_REQ + '.guardar();\n',
         'receivedEach[asset.id]', 'FullRepairReceiver.download')
 }, 'descarga sin espera inicial, con reutilización y comprobación')
+
+// --- 10. El aviso de error llega siempre (1.18.0) -------------------------------------
+const MARCA_AVISO = '/* sc-aviso-error */'
+parchear(path.join('dl', 'receivers', 'ReceiverExecutor.js'), MARCA_AVISO, s => reemplazarTramo(s,
+    '        (0, fs_1.writeSync)(process.stdout.fd, \'Error now being propagated',
+    '    }\n});\n// Dump issues',
+    '        ' + MARCA_AVISO + '\n'
+    + '        try {\n'
+    + '            (0, fs_1.writeSync)(process.stdout.fd, \'Error now being propagated back to the transmitter.\\n\');\n'
+    + '            (0, fs_1.fsyncSync)(process.stdout.fd);\n'
+    + '        }\n'
+    + '        catch (_e) { /* la salida es un canal: no hay nada que vaciar */ }\n'
+    + '        // Se sale cuando el aviso ha salido de verdad, o a los 3 s si el canal no responde.\n'
+    + '        setTimeout(() => process.exit(1), 3000);\n'
+    + '        process.send({ response: \'error\', displayable }, () => process.exit(1));\n',
+    'process.exit(1)', 'ReceiverExecutor.js'), 'aviso de error sin fsync del canal')

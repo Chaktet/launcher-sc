@@ -90,7 +90,8 @@ async function scJavaDesdeCdn(major, dataDir){
         return null
     }
     return {
-        url: `https://${distroManager.SC_HOST_PRINCIPAL}/java/${info.name}`,
+        // Por la ruta que esté funcionando: con Cloudflare bloqueado, la directa.
+        url: `https://${new URL(DistroAPI.remoteUrl).host}/java/${info.name}`,
         size: info.size,
         id: info.name,
         hash: info.sha256,

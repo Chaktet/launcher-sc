@@ -3,10 +3,13 @@
 const path = require('path')
 const { HeliosDistribution } = require('helios-core/common')
 
-const url = 'https://descargas.servidorcobblemon.es/launcher/distribution.json'
+// Local sample: a build must not depend on the download server being reachable from GitHub.
+const artifact = { size: 1, MD5: 'x', url: 'https://example.invalid/x' }
+const raw = { version: '1.0.0', rss: '', servers: [{ id: 'S-1.21.1', name: 'S', description: '', version: '1', address: 'localhost:25565',
+    minecraftVersion: '1.21.1', mainServer: true, autoconnect: false, modules: [{ id: 'net.fabricmc:fabric-loader:0.19.3', name: 'Fabric', type: 'Fabric', artifact,
+        subModules: [{ id: '1.21.1-fabric-0.19.3', name: 'Fabric (version.json)', type: 'VersionManifest', artifact }] }] }] }
 
 async function main(){
-    const raw = await (await fetch(url)).json()
     const viejo = 'C:\\Users\\X\\AppData\\Roaming\\.helioslauncher'
     const nuevo = 'D:\\Servidor cobblemon'
     const DistroAPI = { commonDir: path.join(viejo, 'common'), instanceDir: path.join(viejo, 'instances') }

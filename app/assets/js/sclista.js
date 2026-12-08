@@ -66,9 +66,10 @@ async function escribirAtomico(ruta, datos){
     try {
         await fs.writeFile(tmp, datos)
         await fs.rename(tmp, ruta)
-    } catch(err){
+    } catch(_err){
         await fs.remove(tmp).catch(() => {})
-        throw err
+        // En Windows un antivirus puede tener el fichero abierto y el rename falla: se escribe encima.
+        await fs.writeFile(ruta, datos)
     }
 }
 
@@ -76,9 +77,10 @@ async function escribirAtomico(ruta, datos){
  * Cambia en la DistributionAPI de helios la descarga de la lista y su escritura en disco.
  *
  * @param {DistributionAPI} api
- * @param {object} o { carpeta, log, got, clave }: got y clave solo los cambian las pruebas.
+ * @param {object} o { carpeta, log, rutas, got, clave }. rutas: las direcciones de la lista por las
+ * dos rutas (Cloudflare y directa). got y clave solo los cambian las pruebas.
  */
-exports.instalar = function(api, { carpeta, log, got = require('got'), clave = CLAVE_PUBLICA }){
+exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'), clave = CLAVE_PUBLICA }){
     const rutaPuntero = path.join(carpeta, 'lista-firmada.json')
     const rutaLista = path.join(carpeta, 'lista-firmada.bin')
     let primera = true
@@ -100,14 +102,35 @@ exports.instalar = function(api, { carpeta, log, got = require('got'), clave = C
         }
     }
 
+    // Se prueba la ruta en uso y, si falla, la otra. La que responde queda en remoteUrl y de ahí
+    // la toman las descargas y Java. Antes la directa solo se buscaba al fallar una descarga:
+    // con Cloudflare bloqueado, una instalación nueva no pasaba de la pantalla de carga y una ya
+    // hecha seguía jugando con la lista anterior.
     api.pullRemote = async function(){
+        // «inicio» separa las aperturas del launcher de las revisiones de cada 10 min en
+        // las estadísticas (tools/sc-stats.py), que antes las sumaban todas.
+        const motivo = primera ? 'inicio' : 'revision'
+        primera = false
+        const enUso = this.remoteUrl
+        let res
+        for(const url of [enUso, ...rutas.filter(r => r !== enUso)]){
+            res = await pedir(url, motivo)
+            if(res.data != null){
+                // Si mientras tanto la cambió otro (scrutas.js), manda lo suyo.
+                if(url !== enUso && this.remoteUrl === enUso){
+                    log.warn(`La lista no llega por ${new URL(enUso).host}: se sigue por ${new URL(url).host}.`)
+                    this.remoteUrl = url
+                }
+                break
+            }
+        }
+        return res
+    }
+
+    async function pedir(url, motivo){
         try {
-            const base = new URL('.', this.remoteUrl)
-            // «inicio» separa las aperturas del launcher de las revisiones de cada 10 min en
-            // las estadísticas (tools/sc-stats.py), que antes las sumaban todas.
-            const motivo = primera ? 'inicio' : 'revision'
-            primera = false
-            const timeout = { lookup: 8000, connect: 8000, socket: 10000 }
+            const base = new URL('.', url)
+            const timeout = { lookup: 5000, connect: 5000, secureConnect: 5000, socket: 8000 }
             const puntero = await got.get(new URL(`lista.json?${motivo}=${Date.now()}`, base).href,
                 { responseType: 'json', timeout, retry: 1 }).then(r => r.body)
             if(!exports.punteroValido(puntero, clave)){
@@ -160,6 +183,23 @@ exports.instalar = function(api, { carpeta, log, got = require('got'), clave = C
         } catch(_e){
             return null
         }
+    }
+
+    // Sin red, la última lista FIRMADA, nunca el distribution.json suelto: el que dejó un launcher
+    // anterior no lo firmó nadie. Se vuelve a escribir porque el proceso que descarga lee ese fichero.
+    const pullLocalHelios = api.pullLocal
+    api.pullLocal = async function(){
+        if(this.devMode){
+            return pullLocalHelios.call(this)
+        }
+        const p = await guardada()
+        const data = p == null ? null : await abrirGuardada(p)
+        if(data == null){
+            log.error('No hay ninguna lista firmada guardada en este equipo.')
+            return null
+        }
+        await this.writeDistributionToDisk(data)
+        return data
     }
 
     // helios escribía encima: un cierre a mitad dejaba la copia local cortada.

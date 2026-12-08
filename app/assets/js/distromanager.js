@@ -39,7 +39,8 @@ const api = new DistributionAPI(
 // Solo se aceptan listas firmadas por nosotros (sclista.js). De remoteUrl se usa la carpeta.
 ScLista.instalar(api, {
     carpeta: ConfigManager.getLauncherDirectory(),
-    log: LoggerUtil.getLogger('ScLista')
+    log: LoggerUtil.getLogger('ScLista'),
+    rutas: [exports.REMOTE_DISTRO_URL, exports.SC_DISTRO_URL_DIRECTA]
 })
 
 exports.DistroAPI = api

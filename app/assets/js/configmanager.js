@@ -126,6 +126,18 @@ let config = null
 // Las sesiones de Microsoft se cifran al escribir y se descifran al leer (scsesion.js).
 const scSesion = require('./scsesion').crear(require('@electron/remote').safeStorage, process.platform, logger)
 
+/**
+ * Copia config.json dejando la copia legible solo para su dueño. copyFileSync conservaba los
+ * permisos del original: en Mac y Linux la copia de un config.json antiguo seguía abierta a todos.
+ */
+function scCopiaPrivada(origen, destino){
+    const datos = fs.readFileSync(origen)
+    if(process.platform !== 'win32' && fs.existsSync(destino)){
+        fs.chmodSync(destino, 0o600)
+    }
+    fs.writeFileSync(destino, datos, { mode: 0o600 })
+}
+
 // Persistance Utility Functions
 
 /**
@@ -138,6 +150,7 @@ exports.save = function(){
     const datos = JSON.stringify(scSesion.cifrar(config), null, 4)
     const tmp = configPath + '.tmp'
     // 600: en Mac y Linux, solo el dueño puede leer las sesiones. Windows lo ignora.
+    fs.rmSync(tmp, { force: true })
     const fd = fs.openSync(tmp, 'w', 0o600)
     try {
         fs.writeSync(fd, datos, null, 'utf8')
@@ -150,7 +163,7 @@ exports.save = function(){
     try {
         if(fs.existsSync(configPath)){
             JSON.parse(fs.readFileSync(configPath, 'UTF-8'))
-            fs.copyFileSync(configPath, configPathBak)
+            scCopiaPrivada(configPath, configPathBak)
         }
     } catch(_e){
         // El actual está dañado o no se puede leer: se conserva la copia que hubiera.
@@ -194,7 +207,7 @@ exports.load = function(){
             // fallo a medio guardar) pero la copia es buena: se recupera en vez de
             // empezar de cero sin cuentas.
             logger.info('config.json missing: restoring from config.json.bak.')
-            fs.copyFileSync(configPathBak, configPath)
+            scCopiaPrivada(configPathBak, configPath)
         } else {
             doLoad = false
             config = DEFAULT_CONFIG
@@ -213,7 +226,7 @@ exports.load = function(){
             // cuentas y ajustes. Se tira de la copia de la última vez que se guardó bien,
             // y el fichero dañado se aparta para poder mirarlo en un ticket.
             try {
-                fs.copyFileSync(configPath, configPath + '.danado')
+                scCopiaPrivada(configPath, configPath + '.danado')
             } catch(_e){
                 // Sin copia del dañado: solo se pierde ese diagnóstico.
             }
@@ -238,7 +251,7 @@ exports.load = function(){
                 // save() acaba de dejar en la copia el fichero anterior, con las sesiones en
                 // claro: se sustituye por el recién cifrado.
                 try {
-                    fs.copyFileSync(configPath, configPathBak)
+                    scCopiaPrivada(configPath, configPathBak)
                 } catch(err){
                     logger.warn('No se pudo renovar config.json.bak con las sesiones cifradas.', err)
                 }
