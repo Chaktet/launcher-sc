@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Nuevo-cartel-encima-de-la-ruleta-del-casino",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Nuevo cartel encima de la ruleta del casino",
+      "puntos": [
+        "El cartel que flota sobre la ruleta de la sala del casino ahora muestra quién juega, cuánto ha apostado cada uno y el total de la mesa.",
+        "Cuando la rueda se para, el cartel pone el número que ha salido y quién cobra.",
+        "Los nombres de jugadores que tapaban los números de la rueda ya no salen.",
+        "Cómo se usa: ve a la sala del casino, toca la ruleta y haz tu apuesta. Tu nombre y lo que apuestas aparecen en el cartel."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Ruleta-del-casino-rondas-mas-cortas-y-apuestas-al-momento",
       "fecha": "2026-12-07",
       "tipo": "servidor",
