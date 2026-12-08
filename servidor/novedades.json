@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Misiones-del-pase-mas-claras-y-diarias-mas-cortas",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Misiones del pase más claras y diarias más cortas",
+      "puntos": [
+        "Las misiones del pase de batalla que confundían, como las de fundir, ahora dicen qué meter en el horno y qué tienes que sacar.",
+        "Las diarias ya no piden tareas largas, como fundir 200 bloques o caminar 10.000. Esas siguen en las semanales.",
+        "Cómo lo notas: abre /bp y entra en Diarias. Desde la próxima renovación hay más variedad, sin dos de capturar o de subir niveles."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Tus-compras-llegan-a-la-region-donde-juegas",
       "fecha": "2026-12-08",
       "tipo": "servidor",
