@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Blackjack-y-poker-mesas-siempre-abiertas",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Blackjack y póker: mesas siempre abiertas",
+      "puntos": [
+        "Cómo se usa: abre el PokéNav, entra en Casino y elige Blackjack o Póker. En la lista ya hay mesas abiertas: pulsa una y te sientas.",
+        "Antes, si no había nadie jugando, la lista salía vacía y tenías que crear tú la mesa.",
+        "Hay cuatro mesas de blackjack y tres de póker: una barata, una media y una cara. Si se ocupan, se abren más.",
+        "En blackjack puedes jugar contra el crupier aunque estés solo. En póker te sientas y esperas a que llegue otro jugador.",
+        "Puedes seguir creando tu propia mesa, por ejemplo una privada para jugar con amigos."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-El-PokeNav-cambia-objetos-de-Minecraft-por-iconos-propios",
       "fecha": "2026-12-08",
       "tipo": "modpack",
