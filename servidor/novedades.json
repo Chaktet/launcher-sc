@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-19-estelas-estrenan-dibujos",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "19 estelas estrenan dibujos",
+      "puntos": [
+        "Las estelas son las partículas que dejas al andar. En 19 de ellas los puntitos de colores pasan a ser dibujos: rayos con la de Pikachu, burbujas con la de Squirtle, plumas con la de Ho-Oh.",
+        "Cuáles cambian: las 9 que se venden en la tienda, la del Viajero, las auras y las de rango. Las estelas de pesca siguen igual.",
+        "Cómo se usa: si ya llevas una puesta, sale con el dibujo nuevo al andar. Para ponerte otra de las tuyas escribe /cosmetics menu y pulsa «Mis estelas».",
+        "Dentro de un minijuego tu estela se apaga sola, para que no delate dónde estás.",
+        "Ojo: cierra el juego y ábrelo otra vez desde el launcher. Hasta entonces verás las de antes."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Nuevo-cartel-encima-de-la-ruleta-del-casino",
       "fecha": "2026-12-07",
       "tipo": "servidor",
