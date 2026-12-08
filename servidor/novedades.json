@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Dibujos-nuevos-en-las-estelas-de-pesca-y-de-la-Torre",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Dibujos nuevos en las estelas de pesca y de la Torre",
+      "puntos": [
+        "Las estelas son los dibujos que dejas al andar. Las 31 de pesca y las 4 auras de la Torre de Batalla estrenan dibujos: la Llama suelta fuego y el Aura Frontier, cintas y lazos.",
+        "Cómo se usa: escribe /pescamenu menu cosmeticos y pulsa «Activar» en una estela de pesca que ya tengas. Las auras de la Torre salen solas cuando las ganas.",
+        "Para ver la tuya, pulsa F5 y mira a tu personaje desde fuera. En primera persona no la ves tú, pero los demás sí.",
+        "Cada una de las 54 estelas del servidor tiene ahora su propio icono en las tiendas y en los premios, para que la reconozcas antes de conseguirla.",
+        "Las estelas de pesca ahora se ocultan si eres invisible o estás en un minijuego. Sus precios y sus bonus de pesca no cambian.",
+        "Ojo: si tienes el juego abierto, ciérralo y ábrelo otra vez desde el launcher para ver los cambios."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Casino-Torchic-cruza-y-Mayor-o-menor",
       "fecha": "2026-12-08",
       "tipo": "modpack",
