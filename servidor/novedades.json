@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Cultivos-y-arboles-crecen-mas-despacio",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Cultivos y árboles crecen más despacio",
+      "puntos": [
+        "En Kanto y Kalos, los cultivos, bonguris, mentas y árboles tardan ahora 1,5 veces más en crecer. Lo que antes tardaba 20 minutos tarda unos 30.",
+        "El cambio le quita trabajo al servidor para que vaya más fluido.",
+        "Cómo lo notas: tus huertos tardan más en estar listos para cosechar. Las bayas crecen casi igual que antes."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Mineria-cuanto-te-falta-para-el-plano-y-tu-primer-pico",
       "fecha": "2026-12-08",
       "tipo": "servidor",
