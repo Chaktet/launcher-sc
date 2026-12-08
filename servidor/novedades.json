@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Tirada-de-Vinculo-elige-un-nucleo-y-rompelo-a-golpes",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Tirada de Vínculo: elige un núcleo y rómpelo a golpes",
+      "puntos": [
+        "Cómo se usa: escribe /herreria, abre la pestaña «Especial» y pulsa «Tirar». Salen tres núcleos cerrados y eliges el que quieras.",
+        "Después pasan los resultados posibles y rompes tu núcleo con tres golpes de martillo. Dentro está tu Pokémon, o los fragmentos que recuperas si la tirada falla.",
+        "Si tienes prisa, elige el núcleo y pulsa «Saltar» para ver ya el resultado.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-08-pack-SC-3.3.90",
       "fecha": "2026-12-08",
       "tipo": "pack",
