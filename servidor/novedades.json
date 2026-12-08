@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Ofertas-reservas-y-encargos-en-la-GTS-con-botones",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Ofertas, reservas y encargos en la GTS con botones",
+      "puntos": [
+        "Qué es: en la GTS, el mercado entre jugadores, ya puedes ofrecer menos por un anuncio, reservar uno tuyo para un amigo o encargar un Pokémon sin escribir comandos.",
+        "Cómo se usa: escribe /gts, abre un anuncio y pulsa «Ofrecer». El dinero queda apartado hasta que el vendedor conteste, 24 h como mucho. Si no acepta, lo recoges en «Cobros».",
+        "Las ofertas que haces y las que te llegan están en «Cobros», pestaña «Ofertas». Ahí aceptas, rechazas o pides otro precio.",
+        "Para encargar un Pokémon, entra en «Bolsa», pestaña «Encargos», y pulsa «Hacer un encargo». Si llevas en tu equipo el que pide otro jugador, lo entregas ahí y cobras.",
+        "En un anuncio tuyo, «Reservar» lo guarda para un jugador concreto. En uno ajeno, «Seguir» te avisa cuando ese vendedor ponga algo nuevo a la venta."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-La-GTS-cambia-sus-botones-y-sus-graficas-de-precios",
       "fecha": "2026-12-08",
       "tipo": "modpack",
