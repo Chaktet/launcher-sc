@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-El-panel-de-la-derecha-avisa-y-se-puede-pulsar",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "El panel de la derecha avisa y se puede pulsar",
+      "puntos": [
+        "Qué es: en el panel «Tu cuenta» van pasando avisos de lo que tienes pendiente, como el premio diario, un huevo listo, cobros del GTS o la próxima raid.",
+        "Cómo se usa: abre el chat para que salga el ratón y pulsa un aviso, tu saldo o tu energía. Se abre su pantalla del PokéNav.",
+        "Cuando ganas o gastas dinero, la cantidad se mueve en tu saldo del panel: verde si sube, roja si baja. El aviso de abajo solo sale si el saldo no está a la vista.",
+        "Ojo: cierra el juego y entra otra vez desde el launcher para tenerlo. En el móvil se ve, pero el chat abierto tapa el panel y no se puede pulsar."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Escribe-sin-salir-del-PokeNav",
       "fecha": "2026-12-08",
       "tipo": "servidor",
