@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-comando-chat",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El comando /chat ya no te apaga el chat sin querer",
+      "puntos": [
+        "Escribir /chat sin nada más apagaba el chat, y algunos dejaban de ver lo que escribían los demás sin saber por qué. Ya solo te dice si lo tienes encendido o apagado.",
+        "Si no ves los mensajes de otros jugadores, escribe /chat on. Para dejar de verlos, /chat off. Los mensajes privados te llegan igual."
+      ]
+    },
+    {
       "id": "2026-12-07-launcher-1.18.0",
       "fecha": "2026-12-07",
       "tipo": "launcher",
