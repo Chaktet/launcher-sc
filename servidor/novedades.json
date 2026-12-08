@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-152-emotes-buscador-y-respuestas-en-el-chat",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "152 emotes, buscador y respuestas en el chat",
+      "puntos": [
+        "Qué es: el chat tiene ahora 152 emotes ordenados por temas (Pokémon, memes, reacciones, letras como GG…), un buscador de mensajes y un botón para responder a alguien.",
+        "Cómo se usa: pulsa la carita junto a donde escribes y elige un emote. Baja para verlos todos o pulsa un tema para ver solo los suyos.",
+        "Para buscar, pulsa la lupa de arriba y escribe un nombre o una palabra. Para responder, pulsa el nombre de quien escribió y elige «Responder».",
+        "Al entrar al servidor ves los últimos mensajes del chat aunque no estuvieras conectado.",
+        "¿Tienes una duda? Pulsa el nombre del canal, a la izquierda de donde escribes, y elige Ayuda. Tu pregunta le llega al staff en el juego y en Discord, y pueden contestarte desde los dos sitios.",
+        "Ojo: si ves cuadrados donde debería haber emotes, cierra Minecraft y entra con JUGAR en el launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Chat-VIP-para-los-rangos-de-Pro-a-Mega",
       "fecha": "2026-12-08",
       "tipo": "modpack",
