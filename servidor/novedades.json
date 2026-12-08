@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Banco-pide-dinero-prestado-y-devuelvelo-poco-a-poco",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Banco: pide dinero prestado y devuélvelo poco a poco",
+      "puntos": [
+        "Qué es: un banco que te presta Pokédólares. Los devuelves con intereses, de una vez o en varios pagos.",
+        "Cómo se usa: abre el PokéNav, entra en Mis cosas y pulsa Banco, o escribe /banco. En Pedir ves cada préstamo. Antes de firmar te enseña cuánto recibes y cuánto devuelves.",
+        "Para pedir necesitas haber jugado 8 de los últimos 14 días, 20 horas en total, una cuenta de 30 días, Discord vinculado y haber ganado dinero jugando este mes. La pantalla marca lo que te falta.",
+        "Los intereses se suman cada día, solo sobre lo que te queda por devolver. Si pagas antes, pagas menos.",
+        "El segundo préstamo, más grande, se desbloquea al devolver a tiempo el primero. No vale devolverlo enseguida: tienes que deber al menos la mitad durante 7 días.",
+        "Ojo: si se pasa el plazo, no puedes enviar dinero ni Pokémon ni usar el casino hasta que pagues, y el banco cobra de tu saldo. Tras 3 días de gracia, los intereses de cada día se doblan."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Poker-ya-hay-torneos-de-seis-jugadores",
       "fecha": "2026-12-08",
       "tipo": "modpack",
