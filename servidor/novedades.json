@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-98-Pokemon-mas-se-pueden-llevar-en-el-hombro",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "98 Pokémon más se pueden llevar en el hombro",
+      "puntos": [
+        "Porygon, Rockruff, Kirlia, Applin, Pancham, Gible, Axew, Magikarp, Gastly, Wooloo y 88 especies más ya se suben a tu hombro.",
+        "Cómo se usa: saca al Pokémon de tu equipo, agáchate, haz clic derecho sobre él y elige Hombro en el menú que se abre.",
+        "Es solo decorativo: llevarlo en el hombro no da ninguna ventaja."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-gts-y-heal-en-ranked",
       "fecha": "2026-12-08",
       "tipo": "servidor",
