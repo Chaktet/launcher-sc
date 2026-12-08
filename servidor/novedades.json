@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Chat-VIP-para-los-rangos-de-Pro-a-Mega",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Chat VIP para los rangos de Pro a Mega",
+      "puntos": [
+        "Qué es: una pestaña del chat con su propio diseño, en verde y oro, donde solo leen y escriben los jugadores con rango de pago: Pro, As, Ultra, Legendario, Élite, Maestro y Mega.",
+        "Cómo se usa: si tienes uno de esos rangos, abre el chat y pulsa la pestaña de la esmeralda. Ya viene encendida.",
+        "Lo que se habla ahí sale también en el canal vip de Discord, y lo que se escribe en ese canal llega al juego.",
+        "Si no la quieres, pulsa el botón de las tres rayas del chat y apágala.",
+        "Ojo: si tienes rango y no la ves, cierra Minecraft y entra con JUGAR en el launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Tienda-de-estilo-cambia-como-se-ve-tu-nombre-en-el-chat",
       "fecha": "2026-12-08",
       "tipo": "modpack",
