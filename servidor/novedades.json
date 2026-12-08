@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Ya-puedes-ponerte-los-glows-marcos-e-insignias-de-horas",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Ya puedes ponerte los glows, marcos e insignias de horas",
+      "puntos": [
+        "Los glows, marcos de chat e insignias que se ganan en /trayectoria no se podían poner. Ya funcionan, y los que ya habías ganado te están esperando.",
+        "Glows: escribe /glow y entra en Exclusivos y en General. El de 5 horas se llama «Trayectoria» y es celeste. El de 375 horas se llama «Ruta de oro» y cambia entre dorado, blanco y celeste.",
+        "Marcos de chat: abre el chat, pulsa el icono del pincel, arriba, y elige el tuyo en «Mensaje». Uno se gana con 50 horas de juego y el otro con 26 semanas seguidas jugando.",
+        "Insignias: escribe /placas y elige la tuya en los títulos. Están Dos meses, Bronce, Plata, Oro y Diamante.",
+        "Estos premios no se venden. Para ver los marcos y las insignias, cierra el juego y ábrelo otra vez desde el launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Un-solo-canal-de-Discord-para-el-chat-del-juego",
       "fecha": "2026-12-08",
       "tipo": "servidor",
@@ -118,20 +132,6 @@
         "Modo difícil: bebe una botella ominosa antes de empezar. Serán 5 Pokémon y el premio es mejor.",
         "Si ganas todos los tipos de desafío de una misma cámara (Hielo, Veneno, Desierto…), te llevas un premio extra con una llave para abrir una de sus bóvedas.",
         "Ojo: puedes ganar 10 desafíos cada 24 horas, sumando Kanto y Kalos, y repetir el mismo generador a las 24 horas. Esos Pokémon no se pueden capturar."
-      ]
-    },
-    {
-      "id": "2026-12-08-modpack-Ya-puedes-ponerte-los-glows-marcos-e-insignias-de-horas",
-      "fecha": "2026-12-08",
-      "tipo": "modpack",
-      "clase": "arreglo",
-      "titulo": "Ya puedes ponerte los glows, marcos e insignias de horas",
-      "puntos": [
-        "Los glows, marcos de chat e insignias que se ganan en /trayectoria no se podían poner. Ya funcionan, y los que ya habías ganado te están esperando.",
-        "Glows: escribe /glow y busca «Trayectoria» entre los exclusivos. El de 5 horas es celeste y el de 375 horas cambia entre dorado, blanco y celeste.",
-        "Marcos de chat: abre el chat, pulsa el icono del pincel, arriba, y elige el tuyo en «Mensaje». Uno se gana con 50 horas de juego y el otro con 26 semanas seguidas jugando.",
-        "Insignias: escribe /placas y elige la tuya en los títulos. Están Dos meses, Bronce, Plata, Oro y Diamante.",
-        "Estos premios no se venden. Para ver los marcos y las insignias, cierra el juego y ábrelo otra vez desde el launcher."
       ]
     },
     {
