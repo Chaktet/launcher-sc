@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-El-Cubo-Zygarde-ya-da-Agrupamiento-de-verdad",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Cubo Zygarde ya da Agrupamiento de verdad",
+      "puntos": [
+        "Al cambiar la habilidad de Zygarde a Agrupamiento con el Cubo Zygarde, no ganaba la forma que va con ella. Ya la gana.",
+        "Si lo cambiaste antes de esta actualización, usa el Cubo Zygarde una vez más sobre tu Zygarde."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Mundo-de-recursos-teletransporte-hasta-el-borde",
       "fecha": "2026-12-08",
       "tipo": "servidor",
