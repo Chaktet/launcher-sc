@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Cambia-de-pestana-del-chat-con-las-flechas",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Cambia de pestaña del chat con las flechas",
+      "puntos": [
+        "Con el chat abierto, las flechas izquierda y derecha del teclado pasan de una pestaña a otra (Todo, Chat, Comercio, Clan…). Ya no necesitas el ratón.",
+        "Cómo se usa: abre el chat y pulsa ← o → sin haber escrito nada. Si ya has escrito algo, las flechas mueven el cursor por el texto; para cambiar de pestaña pulsa Alt y la flecha."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Avisos-mas-cortos-en-el-chat",
       "fecha": "2026-12-08",
       "tipo": "servidor",
