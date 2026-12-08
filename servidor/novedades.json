@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Menos-parones-al-entrar-con-LITE-SUPER-LITE-y-movil",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Menos parones al entrar con LITE, SUPER LITE y móvil",
+      "puntos": [
+        "Al entrar al servidor por primera vez tras abrir el juego, la imagen podía quedarse congelada varios segundos. Hemos arreglado la causa que más se repetía.",
+        "No tienes que hacer nada: el arreglo se descarga solo la próxima vez que abras el juego desde nuestro launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-pack-SC-3.3.89",
       "fecha": "2026-12-08",
       "tipo": "pack",
