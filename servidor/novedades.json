@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Los-premios-de-Trayectoria-se-distinguen-mejor",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Los premios de Trayectoria se distinguen mejor",
+      "puntos": [
+        "En Trayectoria, los premios por horas jugadas, Ninetales santuario salía tan grande que tapaba la tarjeta de arriba. Ahora cada Pokémon cabe en la suya.",
+        "Las llaves, los títulos, los marcos de chat y las insignias salían con un objeto cualquiera del juego. Ahora cada uno tiene su dibujo.",
+        "Para verlo, cierra el juego y ábrelo otra vez desde el launcher. Luego escribe /trayectoria y pulsa «Ver» en una meta."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Las-barras-de-arriba-ya-no-te-tapan-la-pantalla",
       "fecha": "2026-12-08",
       "tipo": "modpack",
