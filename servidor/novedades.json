@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-La-GTS-cambia-sus-botones-y-sus-graficas-de-precios",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "La GTS cambia sus botones y sus gráficas de precios",
+      "puntos": [
+        "Los botones de la GTS, el mercado entre jugadores, son ahora como los del PokéNav. La pestaña o el filtro que tienes elegido se ve en verde.",
+        "Las gráficas de precios de los anuncios y de la Bolsa enseñan los últimos 30 días al abrirlas. Antes eran 7 y muchas salían vacías porque ese objeto no se había vendido esa semana.",
+        "Dónde: escribe /gts y abre cualquier anuncio, o entra en «Bolsa» y elige un Pokémon o un objeto."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Gana-llaves-al-proteger-tu-cuenta",
       "fecha": "2026-12-08",
       "tipo": "servidor",
