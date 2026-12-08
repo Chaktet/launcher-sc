@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Avisos-mas-cortos-en-el-chat",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Avisos más cortos en el chat",
+      "puntos": [
+        "Las preguntas del chat y los avisos de minijuegos salen ahora en una sola línea, y los de las cacerías de legendarios en una o dos. Antes algunos ocupaban seis.",
+        "En los avisos de minijuegos, los botones «Apuntarme» y «Quién va» están en la misma línea. Pasa el ratón por el texto para leer de qué va la partida."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Plinko-ya-puedes-soltar-varias-bolas-seguidas",
       "fecha": "2026-12-08",
       "tipo": "modpack",
