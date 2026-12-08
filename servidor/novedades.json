@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Los-combates-usan-las-reglas-de-Pokemon-Champions",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Los combates usan las reglas de Pokémon Champions",
+      "puntos": [
+        "Cómo lo notas: la parálisis te deja sin atacar menos veces (12,5 % en vez de 25 %) y dormido nunca despiertas el primer turno y seguro que al tercero sí.",
+        "Protección, Deseo y Tormenta Arena, entre otros, pasan de 10 a 5 PP.",
+        "También cambian potencia, precisión o efecto de otros movimientos, como Fuerza Lunar o Avalancha, y habilidades como Puño Invisible, que contra Protección solo hace el 25 % del daño.",
+        "Por MT: Emboar aprende Relajo, Zangoose aprende Sorpresa y las evoluciones de Eevee, salvo Sylveon, aprenden Carantoña.",
+        "No se quita ningún movimiento, Pokémon ni objeto."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Cambio-de-Banda-ya-no-cruza-las-barras-de-vida",
       "fecha": "2026-12-08",
       "tipo": "servidor",
