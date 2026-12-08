@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Escribe-sin-salir-del-PokeNav",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Escribe sin salir del PokéNav",
+      "puntos": [
+        "Al crear o buscar un clan, regalar algo de la tienda o cambiar el nombre de una casa, el PokéNav se cerraba y tenías que escribir en el chat. Ya puedes escribirlo en una ventana dentro del menú.",
+        "Cómo se usa: pulsa el botón de siempre, por ejemplo «Escribir nombre» en Crear clan, escribe y dale a «Enviar». Con «Cancelar» o la tecla Esc no se envía nada.",
+        "Los códigos de creador y los de Navidad se escriben en esa misma ventana.",
+        "Muchos botones y pestañas tenían el texto torcido o pegado al borde: están centrados y con la letra del mismo tamaño.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar desde el launcher para recibirlo."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Cultivos-y-arboles-crecen-mas-despacio",
       "fecha": "2026-12-08",
       "tipo": "servidor",
