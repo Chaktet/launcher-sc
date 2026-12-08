@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Casino-Crash-Doble-y-Carreras-en-vivo-con-otros-jugadores",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Casino: Crash, Doble y Carreras en vivo con otros jugadores",
+      "puntos": [
+        "Qué es: todos los que entran en Crash, Doble o Carreras juegan la misma ronda. Ves quién está dentro, cuánto apuesta y si gana. Si no hay nadie más, también puedes jugar solo.",
+        "Cómo se usa: abre el PokéNav, entra en Casino y pulsa uno de los tres juegos. Toca una ficha, luego el color o el Rapidash al que apuestas, y «Apostar». En Crash basta con la ficha.",
+        "En Carreras corren cuatro Rapidash de colores. Ves la carrera entera, quién va delante y la foto de llegada.",
+        "En Crash, el premio crece mientras el cohete sube. Pulsa «Cobrar» antes de que explote o pierdes la apuesta.",
+        "La pantalla del Casino enseña arriba los tres juegos más jugados de la semana. Los demás están más abajo, y puedes escribir el nombre de uno para encontrarlo.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salgan."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Los-combates-usan-las-reglas-de-Pokemon-Champions",
       "fecha": "2026-12-08",
       "tipo": "servidor",
