@@ -179,6 +179,18 @@ exports.save = function(){
     }
 }
 
+/**
+ * Aparta un config.json dañado para un ticket, sin las sesiones: ese fichero se comparte con
+ * soporte. El JSON está roto, así que se tachan por texto (también una cortada a la mitad).
+ */
+function scApartarDanado(origen){
+    const destino = configPath + '.danado'
+    const texto = fs.readFileSync(origen, 'UTF-8')
+        .replace(/("(?:accessToken|access_token|refresh_token|clientToken)"\s*:\s*")[^"]*/g, '$1(quitado)')
+    fs.rmSync(destino, { force: true })
+    fs.writeFileSync(destino, texto, { mode: 0o600 })
+}
+
 /** Lee un config.json y lo devuelve parseado, o null si no existe o está dañado. */
 function scLeerConfig(ruta){
     try {
@@ -226,7 +238,7 @@ exports.load = function(){
             // cuentas y ajustes. Se tira de la copia de la última vez que se guardó bien,
             // y el fichero dañado se aparta para poder mirarlo en un ticket.
             try {
-                scCopiaPrivada(configPath, configPath + '.danado')
+                scApartarDanado(configPath)
             } catch(_e){
                 // Sin copia del dañado: solo se pierde ese diagnóstico.
             }
@@ -248,6 +260,14 @@ exports.load = function(){
             config = scSesion.descifrar(config)
             exports.save()
             if(sinCifrar){
+                // El que apartó una versión anterior llevaba las sesiones en claro.
+                try {
+                    if(fs.existsSync(configPath + '.danado')){
+                        scApartarDanado(configPath + '.danado')
+                    }
+                } catch(err){
+                    logger.warn('No se pudieron quitar las sesiones de config.json.danado.', err)
+                }
                 // save() acaba de dejar en la copia el fichero anterior, con las sesiones en
                 // claro: se sustituye por el recién cifrado.
                 try {

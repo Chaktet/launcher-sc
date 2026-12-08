@@ -55,11 +55,11 @@ async function servidor(){
     return s
 }
 
-function nuevaApi(s, nombre, rutas){
+function nuevaApi(s, nombre, rutas, relevo){
     const carpeta = path.join(DIR, nombre)
     fs.mkdirSync(carpeta, { recursive: true })
     const api = { remoteUrl: s.base + '/launcher/distribution.json', distroPath: path.join(carpeta, 'distribution.json') }
-    ScLista.instalar(api, { carpeta, log, clave: CLAVE, rutas })
+    ScLista.instalar(api, { carpeta, log, clave: CLAVE, rutas, relevo })
     return { api, carpeta }
 }
 
@@ -127,6 +127,30 @@ prueba('lista: si una ruta no responde o sirve algo sin firmar se sigue por la o
     s.rutas = {}
     assert.strictEqual((await api.pullRemote()).data, null)
     assert.strictEqual(api.remoteUrl, a)
+    otra.http.close()
+})
+prueba('lista: una ruta colgada no gasta el plazo de la otra; si el puntero llega y la lista no, se sigue por la otra', async s => {
+    const otra = await servidor()
+    const muda = http.createServer(() => {}).listen(0, '127.0.0.1')
+    await new Promise(ok => muda.once('listening', ok))
+    const a = `http://127.0.0.1:${muda.address().port}/launcher/distribution.json`, b = otra.base + '/launcher/distribution.json'
+    const { api } = nuevaApi(s, 'muda', [a, b], 200)
+    api.remoteUrl = a
+    otra.poner(publicar({ servers: ['ok'] }, 100))
+    const t0 = Date.now()
+    assert.deepStrictEqual((await api.pullRemote()).data, { servers: ['ok'] })
+    assert.ok(Date.now() - t0 < 1500, `tardó ${Date.now() - t0} ms`)
+    assert.strictEqual(api.remoteUrl, b)
+    muda.closeAllConnections()
+    muda.close()
+    const nueva = publicar({ servers: ['ok3'] }, 300)
+    s.poner(nueva)
+    otra.poner(nueva)
+    delete otra.rutas[`/launcher/listas/${nueva.p.sha256}.bin`]
+    const c = nuevaApi(s, 'sinbin', [b, s.base + '/launcher/distribution.json'], 200)
+    c.api.remoteUrl = b
+    assert.deepStrictEqual((await c.api.pullRemote()).data, { servers: ['ok3'] })
+    assert.strictEqual(c.api.remoteUrl, s.base + '/launcher/distribution.json')
     otra.http.close()
 })
 prueba('lista: sin red solo vale la copia firmada, nunca el distribution.json suelto', async s => {

@@ -141,9 +141,9 @@ y la pantalla de carga es definitiva. Hay estos:
 
 | Dónde | Límite | Qué hace al agotarse |
 |---|---|---|
-| `preloader.js` · distribución | 30 s | Intenta la copia local; si no hay, error de arranque |
+| `preloader.js` · distribución | 30 s; 120 s si no hay copia local | Usa la copia local; sin ella sigue esperando hasta los 120 s y entonces, error de arranque |
 | `landing.js` · refresco de la distribución al pulsar JUGAR (1.7.4) | 15 s | Sigue con la que ya está en memoria; la respuesta tardía se descarta (ni disco ni memoria); si no hay, SC-01 |
-| `sclista.js` · puntero y lista firmada, por cada ruta (1.18.0) | 5 s DNS, 5 s conectar, 5 s TLS, 8 s sin datos (20 s la lista), 1 reintento | Prueba la otra ruta; si tampoco, la última lista firmada guardada |
+| `sclista.js` · puntero y lista firmada, por cada ruta (1.18.0) | 5 s DNS, 5 s conectar, 5 s TLS, 8 s sin datos (20 s la lista), 1 reintento | A los 4 s sin respuesta (o al fallar) pregunta también a la otra ruta; si ninguna, la última lista firmada guardada |
 | `parche-helios.js` · cada descarga (`got.stream`) (1.7.4) | 10 s DNS, 15 s conectar, 30 s sin datos | `TimeoutError`, que ahora es reintentable: helios reintenta hasta 10 veces |
 | `parche-helios.js` · API de Adoptium (Java) (1.7.4) | 10 s DNS, 15 s conectar, 30 s sin datos | Sin Java que ofrecer: SC-02 |
 | `settings.js` · `scConTiempoLimite()` en el login de Microsoft | 60 s | Error y vuelta a la pantalla anterior |

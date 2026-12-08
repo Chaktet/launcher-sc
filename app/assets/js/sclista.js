@@ -28,6 +28,8 @@ const CLAVE_PUBLICA = 'MCowBQYDK2VwAyEARArEUECZ9xvzwOv5NDVnVD5/vCrtP0EHNs+HM+/Z2
 const CONTEXTO = 'sc-launcher-lista-v1'
 // Muy por encima de los 15 MB de hoy; corta un .bin que se infle sin fin.
 const TOPE_BYTES = 128 * 1024 * 1024
+// Lo que se espera a una ruta antes de preguntar también a la otra.
+const RELEVO_MS = 4000
 
 /** Lo que se firma, en un texto fijo: así no depende de cómo se escriba el JSON. */
 exports.textoFirmado = function(p){
@@ -78,9 +80,9 @@ async function escribirAtomico(ruta, datos){
  *
  * @param {DistributionAPI} api
  * @param {object} o { carpeta, log, rutas, got, clave }. rutas: las direcciones de la lista por las
- * dos rutas (Cloudflare y directa). got y clave solo los cambian las pruebas.
+ * dos rutas (Cloudflare y directa). got, clave y relevo solo los cambian las pruebas.
  */
-exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'), clave = CLAVE_PUBLICA }){
+exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'), clave = CLAVE_PUBLICA, relevo = RELEVO_MS }){
     const rutaPuntero = path.join(carpeta, 'lista-firmada.json')
     const rutaLista = path.join(carpeta, 'lista-firmada.bin')
     let primera = true
@@ -102,19 +104,22 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
         }
     }
 
-    // Se prueba la ruta en uso y, si falla, la otra. La que responde queda en remoteUrl y de ahí
-    // la toman las descargas y Java. Antes la directa solo se buscaba al fallar una descarga:
-    // con Cloudflare bloqueado, una instalación nueva no pasaba de la pantalla de carga y una ya
-    // hecha seguía jugando con la lista anterior.
+    // Se pregunta a la ruta en uso y, si falla o tarda más de `relevo`, también a la otra. La que
+    // responde queda en remoteUrl y de ahí la toman las descargas y Java. Antes la directa solo se
+    // buscaba al fallar una descarga: con Cloudflare bloqueado, una instalación nueva no pasaba de
+    // la pantalla de carga. Y sin el relevo, los reintentos de la bloqueada gastaban el plazo de
+    // quien llama (30 s al abrir, 15 s en JUGAR) antes de que la buena pudiera contestar.
     api.pullRemote = async function(){
         // «inicio» separa las aperturas del launcher de las revisiones de cada 10 min en
         // las estadísticas (tools/sc-stats.py), que antes las sumaban todas.
         const motivo = primera ? 'inicio' : 'revision'
         primera = false
         const enUso = this.remoteUrl
-        let res
-        for(const url of [enUso, ...rutas.filter(r => r !== enUso)]){
-            res = await pedir(url, motivo)
+        const punteros = pedirPunteros([enUso, ...rutas.filter(r => r !== enUso)], motivo)
+        let res = { data: null, responseStatus: RestResponseStatus.ERROR, error: new Error('Ninguna ruta da la lista firmada') }
+        // Por orden de respuesta. La segunda solo se usa si con la primera no se llega a la lista.
+        for await (const { url, puntero } of punteros){
+            res = await traer(url, puntero)
             if(res.data != null){
                 // Si mientras tanto la cambió otro (scrutas.js), manda lo suyo.
                 if(url !== enUso && this.remoteUrl === enUso){
@@ -127,15 +132,48 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
         return res
     }
 
-    async function pedir(url, motivo){
+    const TIEMPOS = { lookup: 5000, connect: 5000, secureConnect: 5000, socket: 8000 }
+
+    /** Da los punteros válidos según van llegando; cada ruta sale al fallar la anterior o a los `relevo` ms. */
+    async function* pedirPunteros(urls, motivo){
+        const pendientes = new Map()
+        const cola = [...urls]
+        while(cola.length > 0 || pendientes.size > 0){
+            if(cola.length > 0){
+                const url = cola.shift()
+                pendientes.set(url, pedirPuntero(url, motivo).then(puntero => ({ url, puntero })))
+            }
+            let reloj
+            const espera = cola.length > 0 ? [new Promise(r => { reloj = setTimeout(r, relevo, null) })] : []
+            const primero = await Promise.race([...pendientes.values(), ...espera])
+            clearTimeout(reloj)
+            if(primero != null){
+                pendientes.delete(primero.url)
+                if(primero.puntero != null){
+                    yield primero
+                }
+            }
+        }
+    }
+
+    /** El puntero de esa ruta, o null si no llega o no lo firmamos nosotros. */
+    async function pedirPuntero(url, motivo){
         try {
-            const base = new URL('.', url)
-            const timeout = { lookup: 5000, connect: 5000, secureConnect: 5000, socket: 8000 }
-            const puntero = await got.get(new URL(`lista.json?${motivo}=${Date.now()}`, base).href,
-                { responseType: 'json', timeout, retry: 1 }).then(r => r.body)
+            const puntero = await got.get(new URL(`lista.json?${motivo}=${Date.now()}`, url).href,
+                { responseType: 'json', timeout: TIEMPOS, retry: 1 }).then(r => r.body)
             if(!exports.punteroValido(puntero, clave)){
                 throw new Error('La firma de la lista no es válida: no se usa')
             }
+            return puntero
+        } catch(err){
+            log.error(`No se pudo obtener la lista firmada por ${new URL(url).host}: ${err.message}`)
+            return null
+        }
+    }
+
+    /** La lista de ese puntero: la guardada si es la misma, o bajada de esa ruta. */
+    async function traer(url, puntero){
+        try {
             const previa = await guardada()
             if(previa != null && (previa.sha256 === puntero.sha256 || puntero.fecha < previa.fecha)){
                 // Una lista antigua bien firmada tampoco vale: devolvería a todos a versiones
@@ -154,8 +192,8 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
                     throw new Error('Lista más antigua que la última aceptada')
                 }
             }
-            const comprimida = await got.get(new URL(`listas/${puntero.sha256}.bin`, base).href,
-                { responseType: 'buffer', timeout: { ...timeout, socket: 20000 }, retry: 1 }).then(r => r.body)
+            const comprimida = await got.get(new URL(`listas/${puntero.sha256}.bin`, url).href,
+                { responseType: 'buffer', timeout: { ...TIEMPOS, socket: 20000 }, retry: 1 }).then(r => r.body)
             const data = exports.abrirLista(comprimida, puntero)
             try {
                 // Primero la lista: si se corta aquí, el puntero viejo no casa y se vuelve a bajar.

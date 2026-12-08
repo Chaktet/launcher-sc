@@ -84,6 +84,12 @@ async function scJavaDesdeCdn(major, dataDir){
     if(process.platform !== 'win32' || process.arch !== 'x64'){
         return null
     }
+    // JUGAR pide Java antes de refrescar la lista: con el launcher abierto desde antes de un
+    // bloqueo, se insistía por la ruta caída. Pedir la lista elige la ruta que responde.
+    await Promise.race([
+        DistroAPI.pullRemote().catch(() => null),
+        new Promise(resolve => setTimeout(resolve, SC_DISTRO_REFRESCO_MS))
+    ])
     const info = await DistroAPI.scJava(major)
     if(info == null){
         loggerLanding.warn('La lista firmada no trae Java para esta versión: se usará Adoptium.')

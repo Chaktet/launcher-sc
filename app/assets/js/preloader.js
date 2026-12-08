@@ -55,19 +55,26 @@ function onDistroLoad(data){
 // siempre. Agotado el plazo se sigue el mismo camino que un fallo de red, que ya
 // intenta la copia local y, si no la hay, muestra el error de arranque.
 let distroResuelta = false
-const distroLimite = setTimeout(async () => {
+const DISTRO_LIMITE_MS = 30000
+// Sin copia local (instalación nueva) rendirse es un error fatal: con una conexión lenta se
+// deja terminar la descarga. Colgada no puede quedarse: cada petición tiene sus propios plazos.
+const DISTRO_LIMITE_SIN_COPIA_MS = 120000
+let distroLimite = setTimeout(alAgotarse, DISTRO_LIMITE_MS, false)
+async function alAgotarse(ultimo){
     if(distroResuelta){
         return
     }
-    distroResuelta = true
-    logger.error('Se agotó el tiempo de espera al descargar la distribución.')
     // Antes de rendirse, la copia local. helios-core ya la intenta por su
     // cuenta, pero solo cuando la descarga FALLA; aquí la hemos cortado
     // nosotros por tiempo, así que ese camino no llega a ejecutarse y sin
     // esto el launcher moría con un error fatal teniendo la copia a mano.
     try {
-        const local = await DistroAPI.getDistributionLocalLoadOnly()
+        const local = ultimo ? null : await DistroAPI.getDistributionLocalLoadOnly()
+        if(distroResuelta){
+            return
+        }
         if(local != null){
+            distroResuelta = true
             logger.info('Sin respuesta del servidor: se usa la copia local de la distribución.')
             onDistroLoad(local)
             return
@@ -75,8 +82,18 @@ const distroLimite = setTimeout(async () => {
     } catch(err) {
         logger.warn('No hay copia local utilizable de la distribución.', err)
     }
+    if(distroResuelta){
+        return
+    }
+    if(!ultimo){
+        logger.warn('La distribución tarda y no hay copia local: se sigue esperando.')
+        distroLimite = setTimeout(alAgotarse, DISTRO_LIMITE_SIN_COPIA_MS - DISTRO_LIMITE_MS, true)
+        return
+    }
+    distroResuelta = true
+    logger.error('Se agotó el tiempo de espera al descargar la distribución.')
     onDistroLoad(null)
-}, 30000)
+}
 
 DistroAPI.getDistribution()
     .then(heliosDistro => {

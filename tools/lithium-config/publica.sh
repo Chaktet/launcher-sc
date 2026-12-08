@@ -15,6 +15,8 @@ MF=$(md5sum < "$F" | cut -d' ' -f1)
 M0=$(ovh "md5sum < $L/distribution.json" | cut -d' ' -f1)
 ovh "cat $L/distribution.json" > "$T/pub.json"
 [ "$(md5sum < "$T/pub.json" | cut -d' ' -f1)" = "$M0" ] || { echo "descarga incompleta"; exit 1; }
+# The base must be the list we signed: anything else in it would end up signed too.
+node E:/RESOURCE-MC/herramientas/firma-lista.js --base "$(cygpath -w "$T/pub.json")"
 node "$D/prepara.js" "$(cygpath -w "$T/pub.json")" "$(cygpath -w "$T/nuevo.json")"
 NUEVO=$(md5sum < "$T/nuevo.json" | cut -d' ' -f1)
 

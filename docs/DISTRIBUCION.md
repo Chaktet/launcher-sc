@@ -50,6 +50,8 @@ node E:/RESOURCE-MC/herramientas/firma-lista.js --estado    # FIRMADA / SIN FIRM
 - Imprime cada fichero que cambia frente a la última lista firmada. **Hay que leerlo**: tienen que ser tus cambios.
 - **Nunca** se firma una lista bajada del servidor: sería firmar lo que haya puesto un intruso. Si hace falta una base
   limpia, `--baja <fichero>` da la última firmada, ya comprobada.
+- Un script que edita la lista **publicada** comprueba antes que es la firmada: `firma-lista.js --base <bajada.json>`
+  (sale con 3 si no). Sin ese paso firmaría también lo que otro hubiera metido en ella.
 - Sin firmar no se rompe nada, pero los launchers nuevos se quedan en la lista anterior. Lo avisan el hook `firma-falta`
   al terminar la conversación y el vigilante `mc-monitor` a Felix si pasa una hora.
 - **Volver atrás:** publicar la `distribution.json` antigua y firmarla otra vez. El launcher rechaza una fecha de firma
@@ -638,7 +640,7 @@ Cómo se reconoce en un informe de soporte:
 Un host que apunta **directo al origen**, con la nube de Cloudflare desactivada y su propio
 certificado. El launcher solo lo usa cuando el camino normal ha fallado.
 
-**Desde el arranque (1.18.0):** si la lista firmada no llega por la ruta normal, `sclista.js` la pide por la directa. La
+**Desde el arranque (1.18.0):** si la lista firmada falla o tarda más de 4 s por la ruta normal, `sclista.js` la pide también por la directa. La
 que responde queda en `DistroAPI.remoteUrl`, y de ahí la toman las descargas y Java. Antes, con Cloudflare bloqueado,
 una instalación nueva no pasaba de la pantalla de carga.
 
