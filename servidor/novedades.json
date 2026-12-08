@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-gts-y-heal-en-ranked",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El GTS y /heal ya funcionan durante las ranked",
+      "puntos": [
+        "Cómo se usa: escribe /gts mientras buscas rival o durante la partida. Antes estaba bloqueado.",
+        "Si compras un Pokémon en el GTS durante la ranked, va a tu PC aunque tengas hueco en el equipo.",
+        "Si compras un objeto, te espera en el buzón. Recógelo con /buzon al terminar la partida o al salir de la cola.",
+        "Ojo: hasta que termines no puedes vender Pokémon de tu equipo. Los que tienes en el PC sí.",
+        "Si tienes un rango con /heal, también puedes usarlo en ranked. Te cura a ti, no a tus Pokémon."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Gachapon-de-pesca-gira-la-manivela-y-elige-capsula",
       "fecha": "2026-12-08",
       "tipo": "modpack",
