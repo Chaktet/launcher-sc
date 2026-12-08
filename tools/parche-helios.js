@@ -57,6 +57,11 @@
 // 10. El aviso de error llega siempre · ReceiverExecutor (1.18.0)
 //    Antes de avisar hacía fsync de su salida, que en Mac y Linux es un canal y da EINVAL: el
 //    aviso no salía, el proceso no terminaba y la barra se quedaba puesta para siempre.
+//
+// 11. Los reintentos de got vuelven a funcionar · got/core (1.18.0)
+//    Con el Node de Electron 43, si no se llega a conectar, el final de la petición recibe un
+//    error suelto de Node. got 11 lo daba por definitivo: no reintentaba, la descarga de un mod
+//    se perdía al primer corte y el reintento huérfano saltaba después como error sin capturar.
 const fs = require('fs')
 const path = require('path')
 
@@ -415,3 +420,16 @@ parchear(path.join('dl', 'receivers', 'ReceiverExecutor.js'), MARCA_AVISO, s => 
     + '        setTimeout(() => process.exit(1), 3000);\n'
     + '        process.send({ response: \'error\', displayable }, () => process.exit(1));\n',
     'process.exit(1)', 'ReceiverExecutor.js'), 'aviso de error sin fsync del canal')
+
+// --- 11. Reintentos de got con el Node de Electron 43 (1.18.0) ------------------------
+// El fallo de verdad llega siempre por el evento 'error' de la petición, que es el que decide si
+// se reintenta. got 12 lo corrige igual, pero solo existe como módulo ESM y helios usa require.
+const MARCA_GOT = '/* sc-reintentos-got */'
+parchear(path.join('..', '..', 'got', 'dist', 'source', 'core', 'index.js'), MARCA_GOT, s => reemplazarLiteral(s,
+    '                callback(error);\n            });\n        };\n        if (this.requestInitialized) {',
+    '                ' + MARCA_GOT + '\n'
+    + '                if (!error) {\n'
+    + '                    callback();\n'
+    + '                }\n'
+    + '            });\n        };\n        if (this.requestInitialized) {',
+    'got/core/index.js'), 'reintentos de got cuando no se llega a conectar')
