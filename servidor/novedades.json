@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Ruleta-legendaria-elige-una-de-tres-Balls",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Ruleta legendaria: elige una de tres Balls",
+      "puntos": [
+        "Cómo se usa: escribe /tradelegendario, elige el Pokémon que entregas y pulsa «Girar». Caen tres Balls cerradas y abres la que quieras.",
+        "Mientras esperas pasan legendarios de la ruleta. Después la Ball tiembla tres veces y se abre: sale tu nuevo Pokémon, o está vacía y pierdes el que entregaste.",
+        "Si tienes prisa, elige la Ball y pulsa «Saltar» para ver ya el resultado.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Trayectoria-dice-cuanto-te-falta-para-cada-premio",
       "fecha": "2026-12-08",
       "tipo": "servidor",
