@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Gana-llaves-al-proteger-tu-cuenta",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Gana llaves al proteger tu cuenta",
+      "puntos": [
+        "Qué es: ganas 1 Llave Evento si vinculas tu Discord a tu cuenta y otra si vinculas tu correo.",
+        "Cómo se usa: abre el PokéNav, entra en Mis cosas y en Mi cuenta pulsa Proteger mi cuenta. También puedes escribir /vincular.",
+        "Ojo: es para vinculaciones nuevas. Si ya tenías Discord o correo, ese no da llave. La llave te llega estando en Kanto o Kalos."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-El-panel-de-la-derecha-avisa-y-se-puede-pulsar",
       "fecha": "2026-12-08",
       "tipo": "modpack",
