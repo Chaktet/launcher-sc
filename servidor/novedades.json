@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Tienda-de-estilo-cambia-como-se-ve-tu-nombre-en-el-chat",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Tienda de estilo: cambia cómo se ve tu nombre en el chat",
+      "puntos": [
+        "Qué es: una pestaña del chat donde compras con SCC efectos para tu nombre (fuego, rayo, galaxia…), adornos para tus mensajes, un icono junto al nombre y una entrada animada. Los demás también los ven.",
+        "Cómo se usa: abre el chat, pulsa la pestaña del pincel, elige Nombre, Mensaje, Icono, Entrada o Lluvia y compra el que te guste. Con «Poner» y «Quitar» lo cambias cuando quieras.",
+        "Lo que compras es tuyo para siempre y vale en Kanto y en Kalos.",
+        "La lluvia hace caer emotes por el chat de todos. La compras una vez y puedes lanzarla cada 2 horas; si tienes varias, cada una lleva su propia espera.",
+        "El efecto Aurora es limitado: solo hay 50 y el tuyo lleva su número al lado del nombre.",
+        "Ojo: si no ves el pincel, cierra Minecraft y entra con JUGAR en el launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Los-comandos-ya-te-sugieren-sus-opciones-al-escribirlos",
       "fecha": "2026-12-08",
       "tipo": "servidor",
@@ -413,20 +428,6 @@
         "Lo que se habla ahí sale también en el canal vip de Discord, y lo que se escribe en ese canal llega al juego.",
         "Si no la quieres, pulsa el botón de las tres rayas del chat y apágala.",
         "Ojo: si tienes rango y no la ves, cierra Minecraft y entra con JUGAR en el launcher."
-      ]
-    },
-    {
-      "id": "2026-12-08-modpack-Tienda-de-estilo-cambia-como-se-ve-tu-nombre-en-el-chat",
-      "fecha": "2026-12-08",
-      "tipo": "modpack",
-      "clase": "nuevo",
-      "titulo": "Tienda de estilo: cambia cómo se ve tu nombre en el chat",
-      "puntos": [
-        "Qué es: una pestaña del chat donde compras con SCC efectos para tu nombre (fuego, rayo, galaxia…), adornos para tus mensajes, un icono junto al nombre y una entrada animada. Los demás también los ven.",
-        "Cómo se usa: abre el chat, pulsa la pestaña del pincel, elige Nombre, Mensaje, Icono, Entrada o Lluvia y compra el que te guste. Con «Poner» y «Quitar» lo cambias cuando quieras.",
-        "Lo que compras es tuyo para siempre y vale en Kanto y en Kalos. La lluvia es distinta: se gasta al usarla y hace caer emotes por el chat de todos.",
-        "El efecto Aurora es limitado: solo hay 50 y el tuyo lleva su número al lado del nombre.",
-        "Ojo: si no ves el pincel, cierra Minecraft y entra con JUGAR en el launcher."
       ]
     },
     {
