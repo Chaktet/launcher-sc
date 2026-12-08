@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Casino-Torchic-cruza-y-Mayor-o-menor",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Casino: Torchic cruza y Mayor o menor",
+      "puntos": [
+        "Qué es: dos juegos nuevos en el casino. En Torchic cruza llevas a un Torchic por una carretera llena de Tauros. En Mayor o menor adivinas cómo será la siguiente carta.",
+        "Cómo se usa: abre el PokéNav, entra en Casino y elige el juego. Pon tu apuesta y pulsa Empezar. Con el botón «?» ves las reglas.",
+        "En Torchic cruza eliges entre cuatro dificultades. Cada carril que cruzas sube el premio y puedes cobrar desde el primero. Si un Tauros lo atropella, pierdes la apuesta.",
+        "En Mayor o menor sale una carta y dices si la siguiente será más alta o más baja. Cada acierto sube el premio y puedes cobrar cuando quieras. Si fallas, pierdes la apuesta.",
+        "Si cierras la pantalla a mitad, la partida te espera. Si sales del servidor, cobras lo que llevabas ganado.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para ver las pantallas nuevas."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-El-boton-Volver-de-los-juegos-del-casino",
       "fecha": "2026-12-08",
       "tipo": "modpack",
