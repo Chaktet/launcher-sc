@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Tu-suscripcion-SCC-trae-un-premio-cada-mes",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Tu suscripción SCC trae un premio cada mes",
+      "puntos": [
+        "Qué es: cada pago de la Suscripción SCC, también el primero, te da un premio: una skin de Pokémon o un cosmético para tu personaje. Salen tres y te quedas con el que más te guste.",
+        "Cómo se usa: escribe /suscripcion o busca «Suscripción SCC» en el PokéNav y pulsa «Abrir premio». Escoge «Cosmético» o «Skin de Pokémon», destapa las tres cartas y elige una.",
+        "La skin llega puesta en un Pokémon nuevo, que puedes vender o intercambiar. Pueden salir comunes, raras, épicas y legendarias. Los cosméticos son siempre de los que aún no tienes.",
+        "Las tres cartas se guardan: si cierras la pantalla, al volver encuentras las mismas. Los premios sin abrir se acumulan.",
+        "Si ya tienes la suscripción activa, el premio de este mes te está esperando.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para ver la pantalla nueva."
+      ]
+    },
+    {
       "id": "2026-12-07-pack-SC-3.3.84",
       "fecha": "2026-12-07",
       "tipo": "pack",
