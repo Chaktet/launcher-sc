@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Plinko-ya-puedes-soltar-varias-bolas-seguidas",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Plinko: ya puedes soltar varias bolas seguidas",
+      "puntos": [
+        "Cómo se usa: abre el PokéNav, entra en Casino y elige Plinko (o escribe /casino). Cada vez que pulsas «Soltar» cae otra bola, sin esperar a que llegue abajo la anterior.",
+        "Cada bola cuesta la apuesta que tengas puesta al pulsar. Si cambias la apuesta o el riesgo con bolas cayendo, el cambio vale para las siguientes.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te funcione."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Fija-tu-mensaje-arriba-del-chat",
       "fecha": "2026-12-08",
       "tipo": "modpack",
