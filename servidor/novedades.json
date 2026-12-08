@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Desafios-Pokemon-en-las-camaras-de-prueba",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Desafíos Pokémon en las cámaras de prueba",
+      "puntos": [
+        "Qué es: en las cámaras de prueba (trial chambers) del mundo Recursos peleas contra 3 Pokémon seguidos; el último es un jefe gigante. Ganas caramelos EXP, balls, curas y, a veces, piedras evolutivas.",
+        "Cómo se usa: ve a Recursos desde «Viajar» en el PokéNav y busca una cámara de prueba bajo tierra. Haz clic derecho en un generador de monstruos de la cámara y otra vez para empezar.",
+        "El nivel de los rivales se ajusta a tus 3 Pokémon más fuertes. Entre un combate y otro puedes curar o cambiar tu equipo.",
+        "Modo difícil: bebe una botella ominosa antes de empezar. Serán 5 Pokémon y el premio es mejor.",
+        "Si ganas todos los tipos de desafío de una misma cámara (Hielo, Veneno, Desierto…), te llevas un premio extra con una llave para abrir una de sus bóvedas.",
+        "Ojo: puedes ganar 10 desafíos cada 24 horas, sumando Kanto y Kalos, y repetir el mismo generador a las 24 horas. Esos Pokémon no se pueden capturar."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Ya-puedes-ponerte-los-glows-marcos-e-insignias-de-horas",
       "fecha": "2026-12-08",
       "tipo": "modpack",
