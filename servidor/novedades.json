@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Fija-tu-mensaje-arriba-del-chat",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Fija tu mensaje arriba del chat",
+      "puntos": [
+        "Qué es: pagas por dejar un mensaje tuyo arriba del chat global. Lo ven los jugadores de Kanto y Kalos, con tu cara, tu nombre y el tiempo que le queda.",
+        "Cómo se usa: abre el chat con la T, pulsa la pestaña del pincel y entra en «Fijar». Escribe el mensaje, elige cuánto dura y pulsa «Fijar mensaje». Antes de cobrar te pregunta.",
+        "Cuesta 50 SCC por 5 minutos, 120 por 15 minutos y 300 por una hora. Una vez por semana puedes pagar uno de 5 minutos con 50.000 de dinero del juego.",
+        "Ojo: solo hay un mensaje fijado a la vez. Si ya hay otro, el tuyo espera en la cola y sale cuando le toque.",
+        "Si tienes el Chat VIP, ahora suena cuando alguien escribe y su icono se queda en pantalla hasta que abras esa pestaña. El sonido se apaga en ☰, columna «Sonido».",
+        "Arreglado: los emotes salían como texto en Discord, /tradelegendario no cargaba si tenías vacío el primer hueco del equipo y, en las raids, un jefe en cuenta atrás salía como ya aparecido."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Desafios-Pokemon-en-las-camaras-de-prueba",
       "fecha": "2026-12-08",
       "tipo": "servidor",
