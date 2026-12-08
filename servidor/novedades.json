@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-launcher-1.18.0",
+      "fecha": "2026-12-07",
+      "tipo": "launcher",
+      "version": "1.18.0",
+      "titulo": "El launcher instala antes y descarga menos",
+      "puntos": [
+        "La primera instalación empieza a descargar nada más pulsar JUGAR. Antes la barra podía quedarse parada más de 20 segundos.",
+        "Cambiar entre PRO, LITE y SUPER LITE descarga mucho menos, porque el launcher aprovecha los archivos que ya tienes.",
+        "Si un archivo llega dañado, el launcher lo vuelve a descargar antes de abrir el juego.",
+        "Si tu operador bloquea nuestras descargas durante los partidos de fútbol, el launcher cambia de ruta desde que lo abres.",
+        "En Windows, la sesión de tu cuenta de Microsoft se guarda cifrada en tu PC.",
+        "En Ajustes, los mods opcionales salen arriba del todo. Antes había que bajar por toda la lista para activarlos o quitarlos."
+      ]
+    },
+    {
       "id": "2026-12-07-pack-SC-3.3.85",
       "fecha": "2026-12-07",
       "tipo": "pack",
