@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-camaras-te-guia-a-la-camara-de-prueba-mas-cercana",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "/camaras te guía a la cámara de prueba más cercana",
+      "puntos": [
+        "Qué es: una guía que te lleva a la cámara de prueba (trial chamber) más cercana del mundo Recursos. En esas cámaras, que están bajo tierra, luchas contra Pokémon y ganas premios.",
+        "Cómo se usa: ve a Recursos desde «Viajar» en el PokéNav y escribe /camaras. Verás en pantalla hacia dónde girar y a cuántos metros está. Escríbelo otra vez para quitar la guía.",
+        "Si ya estás dentro de una cámara, /camaras te lleva a la siguiente. Se salta las que ya has completado."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Ruleta-de-skins-elige-una-puerta-y-descubre-tu-skin",
       "fecha": "2026-12-08",
       "tipo": "modpack",
