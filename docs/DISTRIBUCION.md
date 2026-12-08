@@ -636,7 +636,13 @@ Cómo se reconoce en un informe de soporte:
 ### Cómo lo esquiva el launcher (desde 1.5.15, automático desde 1.6.1)
 
 Un host que apunta **directo al origen**, con la nube de Cloudflare desactivada y su propio
-certificado. El launcher solo lo usa cuando el camino normal ha fallado:
+certificado. El launcher solo lo usa cuando el camino normal ha fallado.
+
+**Desde el arranque (1.18.0):** si la lista firmada no llega por la ruta normal, `sclista.js` la pide por la directa. La
+que responde queda en `DistroAPI.remoteUrl`, y de ahí la toman las descargas y Java. Antes, con Cloudflare bloqueado,
+una instalación nueva no pasaba de la pantalla de carga.
+
+**Si la lista llega pero falla una descarga:**
 
 1. Falla la descarga con un error de red o de certificado. **Todavía no se enseña nada.**
 2. Con error de red, `scProbarRutaDirecta()` hace un HEAD con 8 s de plazo contra

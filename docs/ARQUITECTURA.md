@@ -143,6 +143,7 @@ y la pantalla de carga es definitiva. Hay estos:
 |---|---|---|
 | `preloader.js` · distribución | 30 s | Intenta la copia local; si no hay, error de arranque |
 | `landing.js` · refresco de la distribución al pulsar JUGAR (1.7.4) | 15 s | Sigue con la que ya está en memoria; la respuesta tardía se descarta (ni disco ni memoria); si no hay, SC-01 |
+| `sclista.js` · puntero y lista firmada, por cada ruta (1.18.0) | 5 s DNS, 5 s conectar, 5 s TLS, 8 s sin datos (20 s la lista), 1 reintento | Prueba la otra ruta; si tampoco, la última lista firmada guardada |
 | `parche-helios.js` · cada descarga (`got.stream`) (1.7.4) | 10 s DNS, 15 s conectar, 30 s sin datos | `TimeoutError`, que ahora es reintentable: helios reintenta hasta 10 veces |
 | `parche-helios.js` · API de Adoptium (Java) (1.7.4) | 10 s DNS, 15 s conectar, 30 s sin datos | Sin Java que ofrecer: SC-02 |
 | `settings.js` · `scConTiempoLimite()` en el login de Microsoft | 60 s | Error y vuelta a la pantalla anterior |
@@ -151,6 +152,13 @@ y la pantalla de carga es definitiva. Hay estos:
 
 La copia local hay que pedirla **a mano** en el timeout: `helios-core` solo la intenta cuando la
 descarga *falla*, y aquí la hemos cortado nosotros, así que ese camino no llega a ejecutarse.
+
+Desde la 1.18.0 la copia local es la última lista **firmada** (`lista-firmada.json` + `.bin`). Un `distribution.json`
+suelto, como el que deja un launcher anterior, no vale: sin red y sin lista firmada guardada, sale el error de arranque.
+
+Dos parches de `tools/parche-helios.js` sostienen esto. El 10 hace que el aviso de error del proceso que descarga llegue
+también en Mac y Linux. El 11 arregla `got` 11 con el Node de Electron 43: si no se llegaba a conectar, no reintentaba y
+dejaba un error suelto (`ERR_SOCKET_CLOSED_BEFORE_CONNECTION`). Lo cubre `tools/prueba-reintentos.js`.
 
 ### La pantalla de espera tiene salida
 

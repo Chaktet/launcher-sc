@@ -162,11 +162,11 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
                 await escribirAtomico(rutaLista, comprimida)
                 await escribirAtomico(rutaPuntero, JSON.stringify(puntero))
             } catch(err){
-                log.warn('No se pudo guardar la lista firmada; se volverá a bajar la próxima vez.', err)
+                log.warn(`No se pudo guardar la lista firmada; se volverá a bajar la próxima vez: ${err.message}`)
             }
             return { data, responseStatus: RestResponseStatus.SUCCESS }
         } catch(err){
-            log.error('No se pudo obtener la lista firmada.', err)
+            log.error(`No se pudo obtener la lista firmada por ${new URL(url).host}: ${err.message}`)
             return { data: null, responseStatus: RestResponseStatus.ERROR, error: err }
         }
     }
