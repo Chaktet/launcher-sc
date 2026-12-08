@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Los-emojis-y-GIF-de-Discord-se-ven-en-el-juego",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Los emojis y GIF de Discord se ven en el juego",
+      "puntos": [
+        "En las pestañas VIP y Ayuda del chat llegan mensajes escritos desde nuestro Discord. Sus emojis ya se ven como dibujos, no como un código.",
+        "Cómo se usa: si alguien manda un GIF o una foto, en el mensaje sale [GIF] o [Imagen] en azul. Pon el ratón encima y lo ves ahí mismo, sin salir del juego.",
+        "El estilo «Aleatorio» de /chatcolor, el de las letras que no paran de cambiar, ya no está: no se podía leer lo que escribías.",
+        "Ojo: si sigues viendo códigos en lugar de emojis, cierra Minecraft y entra con JUGAR en el launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Tienda-de-estilo-cambia-como-se-ve-tu-nombre-en-el-chat",
       "fecha": "2026-12-08",
       "tipo": "modpack",
