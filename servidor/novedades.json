@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Ranked-un-glow-que-solo-se-gana-en-la-temporada-5",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ranked: un glow que solo se gana en la temporada 5",
+      "puntos": [
+        "Qué es: un glow (el brillo de color que rodea a tu personaje) que cambia entre rojo, dorado y blanco. No se vende: solo se gana jugando combates ranked en la temporada 5.",
+        "Cómo se usa: llega al rango Pseudo Legendario (1540 de ELO) y reclama el premio de ese rango en /ranked. Después escribe /glow, entra en Exclusivos y en General, y elige «Ranked · T5».",
+        "La temporada 5 acaba el 20 de enero. Si ya habías llegado a 1540 en esta temporada, el glow ya es tuyo."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Ya-puedes-ponerte-los-glows-marcos-e-insignias-de-horas",
       "fecha": "2026-12-08",
       "tipo": "modpack",
