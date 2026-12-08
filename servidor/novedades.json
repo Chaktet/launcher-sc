@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Personaliza-tu-perfil",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Personaliza tu perfil",
+      "puntos": [
+        "Qué es: ahora puedes decorar tu perfil con SCC: un paisaje detrás de tu personaje, un marco, un título, una pose y un Pokémon de tu equipo a tu lado. Lo ve todo el que abra tu perfil.",
+        "Cómo se usa: escribe /perfil y pulsa «Personalizar». Pulsa algo y verás cómo te queda antes de comprarlo.",
+        "Lo que compras es tuyo para siempre, en Kanto y en Kalos. Te lo pones o te lo quitas cuando quieras, sin volver a pagar.",
+        "Antes de cada compra te sale el precio y lo que te queda, y tienes que confirmarla.",
+        "El marco «Corona de oro» es limitado: solo hay 50 y el tuyo lleva su número.",
+        "Ojo: si no ves el botón «Personalizar», cierra Minecraft y entra con JUGAR en el launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Los-emojis-y-GIF-de-Discord-se-ven-en-el-juego",
       "fecha": "2026-12-08",
       "tipo": "modpack",
