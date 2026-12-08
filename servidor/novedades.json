@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Un-solo-canal-de-Discord-para-el-chat-del-juego",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Un solo canal de Discord para el chat del juego",
+      "puntos": [
+        "En nuestro Discord, el chat de Kanto y el de Kalos salen ahora en el mismo canal: 「🎮」chat-del-juego. Cada mensaje lleva la cara y el nombre del jugador, y la región donde está.",
+        "Cómo se usa: entra en nuestro Discord y busca la categoría [ Juego ]. Todos pueden leer el canal. Si tienes rango Pro o superior, escribe ahí y tu mensaje sale en el chat del juego.",
+        "También se ve quién entra y quién sale del servidor.",
+        "Las categorías [Kanto] y [Kalos] de Discord ya no están. Los anuncios del juego van en 「🆕」anuncios-juego y el canal de voz es «Voz del Juego»."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Misiones-del-pase-mas-claras-y-diarias-mas-cortas",
       "fecha": "2026-12-08",
       "tipo": "servidor",
