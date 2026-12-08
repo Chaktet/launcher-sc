@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Pulsar-rapido-en-el-PokeNav-ya-no-te-expulsa",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Pulsar rápido en el PokéNav ya no te expulsa",
+      "puntos": [
+        "Al pulsar muchas veces seguidas en Adviento, la ruleta, el Coliseo, la crianza o la herrería, el servidor podía expulsarte por spam. Ya no pasa."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Claims-mas-seguros",
       "fecha": "2026-12-08",
       "tipo": "servidor",
