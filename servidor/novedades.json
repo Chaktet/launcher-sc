@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Cambio-de-Banda-ya-no-cruza-las-barras-de-vida",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Cambio de Banda ya no cruza las barras de vida",
+      "puntos": [
+        "En combates dobles, si usabas Cambio de Banda y un Pokémon se curaba en ese turno, la vida aparecía en la barra de su compañero.",
+        "Ahora cada barra de vida y cada cura de estado van al Pokémon que toca."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Pulsar-rapido-en-el-PokeNav-ya-no-te-expulsa",
       "fecha": "2026-12-08",
       "tipo": "servidor",
