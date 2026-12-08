@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Los-comandos-ya-te-sugieren-sus-opciones-al-escribirlos",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los comandos ya te sugieren sus opciones al escribirlos",
+      "puntos": [
+        "Al escribir un comando en el chat, muchos te sugerían nombres de jugadores aunque no hicieran falta. Ahora sale lo que se puede escribir en cada uno.",
+        "Pruébalo: escribe /rtp ir y un espacio, y verás los mundos a los que puedes ir. Con /pvp te salen on y off. Pulsa TAB para completar la palabra.",
+        "Los nombres de jugadores siguen saliendo donde sí hacen falta, como en /msg, /tpa o /pay."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Desafios-Pokemon-en-las-camaras-de-prueba",
       "fecha": "2026-12-08",
       "tipo": "servidor",
