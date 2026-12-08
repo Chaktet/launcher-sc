@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-El-PokeNav-cambia-objetos-de-Minecraft-por-iconos-propios",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "titulo": "El PokéNav cambia objetos de Minecraft por iconos propios",
+      "puntos": [
+        "Muchos botones y listas del PokéNav usaban un objeto de Minecraft como dibujo: un papel, una flecha, una barrera. Ahora cada uno tiene un icono que enseña lo que hace.",
+        "Cada moneda y cada llave tiene su propio dibujo, y no cambia de una pantalla a otra: buzón, pase de batalla, recompensa diaria y premios de la Pokédex.",
+        "Los objetos de verdad, como las Poké Balls, los caramelos o tu pico, se ven como siempre.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Los-GIF-de-Discord-ya-se-ven-en-el-chat-del-juego",
       "fecha": "2026-12-08",
       "tipo": "servidor",
