@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-07-servidor-Tu-estela-ya-no-te-tapa-la-vista-en-primera-persona",
+      "fecha": "2026-12-07",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Tu estela ya no te tapa la vista en primera persona",
+      "puntos": [
+        "Las estelas son los dibujos que dejas al andar. Desde el último cambio, los de tu propia estela te salían delante de la cara al jugar en primera persona.",
+        "Ahora en primera persona no ves tu estela, pero los demás jugadores sí. Para verla tú, pulsa F5 y mira a tu personaje desde fuera.",
+        "Ojo: cierra el juego y ábrelo otra vez desde el launcher para que se aplique."
+      ]
+    },
+    {
       "id": "2026-12-07-servidor-Los-mensajes-privados-siguen-apagados-al-cambiar-de-region",
       "fecha": "2026-12-07",
       "tipo": "servidor",
