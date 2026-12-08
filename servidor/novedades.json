@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-El-boton-Volver-de-los-juegos-del-casino",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "El botón Volver de los juegos del casino",
+      "puntos": [
+        "Si abrías el casino desde el PokéNav y entrabas en un juego, el botón Volver te mandaba al inicio del PokéNav. Ahora te devuelve a la lista de juegos del casino.",
+        "También está arreglado en otras pantallas que se abren desde otra, como las de Pesca, la Torre, Raids, Minería y Clan: Volver te lleva a la pantalla de antes.",
+        "Para tenerlo, cierra el juego y ábrelo otra vez desde el launcher."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Tragaperras-cuatro-maquinas-nuevas-con-bonus",
       "fecha": "2026-12-08",
       "tipo": "modpack",
