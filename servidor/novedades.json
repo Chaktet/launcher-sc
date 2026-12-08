@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Los-GIF-de-Discord-ya-se-ven-en-el-chat-del-juego",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los GIF de Discord ya se ven en el chat del juego",
+      "puntos": [
+        "Los GIF y los stickers enviados desde Discord no llegaban al chat del juego. Ahora la línea pone [GIF] o [Sticker]: abre el chat con la T y pasa el ratón por encima para verlo.",
+        "Al entrar al servidor faltaba lo que se había escrito desde Discord. Ahora ves también esos mensajes en el chat, y en el Chat VIP si lo tienes."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-camaras-te-guia-a-la-camara-de-prueba-mas-cercana",
       "fecha": "2026-12-08",
       "tipo": "servidor",
