@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Traje-del-Guardabosques-en-el-Safari",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Traje del Guardabosques en el Safari",
+      "puntos": [
+        "Qué es: un traje completo de cosmético (sombrero, chaqueta, pantalón y botas) con aspecto de guardabosques del Safari.",
+        "Cómo se usa: si consigues las 9 insignias del Safari, es tuyo para siempre. Con el Pase Guardabosques lo tienes mientras dure el pase. Para ponértelo escribe /cosmetics y entra en «Mi armario».",
+        "Ojo: no se vende en la tienda; solo se gana así."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-guia-1.1.4",
       "fecha": "2026-12-09",
       "tipo": "servidor",
