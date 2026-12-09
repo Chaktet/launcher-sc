@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-pack-SC-3.3.101",
+      "fecha": "2026-12-09",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.101",
+      "titulo": "Pokédex de las megas nuevas en español",
+      "puntos": [
+        "La Pokédex ya cuenta en español cómo son las megaevoluciones nuevas, como Mega-Dragonite, Mega-Greninja o Mega-Zeraora.",
+        "Si juegas con el idioma «Español (México)» u otro español de Latinoamérica, las megapiedras y demás objetos de formas también salen en español."
+      ]
+    },
+    {
       "id": "2026-12-09-pack-SC-3.3.98",
       "fecha": "2026-12-09",
       "tipo": "pack",
