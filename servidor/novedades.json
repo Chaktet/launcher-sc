@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Mensajes-privados-nuevos-con-ticks-de-visto",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Mensajes privados nuevos, con ticks de visto",
+      "puntos": [
+        "Cómo se usa: abre el chat y pulsa la pestaña del sobre. A la izquierda están tus conversaciones, con quién está en línea y cuántos mensajes tienes sin leer.",
+        "Para escribir a alguien nuevo, pulsa el lápiz, escribe su nombre y dale a Enter.",
+        "Ticks en cada mensaje tuyo: uno gris, enviado pero la otra persona no está conectada; dos grises, le ha llegado; dos azules, ha abierto la conversación.",
+        "Si compartes un Pokémon o un objeto por privado, su ficha sigue ahí cuando cambias de región o vuelves a entrar."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Ofertas-reservas-y-encargos-en-la-GTS-con-botones",
       "fecha": "2026-12-08",
       "tipo": "modpack",
