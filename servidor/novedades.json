@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Raids-el-jefe-conserva-sus-mejoras-y-cuenta-atras-clara",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Raids: el jefe conserva sus mejoras y cuenta atrás clara",
+      "puntos": [
+        "Sombratrampa, Niebla y Niebla Clara ya no le quitan las mejoras al jefe de una raid.",
+        "Una raid que aún no ha salido muestra «sale en 4:10» en la barra, en amarillo, y ya no parece activa.",
+        "Si escribes /raid ir antes de que salga, te dice que el jefe aún no ha salido y cuánto falta."
+      ]
+    },
+    {
       "id": "2026-12-09-pack-SC-3.3.94",
       "fecha": "2026-12-09",
       "tipo": "pack",
