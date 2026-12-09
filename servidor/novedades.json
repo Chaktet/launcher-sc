@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Casino-habla-con-tu-mesa-y-mira-partidas",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Casino: habla con tu mesa y mira partidas",
+      "puntos": [
+        "Qué es: un chat para cada mesa de blackjack y de póker, y un botón Mirar para ver una partida sin sentarte ni apostar.",
+        "Cómo se usa: en la mesa pulsa la T o el botón del chat, escribe y dale a Intro. Solo lo leen quienes juegan o miran esa mesa. Tu mensaje sale en un bocadillo junto a tu sitio.",
+        "Para hablar con el resto, cambia de pestaña en ese mismo chat. La partida sigue a la vista y no pierdes el sitio.",
+        "Para mirar, abre el PokéNav, entra en Casino y elige Blackjack o Póker. Pulsa Mirar en una mesa. Si queda sitio, puedes sentarte desde ahí. En póker no ves las cartas tapadas.",
+        "En blackjack, si pasas 3 minutos sin apostar y hay más gente sentada, dejas el sitio libre para otro.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salga."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-El-chat-ya-no-se-cierra-al-enviar-un-mensaje",
       "fecha": "2026-12-08",
       "tipo": "servidor",
