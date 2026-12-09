@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Las-ayudas-del-PokeNav-mas-claras",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Las ayudas «?» del PokéNav, más claras",
+      "puntos": [
+        "Qué es: Todas las ayudas «?» del PokéNav van en el mismo orden: qué es, cómo se usa paso a paso, qué ganas, un consejo y los fallos más comunes.",
+        "Cómo se usa: Pulsa el «?» de arriba en cualquier pantalla del PokéNav. Ahora también está en las categorías y en las pantallas que no lo tenían.",
+        "El buscador del PokéNav responde 9 preguntas nuevas, como cómo teracristalizar, qué hacer si el juego va lento, cómo apelar una sanción o cómo ser helper."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Raids-Escondite-y-mas-pestanas-que-faltaban",
       "fecha": "2026-12-08",
       "tipo": "modpack",
