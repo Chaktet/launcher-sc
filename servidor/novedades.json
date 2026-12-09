@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Tragaperras-tiradas-automaticas-y-giro-rapido",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Tragaperras: tiradas automáticas y giro rápido",
+      "puntos": [
+        "Cómo se usa: abre el PokéNav, entra en Casino y elige una tragaperras. Pon tu apuesta en la máquina, pulsa Auto y elige 10, 25, 50 o 100 tiradas. Cada una te cobra esa apuesta.",
+        "Para pararlas, pulsa el mismo botón. También se paran si sale un bonus, si te quedas sin dinero o si cierras la máquina.",
+        "Con los botones Rápido y Lento cambias la velocidad del giro. Pulsa otra vez el mismo botón para volver a la normal.",
+        "En el blackjack ahora ves moverse las cartas y las fichas al pedir carta, doblar o separar.",
+        "En el póker, cuando ganas una mano, sale el botón Propina. Si quieres dejarle algo al crupier, púlsalo y elige la ficha: 100, 1.000 o 10.000 ₽.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salga."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Casino-habla-con-tu-mesa-y-mira-partidas",
       "fecha": "2026-12-08",
       "tipo": "modpack",
