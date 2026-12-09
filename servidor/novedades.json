@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-El-chat-ya-no-se-cierra-al-enviar-un-mensaje",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El chat ya no se cierra al enviar un mensaje",
+      "puntos": [
+        "Cómo se usa: en pestañas como Privados, Clan, VIP, Comercio o Ayuda, pulsas Enter, el mensaje se envía y el chat sigue abierto para escribir otro. Para salir, pulsa Esc.",
+        "En las pestañas Chat y Todo se cierra al enviar, como siempre. También se cierra cuando escribes un comando."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-El-PokeNav-ya-no-mezcla-botones-viejos-y-nuevos",
       "fecha": "2026-12-08",
       "tipo": "modpack",
