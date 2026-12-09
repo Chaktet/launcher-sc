@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Muebles-y-Gestos-arreglados-en-el-PokeNav",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Muebles y Gestos, arreglados en el PokéNav",
+      "puntos": [
+        "La casilla Muebles del PokéNav abría un menú antiguo. Ahora abre la tienda en la pestaña Muebles, donde puedes buscar, filtrar y comprar muebles y packs.",
+        "La casilla Gestos ahora se llama «Gestos de pareja», porque esos gestos solo los pueden hacer dos jugadores casados. Si no estás casado, un aviso te lo explica; antes te mandaba a Bodas.",
+        "Para bailar o saludar no necesitas pareja: cierra el menú y pulsa la tecla B."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-La-Caja-Pokemon-te-ensena-que-Pokemon-te-toca",
       "fecha": "2026-12-08",
       "tipo": "modpack",
