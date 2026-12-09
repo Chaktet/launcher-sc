@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-GTS-las-formas-naturales-ya-no-salen-como-skin",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "GTS: las formas naturales ya no salen como skin",
+      "puntos": [
+        "En el GTS, el disfraz de Mimikyu, los ojos de Gyarados o la letra de Unown aparecían como skin. Ya no.",
+        "La ficha ahora dice «Variante: Letra O» o «Alfa», y lo corriente no dice nada. Los precios no cambian.",
+        "El chat tampoco anuncia ya como skin la venta de un Pokémon con una forma natural.",
+        "Para ver la línea «Variante», cierra el juego y vuelve a entrar con el launcher."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-Victini-y-otros-41-Pokemon-ya-aprenden-Celebracion",
       "fecha": "2026-12-09",
       "tipo": "servidor",
