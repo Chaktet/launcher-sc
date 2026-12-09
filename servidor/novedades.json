@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-modpack-Los-avisos-grandes-salen-ahora-en-una-tarjeta-pequena",
+      "fecha": "2026-12-09",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Los avisos grandes salen ahora en una tarjeta pequeña",
+      "puntos": [
+        "Los textos grandes que salían en medio de la pantalla, como «Buzón» o «¡Nivel 12!», ahora aparecen en una tarjeta pequeña en el lado derecho, debajo de tu panel.",
+        "Cómo se usa: no hace falta hacer nada. La tarjeta aparece sola, se va en unos segundos y, si llegan varios avisos juntos, se apilan hasta tres.",
+        "Ojo: dentro de la Zona Safari estos avisos siguen saliendo en el centro, como antes."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-Raids-y-Quien-es-Quien-dos-textos-corregidos",
       "fecha": "2026-12-09",
       "tipo": "servidor",
