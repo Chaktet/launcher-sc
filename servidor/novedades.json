@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-pack-SC-3.3.98",
+      "fecha": "2026-12-09",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.98",
+      "titulo": "Objetos de formas en español",
+      "puntos": [
+        "Las megapiedras, tablas, discos, máscaras, cristales Z y teralitos ya salen con su nombre en español en el inventario.",
+        "Los avisos de la GTS y los premios de las cajas también los nombran en español."
+      ]
+    },
+    {
       "id": "2026-12-09-modpack-1.92.1",
       "fecha": "2026-12-09",
       "tipo": "modpack",
