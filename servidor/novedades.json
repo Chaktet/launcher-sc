@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-La-Caja-Pokemon-te-ensena-que-Pokemon-te-toca",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "La Caja Pokémon te enseña qué Pokémon te toca",
+      "puntos": [
+        "Cómo se usa: en el PokéNav entra en «Llaves y cajas» y abre una Llave Pokémon. Pasan varios hasta que uno se para como una silueta negra. Tócala: una Ball lo captura y ves cuál es.",
+        "La carta te dice su nombre y si es shiny o tiene habilidad oculta. Antes solo salía una Ball y tenías que buscar el Pokémon en tu equipo o en el PC.",
+        "Si abres 10 llaves a la vez, ves los 10 Pokémon que te han tocado.",
+        "Si no te quedan llaves de un tipo, en «Llaves y cajas» sale el botón «Cómo conseguirla», que te dice dónde ganarlas.",
+        "También funciona de nuevo el botón «Llaves de Discord» de esa pantalla.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Cada-tipo-de-llave-se-abre-de-una-forma-distinta",
       "fecha": "2026-12-08",
       "tipo": "modpack",
