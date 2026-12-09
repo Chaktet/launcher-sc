@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Safari-herramientas-con-la-tecla-F-y-modelos-nuevos",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Safari: herramientas con la tecla F y modelos nuevos",
+      "puntos": [
+        "Qué cambia: Dentro del Safari cambias de herramienta con la tecla F: Safari Ball, cebo, cámara y silbato. Ya no se mezcla con la F de los cosméticos.",
+        "Cómo se usa: Pulsa F dentro del Safari. Encima de tu barra de objetos ves las cuatro herramientas, y la que llevas en la mano sale con marco dorado y su nombre.",
+        "La cámara, los tres cebos y el silbato tienen ahora su propio dibujo en 3D en la mano.",
+        "Arreglado: si entrabas con la barra de objetos llena y el PokéNav en la mano, las Safari Balls acababan en la mochila y no aparecían."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-guia-1.76.0",
       "fecha": "2026-12-09",
       "tipo": "servidor",
