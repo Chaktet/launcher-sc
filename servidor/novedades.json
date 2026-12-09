@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Raids-y-Quien-es-Quien-dos-textos-corregidos",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Raids y Quién es Quién: dos textos corregidos",
+      "puntos": [
+        "Raids: en Kalos el botón «Revivir» enseñaba un precio más bajo que el que cobraba. Ahora pone el precio real de tu región.",
+        "¿Quién es Quién?: las reglas decían que el tablero siempre tiene 25 Pokémon. Cada modo tiene su tamaño y las reglas ya no dan esa cifra."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-guia-1.85.0",
       "fecha": "2026-12-09",
       "tipo": "servidor",
