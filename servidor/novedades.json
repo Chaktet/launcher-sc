@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Victini-y-otros-41-Pokemon-ya-aprenden-Celebracion",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Victini y otros 41 Pokémon ya aprenden Celebración",
+      "puntos": [
+        "En Kanto y Kalos, 42 Pokémon, Victini entre ellos, no podían aprender Celebración con su MT. Ya pueden."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-Invierte-en-el-banco-y-gana-parte-de-los-intereses",
       "fecha": "2026-12-09",
       "tipo": "servidor",
