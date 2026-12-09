@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-pack-SC-3.3.94",
+      "fecha": "2026-12-09",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.94",
+      "titulo": "Zygarde shiny en forma Completa ya brilla",
+      "puntos": [
+        "Al cambiar con /zygarde un Zygarde shiny a la forma Completa, perdía el brillo y salía con los colores normales. Ahora mantiene los colores shiny.",
+        "Cierra el juego y pulsa JUGAR en el launcher para descargar el pack nuevo. Si ves algo raro, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-GTS-las-formas-naturales-ya-no-salen-como-skin",
       "fecha": "2026-12-09",
       "tipo": "servidor",
