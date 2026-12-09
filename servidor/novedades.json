@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-guia-1.1.4",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "version": "guia-1.1.4",
+      "titulo": "Tarjetas «¡Nuevo!» para no perderte nada",
+      "puntos": [
+        "Qué es: Cuando sale algo nuevo en el servidor, al entrar ves un aviso arriba y te espera una tarjeta «¡Nuevo!» en el inicio de tu PokéNav.",
+        "Cómo se usa: Abre el PokéNav y pulsa «Enséñame»: un bocadillo te señala cada botón hasta llegar. Si pulsas «Ahora no», la tarjeta vuelve a salir dentro de 3 días.",
+        "Ya tienen tarjeta la Zona Safari y el Banco."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-safari-0.10.6",
       "fecha": "2026-12-09",
       "tipo": "servidor",
