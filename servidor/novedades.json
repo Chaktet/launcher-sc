@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-servidor-Ya-puedes-entrar-a-la-Zona-Safari",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ya puedes entrar a la Zona Safari",
+      "puntos": [
+        "Qué es: una isla con nueve zonas donde capturas Pokémon raros. La visita normal dura 12 minutos y trae 15 Safari Balls, las únicas que capturan dentro.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar, luego en Capturar y pulsa Zona Safari. También vale escribir /safari, desde Kanto o desde Kalos.",
+        "La primera visita del día es la más barata. Con 5 horas jugadas puedes probar una visita de Guardabosques gratis, una vez por cuenta.",
+        "Por la isla hay ámbar escondido. Llévalo al campamento y te lo cambian por tokens.",
+        "Dos veces al día aparece un legendario. Entre todos hay que debilitarlo a golpes, y se lo queda el primero que lo capture.",
+        "Ojo: entre las piedras con estandarte rojo otros jugadores pueden atacarte. Si te tumban, sueltas la mitad del ámbar que no hayas guardado."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Tragaperras-tiradas-automaticas-y-giro-rapido",
       "fecha": "2026-12-08",
       "tipo": "modpack",
