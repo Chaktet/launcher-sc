@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Raids-Escondite-y-mas-pestanas-que-faltaban",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Raids, Escondite y más: pestañas que faltaban",
+      "puntos": [
+        "En Raids, el botón azul con un «?» explica cómo funcionan el daño, la energía y los premios. Antes solo salía en dos pantallas y ahora está en todas.",
+        "Ese mismo botón está ahora en la tienda de Expediciones, en los Efectos de Ranked y en Mi temporada de Gimnasios.",
+        "Al leer la ayuda desde Premios de raid y pulsar Volver, acababas en el inicio del PokéNav. Ahora vuelves a Premios.",
+        "En Escondite tienes las mismas pestañas en todas sus pantallas: Escondite, Mis datos, Clasificación, Tienda y Reglas.",
+        "Desde la tienda de Expediciones ya puedes ir a Mi grupo; desde Encantar pico, a Planos; y desde los Efectos de Royale, a Clasificación.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salga."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Ya-puedes-entrar-a-la-Zona-Safari",
       "fecha": "2026-12-08",
       "tipo": "servidor",
