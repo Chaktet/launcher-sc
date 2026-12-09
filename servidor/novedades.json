@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Safari-como-abrir-las-Ruinas-del-Cielo",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Safari: cómo abrir las Ruinas del Cielo",
+      "puntos": [
+        "Antes no se explicaba cómo entrar a las Ruinas del Cielo ni cómo se consiguen sus piedras.",
+        "Ahora, al llegar a la puerta, el chat te dice que se abren con 3 piedras del Rastro Brillante, cuántas llevas y qué pista te toca. Cada pista dice qué hacer y brilla en azul cuando estás cerca.",
+        "Tus pistas, en cualquier momento: /safari misiones."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-PokeNav-bordes-limpios-en-todas-las-pantallas",
       "fecha": "2026-12-09",
       "tipo": "servidor",
