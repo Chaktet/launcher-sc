@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-modpack-1.84.0",
+      "fecha": "2026-12-09",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "1.84.0",
+      "titulo": "Los avisos sobre tus corazones, con diseño nuevo",
+      "puntos": [
+        "Qué es: Los mensajes que salen sobre tus corazones y tu comida (premios, avisos, metas) van ahora en un cartel pequeño, con el estilo de las barras de jefe.",
+        "Cómo se usa: No tienes que hacer nada. El cartel sale cuando el servidor te manda un mensaje y se va solo a los pocos segundos.",
+        "Ojo: Un mensaje que el servidor repite todo el día ya no se queda en pantalla."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-Raids-el-jefe-conserva-sus-mejoras-y-cuenta-atras-clara",
       "fecha": "2026-12-09",
       "tipo": "servidor",
