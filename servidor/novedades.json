@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-El-PokeNav-ya-no-mezcla-botones-viejos-y-nuevos",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "titulo": "El PokéNav ya no mezcla botones viejos y nuevos",
+      "puntos": [
+        "En más de 200 pantallas del PokéNav, la X de cerrar, las pestañas o los marcos seguían con el diseño anterior. Ya son iguales que en el resto, y cada botón hace lo mismo que antes.",
+        "Las tarjetas de Tiendas, Jugar, Premios y otras secciones tenían rayas y puntos sueltos por dentro. Ya se ven limpias.",
+        "Cierra el juego y vuelve a abrirlo desde el launcher para recibir el cambio."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Muebles-y-Gestos-arreglados-en-el-PokeNav",
       "fecha": "2026-12-08",
       "tipo": "servidor",
