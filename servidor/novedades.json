@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-modpack-1.92.1",
+      "fecha": "2026-12-09",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.92.1",
+      "titulo": "Arreglos en la Guía del novato",
+      "puntos": [
+        "El botón ⏭ de una lección ya te lleva a la siguiente que te falta. Antes, si ya habías saltado las demás, te dejaba en la misma.",
+        "La lección de Legendarios te marca la pestaña Capturar dentro de Jugar, que es donde están.",
+        "«Captura 5 Pokémon más» explica qué hacer: debilita un Pokémon salvaje y lánzale una Poké Ball. Si tu equipo está lleno, va al PC y también cuenta.",
+        "El aviso del Banco dice quién puede pedir un préstamo: hace falta, entre otras cosas, un mes de cuenta, 20 horas jugadas y el Discord vinculado."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-Safari-como-abrir-las-Ruinas-del-Cielo",
       "fecha": "2026-12-09",
       "tipo": "servidor",
