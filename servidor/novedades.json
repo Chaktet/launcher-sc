@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Invierte-en-el-banco-y-gana-parte-de-los-intereses",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Invierte en el banco y gana parte de los intereses",
+      "puntos": [
+        "Qué es: dejas Pokédólares en el banco durante 30 días y te llevas una parte de los intereses que pagan quienes piden préstamos.",
+        "Cómo se usa: abre el PokéNav, entra en Mis cosas, pulsa Banco y ve a la pestaña Invertir. Eliges Segura o Arriesgada, la cantidad y firmas. También con /banco.",
+        "Segura apoya préstamos con Pokémon en prenda: puedes perder hasta el 5 % de lo que pongas. Arriesgada apoya préstamos sin prenda: puedes perder hasta el 30 %.",
+        "Los inversores de cada opción se reparten el 70 % de los intereses que se cobran mientras su dinero está dentro. Tu parte depende de cuánto pusiste. Las ganancias no están aseguradas.",
+        "Al cumplirse los 30 días el dinero vuelve solo a tu saldo, estés conectado o no. No se puede sacar antes.",
+        "Ojo: de 100.000 a 5.000.000 por jugador y hasta 5 inversiones a la vez. Necesitas el Discord vinculado y no tener un préstamo sin devolver."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-iconos-0912",
       "fecha": "2026-12-09",
       "tipo": "servidor",
