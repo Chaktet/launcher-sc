@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-guia-1.76.0",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "version": "guia-1.76.0",
+      "titulo": "Guía del novato en el PokéNav",
+      "puntos": [
+        "Qué es: Una guía de 10 capítulos (primeros pasos, capturar, tu equipo, ganar dinero y más) que te enseña a jugar con bocadillos que señalan los botones en las pantallas de verdad.",
+        "Cómo se usa: Escribe /guia o habla con la Profesora Abeto, la Eevee que está junto al spawn de Kanto y Kalos.",
+        "Cada capítulo te da 2.000 ₽ y 10 tokens la primera vez que lo terminas. Al terminar los diez te gradúas y te llevas el premio final.",
+        "Ojo: Puedes repasar un capítulo ya terminado cuando quieras, pero su premio se cobra una sola vez."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-Las-ayudas-del-PokeNav-mas-claras",
       "fecha": "2026-12-09",
       "tipo": "servidor",
