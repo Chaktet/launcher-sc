@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-Cada-tipo-de-llave-se-abre-de-una-forma-distinta",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Cada tipo de llave se abre de una forma distinta",
+      "puntos": [
+        "Cómo se usa: en el PokéNav entra en «Llaves y cajas», abre una caja, elige una de las tres opciones y mantén pulsado hasta que se llene la barra.",
+        "Pokémon: eliges un arbusto. Legendarios: despiertas una Ball en unas ruinas. Evento: lanzas una Ball en un estadio. Peluches: usas una máquina de gancho.",
+        "Combate: un guante rompe el saco del dojo. Objetos evolutivos: haces evolucionar una piedra en el laboratorio. Nitro: despega un cohete. Temporada: riegas una flor hasta que se abre.",
+        "Megapiedra y Cristal Z: rompes un cristal con un pico.",
+        "La llave no se gasta al elegir: solo cuando llenas la barra o pulsas «Abrir ya». Si sales antes, la conservas. Los premios de cada caja no cambian.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-El-panel-de-la-derecha-avisa-y-se-puede-pulsar",
       "fecha": "2026-12-08",
       "tipo": "modpack",
@@ -182,20 +197,6 @@
         "Primero desfilan skins de la ruleta. Luego entras en un pasillo a oscuras y enciendes tres luces: cada una te da una pista de tu Pokémon (tipo, región y skin).",
         "Al final ves tu skin en 3D y lo que había detrás de las otras dos puertas.",
         "Si tienes prisa, elige la puerta y pulsa «Saltar» para ver ya tu skin.",
-        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
-      ]
-    },
-    {
-      "id": "2026-12-08-modpack-Cada-tipo-de-llave-se-abre-de-una-forma-distinta",
-      "fecha": "2026-12-08",
-      "tipo": "modpack",
-      "clase": "cambio",
-      "titulo": "Cada tipo de llave se abre de una forma distinta",
-      "puntos": [
-        "Cómo se usa: en el PokéNav entra en «Llaves y cajas», abre una caja, elige una de las tres opciones y mantén pulsado hasta que se llene la barra.",
-        "Caja Pokémon: eliges un arbusto y lanzas una Ball para capturar lo que se esconde. Legendarios: despiertas una Ball sellada en unas ruinas.",
-        "Evento: lanzas una Ball en un estadio. Megapiedra, Combate y Cristal Z: rompes un cristal con un pico. Peluches: los sacas con una máquina de gancho.",
-        "La llave no se gasta al elegir: solo cuando llenas la barra o pulsas «Abrir ya». Si sales antes, la conservas. Los premios de cada caja no cambian.",
         "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que se actualice."
       ]
     },
