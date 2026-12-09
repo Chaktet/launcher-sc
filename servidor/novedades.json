@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-guia-1.85.0",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "version": "guia-1.85.0",
+      "titulo": "La guía del novato ahora te enseña también en el juego",
+      "puntos": [
+        "Qué es: Mientras juegas, la guía te enseña qué tecla o botón del ratón pulsar, te deja el comando escrito al abrir el chat y te marca con una flecha adónde ir.",
+        "Cómo se usa: Abre la guía con /guia o desde el PokéNav, en Ayuda → Guía. Arriba a la derecha verás tu misión del momento con su barra de progreso.",
+        "Eevee celebra contigo cada capítulo que terminas. Si una lección ya te la sabes, sáltala con el botón pequeño ▶▶| del bocadillo."
+      ]
+    },
+    {
       "id": "2026-12-09-modpack-1.84.0",
       "fecha": "2026-12-09",
       "tipo": "modpack",
