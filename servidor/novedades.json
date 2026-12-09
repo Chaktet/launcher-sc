@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Tiendas-de-cofre-nombres-en-espanol-y-menos-espera",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Tiendas de cofre: nombres en español y menos espera",
+      "puntos": [
+        "Escribe /cofres buscar y el nombre de un objeto para ver las tiendas que lo venden.",
+        "Las megapiedras, cristales Z y demás objetos de formas ya salen ahí en español, y los encuentras escribiendo su nombre en español o en inglés.",
+        "Cada tienda de esa lista tiene el botón «Ir», que te lleva delante de su cartel.",
+        "Si te dice que la tienda no está disponible, te quedas donde estás y puedes pulsar «Ir» en otra tienda al momento, sin esperar.",
+        "Después de viajar a una tienda con «Ir», puedes ir a la siguiente a los 10 segundos. Antes había que esperar 30."
+      ]
+    },
+    {
       "id": "2026-12-09-pack-SC-3.3.101",
       "fecha": "2026-12-09",
       "tipo": "pack",
