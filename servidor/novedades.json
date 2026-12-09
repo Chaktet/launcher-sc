@@ -2,6 +2,22 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-safari-0.10.6",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "version": "safari-0.10.6",
+      "titulo": "Zona Safari: mapa de la isla, tótems más claros y salida",
+      "puntos": [
+        "Qué es: la Zona Safari tiene un mapa de la isla que se destapa por donde pasas. La máquina de curación de cada refugio destapa toda su zona.",
+        "Cómo se usa: abre el PokéNav, entra en Zona Safari, ve a la pestaña Zonas y pulsa Mapa. Ves dónde estás, los refugios y los tótems que ya has descubierto.",
+        "Tótems: párate junto a uno 10 segundos sin otro jugador cerca y pasa a ser tuyo; te da 3 de ámbar por minuto. Si no cuenta, abajo en la pantalla te sale el motivo.",
+        "En el campamento hay un cartel de SALIDA: púlsalo o escribe /safari salir. Si sales desde el campamento te llevas todo tu ámbar.",
+        "Barra de vida nueva en alfas, jefes y furiosos: verde, amarillo o rojo según la vida que le queda, y gris cuando está agotado y toca lanzarle Safari Balls.",
+        "Ojo: para ver el mapa y las barras nuevas, cierra el juego y vuelve a entrar con el launcher."
+      ]
+    },
+    {
       "id": "2026-12-09-modpack-Los-avisos-grandes-salen-ahora-en-una-tarjeta-pequena",
       "fecha": "2026-12-09",
       "tipo": "modpack",
