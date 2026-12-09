@@ -2,6 +2,22 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-modpack-1.92.0",
+      "fecha": "2026-12-09",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "1.92.0",
+      "titulo": "La guía del novato te señala cada cosa en pantalla",
+      "puntos": [
+        "Qué es: La guía del novato ahora te enseña sobre tu propia pantalla dónde está cada cosa: el PokéNav en tu inventario, el panel «Tu cuenta» de la derecha y el chat.",
+        "Cómo se usa: Abre la guía con /guia, o en el PokéNav en Ayuda → Guía del novato. Cuando una lección te pide un comando, abre el chat: ya está escrito, solo pulsa Enter.",
+        "La primera vez que juegas con la guía, te explica una a una las filas del panel «Tu cuenta»: energía, dinero, SCC, tokens, mundo y premios.",
+        "Con el inventario abierto, pulsa el PokéNav de la casilla 9 y se abre ahí mismo.",
+        "Las teclas salen dibujadas con su nombre dentro (Enter, Ctrl, Mayús, Tab…), para que sepas cuál pulsar.",
+        "El lugar «Tutorial» ya no sale en la lista de lugares del PokéNav, y /tutorial abre la guía del novato. Tampoco salen ya los avisos de tutorial de Minecraft y Cobblemon."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-1.2.0",
       "fecha": "2026-12-09",
       "tipo": "servidor",
