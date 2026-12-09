@@ -2,6 +2,22 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-safari-0.10.4",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "version": "safari-0.10.4",
+      "titulo": "Zona Safari: Camino de temporada, Diario y barras de vida",
+      "puntos": [
+        "Qué es: La Zona Safari tiene un Camino de temporada con un premio en cada nivel y un Diario del explorador con capítulos e insignias de zona. Subes de nivel con los puntos que ganas en cada visita.",
+        "Cómo se usa: Abre el PokéNav, entra en Zona Safari y pulsa las pestañas Camino o Diario. En el Camino, la fila de arriba es gratis y la de abajo es del Pase Guardabosques.",
+        "Los Pokémon peligrosos llevan encima una barra con su rango (Salvaje, Veterano, Élite, Alfa o Jefe), su vida y su daño. Alfas y jefes brillan, te ven de más lejos y te siguen mejor.",
+        "Te curas junto a las máquinas de curación de los refugios, y poco a poco si pasas un rato sin recibir golpes. Dentro ya no pasas hambre: puedes correr aunque no lleves comida.",
+        "En la pestaña Tienda de Zona Safari cambias tus puntos por mentas, piedras evolutivas, cápsula de habilidad, llaves y Safari Balls extra. La 1.ª semana del Pase Guardabosques cuesta 150 SCC.",
+        "Ojo: para ver el Camino, el Diario y las barras, cierra el juego y vuelve a entrar con el launcher."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-Safari-herramientas-con-la-tecla-F-y-modelos-nuevos",
       "fecha": "2026-12-09",
       "tipo": "servidor",
