@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-08-modpack-El-panel-de-la-derecha-avisa-y-se-puede-pulsar",
+      "fecha": "2026-12-08",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "El panel de la derecha avisa y se puede pulsar",
+      "puntos": [
+        "Qué es: en el panel «Tu cuenta» van pasando avisos de lo que tienes pendiente, como el premio diario, un huevo listo, cobros del GTS o la próxima raid.",
+        "Cómo se usa: abre el chat para que salga el ratón y pulsa un aviso, tu saldo o tu energía. Se abre su pantalla del PokéNav.",
+        "Para ver los demás avisos sin esperar, abre el chat y arrastra el aviso a un lado, o gira la rueda del ratón encima. Los puntitos de abajo dicen cuántos tienes.",
+        "Cuando ganas o gastas dinero, la cantidad se mueve en tu saldo del panel: verde si sube, roja si baja. El aviso de abajo solo sale si el saldo no está a la vista.",
+        "Ojo: cierra el juego y entra otra vez desde el launcher para tenerlo. En el móvil se ve, pero el chat abierto tapa el panel y no se puede pulsar ni arrastrar."
+      ]
+    },
+    {
       "id": "2026-12-08-servidor-Mensajes-privados-nuevos-con-ticks-de-visto",
       "fecha": "2026-12-08",
       "tipo": "servidor",
@@ -50,19 +64,6 @@
         "Qué es: ganas 1 Llave Evento si vinculas tu Discord a tu cuenta y otra si vinculas tu correo.",
         "Cómo se usa: abre el PokéNav, entra en Mis cosas y en Mi cuenta pulsa Proteger mi cuenta. También puedes escribir /vincular.",
         "Ojo: es para vinculaciones nuevas. Si ya tenías Discord o correo, ese no da llave. La llave te llega estando en Kanto o Kalos."
-      ]
-    },
-    {
-      "id": "2026-12-08-modpack-El-panel-de-la-derecha-avisa-y-se-puede-pulsar",
-      "fecha": "2026-12-08",
-      "tipo": "modpack",
-      "clase": "nuevo",
-      "titulo": "El panel de la derecha avisa y se puede pulsar",
-      "puntos": [
-        "Qué es: en el panel «Tu cuenta» van pasando avisos de lo que tienes pendiente, como el premio diario, un huevo listo, cobros del GTS o la próxima raid.",
-        "Cómo se usa: abre el chat para que salga el ratón y pulsa un aviso, tu saldo o tu energía. Se abre su pantalla del PokéNav.",
-        "Cuando ganas o gastas dinero, la cantidad se mueve en tu saldo del panel: verde si sube, roja si baja. El aviso de abajo solo sale si el saldo no está a la vista.",
-        "Ojo: cierra el juego y entra otra vez desde el launcher para tenerlo. En el móvil se ve, pero el chat abierto tapa el panel y no se puede pulsar."
       ]
     },
     {
