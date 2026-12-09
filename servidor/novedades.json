@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-1.2.0",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "version": "1.2.0",
+      "titulo": "La Guía del novato te enseña 9 cosas más",
+      "puntos": [
+        "Qué es: lecciones nuevas en la Guía del novato para el PC, la Mochila, la Zona Safari, las MTs, la Herrería, el Banco, las Llaves y cajas, las Expediciones y los Cosméticos.",
+        "Cómo se usa: escribe /guia y entra en un capítulo. Cada lección te marca el botón del PokéNav que tienes que pulsar.",
+        "Las lecciones nuevas cuentan para terminar su capítulo.",
+        "El Tutorial viejo de Lugares ya no está: ahora todo se aprende en la guía."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-guia-1.1.4",
       "fecha": "2026-12-09",
       "tipo": "servidor",
