@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-servidor-PokeNav-bordes-limpios-y-Pokemon-enteros-en-tu-perfil",
+      "fecha": "2026-12-10",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "PokéNav: bordes limpios y Pokémon enteros en tu perfil",
+      "puntos": [
+        "Muchos botones, tarjetas y marcos del PokéNav tenían un fino borde morado alrededor. Ya no lo tienen.",
+        "En «Mi perfil», los Pokémon grandes como Garchomp ya no se cortan por los pies.",
+        "Cómo lo notas: abre el PokéNav como siempre; los cambios llegan solos al entrar al servidor."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.96.0",
       "fecha": "2026-12-10",
       "tipo": "modpack",
