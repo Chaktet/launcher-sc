@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-servidor-Boton-para-ir-a-las-PokeParadas",
+      "fecha": "2026-12-10",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Botón para ir a las PokéParadas",
+      "puntos": [
+        "Qué es: un botón que te lleva al spawn, donde están las PokéParadas. Sale cuando no tienes una ruta de paradas en curso.",
+        "Cómo se usa: PokéNav → Premios de hoy → PokéParadas → «Ir a las PokéParadas».",
+        "La guía del novato (la abres con /guia) ahora te marca con un anillo dorado el botón que tienes que pulsar dentro de Torre, Raids, Expediciones, Ranked, Zona Safari, Guardería y Gimnasios."
+      ]
+    },
+    {
       "id": "2026-12-10-servidor-La-guia-del-PokeNav-mas-clara",
       "fecha": "2026-12-10",
       "tipo": "servidor",
