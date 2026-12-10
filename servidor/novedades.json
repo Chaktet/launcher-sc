@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-servidor-Las-armas-cosmeticas-ensenan-su-dano-real",
+      "fecha": "2026-12-10",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las armas cosméticas enseñan su daño real",
+      "puntos": [
+        "Las espadas cosméticas ponían \"8 Daño de ataque\", como una espada de netherite normal, aunque con Filo XV pegan 16. Ahora el texto del arma da el daño de verdad.",
+        "Las armas que ya tenías se corrigen solas al entrar al servidor o al cogerlas con la mano.",
+        "Los cosméticos que salían con códigos raros como \"&7\" o \"&8\" en su descripción ya se ven bien."
+      ]
+    },
+    {
       "id": "2026-12-10-servidor-Nueva-Tienda-SCC-en-el-PokeNav",
       "fecha": "2026-12-10",
       "tipo": "servidor",
