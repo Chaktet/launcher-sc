@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-0.10.0-sc.3",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "0.10.0+sc.3",
+      "titulo": "La ficha de los ataques ya se lee bien",
+      "puntos": [
+        "En combate, al pasar el ratón por un ataque, las letras de su ficha salían borrosas y se confundían entre sí. Ahora se ven nítidas."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.97.0",
       "fecha": "2026-12-10",
       "tipo": "modpack",
