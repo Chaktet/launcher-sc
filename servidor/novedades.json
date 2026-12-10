@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.96.6",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.96.6",
+      "titulo": "PC y ficha: fondos de caja y panel de Evolución",
+      "puntos": [
+        "Los fondos de caja que desbloqueas (Bosque, Cueva, Océano…) ya no tapan la barra «Buscar por nombre» del PC.",
+        "En la lista de Fondos del PC, pon el ratón sobre «¿Cómo conseguir más?»: dice cómo se gana cada fondo (visitar una cueva, un bosque, un océano, el Nether o el End, o capturar un Pokémon alfa).",
+        "Los paneles de Evolución y de Cambiar movimientos de la ficha salían en azul oscuro; ahora son crema como el resto."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.96.3",
       "fecha": "2026-12-10",
       "tipo": "modpack",
