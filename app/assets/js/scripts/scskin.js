@@ -319,7 +319,7 @@ function scSkin$htmlCopiar(){
 <input id="scSkinNick" class="input" maxlength="16" autocomplete="off" spellcheck="false" placeholder="${scSkin$h('copy.placeholder')}" value="${scSkin$esc(scSkin.nick)}" aria-invalid="${err}" aria-describedby="scSkinNickAyuda${err ? ' scSkinNickError' : ''}">
 <p class="helper" id="scSkinNickAyuda">${scSkin$h('copy.help')}</p>${res}`
 }
-const SC_SKIN_ERR_APLICAR = { minute: 'warning', day: 'warning', service: 'warning', server: 'error', session: 'error', format: 'error', copy: 'error' }
+const SC_SKIN_ERR_APLICAR = { minute: 'warning', day: 'warning', service: 'warning', server: 'error', session: 'error', format: 'error', copy: 'error', ms: 'error' }
 function scSkin$hayCandidata(){
     return scSkin.metodo === 'upload' ? scSkin.fichero != null : scSkin.copia === 'ready'
 }
@@ -329,12 +329,14 @@ function scSkin$htmlEditar(){
     const e = scSkin.aplicarError
     const bloqueado = Date.now() < scSkin.bloqueadoHasta
     const textoErr = e === 'format' ? 'upload.formatError' : e === 'copy' ? 'copy.error' : 'apply.' + e
-    const accion = e === 'session' ? ['apply.relink', 'revincular'] : (e === 'server' ? ['apply.retry', 'aplicar'] : ['apply.action', 'aplicar'])
-    return `${scSkin$cabecera('editor.subtitle', { name: scSkin.cuenta.displayName })}<div class="panel-body"><div class="skin-layout">${scSkin$vistaPrevia(hay ? 'nueva' : 'actual', hay ? 'editor.preview' : 'editor.current', hay ? 'editor.unsaved' : 'editor.linked')}<div class="editor">
+    const premium = scSkin.cuenta.type === 'microsoft'
+    const accion = e === 'session' ? ['apply.relink', 'revincular'] : ((e === 'server' || e === 'ms') ? ['apply.retry', 'aplicar'] : ['apply.action', 'aplicar'])
+    const pie = premium ? '<span class="small">' + scSkin$h('account.premium') + '</span>' : `<button type="button" class="text-btn" data-accion="desvincular">${scSkin$h('unlink.action')}</button>`
+    return `${scSkin$cabecera(premium ? 'editor.subtitlePremium' : 'editor.subtitle', { name: scSkin.cuenta.displayName })}<div class="panel-body"><div class="skin-layout">${scSkin$vistaPrevia(hay ? 'nueva' : 'actual', hay ? 'editor.preview' : 'editor.current', hay ? 'editor.unsaved' : (premium ? 'account.premium' : 'editor.linked'))}<div class="editor">
 <div class="method-tabs" role="tablist" aria-label="${scSkin$h('title')}"><button type="button" class="tab" role="tab" id="scSkinTabSubir" aria-controls="scSkinMetodo" aria-selected="${!copia}" tabindex="${copia ? -1 : 0}" data-accion="tabSubir">${scSkin$h('upload.tab')}</button><button type="button" class="tab" role="tab" id="scSkinTabCopiar" aria-controls="scSkinMetodo" aria-selected="${copia}" tabindex="${copia ? 0 : -1}" data-accion="tabCopiar">${scSkin$h('copy.tab')}</button></div>
 <div id="scSkinMetodo" role="tabpanel" aria-labelledby="${copia ? 'scSkinTabCopiar' : 'scSkinTabSubir'}">${copia ? scSkin$htmlCopiar() : scSkin$htmlSubir()}</div>
 ${e ? scSkin$aviso(textoErr, SC_SKIN_ERR_APLICAR[e]) : ''}
-</div></div></div><footer class="panel-foot"><button type="button" class="text-btn" data-accion="desvincular">${scSkin$h('unlink.action')}</button><div class="foot-actions"><button type="button" class="text-btn" data-accion="quitar"${scSkin.actualUrl ? '' : ' disabled'}>${scSkin$h('remove.action')}</button>${scSkin$btn(accion[0], accion[1], true, e === 'session' ? false : (!hay || bloqueado))}</div></footer>`
+</div></div></div><footer class="panel-foot">${pie}<div class="foot-actions"><button type="button" class="text-btn" data-accion="quitar"${scSkin.actualUrl ? '' : ' disabled'}>${scSkin$h('remove.action')}</button>${scSkin$btn(accion[0], accion[1], true, e === 'session' ? false : (!hay || bloqueado))}</div></footer>`
 }
 function scSkin$htmlEstado(){
     const ocupado = scSkin.ocupado === scSkin.cuenta.uuid
@@ -345,7 +347,8 @@ function scSkin$htmlEstado(){
     const extra = ocupado
         ? `<div class="progress-track" role="progressbar" aria-label="${scSkin$h('apply.busy')}"><span></span></div><p class="helper">${scSkin$h('apply.waitHelp')}</p><p class="helper">${scSkin$h('apply.busyClose')}</p>`
         : quitada ? '' : `<p class="helper">${scSkin$h('apply.successOffline')}</p>`
-    return `${scSkin$cabecera('editor.subtitle', { name: scSkin.cuenta.displayName })}<div class="panel-body"><div class="skin-layout">${prev}<div class="status-hero" role="status"><div class="status-icon" aria-hidden="true">${ocupado ? '<span class="spinner"></span>' : '✓'}</div><h3>${scSkin$h(titulo)}</h3><p>${scSkin$h(texto)}</p>${extra}</div></div></div><footer class="panel-foot"><span class="small">${scSkin$h('editor.linked')}</span>${scSkin$btn(ocupado ? 'close' : 'done', ocupado ? 'cerrar' : 'hecho', !ocupado)}</footer>`
+    const premium = scSkin.cuenta.type === 'microsoft'
+    return `${scSkin$cabecera(premium ? 'editor.subtitlePremium' : 'editor.subtitle', { name: scSkin.cuenta.displayName })}<div class="panel-body"><div class="skin-layout">${prev}<div class="status-hero" role="status"><div class="status-icon" aria-hidden="true">${ocupado ? '<span class="spinner"></span>' : '✓'}</div><h3>${scSkin$h(titulo)}</h3><p>${scSkin$h(texto)}</p>${extra}</div></div></div><footer class="panel-foot"><span class="small">${scSkin$h(premium ? 'account.premium' : 'editor.linked')}</span>${scSkin$btn(ocupado ? 'close' : 'done', ocupado ? 'cerrar' : 'hecho', !ocupado)}</footer>`
 }
 function scSkin$htmlConfirmar(){
     const quitar = scSkin.vista === 'confirm-remove'
@@ -409,7 +412,8 @@ async function scSkinAbrir(){
         Object.assign(scSkin, { codigo: '', linkBusy: false, linkError: null, fichero: null, ficheroError: null, nick: '', copia: '', copiaRes: null, copiaImg: null, aplicarError: null, metodo: 'upload', modelo: 'clasico', actualUrl: null, actualImg: null, actualFino: false, bloqueadoHasta: 0 })
     }
     const premium = cuenta.type === 'microsoft'
-    scSkin.vista = scSkin.ocupado === cuenta.uuid ? 'status' : premium ? 'premium' : scSkin$token(cuenta) ? 'edit' : 'link'
+    // Premium: se cambia directo en Mojang con la sesión de la cuenta, sin vincular nada.
+    scSkin.vista = scSkin.ocupado === cuenta.uuid ? 'status' : (premium || scSkin$token(cuenta)) ? 'edit' : 'link'
     document.getElementById('scSkinScrim').hidden = false
     document.getElementById('scSkinPanel').hidden = false
     const main = document.getElementById('main')
@@ -631,6 +635,7 @@ async function scSkin$vincular(){
 /** Traduce la respuesta del servidor a un aviso del editor. */
 function scSkin$errorDe(r){
     const e = r.data.error
+    if(e === 'ms_sesion'){ return 'ms' }
     if(r.status === 401){ return 'session' }
     if(e === 'espera_minuto'){ return 'minute' }
     if(e === 'limite_dia'){ return 'day' }
@@ -640,14 +645,45 @@ function scSkin$errorDe(r){
     return 'server'
 }
 
+/**
+ * Cuenta premium: sube o quita la skin directo en Mojang con la sesión de Microsoft de la cuenta
+ * (scskinmojang.js). Lo elegido se lee ahora, antes del primer await, por si el panel cambia de cuenta.
+ * @returns {Promise<{status: number, data: object, espera: number}>} Mismo formato que scSkin$api.
+ */
+async function scSkin$aplicarPremium(quitar){
+    const Mojang = require('./assets/js/scskinmojang')
+    const local = Number(process.env.SC_SKIN_MOJANG_PUERTO_LOCAL || 0) || undefined
+    const uuid = scSkin.cuenta.uuid
+    const copia = scSkin.metodo === 'copy'
+    const subida = quitar ? null : (copia ? { url: scSkin.copiaRes && scSkin.copiaRes.url, fino: !!(scSkin.copiaRes && scSkin.copiaRes.fino) }
+        : { png: scSkin.fichero.bytes, fino: scSkin.modelo === 'fino' })
+    const sinSesion = { status: 403, data: { error: 'ms_sesion' }, espera: 0 }
+    // Renueva el token de Minecraft si hace falta (con 10 minutos de margen) y lo lee de la cuenta ya renovada.
+    let valida = false
+    try { valida = await AuthManager.validateSelected(10 * 60 * 1000) } catch(e){ /* sin sesión */ }
+    const sel = ConfigManager.getSelectedAccount()
+    if(!valida || sel == null || sel.type !== 'microsoft' || sel.uuid !== uuid || !sel.accessToken){ return sinSesion }
+    if(quitar){ return Mojang.quitarSkin({ token: sel.accessToken, local }) }
+    let png = subida.png
+    if(copia){
+        png = await Mojang.bajarPng(subida.url, { local })
+        if(png == null){ return { status: 0, data: {}, espera: 0 } }
+    }
+    return Mojang.subirSkin({ token: sel.accessToken, png, fino: subida.fino, local })
+}
+
 /** Aplica la skin elegida (o la quita). Sigue aunque se cierre el panel; el éxito llega solo con la respuesta del servidor. */
 async function scSkin$aplicar(quitar){
     if(scSkin.ocupado){ return }
     const cuenta = scSkin.cuenta
-    const token = scSkin$token(cuenta)
-    if(!token){ scSkin.aplicarError = 'session'; scSkin.vista = 'edit'; return scSkin$pintar() }
+    const premium = cuenta.type === 'microsoft'
+    const token = premium ? null : scSkin$token(cuenta)
+    if(!premium && !token){ scSkin.aplicarError = 'session'; scSkin.vista = 'edit'; return scSkin$pintar() }
     let peticion
-    if(quitar){
+    if(premium){
+        if(!quitar && !scSkin$hayCandidata()){ return }
+        peticion = scSkin$aplicarPremium(quitar)
+    } else if(quitar){
         peticion = scSkin$api('/quitar', { metodo: 'POST', token })
     } else if(scSkin.metodo === 'upload' && scSkin.fichero){
         peticion = scSkin$api('/subir', { metodo: 'POST', token, png: scSkin.fichero.bytes, query: '?modelo=' + (scSkin.modelo === 'fino' ? 'fino' : 'clasico'), plazo: 45000 })
@@ -671,7 +707,12 @@ async function scSkin$aplicar(quitar){
     }
     if(r.status === 200 && r.data.ok){
         const url = r.data.url ? scSkin$soloMojang(r.data.url) : null
-        scSkin$cacheCara(cuenta.displayName, url)
+        if(premium){
+            // La cabeza de la cuenta y el panel leen esta caché de 6 horas: se reescribe al momento.
+            try { localStorage.setItem('scSkin:' + String(cuenta.uuid).replace(/-/g, ''), JSON.stringify({ url, ts: Date.now() })) } catch(e){ /* nada */ }
+        } else {
+            scSkin$cacheCara(cuenta.displayName, url)
+        }
         const img = await scSkin$cargar(url)
         if(scSkin$esActual(cuenta)){
             Object.assign(scSkin, { actualUrl: url, actualImg: img, actualFino: fino, fichero: null, copia: '', copiaRes: null, copiaImg: null, nick: '', vista: 'status' })
