@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.96.2",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.96.2",
+      "titulo": "El PokéNav ya no queda tapado por el aviso del pase",
+      "puntos": [
+        "El aviso del pase de batalla (tus BP y cuánto falta para el reinicio) salía encima de las listas del PokéNav y tapaba filas. Ahora se esconde mientras tienes el PokéNav abierto y vuelve al cerrarlo.",
+        "Con la ventana pequeña, la Tienda de MTs mostraba un rectángulo rojo junto a la X de cerrar y el borde suelto de una fila debajo de la lista. Ya no aparecen."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-El-fondo-al-pulsar-Esc-vuelve-a-verse-bien",
       "fecha": "2026-12-10",
       "tipo": "modpack",
