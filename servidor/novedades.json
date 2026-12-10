@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.96.0",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "1.96.0",
+      "titulo": "Buscador en la Tienda de MTs",
+      "puntos": [
+        "Qué es: un botón «Buscar MT» en la Tienda de MTs para encontrar una MT por su nombre.",
+        "Cómo se usa: en el PokéNav entra en Mi equipo y abre la Tienda de MTs. Pulsa «Buscar MT» y escribe el nombre, en español o en inglés. La × quita la búsqueda.",
+        "Salen las MTs de todos los tipos que coinciden con lo que escribes."
+      ]
+    },
+    {
       "id": "2026-12-10-servidor-Boton-para-ir-a-las-PokeParadas",
       "fecha": "2026-12-10",
       "tipo": "servidor",
