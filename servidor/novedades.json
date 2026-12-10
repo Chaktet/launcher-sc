@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.98.1",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.98.1",
+      "titulo": "El nivel de las cajas del PC se lee mejor",
+      "puntos": [
+        "En las casillas de las cajas del PC, el texto del nivel («Nv. 50») salía muy gordo y tapaba la casilla. Ahora es más fino y un poco más pequeño.",
+        "Lo verás al abrir el PC con /pc o desde el PokéNav. El nivel de los Pokémon de tu equipo no cambia."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.97.0",
       "fecha": "2026-12-10",
       "tipo": "modpack",
