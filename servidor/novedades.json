@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.97.0",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "1.97.0",
+      "titulo": "Tu PC en azul o en gris oscuro",
+      "puntos": [
+        "Qué es: el interior del PC puede cambiar de color. Hay dos colores, Azul y Grafito (gris oscuro); la carcasa roja y los botones no cambian.",
+        "Cómo se usa: abre el PC, pulsa el botón de Fondos y elige el fondo azul claro o el gris oscuro. Todo el PC se pone de ese color, en todas las cajas.",
+        "Ojo: para volver al color crema de siempre, pulsa «Clásico» junto al título Fondos. El color se guarda en tu ordenador."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.96.6",
       "fecha": "2026-12-10",
       "tipo": "modpack",
