@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.99.0",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "1.99.0",
+      "titulo": "Modo oscuro para el PokéNav y los menús",
+      "puntos": [
+        "Qué es: el PokéNav, el PC, la tienda y los menús se pueden ver en gris oscuro con letra clara, en vez del crema de siempre.",
+        "Cómo se usa: pulsa el botón del sol y la luna arriba en el PokéNav, o entra en Mis cosas › Ajustes › Modo oscuro. Cambia al momento y se guarda en tu dispositivo.",
+        "Ojo: si no lo activas, todo sigue en claro como siempre. Con el modo oscuro, el PC en color Clásico se ve en Grafito."
+      ]
+    },
+    {
       "id": "2026-12-10-launcher-1.19.0",
       "fecha": "2026-12-10",
       "tipo": "launcher",
