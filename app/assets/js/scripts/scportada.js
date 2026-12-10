@@ -108,6 +108,7 @@ document.getElementById('sc2Repair').addEventListener('click', async e => {
         scComprobandoReparar = false
     }
     loggerLanding.info('Reparar archivos: comprobación completa pedida por el jugador.')
+    scReinstalando = false
     scModoReparacion = true
     scInvalidarCacheValidacion('reparar archivos')
     setLaunchDetails(Lang.queryJS('landing.sc2.repairChecking'))
@@ -115,6 +116,102 @@ document.getElementById('sc2Repair').addEventListener('click', async e => {
     setLaunchPercentage(0)
     dlAsync(false)
 })
+
+/* ---- Reinstalar desde cero (sugerencia del staff, 10-12-2026) ------------- */
+
+const ScReinstalar = require('./assets/js/screinstalar')
+
+// True mientras la descarga que sigue a «Reinstalar desde cero» está en marcha: cambia el
+// texto final de la reparación (scarranque.js).
+let scReinstalando = false
+
+function scAvisoReinstalar(desc){
+    setOverlayContent(Lang.queryJS('landing.sc2.reinstallBusyTitle'), desc, Lang.queryJS('landing.sc2.zipClose'))
+    scTipoAviso('error')
+    setOverlayHandler(() => toggleOverlay(false))
+    setDismissHandler(null)
+    toggleOverlay(true)
+}
+
+async function scReinstalarDesdeCero(){
+    if(scComprobandoReparar || scComprobandoJugar){
+        return
+    }
+    if(scOcupado()){
+        setOverlayContent(Lang.queryJS('landing.sc2.reinstall'), Lang.queryJS('landing.sc2.busy'), Lang.queryJS('landing.sc2.zipClose'))
+        setOverlayHandler(() => toggleOverlay(false))
+        setDismissHandler(null)
+        toggleOverlay(true)
+        return
+    }
+    scComprobandoReparar = true
+    try {
+        // Un juego de otra sesión del launcher tendría la carpeta abierta y la reescribiría.
+        if(await scAvisarJuegoPrevioAbierto()){
+            return
+        }
+        const id = ConfigManager.getSelectedServer()
+        const instancias = ConfigManager.getInstanceDirectory()
+        setLaunchDetails(Lang.queryJS('landing.sc2.reinstallRunning'))
+        toggleLaunchArea(true)
+        setLaunchPercentage(0)
+        const r = ScReinstalar.vaciarInstancia(instancias, id)
+        if(!r.ok){
+            loggerLanding.warn(`Reinstalar desde cero: no se vació la instancia ${id} (${r.codigo}: ${r.error})`)
+            toggleLaunchArea(false)
+            scAvisoReinstalar(Lang.queryJS(r.codigo === 'bloqueado' ? 'landing.sc2.reinstallBusyDesc' : 'landing.sc2.reinstallFailDesc'))
+            return
+        }
+        loggerLanding.info(`Reinstalar desde cero: instancia ${id} vaciada; se guardan ${r.conservados.join(', ') || 'nada'}.`)
+        // options.txt vuelve de la distribución: la calidad elegida en el launcher se aplica
+        // de nuevo al jugar, como tras cambiarla en Ajustes.
+        if(ConfigManager.getCalidad(id)){
+            ConfigManager.setCalidadPendiente(id, ConfigManager.getCalidad(id))
+            ConfigManager.save()
+        }
+        ScReinstalar.borrarRestos(instancias, id)
+            .then(n => loggerLanding.info(`Reinstalar desde cero: ${n} carpeta(s) vieja(s) borrada(s).`))
+            .catch(() => {})
+    } finally {
+        scComprobandoReparar = false
+    }
+    // La misma descarga que «Reparar archivos»: con la carpeta vacía lo baja todo.
+    scReinstalando = true
+    scModoReparacion = true
+    scInvalidarCacheValidacion('reinstalar desde cero')
+    setLaunchDetails(Lang.queryJS('landing.sc2.repairChecking'))
+    setLaunchPercentage(0)
+    dlAsync(false)
+}
+
+document.getElementById('sc2Reinstall').addEventListener('click', e => {
+    e.currentTarget.blur()
+    if(scComprobandoReparar || scComprobandoJugar || scOcupado()){
+        // scReinstalarDesdeCero explica por qué no se puede ahora.
+        scReinstalarDesdeCero()
+        return
+    }
+    setOverlayContent(
+        Lang.queryJS('landing.sc2.reinstallTitle'),
+        Lang.queryJS('landing.sc2.reinstallDesc'),
+        Lang.queryJS('landing.sc2.reinstallYes'),
+        Lang.queryJS('landing.sc2.reinstallNo')
+    )
+    scTipoAviso('atencion')
+    setOverlayHandler(() => {
+        toggleOverlay(false)
+        scReinstalarDesdeCero()
+    })
+    setDismissHandler(() => toggleOverlay(false))
+    toggleOverlay(true, true)
+})
+
+// Restos de una reinstalación que se cortó (PC apagado mientras se borraba): sin prisa.
+setTimeout(() => {
+    try {
+        ScReinstalar.borrarRestos(ConfigManager.getInstanceDirectory(), ConfigManager.getSelectedServer()).catch(() => {})
+    } catch(_e){ /* sin perfil elegido todavía */ }
+}, 60000)
 
 document.getElementById('sc2Zip').addEventListener('click', async e => {
     const boton = e.currentTarget

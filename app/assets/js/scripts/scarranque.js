@@ -1095,7 +1095,8 @@ async function scDlAsyncInterno(login = true) {
         scModoReparacion = false
         remote.getCurrentWindow().setProgressBar(-1)
         setLaunchPercentage(100)
-        setLaunchDetails(Lang.queryJS('landing.sc2.repairDone'))
+        setLaunchDetails(Lang.queryJS(scReinstalando ? 'landing.sc2.reinstallDone' : 'landing.sc2.repairDone'))
+        scReinstalando = false
         setTimeout(() => toggleLaunchArea(false), 2500)
     }
 

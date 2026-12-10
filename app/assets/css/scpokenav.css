@@ -682,6 +682,7 @@ body::before {
 }
 .sc2IconRepair { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h2v1h1v2H6v1H5v1H4v1H3v1H2v1H0V6h1V5h1V4h1V3h1V1h1z'/%3E%3C/svg%3E"); }
 .sc2IconZip { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4l2 2v6H1zm1 1v6h4V3H4V1zm1 1h1v1H3zm0 2h1v1H3z'/%3E%3C/svg%3E"); }
+.sc2IconReinstall { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1h1v1H6V1H2v1H1v4h1v1h4V6h1V4H6V3h2v4H7v1H1V7H0V1h1V0z'/%3E%3C/svg%3E"); }
 .sc2IconWeb { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1zm0 2v1h4V2zm0 3v1h4V5zM3 1v6h2V1z'/%3E%3C/svg%3E"); }
 .sc2IconShop { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h6v3H7v1H2v1h5v1H1V1H0z'/%3E%3C/svg%3E"); }
 .sc2IconDiscord { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h2v1h2V1h2v1h1v4H7v1H5V6H3v1H1V6H0V2h1zm1 2v1h1V3zm3 0v1h1V3z'/%3E%3C/svg%3E"); }
