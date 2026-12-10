@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-servidor-Nueva-Tienda-SCC-en-el-PokeNav",
+      "fecha": "2026-12-10",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Nueva Tienda SCC en el PokéNav",
+      "puntos": [
+        "Qué es: una tienda para comprar con SCC ventajas como /fly o /pc, llaves, tokens, PokéDólares y bloques de terreno.",
+        "Cómo se usa: abre el PokéNav, entra en Tiendas, pestaña Con SCC, y pulsa Tienda SCC nueva. También con /tienda.",
+        "Añade varias cosas al carrito y paga todo de una vez. Antes de pagar ves el total y cuánto SCC te queda.",
+        "Para regalar, marca «Es un regalo para» en el carrito y escribe el nombre del jugador.",
+        "Las llaves, los tokens y los PokéDólares te llegan al Buzón. En Mis compras ves lo que has comprado."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.96.2",
       "fecha": "2026-12-10",
       "tipo": "modpack",
