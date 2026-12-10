@@ -6,11 +6,12 @@
       "fecha": "2026-12-10",
       "tipo": "modpack",
       "clase": "arreglo",
-      "version": "1.98.1",
-      "titulo": "El nivel de las cajas del PC se lee mejor",
+      "version": "1.98.2",
+      "titulo": "Las cajas del PC se ven mejor",
       "puntos": [
-        "En las casillas de las cajas del PC, el texto del nivel («Nv. 50») salía muy gordo y tapaba la casilla. Ahora es más fino y un poco más pequeño.",
-        "Lo verás al abrir el PC con /pc o desde el PokéNav. El nivel de los Pokémon de tu equipo no cambia."
+        "El nivel de las casillas («Nv. 50») salía muy gordo. Ahora es más fino y un poco más pequeño.",
+        "El objeto que lleva cada Pokémon quedaba tapado por el nivel. Ahora sale arriba a la derecha de su casilla.",
+        "Los fondos de caja que desbloqueas (bosque, cueva…) salían cortados por los lados. Ahora se ven enteros. Lo verás al abrir el PC con /pc."
       ]
     },
     {
