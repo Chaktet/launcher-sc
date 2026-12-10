@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-servidor-El-minimapa-ya-no-tapa-los-combates",
+      "fecha": "2026-12-10",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El minimapa ya no tapa los combates",
+      "puntos": [
+        "El minimapa se esconde durante los combates Pokémon y vuelve solo cuando terminan.",
+        "Cómo lo notas: el minimapa pasa a la esquina de arriba a la derecha. Si lo mueves a otro sitio, se queda donde lo pongas.",
+        "La tarjeta de misiones de la guía de inicio pasa arriba a la izquierda, al lado de tu equipo."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-PokeNav-la-lente-y-las-barras-de-jefe-arregladas",
       "fecha": "2026-12-09",
       "tipo": "servidor",
