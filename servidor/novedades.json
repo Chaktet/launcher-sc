@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-Los-avisos-largos-ya-se-leen-enteros",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Los avisos largos ya se leen enteros",
+      "puntos": [
+        "Los avisos de la derecha de la pantalla y los títulos de la guía ya no se cortan con «…». Si son largos, pasan a una segunda línea."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-0.10.0-sc.3",
       "fecha": "2026-12-10",
       "tipo": "modpack",
