@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.95.1",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.95.1",
+      "titulo": "Pesca: la barra del minijuego ya no se queda pegada",
+      "puntos": [
+        "Si cancelabas un minijuego de pesca y volvías a tirar la caña enseguida, la barra del anterior se quedaba congelada en pantalla. Ya se quita sola.",
+        "Al terminar un minijuego, su barra se cierra en cuanto acabas, sin quedarse unos segundos de más."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.95.0",
       "fecha": "2026-12-10",
       "tipo": "modpack",
