@@ -6,10 +6,10 @@
       "fecha": "2026-12-10",
       "tipo": "modpack",
       "clase": "arreglo",
-      "version": "0.10.0+sc.3",
-      "titulo": "La ficha de los ataques ya se lee bien",
+      "version": "0.10.0+sc.4",
+      "titulo": "Las fichas del combate ya se leen bien",
       "puntos": [
-        "En combate, al pasar el ratón por un ataque, las letras de su ficha salían borrosas y se confundían entre sí. Ahora se ven nítidas."
+        "En combate, al pasar el ratón por un ataque o por un Pokémon de los equipos que salen a los lados, las letras de la ficha salían borrosas y se confundían. Ahora se ven nítidas."
       ]
     },
     {
