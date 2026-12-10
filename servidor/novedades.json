@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-PokeNav-tu-equipo-ya-no-se-sale-de-sus-casillas",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "PokéNav: tu equipo ya no se sale de sus casillas",
+      "puntos": [
+        "En la pantalla de inicio de la PokéNav, los Pokémon largos de «Tu equipo» (como las serpientes) tapaban las casillas de al lado. Ahora cada uno se ve dentro de la suya."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-La-pestana-Bienvenida-de-la-guia-ya-no-se-queda-cargando",
       "fecha": "2026-12-09",
       "tipo": "servidor",
