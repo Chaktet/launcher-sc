@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-launcher-1.19.0",
+      "fecha": "2026-12-10",
+      "tipo": "launcher",
+      "version": "1.19.0",
+      "titulo": "Cambia tu skin desde el launcher",
+      "puntos": [
+        "Con cuenta de Microsoft ya puedes cambiar tu skin desde el launcher: sube tu PNG, copia la de otro jugador o quítala.",
+        "Nuevo botón «Reinstalar desde cero» en la portada: vuelve a descargar el juego y conserva tus mundos, capturas y puntos de Xaero.",
+        "Si un archivo de configuración se dañó al cerrar el juego de golpe, el launcher lo arregla al pulsar JUGAR."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.98.1",
       "fecha": "2026-12-10",
       "tipo": "modpack",
