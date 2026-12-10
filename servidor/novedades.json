@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-Mira-las-estelas-antes-de-comprarlas",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Mira las estelas antes de comprarlas",
+      "puntos": [
+        "Qué es: un botón para ver una estela en movimiento antes de conseguirla, en los premios del Pase de batalla y en la tienda de rangos.",
+        "Cómo se usa: en el Pase de batalla abre el premio del nivel 100 y pulsa «Ver aura»; en la tienda de rangos, abre un rango y entra en la pestaña «Ver estela».",
+        "Los títulos de la Torre de Batalla (Frontier, Campeón, Veterano, Inmortal y los demás) ya tienen su icono detrás del nombre, como el resto. Póntelo con /titulos."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-PokeNav-tu-equipo-ya-no-se-sale-de-sus-casillas",
       "fecha": "2026-12-09",
       "tipo": "servidor",
