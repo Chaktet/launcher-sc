@@ -258,6 +258,43 @@ function scApagarNarradorUnaVez(){
 }
 
 /**
+ * Quita una única vez el aviso "¿Seguro que quieres ir a la siguiente web?" al hacer clic en un
+ * enlace del chat (Felix 10-12). Es la opción vanilla chatLinksPrompt (Opciones > Chat >
+ * "Pedir confirmación de enlaces"). El marcador hace que, si el jugador la vuelve a activar,
+ * se le respete. Las instalaciones nuevas necesitan además chatLinksPrompt:false en el
+ * options.txt de la distribución.
+ */
+function scQuitarAvisoEnlacesUnaVez(){
+    const nodeFs = require('fs')
+    const nodePath = require('path')
+    try {
+        const dir = nodePath.join(ConfigManager.getInstanceDirectory(), ConfigManager.getSelectedServer() || '')
+        const ruta = nodePath.join(dir, 'options.txt')
+        const marcador = nodePath.join(dir, '.sc-enlaces-auto')
+        if(!nodeFs.existsSync(ruta) || nodeFs.existsSync(marcador)){
+            return
+        }
+        const raw = nodeFs.readFileSync(ruta, 'utf8')
+        const eol = raw.includes('\r\n') ? '\r\n' : '\n'
+        const lineas = raw.split(/\r?\n/)
+        while(lineas.length > 0 && lineas[lineas.length - 1].trim() === ''){
+            lineas.pop()
+        }
+        const i = lineas.findIndex(l => l.startsWith('chatLinksPrompt:'))
+        if(i >= 0){
+            lineas[i] = 'chatLinksPrompt:false'
+        } else {
+            lineas.push('chatLinksPrompt:false')
+        }
+        nodeFs.writeFileSync(ruta, lineas.join(eol) + eol)
+        nodeFs.writeFileSync(marcador, '1')
+        loggerLanding.info('Aviso de enlaces del chat quitado (una sola vez)')
+    } catch(e){
+        loggerLanding.warn('No se pudo quitar el aviso de enlaces', e)
+    }
+}
+
+/**
  * Ajuste único de Distant Horizons en PRO (ver scdhajuste.js). Con el juego
  * abierto no se toca: DH reescribe su fichero al cerrarse.
  */

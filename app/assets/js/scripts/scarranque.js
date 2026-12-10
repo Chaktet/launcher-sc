@@ -959,6 +959,7 @@ async function scDlAsyncInterno(login = true) {
             scAplicarPantallaCompleta()
             scCorregirTeclasEnConflicto()
             scApagarNarradorUnaVez()
+            scQuitarAvisoEnlacesUnaVez()
             scAjustarDistantHorizonsUnaVez()
             scActivarPacksInternosDeMods()
             sc$quitarPacksScViejos()
