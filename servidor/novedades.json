@@ -2,6 +2,22 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.96.3",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "1.96.3",
+      "titulo": "PokéWiki con más datos y buscador arreglado",
+      "puntos": [
+        "Qué es: una pestaña nueva, Datos, en la ficha de cada Pokémon de la PokéWiki.",
+        "Trae sus habilidades (también la oculta), a qué tipos es débil o resistente, grupo huevo, sexo, lo difícil que es capturarlo, los EVs que da y lo que suelta.",
+        "Cómo se usa: abre la PokéWiki, entra en la ficha de un Pokémon y pulsa Datos, la última pestaña.",
+        "En la lista, doble clic en un Pokémon abre su ficha, y en la ficha puedes girar el Pokémon arrastrándolo con el ratón.",
+        "El botón Ficha del buscador abre la ficha de ese Pokémon. Antes te llevaba a la lista.",
+        "La caja Buscar de Mi equipo, Jugar, Premios o Tiendas ya no te saca de la pantalla: pulsa, escribe y salen los resultados. Volver te deja donde estabas."
+      ]
+    },
+    {
       "id": "2026-12-10-servidor-Las-armas-cosmeticas-ensenan-su-dano-real",
       "fecha": "2026-12-10",
       "tipo": "servidor",
