@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-09-servidor-PokeNav-la-lente-y-las-barras-de-jefe-arregladas",
+      "fecha": "2026-12-09",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "PokéNav: la lente y las barras de jefe, arregladas",
+      "puntos": [
+        "Con la ventana pequeña, la lente azul y las tres luces de arriba del menú salían partidas por una raya. Ahora se ven enteras.",
+        "Las barras de jefe ya no asoman por encima de la PokéNav mientras la tienes abierta. Al cerrarla vuelven a verse como siempre."
+      ]
+    },
+    {
       "id": "2026-12-09-servidor-Mira-las-estelas-antes-de-comprarlas",
       "fecha": "2026-12-09",
       "tipo": "servidor",
