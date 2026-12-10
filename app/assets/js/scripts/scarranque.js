@@ -602,6 +602,20 @@ async function scDlAsyncInterno(login = true) {
     toggleLaunchArea(true)
     setLaunchPercentage(0, 100)
 
+    // Configs llenos de ceros tras un apagado brusco (ticket #0252): se borran ANTES de
+    // comprobar, para que la comprobación baje los de la distribución y el mod rehaga los
+    // suyos. dlAsync ya ha descartado que haya un juego abierto que los esté usando.
+    {
+        const r = require('./assets/js/scconfigsdanados').limpiarConfigsDanados(
+            require('path').join(ConfigManager.getInstanceDirectory(), serv.rawServer.id))
+        if(r.borrados.length > 0){
+            loggerLaunchSuite.warn(`Configs dañados (todo ceros) borrados: ${r.borrados.length} · ${r.borrados.slice(0, 20).join(', ')}`)
+        }
+        if(r.error){
+            loggerLaunchSuite.warn('No se pudieron revisar los configs: ' + r.error)
+        }
+    }
+
     const fullRepairModule = new FullRepair(
         ConfigManager.getCommonDirectory(),
         ConfigManager.getInstanceDirectory(),
