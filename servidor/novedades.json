@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.97.0",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "1.97.4",
+      "titulo": "Tu PC en 12 colores, claros u oscuros",
+      "puntos": [
+        "Qué es: el interior del PC puede cambiar de color. Hay 12: el crema de siempre (Clásico), colores claros y colores oscuros que cansan menos la vista. La carcasa roja y los botones no cambian.",
+        "Cómo se usa: abre el PC y pulsa el botón de Fondos. Arriba, en «Color del PC», toca el color que quieras: todo el PC cambia, en todas las cajas. «Clásico» vuelve al crema.",
+        "Ojo: debajo, «Fondo de esta caja» solo cambia el dibujo de la caja que tienes abierta. El color del PC se guarda en tu ordenador."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-Los-avisos-largos-ya-se-leen-enteros",
       "fecha": "2026-12-10",
       "tipo": "modpack",
@@ -20,19 +33,6 @@
       "titulo": "Las fichas del combate ya se leen bien",
       "puntos": [
         "En combate, al pasar el ratón por un ataque o por un Pokémon de los equipos que salen a los lados, las letras de la ficha salían borrosas y se confundían. Ahora se ven nítidas."
-      ]
-    },
-    {
-      "id": "2026-12-10-modpack-1.97.0",
-      "fecha": "2026-12-10",
-      "tipo": "modpack",
-      "clase": "nuevo",
-      "version": "1.97.0",
-      "titulo": "Tu PC en azul o en gris oscuro",
-      "puntos": [
-        "Qué es: el interior del PC puede cambiar de color. Hay dos colores, Azul y Grafito (gris oscuro); la carcasa roja y los botones no cambian.",
-        "Cómo se usa: abre el PC, pulsa el botón de Fondos y elige el fondo azul claro o el gris oscuro. Todo el PC se pone de ese color, en todas las cajas.",
-        "Ojo: para volver al color crema de siempre, pulsa «Clásico» junto al título Fondos. El color se guarda en tu ordenador."
       ]
     },
     {
