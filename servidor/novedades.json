@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-El-fondo-al-pulsar-Esc-vuelve-a-verse-bien",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "El fondo al pulsar Esc vuelve a verse bien",
+      "puntos": [
+        "Al pulsar Esc o abrir las opciones en el juego, el mundo de detrás se veía blanquecino y con líneas. Ahora se ve oscurecido, como antes.",
+        "Cómo lo notas: pulsa Esc dentro del juego. El arreglo se descarga solo al pulsar JUGAR en el launcher o al abrir la app del móvil."
+      ]
+    },
+    {
       "id": "2026-12-10-servidor-PokeNav-bordes-limpios-y-Pokemon-enteros-en-tu-perfil",
       "fecha": "2026-12-10",
       "tipo": "servidor",
