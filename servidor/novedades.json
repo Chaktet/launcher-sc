@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.95.0",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "1.95.0",
+      "titulo": "El PC y los menús de Cobblemon pasan a color crema",
+      "puntos": [
+        "El PC, la ficha de tus Pokémon, la Pokédex y los inventarios cambian el azul por un crema más suave, que cansa menos la vista.",
+        "Cómo lo notas: abre el PC como siempre. Los IVs y EVs se leen en una sola lista, y los fondos de caja se eligen en el panel de la derecha.",
+        "Al vender o mover varios Pokémon, el botón te dice cuántos llevas marcados.",
+        "Se descarga solo al pulsar JUGAR en el launcher."
+      ]
+    },
+    {
       "id": "2026-12-10-servidor-El-minimapa-ya-no-tapa-los-combates",
       "fecha": "2026-12-10",
       "tipo": "servidor",
