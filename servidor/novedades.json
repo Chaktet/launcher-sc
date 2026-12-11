@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-modpack-2.0.0",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.0.0",
+      "titulo": "El PC se ve más grande y enseña los IVs al pasar el ratón",
+      "puntos": [
+        "Cómo se usa: abre el PC como siempre. Ahora ocupa casi toda la pantalla y los Pokémon salen más grandes en sus casillas.",
+        "La letra es lisa y se lee mejor. Cada casilla muestra el nivel, el sexo (♂/♀), el objeto y una marca si es shiny o lleva skin.",
+        "Pasa el ratón por encima de un Pokémon para ver sus IVs, EVs, naturaleza y habilidad.",
+        "Pulsa el embudo de abajo a la izquierda para abrir Filtros: puedes elegir sexo, tipo y un rango de nivel. Su opción «Mis skins» ya incluye las de noviembre y diciembre.",
+        "Las placas de tipo llevan su icono, y el botón de fondos se distingue mejor."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Modo-oscuro-mas-nitido-y-sin-cortes",
       "fecha": "2026-12-11",
       "tipo": "servidor",
