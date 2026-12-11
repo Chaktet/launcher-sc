@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Raids-ya-puedes-llegar-al-jefe-aunque-haya-mucha-gente",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Raids: ya puedes llegar al jefe aunque haya mucha gente",
+      "puntos": [
+        "Antes, si llegabas tarde a una raid, los Pokémon y jugadores amontonados junto al jefe te tapaban y no podías lanzarle el tuyo.",
+        "Cómo lo notas: los Pokémon de otros jugadores que están cerca del jefe ya no se ven, así que tu Pokémon llega al jefe.",
+        "Si apuntas a otro jugador que está junto al jefe, entras igual en el combate contra el jefe.",
+        "Si ya estás combatiendo cerca del jefe, el juego te aparta un poco del centro para dejar sitio a los que llegan.",
+        "Al apuntar a legendarios y jefes de raid ahora cuenta todo su cuerpo, así que es más fácil acertarles al lanzar tu Pokémon."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.99.1",
       "fecha": "2026-12-10",
       "tipo": "modpack",
