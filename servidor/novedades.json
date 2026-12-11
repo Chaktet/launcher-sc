@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Huir-de-un-Pokemon-salvaje-saca-del-combate-al-momento",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Huir de un Pokémon salvaje saca del combate al momento",
+      "puntos": [
+        "Antes, al pulsar «Huir» contra un Pokémon salvaje tenías que alejarte unos 32 bloques para salir del combate.",
+        "Cómo se usa: pulsa «Huir» y el combate termina al instante. Sale «Has huido del combate.» y puedes empezar otro enseguida.",
+        "Vale cuando peleas tú solo contra un salvaje. En las raids y en otros modos con sus propias reglas todo sigue como antes."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Raids-ya-puedes-llegar-al-jefe-aunque-haya-mucha-gente",
       "fecha": "2026-12-11",
       "tipo": "servidor",
