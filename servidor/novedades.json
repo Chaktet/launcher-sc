@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Arreglos-Ogerpon-evoluciones-vault-licencias-y-titulos",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Arreglos: Ogerpon, evoluciones, /vault, licencias y títulos",
+      "puntos": [
+        "Ogerpon: al quitarle la máscara vuelve a su tipo Planta. Antes se quedaba con el de la máscara.",
+        "Evoluciones: la animación y el cambio de Pokémon van a la par. Antes el nuevo podía tardar unos segundos de más. Si aún lo ves, avísanos por ticket.",
+        "/vault con un número del 1 al 10 (por ejemplo /vault 2) abre esa mochila directamente, en vez del menú de cofre antiguo.",
+        "Minería: el aviso «Tu licencia ha caducado» ya no se repite cada vez que entras al servidor.",
+        "Títulos semanales del Top 3: en el TAB y el chat salen con un icono (trofeo o medalla) en vez de texto junto a tu nombre."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Safari-entrada-gratis-con-pase-mentas-y-avisos",
       "fecha": "2026-12-11",
       "tipo": "servidor",
