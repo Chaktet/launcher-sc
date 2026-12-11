@@ -3,6 +3,15 @@ const loginOptionMicrosoft = document.getElementById('loginOptionMicrosoft')
 const loginOptionMojang = document.getElementById('loginOptionMojang')
 const loginOptionsCancelButton = document.getElementById('loginOptionCancelButton')
 
+const scLoginHint = document.querySelector('#loginOptionsContainer .scEntradaLead')
+const scLoginDefault = scLoginHint.textContent
+function scRefreshLoginHint(){
+    scLoginHint.textContent = navigator.onLine ? scLoginDefault : scLoginHint.dataset.offline
+}
+window.addEventListener('online', scRefreshLoginHint)
+window.addEventListener('offline', scRefreshLoginHint)
+scRefreshLoginHint()
+
 let loginOptionsCancellable = false
 
 let loginOptionsViewOnLoginSuccess

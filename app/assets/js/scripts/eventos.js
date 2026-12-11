@@ -396,6 +396,8 @@ function scPintarCalendario(){
     }
 
     const grid = scElem('sc2CalGrid')
+    const focusDay = grid.contains(document.activeElement) ? document.activeElement.dataset.day : null
+    const focusJump = caja.querySelector('.sc2CalJump:focus') != null
     grid.replaceChildren()
     for(const n of ['L', 'M', 'X', 'J', 'V', 'S', 'D']){
         const c = document.createElement('span')
@@ -413,6 +415,7 @@ function scPintarCalendario(){
         const b = document.createElement('button')
         b.type = 'button'
         b.className = 'sc2CalDiaBtn'
+        b.dataset.day = clave
         b.textContent = String(d)
         const eventos = porDia.get(clave)
         if(eventos){
@@ -454,8 +457,29 @@ function scPintarCalendario(){
         msg(scHistorialError ? 'landing.sc2.calHistError' : 'landing.sc2.calLoading')
     } else if(delDia.length === 0){
         msg(scCalDia >= hoy.clave && proximos.length === 0 ? 'landing.sc2.calNone' : 'landing.sc2.calEmptyDay')
+        const next = (proximos || []).find(e => scPartes(e.inicio).clave > scCalDia)
+        if(next && scStaffLeido()){
+            const jump = document.createElement('button')
+            jump.type = 'button'
+            jump.className = 'sc2Btn sc2BtnSecondary sc2CalJump'
+            jump.textContent = Lang.queryJS('landing.sc2.calGoNext')
+            jump.addEventListener('click', () => {
+                const day = scPartes(next.inicio)
+                scCalDia = day.clave
+                scCalMes = { y: day.y, m: day.m }
+                scCalElegido = true
+                scPintarCalendario()
+                scElem('sc2CalDia').scrollTop = 0
+            })
+            caja.append(jump)
+        }
     }
     scElem('sc2CalDia').scrollTop = scroll
+    if(focusDay || focusJump){
+        const target = focusJump ? caja.querySelector('.sc2CalJump') : grid.querySelector(`[data-day="${focusDay}"]`)
+        const selected = target || grid.querySelector('[aria-selected="true"]')
+        selected?.focus({ preventScroll: true })
+    }
 }
 
 function scAbrirEventos(){

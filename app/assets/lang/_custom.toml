@@ -96,6 +96,7 @@ loginWithMicrosoft = "Premium (cuenta Microsoft)"
 loginWithMojang = "No Premium (solo nombre)"
 
 [ejs.loginOptions.sc2]
+offline = "Sin conexión. Revisa tu red antes de entrar."
 etiqueta = "Tu cuenta"
 lead = "Elige el tipo de cuenta que usas para jugar."
 nota = "Microsoft abre su propia ventana para iniciar sesión de forma segura."
@@ -377,6 +378,7 @@ players = "JUGADORES EN LÍNEA"
 playersValue = "{n} jugadores"
 
 [js.landing.sc2]
+calGoNext = "Ir al próximo evento"
 calculating = "Calculando…"
 remaining = "Quedan {t}"
 profileLite = "Perfil para PC de gama baja"
