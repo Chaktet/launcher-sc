@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-10-modpack-1.99.1",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.99.1",
+      "titulo": "Arreglos del modo oscuro y de la barra de vida",
+      "puntos": [
+        "Los corazones y los muslitos de comida de la barra de abajo vuelven a ser los de siempre.",
+        "Al pasar el ratón por los botones del menú, la luz ya no se sale por las esquinas.",
+        "Con el modo oscuro, el fondo de las cajas del PC también se oscurece.",
+        "Algunos títulos del menú en modo oscuro salían en azul oscuro y no se leían. Ahora salen claros."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.99.0",
       "fecha": "2026-12-10",
       "tipo": "modpack",
