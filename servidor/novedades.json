@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Safari-entrada-gratis-con-pase-mentas-y-avisos",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Safari: entrada gratis con pase, mentas y avisos",
+      "puntos": [
+        "Con el pase Guardabosques, la primera entrada del día se quedaba en «Enviando…». Ahora entras gratis y te lo dice. Si algo falla, avísanos por ticket.",
+        "Las mentas que daba el Safari no servían en el PokéBuilder. Ya sirven, y las que ya te habían dado te las hemos repuesto en el Buzón.",
+        "Cómo se usa: el Safari te avisa en el chat y en una barra de lo que pasa dentro (enjambres, jefes, capturas shiny o alfa) y de cuándo hay sitio libre. Máximo 2 avisos por hora.",
+        "Para dejar de recibirlos escribe /safari avisos off."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Si-te-debilitan-contra-un-salvaje-vas-al-Centro-Pokemon",
       "fecha": "2026-12-11",
       "tipo": "servidor",
