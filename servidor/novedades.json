@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Modo-oscuro-mas-nitido-y-sin-cortes",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Modo oscuro más nítido y sin cortes",
+      "puntos": [
+        "Con el modo oscuro, el PokéNav ya se ve igual de nítido que en el claro. Antes los iconos y las tarjetas salían borrosos.",
+        "La barra de objetos de abajo ya no tiene rayas en diagonal en cada hueco cuando usas el modo oscuro.",
+        "En el modo oscuro, las pestañas de la tienda de pesca y las líneas que separan las secciones ya salen oscuras, sin bordes claros ni violetas."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Arreglos-Ogerpon-evoluciones-vault-licencias-y-titulos",
       "fecha": "2026-12-11",
       "tipo": "servidor",
