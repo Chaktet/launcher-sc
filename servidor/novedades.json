@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Si-te-debilitan-contra-un-salvaje-vas-al-Centro-Pokemon",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Si te debilitan contra un salvaje, vas al Centro Pokémon",
+      "puntos": [
+        "Qué es: si todo tu equipo cae contra un Pokémon salvaje, la pantalla se pone negra un momento y te llevan al Centro Pokémon, como en los juegos.",
+        "Cómo se usa: no tienes que hacer nada. Al llegar, cura a tus Pokémon con la enfermera; no se curan solos.",
+        "No pasa en combates ranked, contra otros jugadores ni contra NPC, ni con salvajes legendarios."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Huir-de-un-Pokemon-salvaje-saca-del-combate-al-momento",
       "fecha": "2026-12-11",
       "tipo": "servidor",
