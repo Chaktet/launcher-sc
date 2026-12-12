@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-servidor-Las-placas-de-rango-vuelven-a-animarse",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las placas de rango vuelven a animarse",
+      "puntos": [
+        "Qué es: Si elegías a mano una placa animada de rango, se quedaba quieta en el TAB y en el chat.",
+        "Cómo se usa: Mantén TAB unos segundos para ver el efecto. Si ya llevas la placa puesta, no tienes que volver a elegirla."
+      ]
+    },
+    {
       "id": "2026-12-12-servidor-Fichas-de-producto-en-la-Tienda-SCC",
       "fecha": "2026-12-12",
       "tipo": "servidor",
