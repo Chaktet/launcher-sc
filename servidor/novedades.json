@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-2.5.0",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.5.0",
+      "titulo": "Vuelve a tu región desde el inicio",
+      "puntos": [
+        "Cómo se usa: pulsa «Continuar» para volver a tu última región o elige Kanto o Kalos. Si es tu primera partida, elige dónde empezar.",
+        "En «Ver agenda» puedes consultar cuánto falta para cada evento. En «Mi ficha» puedes ver tus medallas."
+      ]
+    },
+    {
       "id": "2026-12-12-servidor-Ahora-ves-a-quien-respondes-antes-de-enviar",
       "fecha": "2026-12-12",
       "tipo": "servidor",
