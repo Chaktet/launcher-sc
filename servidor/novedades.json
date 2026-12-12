@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-servidor-Busca-con-tus-palabras-en-la-PokeNav",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Busca con tus palabras en la PokéNav",
+      "puntos": [
+        "Cómo se usa: escribe «¿Dónde puedo vender mis peces?» en el buscador y pulsa Pesca para abrir el menú.",
+        "En Descubre, pulsa la flecha para ver otra sugerencia. Si hay una novedad sin leer, la verás primero.",
+        "Tus favoritos siguen en su sitio. Los huecos libres muestran primero lo último que abriste en esta sesión."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-2.7.3",
       "fecha": "2026-12-12",
       "tipo": "modpack",
