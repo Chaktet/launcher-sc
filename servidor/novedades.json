@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-launcher-1.20.0",
+      "fecha": "2026-12-11",
+      "tipo": "launcher",
+      "version": "1.20.0",
+      "titulo": "Navidad en el launcher de Windows",
+      "puntos": [
+        "En Galería, abre Paisajes para elegir el fondo. Puedes pausar la animación desde la portada.",
+        "Marca tus eventos favoritos con la estrella. En Novedades verás qué entradas te quedan por leer.",
+        "Los enlaces del chat se abren sin preguntar. Si prefieres el aviso, activa «Pedir confirmación de enlaces» en las opciones del chat de Minecraft."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Citas-mas-claras-y-reacciones-bajo-cada-mensaje",
       "fecha": "2026-12-11",
       "tipo": "servidor",
