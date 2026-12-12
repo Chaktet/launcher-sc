@@ -75,7 +75,7 @@ body :is(#sc2Nav,#scAjustesNav) .sc2Tab,
 body #landingContainer #sc2Links .sc2Link,
 body #sc2Panel #sc2ProfileChange {
     background: transparent !important;
-    border-image: var(--winter-tab) 0 250 0 309 fill / 0 32px / 9px 0 2px !important;
+    border-image: var(--winter-tab) 0 fill / 0 / 9px 0 2px !important;
     box-shadow: none !important;
     clip-path: none !important;
     color: var(--winter-ink) !important;
@@ -90,11 +90,10 @@ body :is(#sc2Nav,#scAjustesNav) .sc2Tab[aria-current] {
 .sc2Tab img { width: 21px; height: 21px; object-fit: contain; pointer-events: none; }
 body #sc2Panel #sc2ProfileChange, body #landingContainer #sc2Links .sc2Link {
     min-width: 84px;
-    border-image-width: 0 22px !important;
 }
 body #sc2Panel #launch_button {
     background: transparent !important;
-    border-image: url(../images/winter/12.png) 0 315 0 312 fill / 0 82px / 12px 0 3px !important;
+    border-image: url(../images/winter/12.png) 0 fill / 0 / 12px 0 3px !important;
     box-shadow: none !important;
     clip-path: none !important;
     justify-content: center;
@@ -179,7 +178,6 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
     .sc2Tab img { width: 17px; height: 17px; }
     body #landingContainer #sc2Links .sc2Link { min-width: 72px; }
     body #sc2Panel #sc2ProfileChange { min-width: 74px; }
-    body #sc2Panel #launch_button { border-image-width: 0 60px !important; }
     body #launch_button::after { left: 14%; width: 30px; }
 }
 @media (max-height: 600px) {
@@ -238,7 +236,7 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
 #settingsContainer :is(.settingsNavItem,#settingsNavDone,#settingsNavViewLogs,#settingsNavViewLauncherLogs,.settingsAddAuthAccount,.settingsSwitchServerButton,#settingsRpFolder,#settingsRpImport,#settingsShadersImport,.settingsFileSelButton,#settingsUpdateActionButton,#winterTools) {
     background: transparent !important;
     border: none !important;
-    border-image: var(--winter-tab) 0 250 0 309 fill / 0 24px / 6px 0 1px !important;
+    border-image: var(--winter-tab) 0 fill / 0 / 6px 0 1px !important;
     clip-path: none !important;
     box-shadow: none !important;
     color: var(--winter-label, #0b203b) !important;
@@ -448,4 +446,46 @@ body #sc2CalLista .winterFavorite { align-self: start; }
     45% { rotate: -14deg; scale: 1.08; transform-origin: center bottom; }
     75% { rotate: 4deg; }
     100% { rotate: -6deg; scale: 1.03; }
+}
+
+/* Use one continuous painted face even at fractional zoom. */
+body #scSkin #scSkinPanel:not(.atencion) {
+    background: transparent !important;
+    border-image: url(../images/winter/paper.png) 112 fill / 24px !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+}
+body #scSkin .panel-head h2 {
+    color: #842029 !important;
+    padding-left: 1.65em;
+    background: url(../images/winter/nv_bola_nieve.png) left center / 1.4em auto no-repeat;
+    font-size: clamp(17px,2vw,25px) !important;
+}
+body #scSkin .panel-head, body #scSkin .panel-foot { border-color: #c8a86e !important; }
+body #scSkin .preview-stage {
+    background: #d9efff url(../images/winter/nv_casa_nevada.png) right bottom / 42% auto no-repeat !important;
+    border-radius: 8px;
+}
+body #scSkin .dropzone:not(.dragging) { background: #f4fbff !important; outline-color: #477fb3 !important; }
+body #scSkin .model:has(input:checked) { background: #e0f3eb !important; box-shadow: inset 0 0 0 3px #136445 !important; }
+body #scSkin .model input { accent-color: #136445 !important; }
+body #scSkin #scSkinPanel :is(.btn,.tab) {
+    background: transparent !important;
+    border: none !important;
+    border-image: var(--winter-tab) 0 fill / 0 / 6px 0 1px !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    color: var(--winter-ink) !important;
+    padding-inline: 20px !important;
+}
+body #scSkin #scSkinPanel :is(.btn.primary,.tab[aria-selected=true]) {
+    --winter-tab: url(../images/winter/11.png);
+    color: white !important;
+}
+body #scSkin #scSkinPanel :is(.btn,.tab):disabled { filter: grayscale(1); opacity: .65; }
+body #scSkin #scSkinPanel :is(.btn,.tab):enabled:hover { filter: brightness(1.1); }
+@keyframes scLivepulse { 50% { filter: brightness(1.12); } }
+@keyframes scLivelift { 50% { translate: 0 -2px; } }
+@media (prefers-reduced-motion: reduce) {
+    body #main :is(button,a,img) { animation-duration: 0s !important; }
 }

@@ -25,6 +25,7 @@ const zlib   = require('zlib')
 const { RestResponseStatus } = require('helios-core/common')
 
 const CLAVE_PUBLICA = 'MCowBQYDK2VwAyEARArEUECZ9xvzwOv5NDVnVD5/vCrtP0EHNs+HM+/Z29g='
+exports.publicKey = CLAVE_PUBLICA
 const CONTEXTO = 'sc-launcher-lista-v1'
 // Muy por encima de los 15 MB de hoy; corta un .bin que se infle sin fin.
 const TOPE_BYTES = 128 * 1024 * 1024

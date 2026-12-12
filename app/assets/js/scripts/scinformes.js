@@ -639,7 +639,8 @@ function scFalloArranque(codigo, explicacion, err, reintentable = false, opcione
     loggerLanding.error(`[${codigo}] ${resumen.trim().slice(0, 300)}`
         + (ruta != null ? ` · informe completo: ${ruta}` : ''))
 
-    const desc = `${explicacion}<br><br>
+    const hint = require('./assets/js/sclive').hint(codigo)
+    const desc = `${explicacion}${hint ? '<br>' + hint : ''}<br><br>
         <span class="sc-cod-error">${codigo}</span>
         <span class="sc-cod-ayuda">${Lang.queryJS('landing.launch.codigoAyuda')}</span>`
 

@@ -22,11 +22,13 @@
     }
     function sync() {
         cancelAnimationFrame(frame)
-        setting.checked = enabled
-        toggle.setAttribute('aria-pressed', String(enabled))
+        const paused = document.documentElement.hasAttribute('data-pause-scene')
+        setting.disabled = paused
+        setting.checked = enabled && !paused
+        toggle.setAttribute('aria-pressed', String(enabled && !paused))
         if (!visible || document.hidden) return
         market()
-        if (enabled) frame = requestAnimationFrame(animate)
+        if (enabled && !paused) frame = requestAnimationFrame(animate)
     }
     toggle.addEventListener('click', () => {
         enabled = !enabled
@@ -38,6 +40,7 @@
         sync()
     })
     document.addEventListener('visibilitychange', sync)
+    document.addEventListener('sc-layout', sync)
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting
         sync()

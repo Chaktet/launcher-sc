@@ -583,6 +583,7 @@ function scMarcarAvisado(clave, si = true){
 }
 
 function scAvisosEscritorio(){
+    if(document.documentElement.hasAttribute('data-pause-reminders')){ return }
     const lista = scEventosValidos(true)
     // Playing: the server already announces it in the chat.
     if(lista == null || scJugando()){

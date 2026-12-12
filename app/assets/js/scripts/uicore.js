@@ -425,3 +425,8 @@ document.addEventListener('keydown', function (e) {
         window.toggleDevTools()
     }
 })
+window.addEventListener('DOMContentLoaded', () => {
+    const preview = !remote.app.isPackaged && process.env.SC_UI_PREVIEW
+    require('./assets/js/sclive').start(remote.app.getPath('userData'), preview)
+        .catch(err => console.warn('Using bundled UI', err.message))
+})

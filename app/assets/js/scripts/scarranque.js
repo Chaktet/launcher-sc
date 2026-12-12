@@ -230,7 +230,7 @@ function scAlinearCarpetasDistro(logger){
  *
  * @returns {Promise<HeliosDistribution|null>}
  */
-async function scRefrescarDistribucion(logger){
+async function scRefrescarDistribucion(logger, repair = false){
     scAlinearCarpetasDistro(logger)
     if(DistroAPI.isDevMode()){
         // En desarrollo helios solo lee la copia local: no hay red que esperar.
@@ -239,7 +239,7 @@ async function scRefrescarDistribucion(logger){
     const AGOTADO = Symbol('agotado')
     let temporizador
     const agotado = new Promise(resolve => {
-        temporizador = setTimeout(() => resolve(AGOTADO), SC_DISTRO_REFRESCO_MS)
+        temporizador = setTimeout(() => resolve(AGOTADO), repair ? 90000 : SC_DISTRO_REFRESCO_MS)
     })
     const remota = await Promise.race([
         DistroAPI.pullRemote().then(r => r.data).catch(() => null),
@@ -247,6 +247,9 @@ async function scRefrescarDistribucion(logger){
     ])
     clearTimeout(temporizador)
 
+    if(repair && (remota === AGOTADO || remota == null)){
+        throw new Error('Repair needs a fresh signed distribution')
+    }
     if(remota === AGOTADO){
         logger.warn(`La distribución no responde en ${SC_DISTRO_REFRESCO_MS / 1000} s: se usa la que ya estaba cargada.`)
         if(DistroAPI.distribution != null){
@@ -540,7 +543,7 @@ async function scDlAsyncInterno(login = true) {
     try {
         // Una conexión colgada (no cortada) no devuelve nunca: sin límite el botón se
         // quedaba en "Cargando información del servidor" para siempre.
-        distro = await scRefrescarDistribucion(loggerLaunchSuite)
+        distro = await scRefrescarDistribucion(loggerLaunchSuite, !login)
         if(distro == null){
             throw new Error('No distribution loaded')
         }
@@ -559,13 +562,10 @@ async function scDlAsyncInterno(login = true) {
         if(typeof scRevisarModpack === 'function'){
             scRevisarModpack()
         }
-        // The pending "modpack update" notice is now downloading (avisos.js).
-        if(typeof scModpackAlDia === 'function'){
-            scModpackAlDia()
-        }
+
     } catch(err) {
         loggerLaunchSuite.error('Unable to refresh distribution index.', err)
-        scFalloArranque(SC_ERR.DISTRO, Lang.queryJS('landing.launch.errDistro'), new Error('No distribution index'))
+        scFalloArranque(SC_ERR.DISTRO, Lang.queryJS('landing.launch.errDistro'), err, !login)
         return
     }
 
@@ -634,7 +634,7 @@ async function scDlAsyncInterno(login = true) {
         SC_DESCARGAS_PARALELAS: String(scLento ? SC_PARALELAS_LENTO : SC_PARALELAS_NORMAL),
         SC_MODO_LENTO: scLento ? '1' : '0',
         // Caché de validación y hash en paralelo (tools/parche-helios.js).
-        SC_CACHE_VALIDACION: scRutaCacheValidacion(),
+        SC_CACHE_VALIDACION: login ? scRutaCacheValidacion() : '',
         SC_HASH_PARALELOS: String(SC_HASH_PARALELOS)
     })
 
@@ -784,6 +784,32 @@ async function scDlAsyncInterno(login = true) {
         return
     }
 
+    if(!login){
+        try {
+            const check = require('./assets/js/scpackcheck')
+            const dirs = sc$rpDirs()
+            await check.verify(serv, dirs.packs)
+            const names = await sc$officialPackNames()
+            if(!names.has(SC_PACK_OFICIAL) || await sc$juegoAbiertoConfirmado()
+                || ConfigManager.getSelectedServer() !== serv.rawServer.id || sc$rpDirs().packs !== dirs.packs){
+                throw new Error('Profile changed or game is running')
+            }
+            check.normalize(dirs.options)
+            sc$asegurarPackOficial()
+            const { base, enabled } = sc$readOptionsPacks()
+            if(enabled.includes(SC_PACK_OFICIAL)){
+                const ordered = [...enabled.filter(p => p !== SC_PACK_OFICIAL), SC_PACK_OFICIAL]
+                check.ensureOrder(dirs.options, () => sc$writeOptionsPacks(base, ordered))
+            }
+            check.active(dirs.options)
+        } catch(err){
+            scFalloArranque(SC_ERR.VERIFICACION, Lang.queryJS('landing.launch.errVerificacion'), err, true)
+            return
+        }
+    }
+    if(typeof scModpackAlDia === 'function'){
+        scModpackAlDia()
+    }
     scBorrarPackPresembradoViejo(serv)
 
     if(login) {
