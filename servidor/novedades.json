@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-servidor-Ahora-ves-a-quien-respondes-antes-de-enviar",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ahora ves a quién respondes antes de enviar",
+      "puntos": [
+        "Qué es: Al citar un mensaje, verás el nombre y parte del texto encima de donde escribes. El color indica de dónde viene. Violeta para Discord, azul para Kanto y verde para Kalos.",
+        "Cómo se usa: Pulsa la flecha del mensaje. Toca la barra para volver al original o la X para cancelar. Puedes elegir otra cita sin perder lo que llevas escrito en ese canal.",
+        "La campana junto a una cita de Discord indica que tu respuesta puede avisar al autor vinculado. Elegir la cita no le manda ningún aviso."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Retos-entre-jugadores",
       "fecha": "2026-12-11",
       "tipo": "servidor",
