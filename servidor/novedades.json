@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-modpack-2.3.1",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.3.1",
+      "titulo": "Más espacio para leer los textos del PokéNav",
+      "puntos": [
+        "Si un nombre o una descripción no caben, el PokéNav reduce la letra. En la tienda del clan, los detalles largos también pueden ocupar dos líneas.",
+        "En las ofertas de pesca, el precio y el descuento tienen espacio propio para que puedas leerlos en una ventana pequeña."
+      ]
+    },
+    {
       "id": "2026-12-11-launcher-1.20.0",
       "fecha": "2026-12-11",
       "tipo": "launcher",
