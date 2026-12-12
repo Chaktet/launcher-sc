@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-2.6.5",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "version": "2.6.5",
+      "titulo": "Kanto y Kalos estrenan rótulos en el TAB",
+      "puntos": [
+        "Qué es: Busca la pagoda de Kanto o la torre de Kalos junto al número de jugadores. La pestaña roja te indica qué sección estás viendo.",
+        "Cómo se usa: Mantén TAB y pulsa A o D para cambiar de sección. Pulsa TAB dos veces para usar el ratón."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-2.6.4",
       "fecha": "2026-12-12",
       "tipo": "modpack",
