@@ -181,3 +181,33 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
     border-top: 2px solid var(--pk-cream);
     border-right: 2px solid var(--pk-cream);
 }
+
+/* Keep all three hit targets inside the draggable window at any scale. */
+#frameContentWin { flex: 1; min-width: 0; }
+#frameButtonDockWin { right: 0; display: flex; }
+#sc2NewsFrame .sc2NovDia {
+    color: #112e55;
+    background: #d3e9fb;
+    border: 1px solid #608ab4;
+    border-left: 5px solid #214d85;
+    border-radius: 5px;
+    padding: 4px 10px;
+}
+#sc2NewsFrame .sc2NovDiaN { color: #264362; }
+#sc2NewsFrame .sc2NovFila {
+    margin: 4px 0 0;
+    background: #fffbef;
+    border: 1px solid #c6b697;
+    border-radius: 6px;
+    overflow: hidden;
+}
+#sc2NewsFrame .sc2NovFilaCab { padding-inline: 10px; color: #102845; }
+#sc2NewsFrame .sc2NovFilaCab:is(:hover,[aria-expanded=true]) { background: #e6f2ff; }
+#sc2NewsFrame .sc2NovServNueva { box-shadow: inset 4px 0 #ac182b; background: #fff1c7; }
+#sc2NewsFrame .sc2NovSinVer { background: #b31227; box-shadow: 0 0 0 2px white, 0 0 0 3px #912437; }
+#sc2NewsFrame .sc2NovEtiqueta { border-radius: 4px; }
+#sc2NewsFrame .sc2NovClase-nuevo .sc2NovEtiqueta { color: #115330; background: #d3f1d5; }
+#sc2NewsFrame .sc2NovClase-cambio .sc2NovEtiqueta { color: #113c79; background: #d7e9ff; }
+#sc2NewsFrame .sc2NovClase-arreglo .sc2NovEtiqueta { color: #753707; background: #ffe2a7; }
+#sc2NewsFrame .sc2NovClase-retoque .sc2NovEtiqueta { color: #493474; background: #ebe2ff; }
+#sc2NewsFrame .sc2NovFiltroN { opacity: 1; }
