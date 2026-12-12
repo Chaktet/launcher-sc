@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-Apodos-en-la-ficha-del-Pokemon",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Apodos en la ficha del Pokémon",
+      "puntos": [
+        "Haz clic en el nombre para cambiar el apodo. Mientras escribes, el texto se ajusta al recuadro y deja visible el símbolo de género."
+      ]
+    },
+    {
       "id": "2026-12-12-servidor-Busca-con-tus-palabras-en-la-PokeNav",
       "fecha": "2026-12-12",
       "tipo": "servidor",
