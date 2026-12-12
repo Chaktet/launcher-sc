@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Retos-entre-jugadores",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Retos entre jugadores",
+      "puntos": [
+        "Al aceptar un reto de /challenge, ya puedes elegir tus Pokémon sin que vuelva a aparecer la ventana de aceptar."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Avisos-al-responder-entre-Minecraft-y-Discord",
       "fecha": "2026-12-11",
       "tipo": "servidor",
