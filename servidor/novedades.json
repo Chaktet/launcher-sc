@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-2.5.3",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.5.3",
+      "titulo": "Al salir del servidor vuelves al PokéNav",
+      "puntos": [
+        "Al pulsar «Salir del servidor» en el menú de pausa, ya no aparece un instante la portada antigua antes de la nueva."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-2.5.2",
       "fecha": "2026-12-12",
       "tipo": "modpack",
