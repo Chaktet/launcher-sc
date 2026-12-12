@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-2.6.4",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.6.4",
+      "titulo": "Iconos y nombres de la Tienda SCC",
+      "puntos": [
+        "Las llaves, la ruleta y los tokens se ven más nítidos en la oferta del día.",
+        "Ahora puedes leer los nombres largos de los más vendidos y el premio del mes sin que se corten."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-2.6.3",
       "fecha": "2026-12-12",
       "tipo": "modpack",
