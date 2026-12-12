@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-pack-SC-3.3.107",
+      "fecha": "2026-12-12",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.107",
+      "titulo": "Tus skins al cambiar de forma",
+      "puntos": [
+        "Si una forma no tiene diseño propio, verás la skin base y un aviso en el probador.",
+        "El probador también te avisa si falta el diseño de una skin.",
+        "Corregimos detalles de Scolipede, Goodra y Diglett en sus versiones normales y shiny.",
+        "Para ver las skins en el móvil, usa el perfil normal o PRO. Móvil Lite las omite para ahorrar memoria."
+      ]
+    },
+    {
       "id": "2026-12-12-servidor-Las-placas-de-rango-vuelven-a-animarse",
       "fecha": "2026-12-12",
       "tipo": "servidor",
