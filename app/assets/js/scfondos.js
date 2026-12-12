@@ -40,6 +40,14 @@ const INCLUIDO = {
     archivos: { 1280: 'assets/images/ui/fondo-1280.webp', 1920: 'assets/images/ui/fondo-1920.webp' }
 }
 
+const WINTER = {
+    id: 'mercado-2026-12',
+    nombre: 'Navidad en Cobblemon',
+    fecha: '2026-12-11',
+    incluido: true,
+    archivos: { 1920: 'assets/images/winter/mercado.png' }
+}
+
 function dirFondos(){
     return path.join(ConfigManager.getLauncherDirectory(), 'fondos')
 }
@@ -90,10 +98,11 @@ function catalogo(){
     try {
         remotos = validar(JSON.parse(fs.readFileSync(rutaCatalogoLocal(), 'utf8'))) || []
     } catch { /* sin copia: solo el incluido */ }
-    const lista = remotos.map(f => f.id === INCLUIDO.id ? { ...INCLUIDO, nombre: f.nombre } : f)
+    const lista = remotos.filter(f => f.id !== WINTER.id).map(f => f.id === INCLUIDO.id ? { ...INCLUIDO, nombre: f.nombre } : f)
     if(!lista.some(f => f.id === INCLUIDO.id)){
         lista.push(INCLUIDO)
     }
+    lista.push(WINTER)
     // Por fecha; a igual fecha manda el orden del catálogo.
     return lista.map((f, i) => ({ f, i })).sort((a, b) => a.f.fecha.localeCompare(b.f.fecha) || a.i - b.i).map(x => x.f)
 }
@@ -178,6 +187,7 @@ function ponerEnVentana(src, fondo = null){
     } else {
         document.documentElement.style.removeProperty('--sc-encuadre')
     }
+    document.documentElement.toggleAttribute('data-winter', fondo?.id === WINTER.id)
     document.body.style.backgroundImage = `url("${src}")`
     document.documentElement.style.setProperty('--sc-fondo', `url("${new URL(src, document.baseURI).href}")`)
 }

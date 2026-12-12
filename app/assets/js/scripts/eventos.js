@@ -341,6 +341,33 @@ function scTarjetaEvento(e, conFecha){
     if(desc){
         linea('sc2CalEventoDesc', desc)
     }
+    if(!e.pasado){
+        const favorite = document.createElement('button')
+        favorite.type = 'button'
+        favorite.className = 'winterFavorite'
+        const key = JSON.stringify([e.id ?? e.nombre, e.inicio, e.region])
+        const read = () => {
+            try {
+                const saved = JSON.parse(localStorage.getItem('scEventStars') || '[]')
+                return Array.isArray(saved) ? saved.filter(row => row && row.end > scAhora()) : []
+            } catch {
+                return []
+            }
+        }
+        const update = active => {
+            favorite.setAttribute('aria-pressed', String(active))
+            favorite.textContent = active ? '★ ' + Lang.queryJS('landing.sc2.isFavorite') : '☆ ' + Lang.queryJS('landing.sc2.addFavorite')
+        }
+        update(read().some(row => row.key === key))
+        favorite.addEventListener('click', () => {
+            const saved = read().filter(row => row.key !== key)
+            const active = favorite.getAttribute('aria-pressed') !== 'true'
+            if(active) saved.push({ key, end: e.fin })
+            localStorage.setItem('scEventStars', JSON.stringify(saved.slice(-200)))
+            update(active)
+        })
+        art.append(favorite)
+    }
     return art
 }
 

@@ -2,6 +2,138 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-launcher-1.19.1",
+      "fecha": "2026-12-11",
+      "tipo": "launcher",
+      "version": "1.19.1",
+      "titulo": "Menos descargas mientras juegas",
+      "puntos": [
+        "Si estás jugando y dejas el launcher en segundo plano, las consultas del pack y las novedades esperan a que vuelvas.",
+        "Para cargar menos terreno, elige Bajo en los ajustes gráficos. La distancia de visión pasa de 6 a 5 chunks. Tus ajustes se mantienen hasta que lo elijas.",
+        "En Android, la versión 0.1.30 escribe los archivos en bloques más grandes al descargar el pack y usa menos memoria al revisarlo."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Amplia-fotos-y-GIF-sin-salir-del-chat",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Amplía fotos y GIF sin salir del chat",
+      "puntos": [
+        "Qué es: Abre las fotos y los GIF que llegan de Discord. Puedes acercar la imagen con la rueda del ratón y pausar un GIF.",
+        "Cómo se usa: Haz clic en [Imagen] o [GIF]. Para enviar una captura al chat público y a Discord, abre Chat, pulsa Compartir y elige Galería. Revisa la foto antes de confirmar.",
+        "Haz clic derecho sobre un mensaje para citarlo o reaccionar."
+      ]
+    },
+    {
+      "id": "2026-12-11-modpack-2.0.0",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.0.0",
+      "titulo": "El PC se ve más grande y enseña los IVs al pasar el ratón",
+      "puntos": [
+        "Cómo se usa: abre el PC como siempre. Ahora ocupa casi toda la pantalla y los Pokémon salen más grandes en sus casillas.",
+        "La letra es lisa y se lee mejor. Cada casilla muestra el nivel, el sexo (♂/♀), el objeto y una marca si es shiny o lleva skin.",
+        "Pasa el ratón por encima de un Pokémon para ver sus IVs, EVs, naturaleza y habilidad.",
+        "Pulsa el embudo de abajo a la izquierda para abrir Filtros: puedes elegir sexo, tipo y un rango de nivel. Su opción «Mis skins» ya incluye las de noviembre y diciembre.",
+        "Las placas de tipo llevan su icono, y el botón de fondos se distingue mejor."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Modo-oscuro-mas-nitido-y-sin-cortes",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Modo oscuro más nítido y sin cortes",
+      "puntos": [
+        "Con el modo oscuro, el PokéNav ya se ve igual de nítido que en el claro. Antes los iconos y las tarjetas salían borrosos.",
+        "La barra de objetos de abajo ya no tiene rayas en diagonal en cada hueco cuando usas el modo oscuro.",
+        "En el modo oscuro, las pestañas de la tienda de pesca y las líneas que separan las secciones ya salen oscuras, sin bordes claros ni violetas."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Arreglos-Ogerpon-evoluciones-vault-licencias-y-titulos",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Arreglos: Ogerpon, evoluciones, /vault, licencias y títulos",
+      "puntos": [
+        "Ogerpon: al quitarle la máscara vuelve a su tipo Planta. Antes se quedaba con el de la máscara.",
+        "Evoluciones: la animación y el cambio de Pokémon van a la par. Antes el nuevo podía tardar unos segundos de más. Si aún lo ves, avísanos por ticket.",
+        "/vault con un número del 1 al 10 (por ejemplo /vault 2) abre esa mochila directamente, en vez del menú de cofre antiguo.",
+        "Minería: el aviso «Tu licencia ha caducado» ya no se repite cada vez que entras al servidor.",
+        "Títulos semanales del Top 3: en el TAB y el chat salen con un icono (trofeo o medalla) en vez de texto junto a tu nombre."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Safari-entrada-gratis-con-pase-mentas-y-avisos",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Safari: entrada gratis con pase, mentas y avisos",
+      "puntos": [
+        "Con el pase Guardabosques, la primera entrada del día se quedaba en «Enviando…». Ahora entras gratis y te lo dice. Si algo falla, avísanos por ticket.",
+        "Las mentas que daba el Safari no servían en el PokéBuilder. Ya sirven, y las que ya te habían dado te las hemos repuesto en el Buzón.",
+        "Cómo se usa: el Safari te avisa en el chat y en una barra de lo que pasa dentro (enjambres, jefes, capturas shiny o alfa) y de cuándo hay sitio libre. Máximo 2 avisos por hora.",
+        "Para dejar de recibirlos escribe /safari avisos off."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Si-te-debilitan-contra-un-salvaje-vas-al-Centro-Pokemon",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Si te debilitan contra un salvaje, vas al Centro Pokémon",
+      "puntos": [
+        "Qué es: si todo tu equipo cae contra un Pokémon salvaje, la pantalla se pone negra un momento y te llevan al Centro Pokémon, como en los juegos.",
+        "Cómo se usa: no tienes que hacer nada. Al llegar, cura a tus Pokémon con la enfermera; no se curan solos.",
+        "No pasa en combates ranked, contra otros jugadores ni contra NPC, ni con salvajes legendarios."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Huir-de-un-Pokemon-salvaje-saca-del-combate-al-momento",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Huir de un Pokémon salvaje saca del combate al momento",
+      "puntos": [
+        "Antes, al pulsar «Huir» contra un Pokémon salvaje tenías que alejarte unos 32 bloques para salir del combate.",
+        "Cómo se usa: pulsa «Huir» y el combate termina al instante. Sale «Has huido del combate.» y puedes empezar otro enseguida.",
+        "Vale cuando peleas tú solo contra un salvaje. En las raids y en otros modos con sus propias reglas todo sigue como antes."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Raids-ya-puedes-llegar-al-jefe-aunque-haya-mucha-gente",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Raids: ya puedes llegar al jefe aunque haya mucha gente",
+      "puntos": [
+        "Antes, si llegabas tarde a una raid, los Pokémon y jugadores amontonados junto al jefe te tapaban y no podías lanzarle el tuyo.",
+        "Cómo lo notas: los Pokémon de otros jugadores que están cerca del jefe ya no se ven, así que tu Pokémon llega al jefe.",
+        "Si apuntas a otro jugador que está junto al jefe, entras igual en el combate contra el jefe.",
+        "Si ya estás combatiendo cerca del jefe, el juego te aparta un poco del centro para dejar sitio a los que llegan.",
+        "Al apuntar a legendarios y jefes de raid ahora cuenta todo su cuerpo, así que es más fácil acertarles al lanzar tu Pokémon."
+      ]
+    },
+    {
+      "id": "2026-12-10-modpack-1.99.1",
+      "fecha": "2026-12-10",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "1.99.1",
+      "titulo": "Arreglos del modo oscuro y de la barra de vida",
+      "puntos": [
+        "Los corazones y los muslitos de comida de la barra de abajo vuelven a ser los de siempre.",
+        "Al pasar el ratón por los botones del menú, la luz ya no se sale por las esquinas.",
+        "Con el modo oscuro, el fondo de las cajas del PC también se oscurece.",
+        "Algunos títulos del menú en modo oscuro salían en azul oscuro y no se leían. Ahora salen claros.",
+        "El punto rojo de aviso de los botones del menú ya no lleva un cuadrado detrás.",
+        "En el soporte de pociones, con el tema claro, vuelven a verse la flecha y las burbujas mientras se hace la poción."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.99.0",
       "fecha": "2026-12-10",
       "tipo": "modpack",
