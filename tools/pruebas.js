@@ -7,7 +7,7 @@
 const { spawnSync } = require('child_process')
 const path = require('path')
 
-const PRUEBAS = ['prueba-lista.js', 'prueba-reintentos.js', 'prueba-candados.js', 'prueba-java-roto.js', 'prueba-carpeta-datos.js', 'prueba-configs-danados.js', 'prueba-reinstalar.js', 'prueba-skin-premium.js', 'prueba-inicio.js']
+const PRUEBAS = ['prueba-consultas.js', 'prueba-lista.js', 'prueba-reintentos.js', 'prueba-candados.js', 'prueba-java-roto.js', 'prueba-carpeta-datos.js', 'prueba-configs-danados.js', 'prueba-reinstalar.js', 'prueba-skin-premium.js', 'prueba-inicio.js']
 let mal = 0
 for(const p of PRUEBAS){
     const r = spawnSync(process.execPath, [path.join(__dirname, p)], { encoding: 'utf8', timeout: 240000 })
