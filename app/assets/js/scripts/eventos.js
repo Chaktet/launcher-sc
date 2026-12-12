@@ -432,6 +432,7 @@ function scPintarCalendario(){
     }
     const primerDia = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7 // Monday = 0
     const diasMes = new Date(Date.UTC(y, m, 0)).getUTCDate()
+    grid.style.setProperty('--weeks', Math.ceil((primerDia + diasMes) / 7))
     for(let i = 0; i < primerDia; i++){
         grid.append(document.createElement('span'))
     }
@@ -450,6 +451,7 @@ function scPintarCalendario(){
             b.setAttribute('aria-label', `${d}: ${eventos.length} evento(s)`)
         }
         if(clave === hoy.clave){
+            b.setAttribute('aria-current', 'date')
             b.classList.add('sc2CalHoy')
         }
         if(clave === scCalDia){
@@ -542,6 +544,13 @@ function scCambiarMes(delta){
         : prefijo < hoy.slice(0, 8) ? conEvento[conEvento.length - 1] : conEvento[0]) || prefijo + '01'
     scPintarCalendario()
 }
+scElem('winterToday').addEventListener('click', () => {
+    const today = scPartes(scAhora())
+    scCalMes = { y: today.y, m: today.m }
+    scCalDia = today.clave
+    scCalElegido = true
+    scPintarCalendario()
+})
 scElem('sc2CalPrev').addEventListener('click', () => scCambiarMes(-1))
 scElem('sc2CalNext').addEventListener('click', () => scCambiarMes(1))
 
