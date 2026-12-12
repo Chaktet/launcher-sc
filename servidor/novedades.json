@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-servidor-Tus-favoritos-y-tu-siguiente-paso-al-abrir-la-PokeNav",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Tus favoritos y tu siguiente paso, al abrir la PokéNav",
+      "puntos": [
+        "Cómo se usa: marca con la estrella hasta cuatro favoritos. Los huecos libres muestran las funciones que más usas.",
+        "Pulsa Ahora para ir al paso de tu guía, a un evento o a una tarea pendiente. En Descubre encontrarás novedades y funciones que aún no has probado.",
+        "En los menús con varias secciones, pulsa la pestaña actual para cambiar de sección. El botón Pasos te señala dónde tocar."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-2.6.5",
       "fecha": "2026-12-12",
       "tipo": "modpack",
