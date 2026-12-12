@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-0.2.12",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "0.2.12",
+      "titulo": "Las alas antiguas giran contigo",
+      "puntos": [
+        "Al girar rápido, las alas se quedaban atrás un instante. Ahora siguen el giro de tu cuerpo."
+      ]
+    },
+    {
       "id": "2026-12-12-launcher-1.21.0",
       "fecha": "2026-12-12",
       "tipo": "launcher",
