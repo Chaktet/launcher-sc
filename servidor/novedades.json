@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-2.5.2",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.5.2",
+      "titulo": "Los Pokémon se ven enteros en el PC",
+      "puntos": [
+        "Antes, el borde de la casilla cortaba la cabeza o las alas de algunos Pokémon. Ahora caben encima del nivel y también dentro del retrato circular al seleccionarlos."
+      ]
+    },
+    {
       "id": "2026-12-12-servidor-Citas-del-chat-y-avisos-en-Discord",
       "fecha": "2026-12-12",
       "tipo": "servidor",
