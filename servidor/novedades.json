@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-modpack-2.3.3",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.3.3",
+      "titulo": "Compara Pokémon sin salir del PC",
+      "puntos": [
+        "Cómo se usa: en ventanas anchas, mantén Mayús sobre un Pokémon y pasa el ratón por otro para comparar sus estadísticas.",
+        "En ventanas pequeñas, usa la flecha de Movimientos. El primer clic muestra los IV, el segundo los EV y el tercero vuelve a los movimientos.",
+        "En el inventario, el borde dorado marca de dónde sacaste el objeto. La línea discontinua señala una casilla libre donde puedes dejarlo.",
+        "En la tienda de aspecto, mantén Mayús para ver la espalda. En el probador, arrastra para girar y pulsa Restablecer para volver a la vista inicial."
+      ]
+    },
+    {
       "id": "2026-12-11-launcher-1.20.1",
       "fecha": "2026-12-11",
       "tipo": "launcher",
