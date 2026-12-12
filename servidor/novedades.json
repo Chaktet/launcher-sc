@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Amplia-fotos-y-GIF-sin-salir-del-chat",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Amplía fotos y GIF sin salir del chat",
+      "puntos": [
+        "Qué es: Abre las fotos y los GIF que llegan de Discord. Puedes acercar la imagen con la rueda del ratón y pausar un GIF.",
+        "Cómo se usa: Haz clic en [Imagen] o [GIF]. Para enviar una captura al chat público y a Discord, abre Chat, pulsa Compartir y elige Galería. Revisa la foto antes de confirmar.",
+        "Haz clic derecho sobre un mensaje para citarlo o reaccionar."
+      ]
+    },
+    {
       "id": "2026-12-11-modpack-2.0.0",
       "fecha": "2026-12-11",
       "tipo": "modpack",
