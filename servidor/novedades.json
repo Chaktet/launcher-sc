@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-2.7.3",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "version": "2.7.3",
+      "titulo": "Bordes del TAB sin manchas negras",
+      "puntos": [
+        "Qué es: Quitamos las rayas negras que aparecían junto al marco y entre los textos de la parte inferior del TAB.",
+        "Cómo se usa: Mantén TAB y pulsa A o D para cambiar de pestaña."
+      ]
+    },
+    {
       "id": "2026-12-12-servidor-Tus-favoritos-y-tu-siguiente-paso-al-abrir-la-PokeNav",
       "fecha": "2026-12-12",
       "tipo": "servidor",
