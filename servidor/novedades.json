@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Las-auras-de-la-Torre-llegan-a-Mis-estelas",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las auras de la Torre llegan a Mis estelas",
+      "puntos": [
+        "Abre Mis estelas con /lujo estelas para elegir cuál de tus auras de la Torre Batalla quieres llevar.",
+        "Pulsa Quitármela para quedarte sin efecto. El aura sigue en tu colección."
+      ]
+    },
+    {
       "id": "2026-12-11-modpack-2.3.3",
       "fecha": "2026-12-11",
       "tipo": "modpack",
