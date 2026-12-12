@@ -261,10 +261,13 @@ function scApagarNarradorUnaVez(){
  * Quita una única vez el aviso "¿Seguro que quieres ir a la siguiente web?" al hacer clic en un
  * enlace del chat (Felix 10-12). Es la opción vanilla chatLinksPrompt (Opciones > Chat >
  * "Pedir confirmación de enlaces"). El marcador hace que, si el jugador la vuelve a activar,
- * se le respete. Las instalaciones nuevas necesitan además chatLinksPrompt:false en el
- * options.txt de la distribución.
+ * se le respete.
+ * Called after downloading options.txt, including on the first launch.
  */
 function scQuitarAvisoEnlacesUnaVez(){
+    if(sc$juegoAbierto()){
+        return
+    }
     const nodeFs = require('fs')
     const nodePath = require('path')
     try {

@@ -449,7 +449,10 @@ function updateSelectedServer(serv){
     }
     ConfigManager.setSelectedServer(serv != null ? serv.rawServer.id : null)
     ConfigManager.save()
-    server_selection_button.textContent = serv != null ? serv.rawServer.name : Lang.queryJS('landing.selectedServer.noSelection')
+    const fullName = serv?.rawServer.name || Lang.queryJS('landing.selectedServer.noSelection')
+    const tier = fullName.match(/·\s*(SUPER LITE|LITE|PRO)\b/)
+    server_selection_button.textContent = tier ? Lang.queryJS('landing.selectedServer.profile') + ' ' + tier[1] : fullName
+    server_selection_button.title = fullName
     if(getCurrentView() === VIEWS.settings){
         animateSettingsTabRefresh()
     }

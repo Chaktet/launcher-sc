@@ -1,6 +1,10 @@
 # Personalización SC Launcher (Servidor Cobblemon) · traducción completa ES
 
 [ejs.app]
+minimize = "Minimizar"
+maximize = "Maximizar"
+restore = "Restaurar"
+close = "Cerrar"
 title = "SC Launcher"
 
 [ejs.landing]
@@ -33,6 +37,10 @@ mediaYouTubeURL = "#"
 mediaDiscordURL = "https://discord.gg/servidorcobblemon"
 
 [ejs.landing.sc2]
+winterFirst = "Navidad en"
+winterSecond = "Cobblemon"
+winterSub = "Tu equipo te espera en la nieve."
+winterMotion = "Animación del paisaje"
 brandKicker = "SERVIDOR"
 brandName = "Cobblemon"
 navLabel = "Secciones"
@@ -367,6 +375,7 @@ errCuenta = "No hay ninguna cuenta seleccionada.<br><br>Abre <b>Ajustes → Cuen
 noAccountSelected = "Sin cuenta seleccionada"
 
 [js.landing.selectedServer]
+profile = "Perfil"
 noSelection = "Sin servidor seleccionado"
 loading = "Cargando.."
 

@@ -70,10 +70,10 @@ function clave(ruta){
     return process.platform === 'win32' ? abs.toLowerCase() : abs
 }
 
-function hashFichero(ruta, algo){
+function hashFichero(ruta, algo, size){
     return new Promise((resolve, reject) => {
         const h = crypto.createHash(algo)
-        const s = fs.createReadStream(ruta)
+        const s = fs.createReadStream(ruta, { highWaterMark: size >= 1048576 ? 512 * 1024 : 64 * 1024 })
         s.on('error', reject)
         s.on('data', c => h.update(c))
         s.on('end', () => resolve(h.digest('hex')))
@@ -116,7 +116,7 @@ async function validar(ruta, algo, hash, original){
     }
     let calculado
     try {
-        calculado = await hashFichero(ruta, algo)
+        calculado = await hashFichero(ruta, algo, st.size)
     } catch(_e){
         return false
     }

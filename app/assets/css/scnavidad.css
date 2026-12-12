@@ -1,0 +1,183 @@
+:root {
+    color-scheme: only light;
+    --winter-ink: #0c203b;
+    --winter-blue: #16365c;
+    --winter-tab: url(../images/winter/10.png);
+}
+body::before {
+    top: var(--sc2-bar);
+    border-image: url(../images/winter/red.png) 116 fill / 2.4vw;
+    box-shadow: none;
+}
+#frameBar { background: #970f1b !important; }
+#frameTitleText {
+    padding-left: 23px !important;
+    background: url(../images/SealCircle.png) left center / 18px no-repeat;
+}
+#frameButtonDockWin .frameButton:hover { background: #bc2835 !important; }
+#frameButtonDockWin #frameButton_close:hover { background: #e21a32 !important; }
+#landingContainer::before { border-radius: 12px !important; clip-path: none; }
+body :is(#sc2Panel,#sc2EventCard,#sc2NewsCard,#user_content,#sc2EventosFrame,#sc2NewsFrame,#sc2GaleriaFrame) {
+    background: transparent !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    border-image: url(../images/winter/paper.png) 112 fill / min(2.4vw,32px) !important;
+    color: var(--winter-ink) !important;
+    --pk-ink: var(--winter-ink);
+    --pk-muted: var(--winter-blue);
+    --pk-green: #175530;
+    --pk-red: #9a1c32;
+}
+body :is(#sc2Panel,#sc2EventCard,#sc2NewsCard,#user_content,#sc2Tools) *,
+body .sc2Tab, body #sc2Links a, body :is(#sc2Hero,#sc2Kicker,#sc2Sub) {
+    -webkit-text-fill-color: currentColor !important;
+}
+body #sc2Tools .sc2Tool { color: var(--winter-blue) !important; }
+body #sc2Tools .sc2LinkIcon {
+    mask: none !important;
+    background: var(--tool) center / contain no-repeat !important;
+}
+#sc2Repair { --tool: url(../images/winter/t7_llave_inglesa.png); }
+#sc2Zip { --tool: url(../images/winter/caja_kit.png); }
+#sc2Reinstall { --tool: url(../images/winter/martillo.png); }
+body #sc2EventCalendar {
+    background: url(../images/winter/nv_bola_nieve.png) center / contain no-repeat !important;
+    box-shadow: none !important;
+}
+body #sc2EventCalendar::before { display: none !important; }
+body #sc2NewsCard .sc2Chevron {
+    width: 32px !important;
+    height: 32px !important;
+    background: url(../images/winter/nv_casa_nevada.png) center / contain no-repeat !important;
+    clip-path: none !important;
+    transform: translateY(-50%) !important;
+    right: 10px !important;
+}
+body #sc2NewsCard .sc2Chevron::before { display: none !important; }
+body #sc2NewsCard { padding-right: 48px !important; }
+body :is(#sc2Nav,#scAjustesNav) .sc2Tab,
+body #landingContainer #sc2Links .sc2Link,
+body #sc2Panel #sc2ProfileChange {
+    background: transparent !important;
+    border-image: var(--winter-tab) 0 250 0 309 fill / 0 32px / 9px 0 2px !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    color: var(--winter-ink) !important;
+    text-shadow: none !important;
+    gap: 6px;
+}
+body :is(#sc2Nav,#scAjustesNav) .sc2Tab[aria-current] {
+    --winter-tab: url(../images/winter/11.png);
+    color: white !important;
+    text-shadow: 0 2px #081944 !important;
+}
+.sc2Tab img { width: 21px; height: 21px; object-fit: contain; pointer-events: none; }
+body #sc2Panel #sc2ProfileChange, body #landingContainer #sc2Links .sc2Link {
+    min-width: 84px;
+    border-image-width: 0 22px !important;
+}
+body #sc2Panel #launch_button {
+    background: transparent !important;
+    border-image: url(../images/winter/12.png) 0 315 0 312 fill / 0 82px / 12px 0 3px !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    justify-content: center;
+    position: relative;
+    font-family: var(--pk-font-pixel) !important;
+    text-shadow: 0 4px #002765;
+    color: white !important;
+}
+body #launch_button::after {
+    position: absolute;
+    left: 17%;
+    width: 40px;
+    height: 70%;
+    clip-path: none;
+    background: url(../images/winter/bola_cubica.png) center / contain no-repeat !important;
+}
+body :is(.sc2Tab,#sc2Links a,#sc2ProfileChange,#launch_button,#sc2NewsCard,#sc2EventCalendar):hover {
+    filter: brightness(1.08);
+}
+body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible {
+    outline: 3px solid #e4930a !important;
+    outline-offset: 1px !important;
+}
+#winterScene, .winterCopy, [data-winter] .regularCopy { display: none; }
+[data-winter] .winterCopy { display: inline; }
+[data-winter] #landingContainer > #lower::before,
+[data-winter] #landingContainer > #lower::after { display: none; }
+[data-winter] #winterScene {
+    display: block;
+    position: relative;
+    grid-area: 1 / 1 / 6 / -1;
+    overflow: hidden;
+    border: 3px solid #213753;
+    border-radius: 9px;
+    background: #fff5da;
+    box-shadow: 0 3px #8fa7bb;
+}
+#winterScene canvas {
+    position: absolute;
+    right: 0;
+    width: 75%;
+    height: 100%;
+    background: var(--sc-fondo) center / 100% 100%;
+}
+#winterScene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg,#fff5da 25%,transparent 42%);
+}
+#winterScene button {
+    position: absolute;
+    right: 9px;
+    top: 8px;
+    width: 34px;
+    height: 34px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    background: #081938dc;
+    cursor: pointer;
+}
+#winterScene button::before {
+    content: '';
+    display: block;
+    margin: auto;
+    width: 12px;
+    height: 14px;
+    background: white;
+    clip-path: polygon(0 0,100% 50%,0 100%);
+}
+#winterScene button[aria-pressed=true]::before { background: linear-gradient(90deg,white 33%,transparent 33% 67%,white 67%); clip-path: none; }
+[data-winter] #sc2Hero { font-size: clamp(17px,1.8vw,34px) !important; line-height: 1.45 !important; }
+#winterScene ~ #left #sc2Hero strong { color: #991932; }
+[data-winter] #sc2Sub { font-size: clamp(13px,1.32vw,18px) !important; font-weight: 600 !important; }
+@media (max-width: 1040px) {
+    .sc2Tab img { width: 17px; height: 17px; }
+    body #landingContainer #sc2Links .sc2Link { min-width: 72px; }
+    body #sc2Panel #sc2ProfileChange { min-width: 74px; }
+    body #sc2Panel #launch_button { border-image-width: 0 60px !important; }
+    body #launch_button::after { left: 14%; width: 30px; }
+}
+@media (max-height: 600px) {
+    [data-winter] #sc2Hero { font-size: 16px !important; line-height: 1.15 !important; }
+    [data-winter] #sc2Sub { margin-bottom: 0 !important; }
+}
+#frameButton_restoredown[data-maximized]::before {
+    width: 10px;
+    height: 10px;
+    transform: translate(-65%, -35%);
+}
+#frameButton_restoredown[data-maximized]::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    transform: translate(-35%, -65%);
+    border-top: 2px solid var(--pk-cream);
+    border-right: 2px solid var(--pk-cream);
+}

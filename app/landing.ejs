@@ -11,14 +11,14 @@
             </div>
         </div>
         <nav id="sc2Nav" aria-label="<%- lang('landing.sc2.navLabel') %>">
-            <button class="sc2Tab" id="sc2TabJugar" type="button" aria-current="page"><%- lang('landing.sc2.tabJugar') %></button>
-            <button class="sc2Tab" id="sc2TabEventos" type="button"><%- lang('landing.sc2.tabEventos') %></button>
-            <button class="sc2Tab" id="newsButton" type="button">
+            <button class="sc2Tab" id="sc2TabJugar" type="button" aria-current="page"><img alt="" src="./assets/images/winter/bd_ball.png"><%- lang('landing.sc2.tabJugar') %></button>
+            <button class="sc2Tab" id="sc2TabEventos" type="button"><img alt="" src="./assets/images/winter/eventos.png"><%- lang('landing.sc2.tabEventos') %></button>
+            <button class="sc2Tab" id="newsButton" type="button"><img alt="" src="./assets/images/winter/novedades.png">
                 <span id="newsButtonText"><%- lang('landing.sc2.tabNovedades') %></span>
                 <span id="newsButtonAlert" style="display: none;"></span>
             </button>
-            <button class="sc2Tab" id="sc2TabGaleria" type="button"><%- lang('landing.sc2.tabGaleria') %></button>
-            <button class="sc2Tab" id="settingsMediaButton" type="button"><%- lang('landing.sc2.tabAjustes') %></button>
+            <button class="sc2Tab" id="sc2TabGaleria" type="button"><img alt="" src="./assets/images/winter/camara.png"><%- lang('landing.sc2.tabGaleria') %></button>
+            <button class="sc2Tab" id="settingsMediaButton" type="button"><img alt="" src="./assets/images/winter/ajustes.png"><%- lang('landing.sc2.tabAjustes') %></button>
         </nav>
         <div id="user_content" role="button" tabindex="0">
             <div id="avatarContainer">
@@ -34,10 +34,14 @@
 
     <!-- Body: launch column on the left, cards on the right. -->
     <div id="lower">
+        <div id="winterScene">
+            <canvas width="1350" height="450" aria-hidden="true"></canvas>
+            <button type="button" aria-pressed="false" aria-label="<%= lang('landing.sc2.winterMotion') %>"></button>
+        </div>
         <div id="left">
             <span id="sc2Kicker"><%- lang('landing.sc2.kicker') %></span>
-            <h1 id="sc2Hero"><%- lang('landing.sc2.heroLine1') %><br><%- lang('landing.sc2.heroLine2') %></h1>
-            <p id="sc2Sub"><%- lang('landing.sc2.sub') %></p>
+            <h1 id="sc2Hero"><span class="winterCopy"><%= lang('landing.sc2.winterFirst') %><br><strong><%= lang('landing.sc2.winterSecond') %></strong></span><span class="regularCopy"><%- lang('landing.sc2.heroLine1') %><br><%- lang('landing.sc2.heroLine2') %></span></h1>
+            <p id="sc2Sub"><span class="winterCopy"><%= lang('landing.sc2.winterSub') %></span><span class="regularCopy"><%- lang('landing.sc2.sub') %></span></p>
             <div id="sc2Panel" class="sc2Frame">
                 <div id="server_status_wrapper">
                     <span id="landingPlayerLabel"><%- lang('landing.serverStatus') %></span>
@@ -203,6 +207,7 @@
     <script src="./assets/js/scripts/scinformes.js"></script>
     <script src="./assets/js/scripts/scprevias.js"></script>
     <script src="./assets/js/scripts/scdescargajava.js"></script>
+    <script src="./assets/js/scripts/scnavidad.js"></script>
     <script src="./assets/js/scripts/landing.js"></script>
     <script src="./assets/js/scripts/scarranque.js"></script>
     <script src="./assets/js/scripts/scnoticiasvista.js"></script>

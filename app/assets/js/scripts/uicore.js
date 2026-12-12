@@ -353,6 +353,20 @@ document.addEventListener('readystatechange', function () {
             })
         })
 
+        // Also follow Windows shortcuts and double-clicks on the drag region.
+        const resizeButton = document.getElementById('frameButton_restoredown')
+        if(resizeButton){
+            const current = remote.getCurrentWindow()
+            const syncWindow = () => {
+                const maximized = current.isMaximized()
+                resizeButton.toggleAttribute('data-maximized', maximized)
+                resizeButton.setAttribute('aria-label', maximized ? resizeButton.dataset.restore : resizeButton.dataset.maximize)
+            }
+            current.on('maximize', syncWindow)
+            current.on('unmaximize', syncWindow)
+            syncWindow()
+        }
+
         // Bind restore down button.
         Array.from(document.getElementsByClassName('fRb')).map((val) => {
             val.addEventListener('click', e => {
