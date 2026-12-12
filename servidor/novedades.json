@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Citas-mas-claras-y-reacciones-bajo-cada-mensaje",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Citas más claras y reacciones bajo cada mensaje",
+      "puntos": [
+        "Qué es: Ahora la cita muestra el nombre y un fragmento del mensaje. Pulsa la cita para volver al original si sigue en tu historial.",
+        "Cómo se usa: Abre el chat y pasa el ratón por un mensaje. Elige un emoji para reaccionar, la flecha para citar o el rombo para guardar el mensaje. Con Ctrl+B ves los guardados de esa pestaña.",
+        "En la pestaña Chat, pulsa los tres puntos de un mensaje de texto tuyo para editarlo. Tienes cinco minutos desde que lo enviaste.",
+        "También puedes escribir un comentario antes de compartir una captura con el chat público y Discord."
+      ]
+    },
+    {
       "id": "2026-12-11-launcher-1.19.1",
       "fecha": "2026-12-11",
       "tipo": "launcher",
