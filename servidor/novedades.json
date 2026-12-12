@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-launcher-1.21.0",
+      "fecha": "2026-12-12",
+      "tipo": "launcher",
+      "version": "1.21.0",
+      "titulo": "Reparar archivos ahora comprueba tu pack",
+      "puntos": [
+        "Si el pack está dañado, vuelve a descargar el de tu perfil y comprueba que esté activo. Si no hay conexión, puedes reintentar.",
+        "Quitamos las rayas de los botones y vestimos de Navidad la pantalla para cambiar de skin.",
+        "Desde esta versión podemos corregir detalles de la pantalla sin que tengas que actualizar el launcher cada vez."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-2.5.3",
       "fecha": "2026-12-12",
       "tipo": "modpack",
