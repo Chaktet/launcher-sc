@@ -147,7 +147,7 @@ function scDescargando(){
 }
 
 async function scRevisarModpackRemoto(){
-    // With the game open it still checks: the notice is there when the player comes back.
+    // Explicit profile changes still check immediately.
     if(scModpackRevisando || DistroAPI.isDevMode() || scDescargando()){
         return
     }
@@ -247,7 +247,27 @@ function scAvisoLauncherCuentaAtras(version){
     }
 }
 
-setInterval(scRevisarModpackRemoto, SC_AVISO_MODPACK_CADA)
+// Defer large periodic downloads while playing in the background. Coalesce missed
+// ticks and refresh on return. Initial loads and explicit profile changes stay immediate.
+function scProgramarConsulta(consulta, cada){
+    let pendiente = false
+    function revisar(){
+        if(scJugandoAhora() && !scVentanaAtendida()){
+            pendiente = true
+            return
+        }
+        pendiente = false
+        consulta()
+    }
+    setInterval(revisar, cada)
+    window.addEventListener('focus', () => {
+        if(pendiente){
+            revisar()
+        }
+    })
+}
+scProgramarConsulta(scRevisarModpackRemoto, SC_AVISO_MODPACK_CADA)
+scProgramarConsulta(scNovServPedir, SC_NOVSERV_CADA)
 // Another profile: its own notice, not the previous profile's (same trigger as novedades.js).
 new MutationObserver(() => {
     scModpackAlDia()

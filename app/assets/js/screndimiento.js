@@ -216,7 +216,7 @@ function cierrePorMemoria(instancia, desde = 0){
  */
 const CALIDADES = {
     bajo: {
-        renderDistance: '6', simulationDistance: '5', graphicsMode: '0', particles: '2',
+        renderDistance: '5', simulationDistance: '5', graphicsMode: '0', particles: '2',
         entityShadows: 'false', biomeBlendRadius: '0', mipmapLevels: '0',
         renderClouds: '"false"', entityDistanceScaling: '0.75'
     },

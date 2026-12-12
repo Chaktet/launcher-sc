@@ -768,7 +768,7 @@ async function scNovServPedir(){
 }
 scVerPestanaNovedades('servidor')
 scNovServPedir()
-setInterval(scNovServPedir, SC_NOVSERV_CADA)
+// Periodic refresh is scheduled by avisos.js alongside the modpack check.
 
 /* ---- Gallery ------------------------------------------------------------------ */
 
