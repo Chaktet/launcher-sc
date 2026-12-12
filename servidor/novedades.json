@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-servidor-Raids-el-jefe-y-sus-subditos-llevan-placa-encima",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Raids: el jefe y sus súbditos llevan placa encima",
+      "puntos": [
+        "Qué es: una placa sobre el jefe de la raid y sobre cada súbdito, para saber de un vistazo a quién atacar y cuánta vida le queda.",
+        "Cómo lo notas: entra en una raid y verás las placas encima de los Pokémon, sin hacer nada.",
+        "El jefe lleva una placa dorada con su nombre, una estrella por cada nivel de la raid, la vida que le queda y cuántos jugadores están luchando contra él.",
+        "Los súbditos que salen durante la raid llevan una placa roja más pequeña con el nombre de su jefe y su vida.",
+        "El jefe brilla en dorado y los súbditos en rojo. Con shaders o en el móvil ese brillo no se ve; la placa se ve siempre."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-2.6.1",
       "fecha": "2026-12-12",
       "tipo": "modpack",
