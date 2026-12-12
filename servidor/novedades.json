@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-2.6.3",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.6.3",
+      "titulo": "Cambia de pestaña sin soltar TAB",
+      "puntos": [
+        "Qué es: Abre el panel en vivo para ver las actividades y los premios pendientes. En Avisos puedes volver a leer los mensajes de los últimos dos minutos.",
+        "Cómo se usa: Mantén TAB y pulsa A o D. La rueda pasa de página o cambia de pestaña si solo hay una página. Pulsa TAB dos veces para usar el ratón y abrir el panel en vivo."
+      ]
+    },
+    {
       "id": "2026-12-12-pack-SC-3.3.107",
       "fecha": "2026-12-12",
       "tipo": "pack",
