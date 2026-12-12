@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-servidor-Avisos-al-responder-entre-Minecraft-y-Discord",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Avisos al responder entre Minecraft y Discord",
+      "puntos": [
+        "Qué es: Si escribes en Discord y alguien te cita desde el juego, te llega una mención en Discord. Si escribes en el juego y te responden desde Discord, verás el aviso sobre la barra de objetos.",
+        "Cómo se usa: Vincula tu cuenta con /vinculardiscord. Para responder, pulsa la flecha del mensaje en el juego o elige Responder en Discord.",
+        "Solo recibes el aviso en el juego si estás conectado y ves ese canal. Si te citas a ti mismo, no hay aviso."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Las-auras-de-la-Torre-llegan-a-Mis-estelas",
       "fecha": "2026-12-11",
       "tipo": "servidor",
