@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-servidor-Fichas-de-producto-en-la-Tienda-SCC",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Fichas de producto en la Tienda SCC",
+      "puntos": [
+        "Qué es: al pulsar un producto de la Tienda SCC se abre su ficha, con una vista de lo que compras antes de pagar.",
+        "Cómo se usa: abre la Tienda SCC desde el PokéNav y pulsa cualquier producto. Desde la ficha lo añades al carrito o lo compras.",
+        "Los Pokémon se ven en 3D: arrástralos para girarlos y cambia entre Normal y Shiny.",
+        "En los tamaños ves a tu Pokémon al lado de tu personaje y eliges cuál de tu equipo probar.",
+        "Los colores del chat se prueban con tu propio mensaje, y comandos como /fly muestran 7 días, 30 días y para siempre en la misma ficha.",
+        "La prueba de rango compara sus ventajas con tu rango actual, y las megapiedras se compran de varias a la vez."
+      ]
+    },
+    {
       "id": "2026-12-12-servidor-Raids-el-jefe-y-sus-subditos-llevan-placa-encima",
       "fecha": "2026-12-12",
       "tipo": "servidor",
