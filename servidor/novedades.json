@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-2.6.1",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "2.6.1",
+      "titulo": "Doble TAB para ver amigos, staff y eventos",
+      "puntos": [
+        "Qué es: Puedes ver en qué región están tus amigos del chat, encontrar a alguien del staff para pedir ayuda y consultar los eventos activos.",
+        "Cómo se usa: Mantén TAB para ver la lista con rangos y placas. Pulsa TAB dos veces y haz clic en Buscar para encontrar a alguien por nombre. Cambia de pestaña con A y D."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-0.2.12",
       "fecha": "2026-12-12",
       "tipo": "modpack",
