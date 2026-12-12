@@ -351,7 +351,13 @@
                     </div>
                     <span class="scFondoCantidad" id="scFondoCantidad"></span>
                 </div>
+                <label class="winterPreference"><input id="winterMotionSetting" type="checkbox"> <%= lang('landing.sc2.winterMotion') %></label>
                 <div class="scFondoLista" id="scFondoLista" role="radiogroup" aria-labelledby="scFondoTitulo" aria-describedby="scFondoAyuda"></div>
+                <div id="winterSupport">
+                    <strong><%= lang('landing.sc2.supportTools') %></strong>
+                    <p><%= lang('landing.sc2.supportHint') %></p>
+                    <button id="winterTools" type="button"><%= lang('landing.sc2.goTools') %></button>
+                </div>
                 <p class="scFondoSr" id="scFondoAnuncio" role="status" aria-live="polite" aria-atomic="true"></p>
             </section>
             <div class="settingsFieldContainer">

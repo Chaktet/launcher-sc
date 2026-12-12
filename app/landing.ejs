@@ -136,9 +136,18 @@
             <div id="sc2GaleriaHeader">
                 <span id="sc2GaleriaTitulo"><%- lang('landing.sc2.galleryTitle') %></span>
                 <span id="sc2GaleriaCuenta"></span>
+                <button type="button" id="winterLandscapes"><%= lang('landing.sc2.viewLandscapes') %></button>
                 <button id="sc2GaleriaCarpeta" class="sc2Btn sc2BtnSecondary" type="button"><%- lang('landing.sc2.galleryFolder') %></button>
             </div>
             <div id="sc2GaleriaGrid"></div>
+            <dialog id="winterAlbum" aria-labelledby="winterAlbumTitle">
+                <strong id="winterAlbumTitle"><%= lang('landing.sc2.viewLandscapes') %></strong>
+                <img alt="">
+                <div id="winterChoices"></div>
+                <p role="status"></p>
+                <button type="button" id="winterApply"><%= lang('landing.sc2.applyLandscape') %></button>
+                <button type="button" id="winterClose"><%= lang('landing.sc2.closeLandscape') %></button>
+            </dialog>
         </div>
     </div>
 

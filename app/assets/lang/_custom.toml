@@ -37,6 +37,12 @@ mediaYouTubeURL = "#"
 mediaDiscordURL = "https://discord.gg/servidorcobblemon"
 
 [ejs.landing.sc2]
+viewLandscapes = "Paisajes"
+applyLandscape = "Usar como fondo"
+closeLandscape = "Cerrar"
+supportTools = "Herramientas de soporte"
+supportHint = "En Inicio, debajo de Jugar, puedes reparar archivos, crear el ZIP de soporte o reinstalar el juego."
+goTools = "Ir a las herramientas"
 winterFirst = "Navidad en"
 winterSecond = "Cobblemon"
 winterSub = "Tu equipo te espera en la nieve."
@@ -386,6 +392,9 @@ players = "JUGADORES EN LÍNEA"
 playersValue = "{n} jugadores"
 
 [js.landing.sc2]
+addFavorite = "Añadir a favoritos"
+isFavorite = "En favoritos"
+landscapeFailed = "No se pudo cargar el paisaje. Vuelve a intentarlo."
 calculating = "Calculando…"
 remaining = "Quedan {t}"
 profileLite = "Perfil para PC de gama baja"

@@ -211,3 +211,67 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
 #sc2NewsFrame .sc2NovClase-arreglo .sc2NovEtiqueta { color: #753707; background: #ffe2a7; }
 #sc2NewsFrame .sc2NovClase-retoque .sc2NovEtiqueta { color: #493474; background: #ebe2ff; }
 #sc2NewsFrame .sc2NovFiltroN { opacity: 1; }
+
+/* Compact controls share the artwork without stretching the wooden ends. */
+#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,.sc2NovVerMas,#sc2GaleriaCarpeta,#winterLandscapes,.winterFavorite,#winterAlbum button,#newsErrorRetry),
+#settingsContainer :is(.settingsNavItem,#settingsNavDone,#settingsNavViewLogs,#settingsNavViewLauncherLogs,.settingsAddAuthAccount,.settingsSwitchServerButton,#settingsRpFolder,#settingsRpImport,#settingsShadersImport,.settingsFileSelButton,#settingsUpdateActionButton,#winterTools) {
+    background: transparent !important;
+    border: none !important;
+    border-image: var(--winter-tab) 0 250 0 309 fill / 0 24px / 6px 0 1px !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+    color: var(--winter-label, #0b203b) !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-shadow: none !important;
+    cursor: pointer;
+}
+#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro)[aria-selected=true],
+#landingContainer :is(.winterFavorite,#winterAlbum button)[aria-pressed=true],
+#landingContainer #winterApply, #settingsContainer #settingsNavDone, #settingsContainer .settingsNavItem[selected] {
+    --winter-tab: url(../images/winter/11.png);
+    --winter-label: white;
+}
+#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,#sc2GaleriaCarpeta,#winterLandscapes,.winterFavorite,#winterAlbum button):hover,
+#settingsContainer :is(.settingsNavItem,#settingsNavDone,#winterTools):hover { filter: brightness(1.09); }
+#landingContainer :is(#sc2CalNext,#sc2CalPrev,#newsNavigateLeft,#newsNavigateRight,.sc2CalDiaBtn) {
+    clip-path: none;
+    border-radius: 6px !important;
+}
+#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,.winterFavorite,#winterAlbum button,#winterLandscapes):focus-visible,
+#settingsContainer .settingsNavItem:focus-visible { outline: 3px solid #b35b00 !important; outline-offset: -3px !important; }
+#sc2GaleriaHeader #sc2GaleriaCarpeta { margin-left: 0; }
+#winterLandscapes { margin-left: auto; }
+#winterAlbum {
+    width: min(740px,80vw);
+    max-height: 82vh;
+    overflow: auto;
+    margin: auto;
+    padding: 24px;
+    background: #fff4d6;
+    border: 4px solid #193e6f;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--winter-ink);
+}
+#winterAlbum::backdrop { background: #0a173dcc; }
+#winterAlbum img { display: block; width: 100%; height: 32vh; object-fit: contain; margin: 10px auto; }
+#winterChoices { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#winterTools, #winterAlbum button, #winterLandscapes, .winterFavorite {
+    padding: 7px 18px;
+    min-height: 38px;
+    font: 700 15px/1.3 var(--pk-font-body);
+    align-self: center;
+}
+.winterFavorite { margin-top: 8px; }
+#winterSupport, .winterPreference {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 4px;
+    color: var(--winter-ink);
+    font: 600 16px/1.35 var(--pk-font-body);
+}
+#winterSupport p { flex: 1 1 260px; margin: 0; }
+#winterMotionSetting { appearance: auto; accent-color: #15488e; width: 20px; height: 20px; }
+#sc2GaleriaGrid .sc2Foto { padding: 9px; border-radius: 6px; background: #fff9ea; }
