@@ -115,13 +115,17 @@
                 <button id="sc2CalPrev" type="button" aria-label="<%- lang('landing.sc2.calPrev') %>"></button>
                 <span id="sc2CalMes"></span>
                 <button id="sc2CalNext" type="button" aria-label="<%- lang('landing.sc2.calNext') %>"></button>
+                <button type="button" id="winterToday" class="sc2NewsSwitchBtn"><%- lang('landing.sc2.calToday') %></button>
                 <div id="sc2CalSwitch" role="tablist">
                     <button class="sc2NewsSwitchBtn" id="sc2CalTabMes" type="button" role="tab" aria-selected="true"><%- lang('landing.sc2.calTabMes') %></button>
                     <button class="sc2NewsSwitchBtn" id="sc2CalTabAnteriores" type="button" role="tab" aria-selected="false"><%- lang('landing.sc2.calTabAnteriores') %></button>
                 </div>
             </div>
             <div id="sc2CalBody">
-                <div id="sc2CalGrid" role="grid"></div>
+                <section id="winterMonth" aria-labelledby="sc2CalMes">
+                    <div id="sc2CalGrid" role="grid"></div>
+                    <div id="winterLegend"><span><%- lang('landing.sc2.calScheduled') %></span><span><%- lang('landing.sc2.calEnded') %></span></div>
+                </section>
                 <div id="sc2CalDia">
                     <span id="sc2CalDiaTitulo"></span>
                     <div id="sc2CalLista"></div>
