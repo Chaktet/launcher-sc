@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-11-launcher-1.19.1",
+      "fecha": "2026-12-11",
+      "tipo": "launcher",
+      "version": "1.19.1",
+      "titulo": "Menos descargas mientras juegas",
+      "puntos": [
+        "Si estás jugando y dejas el launcher en segundo plano, las consultas del pack y las novedades esperan a que vuelvas.",
+        "Para cargar menos terreno, elige Bajo en los ajustes gráficos. La distancia de visión pasa de 6 a 5 chunks. Tus ajustes se mantienen hasta que lo elijas.",
+        "En Android, la versión 0.1.30 escribe los archivos en bloques más grandes al descargar el pack y usa menos memoria al revisarlo."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Amplia-fotos-y-GIF-sin-salir-del-chat",
       "fecha": "2026-12-11",
       "tipo": "servidor",
