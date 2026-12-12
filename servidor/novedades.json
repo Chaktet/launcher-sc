@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-servidor-Citas-del-chat-y-avisos-en-Discord",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Citas del chat y avisos en Discord",
+      "puntos": [
+        "Al citar en el juego un mensaje de otro jugador, verás una campana si tu respuesta va a mencionarlo en Discord. Solo se avisa a quien tenga la cuenta vinculada.",
+        "Al responder a mensajes del historial, la barra de cita vuelve a mostrar la cara del jugador cuando su skin está disponible."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-2.5.0",
       "fecha": "2026-12-12",
       "tipo": "modpack",
