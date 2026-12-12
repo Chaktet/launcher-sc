@@ -110,6 +110,7 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
     display: block;
     position: relative;
     grid-area: 1 / 1 / 6 / -1;
+    container-type: size;
     overflow: hidden;
     border: 3px solid #213753;
     border-radius: 9px;
@@ -119,8 +120,10 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
 #winterScene canvas {
     position: absolute;
     right: 0;
-    width: 75%;
-    height: 100%;
+    width: max(75%, 300cqh);
+    height: auto;
+    top: 65%;
+    transform: translateY(-65%);
     background: var(--sc-fondo) center / 100% 100%;
 }
 #winterScene::after {
