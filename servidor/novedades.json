@@ -362,6 +362,19 @@
       ]
     },
     {
+      "id": "2026-12-11-modpack-2.1.2",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.1.2",
+      "titulo": "El menú de Esc sigue tu modo claro u oscuro",
+      "puntos": [
+        "Antes el menú de pausa tenía los mismos colores para todos. Ahora usa el modo que elegiste en el PokéNav.",
+        "Cómo se usa: pulsa Esc y toca la luna para pasar al modo oscuro, o el sol para volver al claro. El PokéNav cambia también.",
+        "Desde esa pantalla puedes abrir el PC, ver la misión diaria y los eventos, y cambiar de región."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Eventos-solo-te-avisamos-de-los-que-marques",
       "fecha": "2026-12-11",
       "tipo": "servidor",
