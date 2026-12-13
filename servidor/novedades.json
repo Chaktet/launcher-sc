@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-pack-SC-3.3.110",
+      "fecha": "2026-12-13",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.110",
+      "titulo": "Los cosméticos recuperan el detalle en Lite",
+      "puntos": [
+        "Los picos, sombreros y armaduras que se veían pixelados en Lite vuelven a tener la misma resolución que en PRO.",
+        "Para actualizar, elige Lite en el launcher de PC y pulsa Jugar."
+      ]
+    },
+    {
       "id": "2026-12-13-modpack-Busca-la-placa-morada-de-tu-legendario",
       "fecha": "2026-12-13",
       "tipo": "modpack",
