@@ -362,6 +362,17 @@
       ]
     },
     {
+      "id": "2026-12-11-servidor-Eventos-solo-te-avisamos-de-los-que-marques",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Eventos: solo te avisamos de los que marques",
+      "puntos": [
+        "Cómo se usa: abre /eventos y pulsa la campana del evento que te interese. Te llega un aviso 5 minutos antes y otro cuando empieza.",
+        "Antes los avisos de eventos salían en el chat de todo el mundo. Ahora, en el juego, solo los recibes si pulsaste la campana."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Copas-rapidas-de-4-u-8-jugadores",
       "fecha": "2026-12-11",
       "tipo": "servidor",
