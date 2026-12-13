@@ -362,6 +362,20 @@
       ]
     },
     {
+      "id": "2026-12-11-modpack-2.0.6",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.0.6",
+      "titulo": "Nombres de las cajas del PC y botones del PokéNav",
+      "puntos": [
+        "Si le pusiste nombre a una caja del PC, lo ves al cambiar de caja con las flechas. Antes no salía hasta pulsar el título.",
+        "Al liberar un Pokémon, las esquinas de los botones «Sí» y «No» tienen el color que elegiste para tu PC.",
+        "En modo oscuro, el número de tu nivel de experiencia vuelve a verse verde con el borde negro.",
+        "En el PokéNav, los botones de favoritos tienen todos el mismo tamaño y el texto ya no se pega a los iconos."
+      ]
+    },
+    {
       "id": "2026-12-11-modpack-2.0.3",
       "fecha": "2026-12-11",
       "tipo": "modpack",
