@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-modpack-Busca-la-placa-morada-de-tu-legendario",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Busca la placa morada de tu legendario",
+      "puntos": [
+        "Al derrotar a un guardián con placa azul ganas una marca. Si tiene la placa dorada de alfa, ganas dos.",
+        "Cómo se usa: consigue al menos una marca. Cuando se rompa el aura, busca la placa morada «Tu legendario» y lanza una Ball. Solo tú ves esa placa."
+      ]
+    },
+    {
       "id": "2026-12-13-modpack-Nuevas-barras-de-vida-en-Safari-y-Raids",
       "fecha": "2026-12-13",
       "tipo": "modpack",
