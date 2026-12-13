@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-launcher-1.21.1",
+      "fecha": "2026-12-13",
+      "tipo": "launcher",
+      "version": "1.21.1",
+      "titulo": "Arranque de Minecraft en Mac y Linux",
+      "puntos": [
+        "Si al pulsar JUGAR el launcher usaba un Java de otro tipo de procesador, Minecraft podía quedarse sin abrir. Ahora comprueba que sean compatibles y busca el Java adecuado.",
+        "Actualiza el launcher y pulsa JUGAR. Los cambios de memoria y texturas de Lite y SuperLite ya se aplican también en Mac y Linux."
+      ]
+    },
+    {
       "id": "2026-12-13-launcher-0.1.31",
       "fecha": "2026-12-13",
       "tipo": "launcher",
