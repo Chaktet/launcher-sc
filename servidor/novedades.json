@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-launcher-0.1.31",
+      "fecha": "2026-12-13",
+      "tipo": "launcher",
+      "version": "0.1.31",
+      "titulo": "Android elige el modpack según tu móvil",
+      "puntos": [
+        "En Ajustes puedes dejar el modpack en Automático o elegirlo a mano. Si ya elegiste uno, la app respeta tu elección.",
+        "SuperLite muestra los Pokémon sin skins especiales para ahorrar memoria. Lite conserva las skins y PRO añade más mods y animaciones.",
+        "Si falta memoria al cargar las texturas, Automático pasa de PRO a Lite o de Lite a SuperLite la próxima vez que pulses JUGAR."
+      ]
+    },
+    {
       "id": "2026-12-13-pack-SC-3.3.109",
       "fecha": "2026-12-13",
       "tipo": "pack",
