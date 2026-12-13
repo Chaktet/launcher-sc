@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-launcher-1.21.2",
+      "fecha": "2026-12-13",
+      "tipo": "launcher",
+      "version": "1.21.2",
+      "titulo": "Carga de los paquetes de recursos en Mac",
+      "puntos": [
+        "Si Minecraft desactivaba tus paquetes de recursos al arrancar en Mac, actualiza el launcher y vuelve a pulsar Jugar. Ya no hace falta cambiar los ajustes de Java."
+      ]
+    },
+    {
       "id": "2026-12-13-pack-SC-3.3.110",
       "fecha": "2026-12-13",
       "tipo": "pack",
