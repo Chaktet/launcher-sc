@@ -362,6 +362,18 @@
       ]
     },
     {
+      "id": "2026-12-11-servidor-Mineria-el-pico-explica-como-usar-su-habilidad",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Minería: el pico explica cómo usar su habilidad",
+      "puntos": [
+        "Agáchate y haz clic derecho al aire para preparar la habilidad del pico. En habilidades como Veta Corta, el chat te dice cuántos segundos tienes para picar un bloque.",
+        "Si se acaba el tiempo sin picar, recuperas la carga.",
+        "Si haces ese clic sobre un bloque, el pico intenta una detonación. Cuando no se puede, el chat te recuerda que la habilidad se usa apuntando al aire."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Altar-de-Arceus-ya-puedes-confirmar-la-invocacion",
       "fecha": "2026-12-11",
       "tipo": "servidor",
