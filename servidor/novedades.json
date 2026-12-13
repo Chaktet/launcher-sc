@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-pack-SC-3.3.111",
+      "fecha": "2026-12-13",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.111",
+      "titulo": "Lite usa el mismo pack de recursos que PRO",
+      "puntos": [
+        "En PC, Lite descarga el mismo archivo que PRO para los Pokémon, los peluches y los demás cosméticos. Mantiene menos mods para equipos de gama media.",
+        "Cierra Minecraft, elige Lite en el launcher y pulsa Jugar para descargar el pack. SuperLite conserva sus texturas ligeras."
+      ]
+    },
+    {
       "id": "2026-12-13-launcher-1.21.2",
       "fecha": "2026-12-13",
       "tipo": "launcher",
