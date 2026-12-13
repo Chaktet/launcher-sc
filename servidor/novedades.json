@@ -362,6 +362,17 @@
       ]
     },
     {
+      "id": "2026-12-11-servidor-Legendarios-vuelven-a-su-forma-al-quitar-el-objeto",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Legendarios: vuelven a su forma al quitar el objeto",
+      "puntos": [
+        "Zacian, Zamazenta, Giratina, Dialga, Palkia, Kyogre y Groudon se quedaban con la forma especial aunque les quitaras el objeto que la activa. Ahora vuelven a la normal.",
+        "Si alguno no cambia al quitarle el objeto, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-11-pack-SC-3.3.105",
       "fecha": "2026-12-11",
       "tipo": "pack",
