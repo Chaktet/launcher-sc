@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-pack-SC-3.3.109",
+      "fecha": "2026-12-13",
+      "tipo": "pack",
+      "clase": "cambio",
+      "version": "SC-3.3.109",
+      "titulo": "SuperLite descarga un pack más pequeño",
+      "puntos": [
+        "SuperLite conserva las mismas skins y cosméticos. Algunas skins se ven menos nítidas de cerca porque sus texturas ocupan menos memoria gráfica.",
+        "Si instalas SuperLite por primera vez, verás el terreno a 5 chunks de distancia. En una instalación nueva de Lite verás menos partículas y las entidades no proyectarán sombras.",
+        "Si ya jugabas, mantienes tus ajustes de vídeo.",
+        "Dónde: Elige Lite o SuperLite en el launcher de PC y pulsa Jugar para actualizar."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-Menos-memoria-al-jugar-en-PC",
       "fecha": "2026-12-12",
       "tipo": "modpack",
