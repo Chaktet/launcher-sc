@@ -17,6 +17,26 @@ const ok = (cond, nombre) => {
     if(!cond) fallos++
 }
 
+// macOS can resolve another FreeType without FT_Get_BDF_Charset_ID.
+const nativeDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'Mac natives '))
+const fontLib = path.join(nativeDir, 'libfreetype.dylib')
+try {
+    const args = ['-Xmx2G', 'Main']
+    ScJava.pinMacFreeType(args, nativeDir, 'darwin')
+    ok(args.length === 2, 'Missing FreeType keeps default lookup')
+    fs.writeFileSync(fontLib, 'fixture')
+    for(const platform of ['win32', 'linux']){
+        ScJava.pinMacFreeType(args, nativeDir, platform)
+        ok(args.length === 2, platform + ' keeps default lookup')
+    }
+    ScJava.pinMacFreeType(args, nativeDir, 'darwin')
+    ok(args.length === 3 && args[0] === '-Dorg.lwjgl.freetype.libname=' + fontLib, 'Mac uses one absolute JVM argument before Main')
+    ScJava.pinMacFreeType(args, nativeDir, 'darwin')
+    ok(args.length === 3, 'Preserve explicit FreeType override')
+} finally {
+    fs.rmSync(nativeDir, { recursive: true })
+}
+
 // --- Clasificador -------------------------------------------------------------------
 const casos = [
     ['Exception in thread "main" java.lang.InternalError: java.io.FileNotFoundException: C:\\Users\\x\\AppData\\Roaming\\.sclauncher\\runtime\\x64\\jdk-21.0.5+11-jre\\lib\\tzdb.dat (El sistema no puede encontrar el archivo especificado)', 'tzdb'],

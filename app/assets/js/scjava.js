@@ -376,7 +376,19 @@ function entornoSinOpcionesJava(entorno = process.env){
     return { env, quitadas }
 }
 
+// macOS may find a different FreeType without the BDF functions required by LWJGL.
+// Classpath construction has already extracted the matching native for this launch.
+function pinMacFreeType(args, nativeDir, platform = process.platform){
+    if(platform !== 'darwin') return
+    const option = '-Dorg.lwjgl.freetype.libname='
+    const lib = path.resolve(nativeDir, 'libfreetype.dylib')
+    if(fs.existsSync(lib) && !args.some(arg => typeof arg === 'string' && arg.startsWith(option))){
+        args.unshift(option + lib)
+    }
+}
+
 module.exports = {
+    pinMacFreeType,
     compatibleSettings,
     validateSelectedJvm,
     entornoSinOpcionesJava,
