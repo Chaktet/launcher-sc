@@ -362,6 +362,19 @@
       ]
     },
     {
+      "id": "2026-12-11-servidor-Vota-que-minijuego-sale-en-la-Rueda",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Vota qué minijuego sale en la Rueda",
+      "puntos": [
+        "Qué es: entre varios minijuegos de la Rueda, los jugadores de Kanto y Kalos votan cuál se juega en un turno posterior. El turno que ya admite inscripciones no cambia.",
+        "Cómo se usa: escribe /rueda votar para ver las opciones y el comando de cada una. Si cambias de opinión, vuelve a votar y cuenta tu último voto.",
+        "Con /rueda avisos eliges de qué juegos te avisamos: todos, tus favoritos, solo en los que te apuntes o ninguno.",
+        "Con /rueda maestrias ves cuántas partidas llevas en cada juego y cómo marcarlo como favorito."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Mineria-el-pico-explica-como-usar-su-habilidad",
       "fecha": "2026-12-11",
       "tipo": "servidor",
