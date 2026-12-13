@@ -55,13 +55,16 @@ function scAplicarRamAutomatica(serv){
     const id = serv?.rawServer?.id
     try {
         if(id != null && ConfigManager.getRamAuto(id)){
-            const jvm = ScRendimiento.formatoJvm(ScRendimiento.ramAutomatica(serv.rawServer.javaOptions?.ram))
-            if(ConfigManager.getMaxRAM(id) !== jvm || ConfigManager.getMinRAM(id) !== jvm){
+            const plan = ScRendimiento.planRam(serv.rawServer.javaOptions?.ram)
+            const jvm = ScRendimiento.formatoJvm(plan.max)
+            const initial = ScRendimiento.formatoJvm(plan.min)
+            if(ConfigManager.getMaxRAM(id) !== jvm || ConfigManager.getMinRAM(id) !== initial){
                 ConfigManager.setMaxRAM(id, jvm)
-                ConfigManager.setMinRAM(id, jvm)
+                ConfigManager.setMinRAM(id, initial)
                 ConfigManager.save()
-                loggerLanding.info('RAM automática:', jvm)
+                loggerLanding.info('RAM automática:', initial, jvm)
             }
+            return plan
         }
     } catch(e){
         loggerLanding.warn('No se pudo calcular la RAM automática', e)
@@ -80,7 +83,15 @@ function scAplicarRamAutomatica(serv){
  */
 function scAplicarRendimiento(serv){
     const id = serv.rawServer.id
-    scAplicarRamAutomatica(serv)
+    const plan = scAplicarRamAutomatica(serv)
+    if(plan?.pressure && typeof scMostrarAviso === 'function'){
+        scMostrarAviso({
+            clave: 'ram-margen',
+            kicker: Lang.queryJS('landing.launch.ramAjustadaKicker'),
+            titulo: Lang.queryJS('landing.launch.ramMargenTitulo'),
+            texto: Lang.queryJS('landing.launch.ramMargenTexto')
+        })
+    }
     try {
         const nivel = ConfigManager.getCalidadPendiente(id)
         if(nivel != null){

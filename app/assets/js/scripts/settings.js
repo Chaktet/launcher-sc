@@ -1357,7 +1357,7 @@ settingsMaxRAMRange.onchange = (e) => {
 
     // Decrease the minimum memory if the maximum value is less.
     if(sMaxV < sMinV){
-        const sliderMeta = calculateRangeSliderMeta(settingsMaxRAMRange)
+        const sliderMeta = calculateRangeSliderMeta(settingsMinRAMRange)
         updateRangedSlider(settingsMinRAMRange, sMaxV,
             ((sMaxV-sliderMeta.min)/sliderMeta.step)*sliderMeta.inc)
         settingsMinRAMLabel.innerHTML = sMaxV.toFixed(1) + 'G'
@@ -1527,7 +1527,7 @@ function bindMinMaxRam(server) {
     settingsMaxRAMRange.setAttribute('max', SETTINGS_MAX_MEMORY)
     settingsMaxRAMRange.setAttribute('min', SETTINGS_MIN_MEMORY)
     settingsMinRAMRange.setAttribute('max', SETTINGS_MAX_MEMORY)
-    settingsMinRAMRange.setAttribute('min', SETTINGS_MIN_MEMORY)
+    settingsMinRAMRange.setAttribute('min', 1)
 }
 
 /**
@@ -1557,10 +1557,10 @@ function scSincronizarRamAuto(server){
         s.toggleAttribute('disabled', auto)
     }
     if(auto){
-        const gb = ScRendimiento.ramAutomatica(server.rawServer.javaOptions?.ram)
+        const { min, max: gb } = ScRendimiento.planRam(server.rawServer.javaOptions?.ram)
         for(const [slider, label] of [[settingsMaxRAMRange, settingsMaxRAMLabel], [settingsMinRAMRange, settingsMinRAMLabel]]){
             const meta = calculateRangeSliderMeta(slider)
-            const v = Math.min(meta.max, Math.max(meta.min, gb))
+            const v = Math.min(meta.max, Math.max(meta.min, slider === settingsMinRAMRange ? min : gb))
             updateRangedSlider(slider, v, ((v - meta.min) / meta.step) * meta.inc)
             label.innerHTML = v.toFixed(1) + 'G'
         }

@@ -9,29 +9,51 @@ const path = require('path')
 
 const GB = 1073741824
 
-/**
- * Memory for the game when "RAM automática" is on.
- *
- * Starts from the profile's recommended value (distribution javaOptions.ram)
- * and adds a little on big machines, but always leaves room for Windows, the
- * launcher and the browser/Discord most players keep open:
- *   reserve = 2.5 GB up to 8 GB of RAM, 4 GB up to 16 GB, 5 GB above.
- * More heap than the pack needs only makes the garbage collector pauses longer,
- * so the extra is capped at +2 GB. Never below the profile minimum (the launch
- * checks already warn when that does not fit). Rounded down to 0.5 GB.
- *
- * @param {{recommended?: number, minimum?: number}} ram Distribution values in MB.
- * @param {number} totalBytes Total system memory (os.totalmem()).
- * @returns {number} Gigabytes, multiple of 0.5.
- */
-function ramAutomatica(ram, totalBytes = os.totalmem()){
+// Electron reports KiB. Use reclaimable memory conservatively on macOS,
+// without treating the entire file cache as unused RAM.
+function memoriaDisponible(platform = process.platform, free = os.freemem(), read = fs.readFileSync, system = process.getSystemMemoryInfo){
+    try {
+        if(platform === 'linux'){
+            const available = system?.().available
+            if(Number.isFinite(available) && available > 0) return available * 1024
+            const kb = /^MemAvailable:\s+(\d+)\s+kB/m.exec(read('/proc/meminfo', 'utf8'))
+            if(kb) return Number(kb[1]) * 1024
+        }
+        if(platform === 'darwin' && system){
+            const info = system()
+            const unused = Number.isFinite(info.free) ? info.free * 1024 : free
+            const reclaimable = Number.isFinite(info.purgeable) ? info.purgeable * 1024 : 0
+            return Math.max(free, unused + reclaimable)
+        }
+    } catch(_e){
+        // Fall back to the OS counter if Electron cannot query memory.
+    }
+    return free
+}
+
+function procesadores(){
+    return os.availableParallelism?.() || os.cpus().length || 1
+}
+
+// Budget the heap separately from native libraries, the launcher and shared graphics.
+// Keep the profile floor for loading resources, and report when it cannot fit safely.
+function planRam(ram, totalBytes = os.totalmem(), availableBytes = memoriaDisponible(), cores = procesadores(), gpu = infoGpu()){
     const total = totalBytes / GB
-    const recomendada = (ram?.recommended ?? 4096) / 1024
-    const minima = (ram?.minimum ?? 2048) / 1024
-    const reserva = total <= 8.5 ? 2.5 : (total <= 16.5 ? 4 : 5)
-    const extra = total >= 24 ? 2 : (total >= 15 ? 1 : 0)
-    const objetivo = Math.min(total - reserva, recomendada + extra)
-    return Math.max(minima, Math.floor(objetivo * 2) / 2)
+    const available = Math.min(total, availableBytes / GB)
+    const minimum = (ram?.minimum ?? 2048) / 1024
+    const recommended = Math.max(minimum, (ram?.recommended ?? 4096) / 1024)
+    const shared = gpu.integrada || /apple m\d|swiftshader|llvmpipe|radeon.*\b\d{3}m\b/i.test(gpu.renderer || '')
+    const graphics = shared ? 1 : gpu.renderer ? 0 : 0.5
+    const reserve = (total <= 8.5 ? 2.5 : 4) + graphics
+    const spare = Math.min(total - reserve, available - 1.5 - graphics)
+    const extra = cores >= 8 && !shared && gpu.renderer && total >= 16 ? 1 : 0
+    const target = cores < 4 ? minimum : recommended + extra
+    const max = Math.max(minimum, Math.floor(Math.min(target, spare) * 2) / 2)
+    return { min: Math.min(1, max), max, pressure: spare < minimum }
+}
+
+function ramAutomatica(...args){
+    return planRam(...args).max
 }
 
 /** "7G" / "5632M" in the format the config and the JVM use. */
@@ -102,22 +124,19 @@ function infoGpu(){
 }
 
 /**
- * Which profile suits this PC (measured 18-10 at the title screen, live heap after
- * a full GC: PRO 2.58 GB, LITE with all skins 2.18 GB, SUPER LITE 1.70 GB with a
- * 2048² item atlas instead of 8192²).
- *  - SUPER LITE: the card cannot hold an 8192 texture; under 7 GB of RAM; or an
- *    integrated card with under 9 GB (an «8 GB» laptop reports ~7.8).
- *  - LITE: integrated card; under 10 GB of RAM; or fewer than 4 logical cores.
- *  - PRO otherwise.
- *
+ * Recommend by stable hardware capabilities. Temporary memory pressure
+ * affects the heap, never the player's saved profile.
  * @returns {{nivel: 'pro'|'lite'|'superlite', lite: boolean, motivo: string}}
  *   lite = any light profile (older callers only knew PRO/LITE).
  */
-function perfilRecomendado(totalBytes = os.totalmem(), nucleos = os.cpus().length, gpu = infoGpu()){
+function perfilRecomendado(totalBytes = os.totalmem(), nucleos = procesadores(), gpu = infoGpu()){
     const total = totalBytes / GB
     const r = (nivel, motivo) => ({ nivel, lite: nivel !== 'pro', motivo })
     if(gpu.maxTextura != null && gpu.maxTextura < 8192){
         return r('superlite', 'gpu')
+    }
+    if(nucleos < 4){
+        return r('superlite', 'cpu')
     }
     if(total < 7){
         return r('superlite', 'ram')
@@ -128,7 +147,7 @@ function perfilRecomendado(totalBytes = os.totalmem(), nucleos = os.cpus().lengt
     if(total < 10){
         return r('lite', 'ram')
     }
-    if(nucleos < 4){
+    if(nucleos < 6){
         return r('lite', 'cpu')
     }
     return r('pro', '')
@@ -332,5 +351,5 @@ function shaderPorDefecto(instancia){
     return pack
 }
 
-module.exports = { ramAutomatica, formatoJvm, formatoGb, perfilRecomendado, aplicarCalidad, CALIDADES, shaderPorDefecto,
+module.exports = { planRam, memoriaDisponible, ramAutomatica, formatoJvm, formatoGb, perfilRecomendado, aplicarCalidad, CALIDADES, shaderPorDefecto,
     NIVELES, nivelDePerfil, infoGpu, perfilMasLigero, perfilDisponible, cierrePorMemoria }
