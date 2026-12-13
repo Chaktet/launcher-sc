@@ -1,5 +1,7 @@
 # Plan · App de Android propia («SC Launcher Móvil»)
 
+> 2026-12-13: Android 0.1.31 (32) from 580cf3f6. Automatic selection uses RAM, cores and GPU. SuperLite (lite), Lite (movil) and PRO (pro) keep the existing manifests. Manual selections take priority.
+
 > Estado: **aprobado por Felix (26-10-2026), en construcción.** Revisado por Codex el 26-10 (sección «Revisión de
 > Codex»). Repo: `Chaktet/sc-launcher-movil` (fork público de FCL), clon en `E:/PROYECTOS-MC/sc-launcher-movil`; su
 > `historial.md` lleva el día a día. Fase en curso: **6** (27-10-2026: fases 0-5 hechas y comprobadas en el emulador
