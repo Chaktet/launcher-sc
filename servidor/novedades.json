@@ -573,6 +573,17 @@
       ]
     },
     {
+      "id": "2026-12-10-servidor-Caja-Combate-el-contador-ya-sube",
+      "fecha": "2026-12-10",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Caja Combate: el contador ya sube",
+      "puntos": [
+        "El contador de aperturas para elegir premio se quedaba en «0 de 10» aunque abrieras cajas, porque casi todos los premios lo ponían a cero.",
+        "Cada Caja Combate que abras suma una apertura, te toque el premio que te toque."
+      ]
+    },
+    {
       "id": "2026-12-10-modpack-1.99.1",
       "fecha": "2026-12-10",
       "tipo": "modpack",
