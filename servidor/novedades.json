@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-movil-2.4.426",
+      "fecha": "2026-12-12",
+      "tipo": "movil",
+      "clase": "cambio",
+      "version": "2.4.426",
+      "titulo": "Texturas más ligeras en Móvil PRO",
+      "puntos": [
+        "En Móvil PRO puedes ver los mismos cosméticos con texturas que ocupan menos memoria gráfica.",
+        "Si instalas Móvil, Móvil Lite o Móvil PRO por primera vez, el juego empieza con un límite de 50 FPS. Si ya jugabas, conservas tu ajuste.",
+        "Dónde: Elige tu perfil en la app de Android y pulsa Jugar para actualizarlo."
+      ]
+    },
+    {
       "id": "2026-12-12-pack-SC-3.3.108",
       "fecha": "2026-12-12",
       "tipo": "pack",
