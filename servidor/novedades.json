@@ -362,6 +362,17 @@
       ]
     },
     {
+      "id": "2026-12-11-servidor-Salva-al-muneco-se-juega-solo-con-bolas-de-nieve",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Salva al muñeco se juega solo con bolas de nieve",
+      "puntos": [
+        "En este minijuego de Navidad ya no puedes sacar a tus Pokémon ni empezar combates. Antes tapaban las bolas de nieve de los demás.",
+        "También quitamos los Pokémon salvajes que aparecían en la arena sin ser del juego. Si ves alguno, avísanos por ticket."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Legendarios-vuelven-a-su-forma-al-quitar-el-objeto",
       "fecha": "2026-12-11",
       "tipo": "servidor",
