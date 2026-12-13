@@ -19,7 +19,6 @@ const {
     downloadFile
 }                             = require('helios-core/dl')
 const {
-    validateSelectedJvm,
     ensureJavaDirIsRoot,
     javaExecFromRoot,
     latestOpenJDK,
@@ -37,6 +36,7 @@ const ScVigilante             = require('./assets/js/scvigilante')
 const ScRendimiento           = require('./assets/js/screndimiento')
 const ScBorrados              = require('./assets/js/scborrados')
 const ScJava                  = require('./assets/js/scjava')
+const { validateSelectedJvm } = ScJava
 
 // Launch Elements
 const launch_content          = document.getElementById('launch_content')

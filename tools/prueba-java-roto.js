@@ -74,13 +74,22 @@ ok(ScJava.esPropio(exeDe(propio), dataDir) && !ScJava.esPropio(exeDe(sistemaBuen
 const version = home => parseInt(/21\.0\.(\d+)/.exec(home)[1])
 const guard = rutas => ({
     getValidatableJavaPaths: async () => rutas(),
-    resolveJvmSettings: async ps => Object.fromEntries(ps.map(p => [p, {}])),
+    resolveJvmSettings: async ps => Object.fromEntries(ps.map(p => [p, { 'os.arch': process.arch }])),
     filterApplicableJavaPaths: aj => Object.keys(aj).map(p => ({ path: p, semver: { major: 21, minor: 0, patch: version(p) } })),
     rankApplicableJvms: d => d.sort((a, b) => b.semver.patch - a.semver.patch),
     javaExecFromRoot: exeDe
 })
 
 ;(async () => {
+    const settings = Object.fromEntries(['amd64', 'x86_64', 'x64', 'arm64', 'aarch64', 'x86', 'unknown']
+        .map(cpu => [cpu, { 'os.arch': cpu }]))
+    for(const os of ['darwin', 'linux']){
+        const intel = ScJava.compatibleSettings(settings, os, 'x64')
+        const arm = ScJava.compatibleSettings(settings, os, 'arm64')
+        ok(Object.keys(intel).join() === 'amd64,x86_64,x64', os + ' Intel rejects ARM and 32-bit Java')
+        ok(Object.keys(arm).join() === 'arm64,aarch64' && arm.arm64['os.arch'] === 'aarch64', os + ' ARM rejects Intel Java')
+    }
+    ok(ScJava.compatibleSettings(settings, 'win32', 'x64') === settings, 'Windows keeps its Java policy')
     let e = await ScJava.elegir(dataDir, dirLauncher, '>=21 <22', guard(() => [sistemaRoto, sistemaBueno, propio]))
     ok(e && e.path === propio, 'con el nuestro presente se elige el nuestro aunque el del sistema sea más nuevo')
 

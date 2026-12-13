@@ -284,6 +284,30 @@ function limpiarApartados(dataDir){
     } catch(_e){ /* sin carpeta de datos todavía */ }
 }
 
+// LWJGL natives are selected by the launcher process, even under Rosetta.
+// Helios only checks CPU compatibility in the ARM -> Intel direction.
+function compatibleSettings(settings, platform = process.platform, arch = process.arch){
+    if(!['darwin', 'linux'].includes(platform) || !['x64', 'arm64'].includes(arch)){
+        return settings
+    }
+    const aliases = arch === 'x64' ? ['x86_64', 'amd64', 'x64'] : ['aarch64', 'arm64']
+    return Object.fromEntries(Object.entries(settings)
+        .filter(([, jvm]) => aliases.includes(String(jvm['os.arch']).toLowerCase()))
+        .map(([root, jvm]) => [root, { ...jvm, 'os.arch': aliases[0] }]))
+}
+
+async function validateSelectedJvm(root, range, guard = require('helios-core/java')){
+    if(process.platform === 'win32'){
+        return guard.validateSelectedJvm(root, range)
+    }
+    if(!fs.existsSync(root)){
+        return null
+    }
+    const settings = compatibleSettings(await guard.resolveJvmSettings([root]))
+    const [jvm] = guard.filterApplicableJavaPaths(settings, range)
+    return jvm && sirveEnEsteMac(jvm.semver) ? jvm : null
+}
+
 /**
  * Elige la instalación de Java: la nuestra si está y funciona. Si no, null (= descargar la
  * nuestra), salvo que se permita el sistema: tras un SC-14 reciente o si la descarga falló.
@@ -298,7 +322,7 @@ function limpiarApartados(dataDir){
 async function elegir(dataDir, dirLauncher, rango, javaGuard, permitirSistema = false){
     const rutas = [...new Set(await javaGuard.getValidatableJavaPaths(dataDir))]
     const ajustes = await javaGuard.resolveJvmSettings(rutas)
-    const aptos = javaGuard.filterApplicableJavaPaths(ajustes, rango)
+    const aptos = javaGuard.filterApplicableJavaPaths(compatibleSettings(ajustes), rango)
         .filter(d => {
             const exe = javaGuard.javaExecFromRoot(d.path)
             if(estaVetado(dirLauncher, exe)){
@@ -353,6 +377,8 @@ function entornoSinOpcionesJava(entorno = process.env){
 }
 
 module.exports = {
+    compatibleSettings,
+    validateSelectedJvm,
     entornoSinOpcionesJava,
     esPropio,
     faltanEsenciales,
