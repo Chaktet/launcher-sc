@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-modpack-Nuevas-barras-de-vida-en-Safari-y-Raids",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Nuevas barras de vida en Safari y Raids",
+      "puntos": [
+        "En Safari, el rótulo junto a la Safari Ball indica el rango del Pokémon. El número junto a la espada indica cuánto daño hace.",
+        "En Raids, la placa muestra las estrellas y cuántos jugadores están luchando. A partir de cinco estrellas, el jefe lleva alas rojas y doradas.",
+        "Cómo se usa: abre el juego desde el launcher para actualizarlo. Mira sobre cada Pokémon para ver sus PS durante el combate."
+      ]
+    },
+    {
       "id": "2026-12-13-launcher-1.21.1",
       "fecha": "2026-12-13",
       "tipo": "launcher",
