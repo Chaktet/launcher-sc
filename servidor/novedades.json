@@ -362,6 +362,17 @@
       ]
     },
     {
+      "id": "2026-12-11-servidor-Altar-de-Arceus-ya-puedes-confirmar-la-invocacion",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Altar de Arceus: ya puedes confirmar la invocación",
+      "puntos": [
+        "Con las 17 tablas listas, al pulsar el botón para invocar a Arceus la pantalla de confirmar se cerraba sola. Ahora se abre y puedes despertarlo.",
+        "Si te falta alguna tabla, el altar te dice de qué tipo es."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Retos-entre-jugadores",
       "fecha": "2026-12-11",
       "tipo": "servidor",
