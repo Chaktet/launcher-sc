@@ -362,6 +362,16 @@
       ]
     },
     {
+      "id": "2026-12-11-modpack-Poke-Balls-y-bayas-en-las-barras-de-vida-y-hambre",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "titulo": "Poké Balls y bayas en las barras de vida y hambre",
+      "puntos": [
+        "Los corazones llevan los colores de una Poké Ball y el hambre se muestra con bayas Aranja. Si llevas armadura, encima de los corazones ves escudos de Super Ball."
+      ]
+    },
+    {
       "id": "2026-12-11-modpack-2.0.6",
       "fecha": "2026-12-11",
       "tipo": "modpack",
