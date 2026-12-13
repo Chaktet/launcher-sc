@@ -362,6 +362,18 @@
       ]
     },
     {
+      "id": "2026-12-11-servidor-Copas-rapidas-de-4-u-8-jugadores",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Copas rápidas de 4 u 8 jugadores",
+      "puntos": [
+        "Qué es: un torneo corto de combates Pokémon, sin premios, que empieza cuando se juntan 4 u 8 jugadores de tu región. La búsqueda dura 10 minutos.",
+        "Cómo se usa: escribe /torneos copa 4 o /torneos copa 8 para jugar con tu equipo. Con /torneos copa metronomo juegas una copa de 4 con un Muk prestado.",
+        "Antes de cada combate ves los equipos y pulsas Aceptar. Para dejar de buscar, escribe /torneos copa salir."
+      ]
+    },
+    {
       "id": "2026-12-11-servidor-Vota-que-minijuego-sale-en-la-Rueda",
       "fecha": "2026-12-11",
       "tipo": "servidor",
