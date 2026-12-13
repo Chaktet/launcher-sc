@@ -335,8 +335,7 @@ async function populateServerListings(){
     }
     let htmlString = ''
     for(const serv of servers){
-        // Rediseño v5: filas con personaje, nombre corto ("LITE" + "(Gama Baja)") y marca de
-        // selección. El nombre completo sigue en title y en el lector de pantalla.
+        // The signed profile name includes its hardware tier in parentheses.
         const nombre = String(serv.rawServer.name || '')
         const corto = nombre.includes('·') ? nombre.slice(nombre.lastIndexOf('·') + 1).trim() : nombre
         const parentesis = corto.indexOf('(')
