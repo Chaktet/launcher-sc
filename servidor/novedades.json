@@ -362,6 +362,18 @@
       ]
     },
     {
+      "id": "2026-12-11-modpack-2.0.3",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.0.3",
+      "titulo": "Ya se ven las 92 piedras de la Caja Megapiedra",
+      "puntos": [
+        "En /llaves, la lista de premios se cortaba en el 64. Ahora puedes pasar de página hasta ver las 92 megapiedras.",
+        "Si sigues viendo 64, cierra el juego y ábrelo desde el launcher para actualizarlo."
+      ]
+    },
+    {
       "id": "2026-12-11-modpack-2.1.2",
       "fecha": "2026-12-11",
       "tipo": "modpack",
