@@ -96,6 +96,17 @@
       ]
     },
     {
+      "id": "2026-12-12-servidor-Mudkip-de-Navidad-conserva-su-skin-y-no-evoluciona",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Mudkip de Navidad: conserva su skin y no evoluciona",
+      "puntos": [
+        "Si tu Mudkip o tu Marshtomp lleva la skin de Navidad de 2026, no podrá evolucionar mientras la lleve puesta. Si lo intentas, el chat te avisa y tu Pokémon se queda como está.",
+        "Antes, al evolucionar de Mudkip a Marshtomp podías perder la skin, porque no existe para Marshtomp. Los Swampert que ya tienen la skin no cambian."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-Menos-memoria-al-jugar-en-PC",
       "fecha": "2026-12-12",
       "tipo": "modpack",
