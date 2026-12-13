@@ -39,25 +39,28 @@ distinguir de un vistazo el código heredado del propio y hacer merges del upstr
 | [app/assets/css/scpokenav.css](../app/assets/css/scpokenav.css) | **Propio.** Diseño PokéNav (rama `claude/rework-tienda-a39596`, 22-10): el launcher con la marca de la tienda (carcasa roja, pantalla crema, Silkscreen + Source Sans 3). Va la última de todas y pisa las anteriores; colores en `--pk-*`, recetas de la marca en `E:/RESOURCE-MC/marca-pokenav`. El fondo elegido entra por `--sc-fondo` (lo pone `scfondos.js`). `scskin.css` se carga después en tiempo de ejecución: lo de `#scSkin` lleva `!important`. |
 | [app/scentrada.ejs](../app/scentrada.ejs) | **Propio.** Columna izquierda común de bienvenida, tipo de cuenta, login y espera de Microsoft. |
 
-## Los dos perfiles: PRO y LITE
+## Desktop profiles
 
-No son dos servidores, son **dos instancias del mismo servidor** (`servidorcobblemon.es:25565`) con
-listas de mods distintas. El launcher los trata como "servidores" porque es el modelo de Helios.
+All three IDs connect to the same network. The signed distribution supplies names and descriptions.
 
-| Id | Nombre | Mods | RAM recomendada |
-|---|---|---|---|
-| `ServidorCobblemon-1.21.1` | Servidor Cobblemon · PRO | 103 | 6144 MB (mín. 4096) |
-| `ServidorCobblemonLite-1.21.1` | Servidor Cobblemon · LITE (Gama Baja) | 61 | 4096 MB (mín. 3072) |
-| `ServidorCobblemonSuperLite-1.21.1` | Servidor Cobblemon · SUPER LITE (PC muy modesto) | los del LITE | 3072 MB (mín. 2048) |
+| Profile | Resource pack | Minimum / recommended Java heap |
+|---|---|---|
+| PRO | Full artwork with the complete mod selection | 4 / 6 GiB |
+| LITE | Identical SC-Pack.zip with fewer mods | 3 / 4 GiB |
+| SUPER LITE | Same resource paths with smaller textures | 2 / 3 GiB |
 
-Desde el 18-10: el LITE lleva el pack completo (todas las skins; con SC Memoria 1.2.0 ocupa 2,18 GB de memoria en la
-pantalla de título) y el SUPER LITE un pack sin skins ni cosméticos 3D (atlas de objetos de 2048² en vez de 8192²).
+Automatic memory starts Java at 1 GiB. Before each launch, planRam limits growth using current
+available memory, total memory, logical processors and shared graphics. It reserves space for
+native memory and the OS and warns if the pack minimum exceeds the remaining budget. A valid
+manual configuration stays manual. Settings show estimates because the available memory can change.
+Run node tools/prueba-ram.js to exercise desktop profiles and launch configuration.
+
 El nivel se saca con `screndimiento.nivelDePerfil(id)` («SuperLite» antes que «Lite»); la recomendación
 (`perfilRecomendado`) mira RAM, núcleos y la gráfica por WebGL (tamaño máximo de textura, integrada o no), y
 `perfilDisponible` elige el más cercano que exista en el manifiesto. Al cerrar el juego, si su `latest.log` (de esa
 partida y ese perfil) tiene un error de memoria, se ofrece pasar al perfil más ligero (`scOfrecerPerfilMasLigero`).
 
-Ambos: Minecraft 1.21.1 · Fabric `0.19.3` · Java `>=21 <22`.
+All profiles use Minecraft 1.21.1 · Fabric `0.19.3` · Java `>=21 <22`.
 
 **La detección de perfil se hace por el nombre del id**, buscando la subcadena `Lite`. Si algún día
 se renombran los ids hay que tocar estos puntos:
