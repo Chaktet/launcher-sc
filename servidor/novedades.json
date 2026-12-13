@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-modpack-Menos-memoria-al-jugar-en-PC",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Menos memoria al jugar en PC",
+      "puntos": [
+        "El PokéNav ya no guarda una copia extra de las imágenes en la memoria del PC después de mostrarlas.",
+        "Si tienes hasta 4 GB asignados a Minecraft, el juego puede cargar menos texturas de Pokémon al arrancar. Las demás se cargan cuando aparecen. Abre el juego desde el launcher para actualizarlo."
+      ]
+    },
+    {
       "id": "2026-12-12-movil-2.4.426",
       "fecha": "2026-12-12",
       "tipo": "movil",
