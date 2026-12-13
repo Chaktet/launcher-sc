@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-12-pack-SC-3.3.108",
+      "fecha": "2026-12-12",
+      "tipo": "pack",
+      "clase": "cambio",
+      "version": "SC-3.3.108",
+      "titulo": "Cosméticos y objetos de Safari en SuperLite",
+      "puntos": [
+        "En SuperLite ya puedes ver los cosméticos, la cámara, los cebos y el silbato de Safari igual que en Lite.",
+        "Los dos perfiles usan texturas más pequeñas para que el pack ocupe menos memoria gráfica.",
+        "En Lite, Bobby viene desactivado. Si quieres ver más lejos el terreno que ya visitaste, actívalo en la lista de mods del launcher. Si ya lo tenías configurado, se respeta tu elección.",
+        "Dónde: Elige Lite o SuperLite en el launcher de PC y pulsa Jugar para actualizar el pack."
+      ]
+    },
+    {
       "id": "2026-12-12-modpack-Apodos-en-la-ficha-del-Pokemon",
       "fecha": "2026-12-12",
       "tipo": "modpack",
