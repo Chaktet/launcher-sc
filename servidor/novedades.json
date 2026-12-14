@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "pokenav-nocturna-2723",
+      "fecha": "2026-12-14",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.7.23",
+      "titulo": "Vuelve a ver tus cartas de la Tienda nocturna",
+      "puntos": [
+        "Cómo se usa: escribe /tiendanocturna menu para volver a ver las cartas que destapaste. Al cerrar una oferta vuelves al tablero. Para ver el catálogo, pulsa «Ir a la tienda».",
+        "En la PokéNav, entra en Viajar y pulsa «Info» para consultar el destino y el tiempo de espera sin viajar.",
+        "En Temas puedes elegir «Movimiento reducido» para destapar las cartas sin animación."
+      ]
+    },
+    {
       "id": "pokenav-lectura-2713",
       "fecha": "2026-12-13",
       "tipo": "modpack",
