@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "pokenav-lectura-2713",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Textos más claros en la PokéNav",
+      "puntos": [
+        "En Otoño se leen mejor las pistas del Rosco y el aviso para entrar en Expediciones. También se distinguen mejor las pestañas naranjas de Premios y de la ayuda de Safari.",
+        "Cómo se usa: abre la PokéNav y entra en Premios. La pestaña «Para recoger» tiene ahora letras oscuras sobre naranja.",
+        "En Supereficaz puedes leer los tipos que no elegiste al terminar la ronda."
+      ]
+    },
+    {
       "id": "pokenav-temas-2712",
       "fecha": "2026-12-13",
       "tipo": "modpack",
