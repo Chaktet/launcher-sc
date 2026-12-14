@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "pokenav-temas-2712",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.7.12",
+      "titulo": "Seis temas para tu PokéNav",
+      "puntos": [
+        "Antes costaba distinguir los temas. Ahora cambian los fondos, los bordes y los botones de la PokéNav.",
+        "Cómo se usa: pulsa el sol de la PokéNav y pasa el cursor por un tema para verlo. Pulsa la tarjeta para guardarlo en ese equipo.",
+        "Elige Clásico, Obsidiana, Primavera, Verano, Otoño o Invierno. También puedes activar «Cambiar con las estaciones».",
+        "Los textos de la Torre de Batalla, las PokéParadas y los botones de canje se leen mejor en los temas oscuros."
+      ]
+    },
+    {
       "id": "2026-12-13-modpack-2.7.11",
       "fecha": "2026-12-13",
       "tipo": "modpack",
