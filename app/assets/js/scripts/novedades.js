@@ -319,13 +319,13 @@ document.getElementById('newsButton').addEventListener('click', () => {
 
 /* ---- Server release notes (1.14.0) -----------------------------------------
  *
- * launcher/novedades.json lists what each update brought, written for players
+ * launcher/novedades-jugadores.json lists what each update brought, written for players
  * (master copy: servidor/novedades.json in this repo, published with
  * E:/RESOURCE-MC/herramientas/anade_novedad.js). The last good copy is kept in
  * localStorage so the section still shows something offline. Entries the player
  * has not opened yet get a "Nuevo" mark, a dot on the tabs and the landing card.
  */
-const SC_NOVSERV_URL = `https://${require('./assets/js/distromanager').SC_HOST_PRINCIPAL}/launcher/novedades.json`
+const SC_NOVSERV_URL = `https://${require('./assets/js/distromanager').SC_HOST_PRINCIPAL}/launcher/novedades-jugadores.json`
 const SC_NOVSERV_CADA = 10 * 60 * 1000
 // 1.17.30 (Felix 03-12): 40 entries were less than two days of history (136 notes in 14 days) and a file over
 // 512 KB was refused as a whole (it was 308 KB and grows ~10 KB a day): keep many more, shown as a compact list.
@@ -747,7 +747,7 @@ async function scNovServPedir(){
             const nuevas = new Set(scNovServNuevas().map(e => e.id))
             scAvisoNovedad(llegadas.filter(e => nuevas.has(e.id)))
         }
-        scGuardarJson('scNovServCopia', { version: 1, entradas })
+        scGuardarJson('scNovServCopiaEdiciones', { version: 1, entradas })
     } catch(err){
         loggerLanding.debug('Novedades del servidor no disponibles', err)
         scNovServError = true
@@ -760,7 +760,7 @@ async function scNovServPedir(){
 
 // The last copy shows at once (and offline); the server one replaces it when it arrives.
 {
-    const copia = scLeerJson('scNovServCopia')
+    const copia = scLeerJson('scNovServCopiaEdiciones')
     const entradas = copia != null ? scNovServLimpiar(copia) : null
     if(entradas != null){
         scNovServ = { entradas, guardadas: true }
