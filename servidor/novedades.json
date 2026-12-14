@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-13-modpack-2.7.11",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.7.11",
+      "titulo": "Elige el aspecto de tu PokéNav",
+      "puntos": [
+        "Antes solo podías alternar entre claro y oscuro. Ahora puedes elegir Clásico, Obsidiana o un tema de temporada.",
+        "Cómo se usa: pulsa el sol o la luna junto al buscador del inicio. Elige un tema y pulsa Volver para regresar a la pantalla anterior.",
+        "Si quieres que el tema cambie solo, activa «Cambiar con las estaciones».",
+        "En la Tienda Nocturna ya se leen los nombres y los precios que antes se perdían sobre el fondo claro."
+      ]
+    },
+    {
       "id": "2026-12-13-pack-SC-3.3.111",
       "fecha": "2026-12-13",
       "tipo": "pack",
