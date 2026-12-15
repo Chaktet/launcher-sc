@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.20",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.20",
+      "titulo": "Packs vuelve a abrir la tienda correcta",
+      "puntos": [
+        "Al entrar en Packs desde Cosméticos, a veces reaparecía el menú antiguo. Ahora se abre la tienda del PokéNav y puedes ver las piezas del pack que elegiste.",
+        "Escribe /cosmetics menu mejoras para buscar un objeto y ver el precio por nivel antes de elegirlo.",
+        "Abre el Probador con /cosmetics menu probador. Usa las flechas debajo de Frente y Espalda para girar a tu personaje.",
+        "Ojo: Si tienes el juego abierto, ciérralo y vuelve a pulsar Jugar en el launcher para actualizar."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.19",
       "fecha": "2026-12-15",
       "tipo": "modpack",
