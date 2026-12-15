@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-pack-SC-3.3.119",
+      "fecha": "2026-12-15",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.119",
+      "titulo": "Las botas de Charizard ya cubren los pies",
+      "puntos": [
+        "Al equiparte la armadura de Charizard, ya no se ve tu skin por los tobillos ni por debajo de las botas.",
+        "Si aún te pasa, cierra el juego y vuelve a abrirlo desde el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.15",
       "fecha": "2026-12-15",
       "tipo": "modpack",
