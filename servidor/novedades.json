@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-14-servidor-Elige-a-que-grupo-unirte",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Elige a qué grupo unirte",
+      "puntos": [
+        "Antes podías acabar en el último grupo que te invitó. Ahora pulsa [Unirme] en la invitación que quieras o escribe /grupo aceptar seguido del nombre de quien te invitó."
+      ]
+    },
+    {
       "id": "2026-12-14-servidor-Safari-avisos-de-cebo-y-fotos",
       "fecha": "2026-12-14",
       "tipo": "servidor",
