@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-Entra-en-las-raids-desde-mas-lejos",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Entra en las raids desde más lejos",
+      "puntos": [
+        "Ahora puedes ver al jefe desde 80 bloques de distancia y entrar en combate a 40 bloques o menos.",
+        "Cómo entrar: apunta al jefe y pulsa R. Si hay una pared o una barrera de por medio, busca un sitio despejado."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.1",
       "fecha": "2026-12-15",
       "tipo": "modpack",
