@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.9",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.9",
+      "titulo": "Tu cuenta se abre completa al pulsar T",
+      "puntos": [
+        "Cuando había un evento, al abrir el chat solo veías el resumen de tu cuenta. Ahora ves el panel completo y debajo puedes apuntarte al evento."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.3",
       "fecha": "2026-12-15",
       "tipo": "modpack",
