@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-14-modpack-2.7.28",
+      "fecha": "2026-12-14",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.7.28",
+      "titulo": "El próximo evento ya no se queda fijo en pantalla",
+      "puntos": [
+        "Los avisos aparecen de uno en uno en la parte de arriba y duran unos siete segundos.",
+        "Abre el chat para ver los detalles del próximo evento junto a tu cuenta. Si hay plazas, pulsa «Apuntarme».",
+        "El menú de pausa y los botones de ayuda ya se ven completos."
+      ]
+    },
+    {
       "id": "pokenav-nocturna-2723",
       "fecha": "2026-12-14",
       "tipo": "modpack",
