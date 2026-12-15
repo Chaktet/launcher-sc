@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.11",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.8.11",
+      "titulo": "Seis vídeos por página en PokéNav",
+      "puntos": [
+        "Antes solo veías los tres vídeos más recientes. Ahora puedes ver todos los que aún tienen una pregunta abierta.",
+        "Cómo se usa: Abre /videos y pulsa una tarjeta. Si hay más de seis vídeos, usa las flechas de abajo para cambiar de página."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.9",
       "fecha": "2026-12-15",
       "tipo": "modpack",
