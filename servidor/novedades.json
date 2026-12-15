@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.14",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.8.14",
+      "titulo": "Revisa tu venta del PC por páginas",
+      "puntos": [
+        "Cómo se usa: En el PC puedes marcar más de 30 Pokémon para vender. Usa las flechas para revisar la lista completa antes de confirmar.",
+        "El filtro «Mis skins» tiene en cuenta la especie de cada Pokémon.",
+        "Al abrir la PokéNav verás tu personaje de pie y la placa de tu rango junto a tu nombre."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.11",
       "fecha": "2026-12-15",
       "tipo": "modpack",
