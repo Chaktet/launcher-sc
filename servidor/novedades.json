@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-14-servidor-Safari-avisos-de-cebo-y-fotos",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Safari: avisos de cebo y de fotos más claros",
+      "puntos": [
+        "Con el encargo de capturar con cebo, al apuntar a un Pokémon con la Safari Ball o el cebo en la mano ves si ya está marcado para el encargo. Los prismáticos también lo dicen.",
+        "La lista de misiones de tu visita dice cuántos tokens y puntos Safari te da ahora cada foto del profesor, según lo que ya llevas ganado hoy.",
+        "La guía del Safari explica los cebos: el dulce y el picante marcan al Pokémon para el encargo."
+      ]
+    },
+    {
       "id": "2026-12-14-launcher-1.21.3",
       "fecha": "2026-12-14",
       "tipo": "launcher",
