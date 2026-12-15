@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-14-servidor-Safari-objetivos-grupos-y-catalogo",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Safari: objetivos, grupos y catálogo",
+      "puntos": [
+        "Qué es: en cada visita al Safari eliges un objetivo: foto, exploración, caza, colección o investigación. Si lo cumples, sumas experiencia a tu carnet.",
+        "Cómo se usa: entra con /safari o desde el PokéNav (Jugar, Capturar, Zona Safari). Ya dentro, pulsa un objetivo del chat o escribe /safari diario. /safari carnet enseña tus récords.",
+        "/safari ruta te dice hacia dónde queda la siguiente pista del rastro. /safari jefe y /safari alfa te indican el camino hasta el jefe y el alfa.",
+        "Juega en grupo: invita con /safari grupo invitar y el nombre del jugador. /safari marcar manda tu posición a tu grupo. La invitación caduca en un minuto.",
+        "/safari catalogo ordena la tienda del Safari por tipo. Hay 11 artículos nuevos y uno destacado cada semana.",
+        "/safari eventos te dice qué evento hay ahora en la isla."
+      ]
+    },
+    {
       "id": "2026-12-14-modpack-2.7.28",
       "fecha": "2026-12-14",
       "tipo": "modpack",
@@ -12,6 +27,66 @@
         "Los avisos aparecen de uno en uno en la parte de arriba y duran unos siete segundos.",
         "Abre el chat para ver los detalles del próximo evento junto a tu cuenta. Si hay plazas, pulsa «Apuntarme».",
         "El menú de pausa y los botones de ayuda ya se ven completos."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.116",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.116",
+      "titulo": "Pyukumuku vuelve a moverse con su skin de anime",
+      "puntos": [
+        "Pyukumuku con la skin AnimeKrao vuelve a moverse al caminar y en reposo.",
+        "Whiscash Feudal mueve las patas y la cola al caminar. Dragalge Polar y Street mueven las aletas al nadar."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.115",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.115",
+      "titulo": "Pawmi vuelve a caminar",
+      "puntos": [
+        "Pawmi ya mueve las patas al caminar. Antes se deslizaba con la postura de descanso.",
+        "En algunas skins, el Pokémon se quedaba rígido al despegar o al nadar. Ahora se mueve también en el aire y en el agua."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.114",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.114",
+      "titulo": "Los ojos alfa recuperan el brillo",
+      "puntos": [
+        "En algunas skins, las luces del traje tapaban el rojo de los ojos alfa. Hemos corregido ese efecto en 42 combinaciones, entre ellas las de Garganacl y Sandy Shocks.",
+        "En Raichu de Navidad se aprecia el reflejo rojo en las gafas."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.113",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.113",
+      "titulo": "Chi-Yu Galaxia recupera el brillo",
+      "puntos": [
+        "En la tienda se distinguen los ojos y las aletas de Chi-Yu Galaxia rosa y morada. Tinkaton Digital 2 vuelve a verse con su martillo y Zeraora Gimnasio ya aparece al abrir su ficha.",
+        "Se han reconstruido 14 formas Gigamax, entre ellas las de Lapras, Orbeetle y Duraludon. También se ha corregido el efecto Sombra en combinaciones de skins que se veían iguales con él y sin él."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.112",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.112",
+      "titulo": "Chi-Yu Galaxia vuelve a verse entero",
+      "puntos": [
+        "Las versiones rosa y morada de Chi-Yu Galaxia ya se ven completas en la tienda.",
+        "Las skins mantienen sus colores en las formas regionales, Mega y Gigamax. Si tu Pokémon es Sombra, también conserva ese efecto."
       ]
     },
     {
