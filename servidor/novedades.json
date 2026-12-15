@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.17",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.17",
+      "titulo": "El aviso del jefe del Safari ya no sale por triplicado",
+      "puntos": [
+        "Cuando aparece la tarjeta del jefe, el mensaje queda guardado en el chat. Ábrelo para leerlo de nuevo o usar el botón de entrada.",
+        "En Escondite y el Día comunitario, si ya ves el tiempo arriba, la barra de abajo deja de repetirlo."
+      ]
+    },
+    {
       "id": "2026-12-15-pack-SC-3.3.119",
       "fecha": "2026-12-15",
       "tipo": "pack",
