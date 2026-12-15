@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-14-pack-SC-3.3.117",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.117",
+      "titulo": "Suicune Coral vuelve a mover las patas al caminar",
+      "puntos": [
+        "Varias skins se quedaban rígidas al caminar. Ahora Suicune Coral mueve las cuatro patas y las dos colas.",
+        "La armadura de Samurott de Hisui Comunidad vuelve a estar en su sitio y Wigglytuff del Año del Caballo ya no tiene un brazo flotando detrás."
+      ]
+    },
+    {
       "id": "2026-12-14-servidor-Zygarde-deja-de-salir-repetido-en-la-PokeWiki",
       "fecha": "2026-12-14",
       "tipo": "servidor",
