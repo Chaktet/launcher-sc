@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.19",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.19",
+      "titulo": "Más tiempo para leer los avisos de incursiones",
+      "puntos": [
+        "Los avisos de incursiones, legendarios e inscripciones se ven arriba durante 20 segundos. Antes duraban 7. Si se cierra la inscripción o se retira la invitación, el aviso desaparece en ese momento.",
+        "Las demás tarjetas informativas de arriba duran 12 segundos. Para entrar, abre el chat y pulsa «Ir a la incursión». Si aparece «Ver incursiones», ese botón abre el menú.",
+        "Ya no salen recuadros vacíos debajo de «Tu cuenta». Si el aviso solo trae un subtítulo, lo verás en la primera línea."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.17",
       "fecha": "2026-12-15",
       "tipo": "modpack",
