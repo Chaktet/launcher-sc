@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.3",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.3",
+      "titulo": "Vuelve el panel translúcido de «Tu cuenta»",
+      "puntos": [
+        "La cabecera vuelve a ser roja y el fondo oscuro deja ver el mundo mientras juegas.",
+        "Cuando se acerque un evento, abre el chat para verlo. Pulsa «Datos» para consultar tu rango, tus monedas y el bioma."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-Entra-en-las-raids-desde-mas-lejos",
       "fecha": "2026-12-15",
       "tipo": "modpack",
