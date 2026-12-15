@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-14-pack-SC-3.3.118",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.118",
+      "titulo": "Las skins vuelven a verse en Pokémon de forma regional",
+      "puntos": [
+        "Un Pokémon de Hisui, Alola, Galar o Paldea con skin se veía con su forma regional en otros colores. Vuelve a mostrar la skin, como el Zoroark de Hisui con la de Sasuke.",
+        "Si lo sigues viendo mal, cierra el juego y ábrelo otra vez desde el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-14-pack-SC-3.3.117",
       "fecha": "2026-12-14",
       "tipo": "pack",
