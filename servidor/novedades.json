@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.7.36",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.7.36",
+      "titulo": "Dónde recoger tus premios y ver las tareas de hoy",
+      "puntos": [
+        "En el PokéNav, abre Premios y pulsa Recoger. Ahí encontrarás las recompensas diarias, las PokéParadas y los premios por tiempo jugado.",
+        "Para consultar tus tareas, pulsa Tareas de hoy o escribe /hoy. Antes era fácil confundir la Agenda con los premios pendientes.",
+        "En Cartera, la energía diaria se distingue de la reserva. La recarga cuenta los minutos que juegas y se pausa si estás ausente.",
+        "En Subastas, si ya vas ganando, ni el botón de pujar ni la tecla Intro vuelven a enviar tu puja."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.7.31",
       "fecha": "2026-12-15",
       "tipo": "modpack",
