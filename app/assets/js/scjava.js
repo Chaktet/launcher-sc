@@ -387,7 +387,16 @@ function pinMacFreeType(args, nativeDir, platform = process.platform){
     }
 }
 
+// Architecture of a Mojang "natives-<os>[-<suffix>]" library. No suffix means x64. Mojang ships the Intel macOS
+// FreeType as "natives-macos-patch" (the arm64 one is "natives-macos-arm64"): read as an unknown architecture it
+// was never extracted on Intel Macs, so LWJGL fell back to another FreeType without FT_Get_BDF_Charset_ID and the
+// resource reload failed (ticket 0290, macOS 12 Intel).
+function nativeArch(suffix){
+    return suffix == null || suffix === 'patch' ? 'x64' : suffix
+}
+
 module.exports = {
+    nativeArch,
     pinMacFreeType,
     compatibleSettings,
     validateSelectedJvm,

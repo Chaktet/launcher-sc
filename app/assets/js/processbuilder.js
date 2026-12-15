@@ -833,7 +833,7 @@ class ProcessBuilder {
 
                     const regexTest = nativesRegex.exec(lib.name)
                     // const os = regexTest[1]
-                    const arch = regexTest[2] ?? 'x64'
+                    const arch = require('./scjava').nativeArch(regexTest[2])
 
                     if(arch != process.arch) {
                         continue

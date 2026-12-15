@@ -37,6 +37,16 @@ try {
     fs.rmSync(nativeDir, { recursive: true })
 }
 
+// Mojang names the Intel macOS FreeType "natives-macos-patch": it must be extracted on x64, never on arm64.
+{
+    const nativesRegex = /.+:natives-([^-]+)(?:-(.+))?/
+    const arch = name => ScJava.nativeArch(nativesRegex.exec(name)[2])
+    ok(arch('org.lwjgl:lwjgl-freetype:3.3.3:natives-macos-patch') === 'x64', 'Intel Mac extracts the patched FreeType')
+    ok(arch('org.lwjgl:lwjgl-freetype:3.3.3:natives-macos-arm64') === 'arm64', 'arm64 FreeType stays arm64')
+    ok(arch('org.lwjgl:lwjgl-glfw:3.3.3:natives-macos') === 'x64', 'No suffix stays x64')
+    ok(arch('org.lwjgl:lwjgl:3.3.3:natives-windows-x86') === 'x86', 'Windows x86 stays x86')
+}
+
 // --- Clasificador -------------------------------------------------------------------
 const casos = [
     ['Exception in thread "main" java.lang.InternalError: java.io.FileNotFoundException: C:\\Users\\x\\AppData\\Roaming\\.sclauncher\\runtime\\x64\\jdk-21.0.5+11-jre\\lib\\tzdb.dat (El sistema no puede encontrar el archivo especificado)', 'tzdb'],
