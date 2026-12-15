@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.7.31",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.7.31",
+      "titulo": "Mira qué trae cada pack de edición limitada",
+      "puntos": [
+        "Cómo se usa: En la Tienda de aspecto, entra en Ediciones limitadas. Toca un pack para ver todas sus piezas y su regalo. Toca la pieza o el regalo que quieras ver de cerca.",
+        "Cada aspecto indica para qué arma, herramienta o parte de la armadura sirve. Si buscas «espada», también encontrarás las guadañas que se usan como espadas."
+      ]
+    },
+    {
       "id": "2026-12-14-pack-SC-3.3.118",
       "fecha": "2026-12-14",
       "tipo": "pack",
