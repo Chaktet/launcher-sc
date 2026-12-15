@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.1",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.1",
+      "titulo": "Los avisos y tu cuenta usan el tema del PokéNav",
+      "puntos": [
+        "Las apariciones de legendarios, las incursiones y los mensajes sobre la barra de objetos ya no se quedan con el marco rojo de antes.",
+        "Abre el chat cuando se acerque el próximo evento. Si admite inscripciones, verás «Apuntarme» junto a tu cuenta. Pulsa «Más datos» para consultar tu rango, tus monedas y el bioma.",
+        "Si un aviso desaparece antes de que puedas leerlo, abre el chat y pulsa la campana de «Tu cuenta»."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.0",
       "fecha": "2026-12-15",
       "tipo": "modpack",
