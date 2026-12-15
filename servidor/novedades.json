@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.15",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.15",
+      "titulo": "Las barras de eventos ya siguen el tema de tu PokéNav",
+      "puntos": [
+        "La cuenta atrás de la lluvia de objetos y otras barras seguían con el marco rojo. Ahora usan los colores que elegiste en el PokéNav."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.14",
       "fecha": "2026-12-15",
       "tipo": "modpack",
