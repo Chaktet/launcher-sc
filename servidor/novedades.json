@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-modpack-2.8.0",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.0",
+      "titulo": "Nombres completos en el medallero de PokéNav",
+      "puntos": [
+        "En PokéNav, abre Gimnasios y entra en Medallero. En ventanas pequeñas se cortaban nombres como «Eléctrica». Ahora puedes leerlos completos.",
+        "Escribe /gimnasios menu normas y elige el formato para ver qué Pokémon están prohibidos. Al volver a abrir la lista, la ayuda ya no la tapa."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.7.36",
       "fecha": "2026-12-15",
       "tipo": "modpack",
