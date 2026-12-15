@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-14-servidor-Tiempo-jugado-ya-no-marca-el-100-antes-de-tiempo",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Tiempo jugado ya no marca el 100 % antes de tiempo",
+      "puntos": [
+        "En el PokéNav, abre Premios de hoy y pulsa Tiempo jugado. La barra ya no se llena cuando aún te falta un minuto para alcanzar la meta.",
+        "Si no tienes acceso a un nivel, ya no aparece como si hubieras cobrado todos los premios."
+      ]
+    },
+    {
       "id": "2026-12-14-servidor-Elige-a-que-grupo-unirte",
       "fecha": "2026-12-14",
       "tipo": "servidor",
