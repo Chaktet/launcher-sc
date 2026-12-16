@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-16-servidor-Las-skins-de-ruleta-no-suben-de-categoria-al-evolucionar",
+      "fecha": "2026-12-16",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Las skins de ruleta no suben de categoría al evolucionar",
+      "puntos": [
+        "Si tu Pokémon lleva una skin de ruleta, no puede evolucionar cuando la skin de su evolución es de una categoría mejor.",
+        "Por ejemplo, Torracat con su skin común de Héroes vs Villanos no evoluciona a Incineroar, porque la de Incineroar es mítica.",
+        "Cómo lo notas: al intentarlo sale un aviso y no gastas la piedra ni el objeto. Si la categoría es igual o más baja, evoluciona como siempre."
+      ]
+    },
+    {
       "id": "2026-12-16-servidor-Explora-18-dungeons-en-solitario-o-en-grupo",
       "fecha": "2026-12-16",
       "tipo": "servidor",
