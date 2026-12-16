@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-16-launcher-1.21.4",
+      "fecha": "2026-12-16",
+      "tipo": "launcher",
+      "version": "1.21.4",
+      "titulo": "Launcher 1.21.4: error SC-03 y RAM automática",
+      "puntos": [
+        "Si ya tenías el juego descargado y fallaba la conexión con Mojang, salía el error SC-03. Ahora el launcher usa los archivos de tu PC. Para entrar al servidor sigues necesitando internet.",
+        "Las gráficas integradas, como Intel Iris o UHD, usan la RAM del PC. En esos equipos la «RAM automática» reserva ahora menos memoria para el juego y deja más para la gráfica.",
+        "Si elegiste la memoria a mano, se queda como la tenías. Para usar el reparto nuevo, activa «RAM automática» en Ajustes, Java. El launcher se actualiza solo al abrirlo."
+      ]
+    },
+    {
       "id": "2026-12-16-servidor-Las-skins-de-ruleta-no-suben-de-categoria-al-evolucionar",
       "fecha": "2026-12-16",
       "tipo": "servidor",
