@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-16-pack-SC-3.3.120",
+      "fecha": "2026-12-16",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.120",
+      "titulo": "Nueva ruleta: Héroes vs Villanos",
+      "puntos": [
+        "Qué es: una ruleta con 64 skins nuevas de superhéroes y villanos para tus Pokémon. Estará hasta el 16 de febrero.",
+        "Cómo se usa: escribe /ruleta y elige Héroes vs Villanos. Cada tirada te da una de sus skins.",
+        "Las cinco míticas son las de Kingambit, Miraidon, Xerneas, Incineroar y Hoopa.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para ver las skins."
+      ]
+    },
+    {
       "id": "2026-12-15-servidor-Minijuegos-de-la-Rueda-avisos-para-todos-y-entrada-tardia",
       "fecha": "2026-12-15",
       "tipo": "servidor",
