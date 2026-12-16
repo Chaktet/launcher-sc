@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-15-servidor-Minijuegos-de-la-Rueda-avisos-para-todos-y-entrada-tardia",
+      "fecha": "2026-12-15",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minijuegos de la Rueda: avisos para todos y entrada tardía",
+      "puntos": [
+        "Qué cambia: el aviso para apuntarte al próximo minijuego de la Rueda vuelve a salirle a todo el mundo, 15, 5 y 1 minuto antes de empezar.",
+        "Cómo entrar: pulsa [Apuntarme] en el aviso del chat o escribe /rueda apuntar. Cuando empiece, te llevamos a la partida aunque sea en la otra región.",
+        "Si llegas tarde, tienes 45 segundos desde que empieza para pulsar [Entrar] y meterte en la partida (30 segundos si se juega en la otra región). La Arena Pokémon no admite entrada tardía.",
+        "Si no quieres avisos de una partida, pulsa [No avisar]. Para recibir solo los de tus minijuegos favoritos, escribe /rueda avisos favoritos."
+      ]
+    },
+    {
       "id": "2026-12-15-modpack-2.8.20",
       "fecha": "2026-12-15",
       "tipo": "modpack",
