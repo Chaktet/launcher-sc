@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-16-servidor-Explora-18-dungeons-en-solitario-o-en-grupo",
+      "fecha": "2026-12-16",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Explora 18 dungeons en solitario o en grupo",
+      "puntos": [
+        "Qué es: Cada tipo tiene su propio laberinto. Los pasillos cambian y tendrás que cumplir las metas del equipo para encontrar la sala de los jefes.",
+        "Cómo se usa: En PokéNav, abre Jugar → Combatir → Dungeons. Elige tus 9 fragmentos diarios y fabrica una llave. Para entrar juntos, hasta 4 jugadores necesitan una llave del mismo tipo cada uno.",
+        "Ojo: Si alguien pierde sus 10 vidas, todo el grupo pierde. Marca el camino con tus 64 banderas. Usa tu equipo contra alfas y jefes y tus Pokémon contra los guardianes."
+      ]
+    },
+    {
       "id": "2026-12-16-pack-SC-3.3.120",
       "fecha": "2026-12-16",
       "tipo": "pack",
