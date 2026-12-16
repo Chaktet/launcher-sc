@@ -13,7 +13,7 @@ una explicación en cristiano y un botón que copia un informe completo al porta
 |---|---|---|---|
 | **SC-01** | `DISTRO` | No se pudo leer la lista de archivos del servidor | ¿Responde `descargas.servidorcobblemon.es`? |
 | **SC-02** | `JAVA` | Fallo descargando o instalando Java | Red, o la API de Adoptium caída |
-| **SC-03** | `VERIFICACION` | Fallo verificando archivos ya descargados | Disco lleno o antivirus: el aviso anónimo lo dice desde la 1.17.5 (`k`/`n`) |
+| **SC-03** | `VERIFICACION` | Fallo verificando archivos ya descargados | Disco lleno o antivirus: el aviso anónimo lo dice desde la 1.17.5 (`k`/`n`). `Failed to download 17 asset index` = sin red hacia Mojang; desde la 1.21.4 se usa la copia del disco |
 | **SC-04** | `DESCARGA` | Fallo descargando mods o recursos | La línea `TLS:` del informe. Ver abajo |
 | **SC-05** | `REPARACION` | El proceso de reparación murió | Permisos sobre el directorio de datos. Antes de la 1.17.9, un SC-05 con `x=ERR_IPC_DISCONNECTED` era falso: tapaba el SC-03/SC-04 real (ver «Avisos anónimos») |
 | **SC-06** | `JVM` | El juego no llegó a arrancar (genérico) | El informe adjunto |

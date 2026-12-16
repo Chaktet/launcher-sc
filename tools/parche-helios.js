@@ -62,6 +62,7 @@
 //    Con el Node de Electron 43, si no se llega a conectar, el final de la petición recibe un
 //    error suelto de Node. got 11 lo daba por definitivo: no reintentaba, la descarga de un mod
 //    se perdía al primer corte y el reintento huérfano saltaba después como error sin capturar.
+// 12. JSON de Mojang con bytes originales y copia local sin red (1.21.4) · MojangIndexProcessor
 const fs = require('fs')
 const path = require('path')
 
@@ -433,3 +434,35 @@ parchear(path.join('..', '..', 'got', 'dist', 'source', 'core', 'index.js'), MAR
     + '                }\n'
     + '            });\n        };\n        if (this.requestInitialized) {',
     'got/core/index.js'), 'reintentos de got cuando no se llega a conectar')
+
+// --- 12. JSON de Mojang: bytes originales y copia local sin red (ticket #0340) ----------
+// helios guardaba JSON.stringify(body): el SHA1 nunca coincidía con el oficial, el índice se bajaba en
+// cada arranque y cualquier corte de red daba SC-03 con el archivo ya en el disco. Ahora se guardan los
+// bytes tal cual (solo si el SHA1 cuadra) y, si la descarga falla, vale la copia del disco.
+const MARCA_INDICE = '/* sc-indice-local */'
+parchear(path.join('dl', 'mojang', 'MojangIndexProcessor.js'), MARCA_INDICE, s => reemplazarTramo(s,
+    '            const res = await this.client.get(url);\n',
+    '    async loadVersionManifest() {',
+    '            ' + MARCA_INDICE + '\n'
+    + '            const res = await this.client.get(url, { responseType: \'buffer\' });\n'
+    + '            if (hash && (0, FileUtils_1.calculateHashByBuffer)(res.body, hash.algo) !== hash.value) {\n'
+    + '                throw new Error(`Unexpected content in ${url}`);\n'
+    + '            }\n'
+    + '            const contenido = JSON.parse(res.body.toString());\n'
+    + '            await (0, fs_extra_1.ensureDir)((0, path_1.dirname)(path));\n'
+    + '            await (0, fs_extra_1.writeFile)(path, res.body);\n'
+    + '            return contenido;\n'
+    + '        }\n'
+    + '        catch (error) {\n'
+    + '            (0, RestResponse_1.handleGotError)(url, error, MojangIndexProcessor.logger, () => null);\n'
+    + '            try {\n'
+    + '                const local = JSON.parse((await (0, fs_extra_1.readFile)(path)).toString());\n'
+    + '                MojangIndexProcessor.logger.warn(`Sin descarga de ${url}: se usa la copia del disco.`);\n'
+    + '                return local;\n'
+    + '            }\n'
+    + '            catch (_e) {\n'
+    + '                return null;\n'
+    + '            }\n'
+    + '        }\n'
+    + '    }\n',
+    'JSON.stringify(res.body)', 'MojangIndexProcessor.loadContentWithRemoteFallback'), 'JSON de Mojang con copia local')
