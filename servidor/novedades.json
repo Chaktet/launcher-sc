@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-16-pokeping",
+      "fecha": "2026-12-16",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Señala un Pokémon sin abrir el chat",
+      "puntos": [
+        "Qué es: Con PokéPing puedes señalar un Pokémon, pedir ayuda o avisar de un peligro sin dejar de mirar al objetivo.",
+        "Cómo se usa: Apunta, mantén pulsado el botón central del ratón y arrastra hacia una de las ocho señales. Suelta para enviarla o vuelve al centro para cancelar.",
+        "La marca dura 8 segundos y llega a quienes estén a 64 bloques o menos. Puedes enviar otra cada 3 segundos.",
+        "En /pokeping elige Global, Solo grupo (amigos y clan) o Desactivado. También puedes buscar a un jugador y silenciar sus señales."
+      ]
+    },
+    {
       "id": "2026-12-16-launcher-1.21.4",
       "fecha": "2026-12-16",
       "tipo": "launcher",
