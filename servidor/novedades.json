@@ -2,6 +2,22 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-16-pack-SC-3.3.122",
+      "fecha": "2026-12-16",
+      "tipo": "pack",
+      "clase": "cambio",
+      "version": "SC-3.3.122",
+      "titulo": "Gana fichas en Dungeons y elige tu premio",
+      "puntos": [
+        "Al ganar, cada jugador recibe una ficha personal y Pokédólares además de los fragmentos y sus tiradas de premio.",
+        "Cómo se usa: Abre PokéNav → Jugar → Combatir → Dungeons → Premios → Canjear fichas. Elige entre ocho premios, desde una llave Pokémon hasta una de legendarios.",
+        "La primera victoria de cada tipo da un sello y un trofeo. Cada tres victorias en tipos ya sellados, elige un aura en Pasaporte → Mis diseños → Auras. Saca un Pokémon de ese tipo para verla.",
+        "En los cofres y PokéLoot eliges qué llevarte. Lo que dejes queda para tus compañeros. La barra superior identifica a los alfas e indica la función de cada jefe.",
+        "En Desafíos puedes competir en el reto semanal o probar el modo experto. Pulsa el signo de interrogación para consultar la guía.",
+        "La Tienda de Dungeons vende llaves, diseños y ayudas por SCC. También puedes fabricar las llaves con fragmentos. Las ayudas de pago no se usan en el reto semanal ni en la sala final."
+      ]
+    },
+    {
       "id": "2026-12-16-pokeping",
       "fecha": "2026-12-16",
       "tipo": "servidor",
