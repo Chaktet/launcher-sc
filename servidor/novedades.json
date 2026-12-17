@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-17-servidor-Royale-muro-que-se-cierra-botin-y-sin-tope-de-nivel",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Royale: muro que se cierra, botín y sin tope de nivel",
+      "puntos": [
+        "La zona segura ahora tiene un muro que se ve y se va cerrando. Si te quedas fuera, la pantalla se pone roja, sale un aviso y pierdes corazones hasta que vuelvas.",
+        "Si te quedas sin corazones fuera del muro, pierdes tu rescate. Si ya lo habías gastado, quedas eliminado.",
+        "Cómo se consigue: el botín sale al ganar un combate. Se abre un cofre con objetos de tu rival y eliges uno de sus Pokémon, que recibes como peluche.",
+        "Si cierras el cofre, pulsa [Abrir botín] en el chat. Pasado 1 minuto, lo que quede va solo a tu inventario.",
+        "Los caramelos ya no tienen tope: puedes subir a tus Pokémon de la partida hasta el nivel 100."
+      ]
+    },
+    {
       "id": "2026-12-17-servidor-Royale-2.0-La-Gran-Migracion",
       "fecha": "2026-12-17",
       "tipo": "servidor",
