@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-16-servidor-El-RTP-ya-no-te-lleva-siempre-al-mismo-sitio",
+      "fecha": "2026-12-16",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El RTP ya no te lleva siempre al mismo sitio",
+      "puntos": [
+        "El teletransporte aleatorio (/rtp) repetía unas 20 ubicaciones por mundo. Ahora cada viaje te deja en un sitio nuevo.",
+        "También llega a todo el mapa. Antes solías caer cerca del centro; ahora puedes aparecer en cualquier zona, hasta el borde del mundo."
+      ]
+    },
+    {
       "id": "2026-12-16-pack-SC-3.3.122",
       "fecha": "2026-12-16",
       "tipo": "pack",
