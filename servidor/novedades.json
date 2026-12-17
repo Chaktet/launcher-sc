@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-17-movil-2.4.481",
+      "fecha": "2026-12-17",
+      "tipo": "movil",
+      "clase": "arreglo",
+      "version": "2.4.481",
+      "titulo": "Los muebles ya se ven bien en el móvil",
+      "puntos": [
+        "Si juegas en el móvil con el perfil Lite o Super Lite, los muebles y peluches salían como cabezas de shulker y objetos rojos. Ya se ven como lo que son.",
+        "Cómo lo recibes: abre SC Launcher en el móvil y pulsa Jugar. La actualización se descarga sola."
+      ]
+    },
+    {
       "id": "2026-12-17-servidor-Royale-muro-que-se-cierra-botin-y-sin-tope-de-nivel",
       "fecha": "2026-12-17",
       "tipo": "servidor",
