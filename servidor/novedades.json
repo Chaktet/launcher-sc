@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-17-servidor-Royale-2.0-La-Gran-Migracion",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Royale 2.0: La Gran Migración",
+      "puntos": [
+        "Qué es: una partida de 6 a 16 entrenadores en una isla. Empiezas con un Pokémon, saqueas cofres y combates hasta que solo queda un entrenador o un equipo.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y pulsa Royale. La cola es la misma en Kanto y en Kalos, y el chat avisa cuando se busca gente.",
+        "Al llegar al mínimo de jugadores empieza una cuenta atrás de 1 minuto para que entre más gente. Si cambias de región, conservas tu puesto.",
+        "Los cofres traen peluches: haz clic derecho con uno y ese Pokémon se une a tu equipo. Los primeros 6 minutos nadie puede atacarte.",
+        "Cuando un Pokémon llega al nivel que necesita, pulsa [Evolucionar] en el chat. También puedes hacerlo desde Equipo y MT.",
+        "Para combatir, dispara una flecha a un rival. Tu equipo, tus cosas y tu posición de antes vuelven al terminar."
+      ]
+    },
+    {
       "id": "2026-12-17-servidor-Arena-0.5.139",
       "fecha": "2026-12-17",
       "tipo": "servidor",
