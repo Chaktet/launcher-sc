@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-17-servidor-Arena-0.5.139",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "version": "Arena 0.5.139",
+      "titulo": "Arena Pokémon: combates 3 contra 3 en tiempo real",
+      "puntos": [
+        "Qué es: un minijuego por equipos de 3 contra 3. Te conviertes en un Pokémon y peleas en tiempo real con sus ataques.",
+        "Cómo se usa: escribe /arena unirse o apúntate desde Minijuegos en el PokéNav. La partida empieza cuando hay 6 jugadores apuntados.",
+        "Puedes elegir entre 9 Pokémon: Snorlax, Machamp, Blastoise, Lucario, Greninja, Scizor, Gengar, Alakazam y Charizard.",
+        "El equipo que gana se lleva un premio. Con /arena salir dejas la cola.",
+        "Ojo: hace falta el juego actualizado. El launcher lo descarga solo al pulsar JUGAR."
+      ]
+    },
+    {
       "id": "2026-12-16-servidor-El-RTP-ya-no-te-lleva-siempre-al-mismo-sitio",
       "fecha": "2026-12-16",
       "tipo": "servidor",
