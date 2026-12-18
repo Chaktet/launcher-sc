@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-18-modpack-El-PC-muestra-tu-color-en-la-vista-de-todas-las-cajas",
+      "fecha": "2026-12-18",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "El PC muestra tu color en la vista de todas las cajas",
+      "puntos": [
+        "Con un color del PC distinto del crema (Grafito, Rojo, Azul…), la vista de todas las cajas salía con fondo crema. Ya sale con tu color en PC y Móvil PRO."
+      ]
+    },
+    {
       "id": "2026-12-17-servidor-Gimnasios-de-dobles-sin-objetos-repetidos",
       "fecha": "2026-12-17",
       "tipo": "servidor",
