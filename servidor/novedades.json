@@ -2,6 +2,870 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-17-servidor-Gimnasios-de-dobles-sin-objetos-repetidos",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Gimnasios de dobles: sin objetos repetidos",
+      "puntos": [
+        "En los gimnasios de dobles ya no puedes llevar dos Pokémon con el mismo objeto equipado, por ejemplo dos Restos.",
+        "Cómo lo notas: al preparar el combate, los Pokémon con objeto repetido salen en rojo y el líder lo ve. Cambia uno de los objetos antes de retar."
+      ]
+    },
+    {
+      "id": "2026-12-17-movil-2.4.481",
+      "fecha": "2026-12-17",
+      "tipo": "movil",
+      "clase": "arreglo",
+      "version": "2.4.481",
+      "titulo": "Los muebles ya se ven bien en el móvil",
+      "puntos": [
+        "Si juegas en el móvil con el perfil Lite o Super Lite, los muebles y peluches salían como cabezas de shulker y objetos rojos. Ya se ven como lo que son.",
+        "Cómo lo recibes: abre SC Launcher en el móvil y pulsa Jugar. La actualización se descarga sola."
+      ]
+    },
+    {
+      "id": "2026-12-17-servidor-Royale-muro-que-se-cierra-botin-y-sin-tope-de-nivel",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Royale: muro que se cierra, botín y sin tope de nivel",
+      "puntos": [
+        "La zona segura ahora tiene un muro que se ve y se va cerrando. Si te quedas fuera, la pantalla se pone roja, sale un aviso y pierdes corazones hasta que vuelvas.",
+        "Si te quedas sin corazones fuera del muro, pierdes tu rescate. Si ya lo habías gastado, quedas eliminado.",
+        "Cómo se consigue: el botín sale al ganar un combate. Se abre un cofre con objetos de tu rival y eliges uno de sus Pokémon, que recibes como peluche.",
+        "Si cierras el cofre, pulsa [Abrir botín] en el chat. Pasado 1 minuto, lo que quede va solo a tu inventario.",
+        "Los caramelos ya no tienen tope: puedes subir a tus Pokémon de la partida hasta el nivel 100."
+      ]
+    },
+    {
+      "id": "2026-12-17-servidor-Royale-2.0-La-Gran-Migracion",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Royale 2.0: La Gran Migración",
+      "puntos": [
+        "Qué es: una partida de 6 a 16 entrenadores en una isla. Empiezas con un Pokémon, saqueas cofres y combates hasta que solo queda un entrenador o un equipo.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y pulsa Royale. La cola es la misma en Kanto y en Kalos, y el chat avisa cuando se busca gente.",
+        "Al llegar al mínimo de jugadores empieza una cuenta atrás de 1 minuto para que entre más gente. Si cambias de región, conservas tu puesto.",
+        "Los cofres traen peluches: haz clic derecho con uno y ese Pokémon se une a tu equipo. Los primeros 6 minutos nadie puede atacarte.",
+        "Cuando un Pokémon llega al nivel que necesita, pulsa [Evolucionar] en el chat. También puedes hacerlo desde Equipo y MT.",
+        "Para combatir, dispara una flecha a un rival. Tu equipo, tus cosas y tu posición de antes vuelven al terminar."
+      ]
+    },
+    {
+      "id": "2026-12-17-servidor-Arena-0.5.139",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "version": "Arena 0.5.139",
+      "titulo": "Arena Pokémon: combates 3 contra 3 en tiempo real",
+      "puntos": [
+        "Qué es: un minijuego por equipos de 3 contra 3. Te conviertes en un Pokémon y peleas en tiempo real con sus ataques.",
+        "Cómo se usa: escribe /arena unirse o apúntate desde Minijuegos en el PokéNav. La partida empieza cuando hay 6 jugadores apuntados.",
+        "Puedes elegir entre 9 Pokémon: Snorlax, Machamp, Blastoise, Lucario, Greninja, Scizor, Gengar, Alakazam y Charizard.",
+        "El equipo que gana se lleva un premio. Con /arena salir dejas la cola.",
+        "Ojo: hace falta el juego actualizado. El launcher lo descarga solo al pulsar JUGAR."
+      ]
+    },
+    {
+      "id": "2026-12-16-servidor-El-RTP-ya-no-te-lleva-siempre-al-mismo-sitio",
+      "fecha": "2026-12-16",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El RTP ya no te lleva siempre al mismo sitio",
+      "puntos": [
+        "El teletransporte aleatorio (/rtp) repetía unas 20 ubicaciones por mundo. Ahora cada viaje te deja en un sitio nuevo.",
+        "También llega a todo el mapa. Antes solías caer cerca del centro; ahora puedes aparecer en cualquier zona, hasta el borde del mundo."
+      ]
+    },
+    {
+      "id": "2026-12-16-pack-SC-3.3.122",
+      "fecha": "2026-12-16",
+      "tipo": "pack",
+      "clase": "cambio",
+      "version": "SC-3.3.122",
+      "titulo": "Gana fichas en Dungeons y elige tu premio",
+      "puntos": [
+        "Al ganar, cada jugador recibe una ficha personal y Pokédólares además de los fragmentos y sus tiradas de premio.",
+        "Cómo se usa: Abre PokéNav → Jugar → Combatir → Dungeons → Premios → Canjear fichas. Elige entre ocho premios, desde una llave Pokémon hasta una de legendarios.",
+        "La primera victoria de cada tipo da un sello y un trofeo. Cada tres victorias en tipos ya sellados, elige un aura en Pasaporte → Mis diseños → Auras. Saca un Pokémon de ese tipo para verla.",
+        "En los cofres y PokéLoot eliges qué llevarte. Lo que dejes queda para tus compañeros. La barra superior identifica a los alfas e indica la función de cada jefe.",
+        "En Desafíos puedes competir en el reto semanal o probar el modo experto. Pulsa el signo de interrogación para consultar la guía.",
+        "La Tienda de Dungeons vende llaves, diseños y ayudas por SCC. También puedes fabricar las llaves con fragmentos. Las ayudas de pago no se usan en el reto semanal ni en la sala final."
+      ]
+    },
+    {
+      "id": "2026-12-16-pokeping",
+      "fecha": "2026-12-16",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Señala un Pokémon sin abrir el chat",
+      "puntos": [
+        "Qué es: Con PokéPing puedes señalar un Pokémon, pedir ayuda o avisar de un peligro sin dejar de mirar al objetivo.",
+        "Cómo se usa: Apunta, mantén pulsado el botón central del ratón y arrastra hacia una de las ocho señales. Suelta para enviarla o vuelve al centro para cancelar.",
+        "La marca dura 8 segundos y llega a quienes estén a 64 bloques o menos. Puedes enviar otra cada 3 segundos.",
+        "En /pokeping elige Global, Solo grupo (amigos y clan) o Desactivado. También puedes buscar a un jugador y silenciar sus señales."
+      ]
+    },
+    {
+      "id": "2026-12-16-launcher-1.21.4",
+      "fecha": "2026-12-16",
+      "tipo": "launcher",
+      "version": "1.21.4",
+      "titulo": "Launcher 1.21.4: error SC-03 y RAM automática",
+      "puntos": [
+        "Si ya tenías el juego descargado y fallaba la conexión con Mojang, salía el error SC-03. Ahora el launcher usa los archivos de tu PC. Para entrar al servidor sigues necesitando internet.",
+        "Las gráficas integradas, como Intel Iris o UHD, usan la RAM del PC. En esos equipos la «RAM automática» reserva ahora menos memoria para el juego y deja más para la gráfica.",
+        "Si elegiste la memoria a mano, se queda como la tenías. Para usar el reparto nuevo, activa «RAM automática» en Ajustes, Java. El launcher se actualiza solo al abrirlo."
+      ]
+    },
+    {
+      "id": "2026-12-16-servidor-Las-skins-de-ruleta-no-suben-de-categoria-al-evolucionar",
+      "fecha": "2026-12-16",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Las skins de ruleta no suben de categoría al evolucionar",
+      "puntos": [
+        "Si tu Pokémon lleva una skin de ruleta, no puede evolucionar cuando la skin de su evolución es de una categoría mejor.",
+        "Por ejemplo, Torracat con su skin común de Héroes vs Villanos no evoluciona a Incineroar, porque la de Incineroar es mítica.",
+        "Cómo lo notas: al intentarlo sale un aviso y no gastas la piedra ni el objeto. Si la categoría es igual o más baja, evoluciona como siempre."
+      ]
+    },
+    {
+      "id": "2026-12-16-servidor-Explora-18-dungeons-en-solitario-o-en-grupo",
+      "fecha": "2026-12-16",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Explora 18 dungeons en solitario o en grupo",
+      "puntos": [
+        "Qué es: Cada tipo tiene su propio laberinto. Los pasillos cambian y tendrás que cumplir las metas del equipo para encontrar la sala de los jefes.",
+        "Cómo se usa: En PokéNav, abre Jugar → Combatir → Dungeons. Elige tus 9 fragmentos diarios y fabrica una llave. Para entrar juntos, hasta 4 jugadores necesitan una llave del mismo tipo cada uno.",
+        "Ojo: Si alguien pierde sus 10 vidas, todo el grupo pierde. Marca el camino con tus 64 banderas. Usa tu equipo contra alfas y jefes y tus Pokémon contra los guardianes."
+      ]
+    },
+    {
+      "id": "2026-12-16-pack-SC-3.3.120",
+      "fecha": "2026-12-16",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.120",
+      "titulo": "Nueva ruleta: Héroes vs Villanos",
+      "puntos": [
+        "Qué es: una ruleta con 64 skins nuevas de superhéroes y villanos para tus Pokémon. Estará hasta el 16 de febrero.",
+        "Cómo se usa: escribe /ruleta y elige Héroes vs Villanos. Cada tirada te da una de sus skins.",
+        "Las cinco míticas son las de Kingambit, Miraidon, Xerneas, Incineroar y Hoopa.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para ver las skins."
+      ]
+    },
+    {
+      "id": "2026-12-15-servidor-Minijuegos-de-la-Rueda-avisos-para-todos-y-entrada-tardia",
+      "fecha": "2026-12-15",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minijuegos de la Rueda: avisos para todos y entrada tardía",
+      "puntos": [
+        "Qué cambia: el aviso para apuntarte al próximo minijuego de la Rueda vuelve a salirle a todo el mundo, 15, 5 y 1 minuto antes de empezar.",
+        "Cómo entrar: pulsa [Apuntarme] en el aviso del chat o escribe /rueda apuntar. Cuando empiece, te llevamos a la partida aunque sea en la otra región.",
+        "Si llegas tarde, tienes 45 segundos desde que empieza para pulsar [Entrar] y meterte en la partida (30 segundos si se juega en la otra región). La Arena Pokémon no admite entrada tardía.",
+        "Si no quieres avisos de una partida, pulsa [No avisar]. Para recibir solo los de tus minijuegos favoritos, escribe /rueda avisos favoritos."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.20",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.20",
+      "titulo": "Packs vuelve a abrir la tienda correcta",
+      "puntos": [
+        "Al entrar en Packs desde Cosméticos, a veces reaparecía el menú antiguo. Ahora se abre la tienda del PokéNav y puedes ver las piezas del pack que elegiste.",
+        "Escribe /cosmetics menu mejoras para buscar un objeto y ver el precio por nivel antes de elegirlo.",
+        "Abre el Probador con /cosmetics menu probador. Usa las flechas debajo de Frente y Espalda para girar a tu personaje.",
+        "Ojo: Si tienes el juego abierto, ciérralo y vuelve a pulsar Jugar en el launcher para actualizar."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.19",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.19",
+      "titulo": "Más tiempo para leer los avisos de incursiones",
+      "puntos": [
+        "Los avisos de incursiones, legendarios e inscripciones se ven arriba durante 20 segundos. Antes duraban 7. Si se cierra la inscripción o se retira la invitación, el aviso desaparece en ese momento.",
+        "Las demás tarjetas informativas de arriba duran 12 segundos. Para entrar, abre el chat y pulsa «Ir a la incursión». Si aparece «Ver incursiones», ese botón abre el menú.",
+        "Ya no salen recuadros vacíos debajo de «Tu cuenta». Si el aviso solo trae un subtítulo, lo verás en la primera línea."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.17",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.17",
+      "titulo": "El aviso del jefe del Safari ya no sale por triplicado",
+      "puntos": [
+        "Cuando aparece la tarjeta del jefe, el mensaje queda guardado en el chat. Ábrelo para leerlo de nuevo o usar el botón de entrada.",
+        "En Escondite y el Día comunitario, si ya ves el tiempo arriba, la barra de abajo deja de repetirlo."
+      ]
+    },
+    {
+      "id": "2026-12-15-pack-SC-3.3.119",
+      "fecha": "2026-12-15",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.119",
+      "titulo": "Las botas de Charizard ya cubren los pies",
+      "puntos": [
+        "Al equiparte la armadura de Charizard, ya no se ve tu skin por los tobillos ni por debajo de las botas.",
+        "Si aún te pasa, cierra el juego y vuelve a abrirlo desde el launcher para que se actualice."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.15",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.15",
+      "titulo": "Las barras de eventos ya siguen el tema de tu PokéNav",
+      "puntos": [
+        "La cuenta atrás de la lluvia de objetos y otras barras seguían con el marco rojo. Ahora usan los colores que elegiste en el PokéNav."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.14",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.8.14",
+      "titulo": "Revisa tu venta del PC por páginas",
+      "puntos": [
+        "Cómo se usa: En el PC puedes marcar más de 30 Pokémon para vender. Usa las flechas para revisar la lista completa antes de confirmar.",
+        "El filtro «Mis skins» tiene en cuenta la especie de cada Pokémon.",
+        "Al abrir la PokéNav verás tu personaje de pie y la placa de tu rango junto a tu nombre."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.11",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.8.11",
+      "titulo": "Seis vídeos por página en PokéNav",
+      "puntos": [
+        "Antes solo veías los tres vídeos más recientes. Ahora puedes ver todos los que aún tienen una pregunta abierta.",
+        "Cómo se usa: Abre /videos y pulsa una tarjeta. Si hay más de seis vídeos, usa las flechas de abajo para cambiar de página."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.9",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.9",
+      "titulo": "Tu cuenta se abre completa al pulsar T",
+      "puntos": [
+        "Cuando había un evento, al abrir el chat solo veías el resumen de tu cuenta. Ahora ves el panel completo y debajo puedes apuntarte al evento."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.3",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.3",
+      "titulo": "Vuelve el panel translúcido de «Tu cuenta»",
+      "puntos": [
+        "La cabecera vuelve a ser roja y el fondo oscuro deja ver el mundo mientras juegas.",
+        "Cuando se acerque un evento, abre el chat para verlo. Pulsa «Datos» para consultar tu rango, tus monedas y el bioma."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-Entra-en-las-raids-desde-mas-lejos",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Entra en las raids desde más lejos",
+      "puntos": [
+        "Ahora puedes ver al jefe desde 80 bloques de distancia y entrar en combate a 40 bloques o menos.",
+        "Cómo entrar: apunta al jefe y pulsa R. Si hay una pared o una barrera de por medio, busca un sitio despejado."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.1",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.1",
+      "titulo": "Los avisos y tu cuenta usan el tema del PokéNav",
+      "puntos": [
+        "Las apariciones de legendarios, las incursiones y los mensajes sobre la barra de objetos ya no se quedan con el marco rojo de antes.",
+        "Abre el chat cuando se acerque el próximo evento. Si admite inscripciones, verás «Apuntarme» junto a tu cuenta. Pulsa «Más datos» para consultar tu rango, tus monedas y el bioma.",
+        "Si un aviso desaparece antes de que puedas leerlo, abre el chat y pulsa la campana de «Tu cuenta»."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.8.0",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.8.0",
+      "titulo": "Nombres completos en el medallero de PokéNav",
+      "puntos": [
+        "En PokéNav, abre Gimnasios y entra en Medallero. En ventanas pequeñas se cortaban nombres como «Eléctrica». Ahora puedes leerlos completos.",
+        "Escribe /gimnasios menu normas y elige el formato para ver qué Pokémon están prohibidos. Al volver a abrir la lista, la ayuda ya no la tapa."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.7.36",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.7.36",
+      "titulo": "Dónde recoger tus premios y ver las tareas de hoy",
+      "puntos": [
+        "En el PokéNav, abre Premios y pulsa Recoger. Ahí encontrarás las recompensas diarias, las PokéParadas y los premios por tiempo jugado.",
+        "Para consultar tus tareas, pulsa Tareas de hoy o escribe /hoy. Antes era fácil confundir la Agenda con los premios pendientes.",
+        "En Cartera, la energía diaria se distingue de la reserva. La recarga cuenta los minutos que juegas y se pausa si estás ausente.",
+        "En Subastas, si ya vas ganando, ni el botón de pujar ni la tecla Intro vuelven a enviar tu puja."
+      ]
+    },
+    {
+      "id": "2026-12-15-modpack-2.7.31",
+      "fecha": "2026-12-15",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.7.31",
+      "titulo": "Mira qué trae cada pack de edición limitada",
+      "puntos": [
+        "Cómo se usa: En la Tienda de aspecto, entra en Ediciones limitadas. Toca un pack para ver todas sus piezas y su regalo. Toca la pieza o el regalo que quieras ver de cerca.",
+        "Cada aspecto indica para qué arma, herramienta o parte de la armadura sirve. Si buscas «espada», también encontrarás las guadañas que se usan como espadas."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.118",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.118",
+      "titulo": "Las skins vuelven a verse en Pokémon de forma regional",
+      "puntos": [
+        "Un Pokémon de Hisui, Alola, Galar o Paldea con skin se veía con su forma regional en otros colores. Vuelve a mostrar la skin, como el Zoroark de Hisui con la de Sasuke.",
+        "Si lo sigues viendo mal, cierra el juego y ábrelo otra vez desde el launcher para que se actualice."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.117",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.117",
+      "titulo": "Suicune Coral vuelve a mover las patas al caminar",
+      "puntos": [
+        "Varias skins se quedaban rígidas al caminar. Ahora Suicune Coral mueve las cuatro patas y las dos colas.",
+        "La armadura de Samurott de Hisui Comunidad vuelve a estar en su sitio y Wigglytuff del Año del Caballo ya no tiene un brazo flotando detrás."
+      ]
+    },
+    {
+      "id": "2026-12-14-servidor-Zygarde-deja-de-salir-repetido-en-la-PokeWiki",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Zygarde deja de salir repetido en la PokéWiki",
+      "puntos": [
+        "En /pokewiki, la ficha de Zygarde aclara que las células sirven para cambiar su forma cuando ya lo tienes. Se quitó la ficha duplicada."
+      ]
+    },
+    {
+      "id": "2026-12-14-servidor-Tiempo-jugado-ya-no-marca-el-100-antes-de-tiempo",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Tiempo jugado ya no marca el 100 % antes de tiempo",
+      "puntos": [
+        "En el PokéNav, abre Premios de hoy y pulsa Tiempo jugado. La barra ya no se llena cuando aún te falta un minuto para alcanzar la meta.",
+        "Si no tienes acceso a un nivel, ya no aparece como si hubieras cobrado todos los premios."
+      ]
+    },
+    {
+      "id": "2026-12-14-servidor-Elige-a-que-grupo-unirte",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Elige a qué grupo unirte",
+      "puntos": [
+        "Antes podías acabar en el último grupo que te invitó. Ahora pulsa [Unirme] en la invitación que quieras o escribe /grupo aceptar seguido del nombre de quien te invitó."
+      ]
+    },
+    {
+      "id": "2026-12-14-servidor-Safari-avisos-de-cebo-y-fotos",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Safari: avisos de cebo y de fotos más claros",
+      "puntos": [
+        "Con el encargo de capturar con cebo, al apuntar a un Pokémon con la Safari Ball o el cebo en la mano ves si ya está marcado para el encargo. Los prismáticos también lo dicen.",
+        "La lista de misiones de tu visita dice cuántos tokens y puntos Safari te da ahora cada foto del profesor, según lo que ya llevas ganado hoy.",
+        "La guía del Safari explica los cebos: el dulce y el picante marcan al Pokémon para el encargo.",
+        "En el PokéNav, la pantalla de tu visita enseña lo que da cada foto. Al salir ves el ámbar que pierdes, el que queda a salvo y los tokens con los que sales."
+      ]
+    },
+    {
+      "id": "2026-12-14-launcher-1.21.3",
+      "fecha": "2026-12-14",
+      "tipo": "launcher",
+      "version": "1.21.3",
+      "titulo": "Launcher 1.21.3: carga del juego en Mac con Intel",
+      "puntos": [
+        "En los Mac con procesador Intel el juego se quedaba cargando o entraba sin las texturas del servidor. Al launcher le faltaba instalar una pieza de las fuentes del juego; ahora la instala.",
+        "Se actualiza solo al abrir el launcher. Los Mac con Apple Silicon y Linux no cambian, y Windows sigue en la 1.21.0."
+      ]
+    },
+    {
+      "id": "2026-12-14-servidor-Safari-objetivos-grupos-y-catalogo",
+      "fecha": "2026-12-14",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Safari: objetivos, grupos y catálogo",
+      "puntos": [
+        "Qué es: en cada visita al Safari eliges un objetivo: foto, exploración, caza, colección o investigación. Si lo cumples, sumas experiencia a tu carnet.",
+        "Cómo se usa: entra con /safari o desde el PokéNav (Jugar, Capturar, Zona Safari). Ya dentro, pulsa un objetivo del chat o escribe /safari diario. /safari carnet enseña tus récords.",
+        "/safari ruta te dice hacia dónde queda la siguiente pista del rastro. /safari jefe y /safari alfa te indican el camino hasta el jefe y el alfa.",
+        "Juega en grupo: invita con /safari grupo invitar y el nombre del jugador. /safari marcar manda tu posición a tu grupo. La invitación caduca en un minuto.",
+        "/safari catalogo ordena la tienda del Safari por tipo. Hay 11 artículos nuevos y uno destacado cada semana.",
+        "/safari eventos te dice qué evento hay ahora en la isla."
+      ]
+    },
+    {
+      "id": "2026-12-14-modpack-2.7.28",
+      "fecha": "2026-12-14",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.7.28",
+      "titulo": "El próximo evento ya no se queda fijo en pantalla",
+      "puntos": [
+        "Los avisos aparecen de uno en uno en la parte de arriba y duran unos siete segundos.",
+        "Abre el chat para ver los detalles del próximo evento junto a tu cuenta. Si hay plazas, pulsa «Apuntarme».",
+        "El menú de pausa y los botones de ayuda ya se ven completos."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.116",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.116",
+      "titulo": "Pyukumuku vuelve a moverse con su skin de anime",
+      "puntos": [
+        "Pyukumuku con la skin AnimeKrao vuelve a moverse al caminar y en reposo.",
+        "Whiscash Feudal mueve las patas y la cola al caminar. Dragalge Polar y Street mueven las aletas al nadar."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.115",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.115",
+      "titulo": "Pawmi vuelve a caminar",
+      "puntos": [
+        "Pawmi ya mueve las patas al caminar. Antes se deslizaba con la postura de descanso.",
+        "En algunas skins, el Pokémon se quedaba rígido al despegar o al nadar. Ahora se mueve también en el aire y en el agua."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.114",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.114",
+      "titulo": "Los ojos alfa recuperan el brillo",
+      "puntos": [
+        "En algunas skins, las luces del traje tapaban el rojo de los ojos alfa. Hemos corregido ese efecto en 42 combinaciones, entre ellas las de Garganacl y Sandy Shocks.",
+        "En Raichu de Navidad se aprecia el reflejo rojo en las gafas."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.113",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.113",
+      "titulo": "Chi-Yu Galaxia recupera el brillo",
+      "puntos": [
+        "En la tienda se distinguen los ojos y las aletas de Chi-Yu Galaxia rosa y morada. Tinkaton Digital 2 vuelve a verse con su martillo y Zeraora Gimnasio ya aparece al abrir su ficha.",
+        "Se han reconstruido 14 formas Gigamax, entre ellas las de Lapras, Orbeetle y Duraludon. También se ha corregido el efecto Sombra en combinaciones de skins que se veían iguales con él y sin él."
+      ]
+    },
+    {
+      "id": "2026-12-14-pack-SC-3.3.112",
+      "fecha": "2026-12-14",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.112",
+      "titulo": "Chi-Yu Galaxia vuelve a verse entero",
+      "puntos": [
+        "Las versiones rosa y morada de Chi-Yu Galaxia ya se ven completas en la tienda.",
+        "Las skins mantienen sus colores en las formas regionales, Mega y Gigamax. Si tu Pokémon es Sombra, también conserva ese efecto."
+      ]
+    },
+    {
+      "id": "pokenav-nocturna-2723",
+      "fecha": "2026-12-14",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.7.23",
+      "titulo": "Vuelve a ver tus cartas de la Tienda nocturna",
+      "puntos": [
+        "Cómo se usa: escribe /tiendanocturna menu para volver a ver las cartas que destapaste. Al cerrar una oferta vuelves al tablero. Para ver el catálogo, pulsa «Ir a la tienda».",
+        "En la PokéNav, entra en Viajar y pulsa «Info» para consultar el destino y el tiempo de espera sin viajar.",
+        "En Temas puedes elegir «Movimiento reducido» para destapar las cartas sin animación."
+      ]
+    },
+    {
+      "id": "pokenav-lectura-2713",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Textos más claros en la PokéNav",
+      "puntos": [
+        "En Otoño se leen mejor las pistas del Rosco y el aviso para entrar en Expediciones. También se distinguen mejor las pestañas naranjas de Premios y de la ayuda de Safari.",
+        "Cómo se usa: abre la PokéNav y entra en Premios. La pestaña «Para recoger» tiene ahora letras oscuras sobre naranja.",
+        "En Supereficaz puedes leer los tipos que no elegiste al terminar la ronda."
+      ]
+    },
+    {
+      "id": "pokenav-temas-2712",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.7.12",
+      "titulo": "Seis temas para tu PokéNav",
+      "puntos": [
+        "Antes costaba distinguir los temas. Ahora cambian los fondos, los bordes y los botones de la PokéNav.",
+        "Cómo se usa: pulsa el sol de la PokéNav y pasa el cursor por un tema para verlo. Pulsa la tarjeta para guardarlo en ese equipo.",
+        "Elige Clásico, Obsidiana, Primavera, Verano, Otoño o Invierno. También puedes activar «Cambiar con las estaciones».",
+        "Los textos de la Torre de Batalla, las PokéParadas y los botones de canje se leen mejor en los temas oscuros."
+      ]
+    },
+    {
+      "id": "2026-12-13-modpack-2.7.11",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.7.11",
+      "titulo": "Elige el aspecto de tu PokéNav",
+      "puntos": [
+        "Antes solo podías alternar entre claro y oscuro. Ahora puedes elegir Clásico, Obsidiana o un tema de temporada.",
+        "Cómo se usa: pulsa el sol o la luna junto al buscador del inicio. Elige un tema y pulsa Volver para regresar a la pantalla anterior.",
+        "Si quieres que el tema cambie solo, activa «Cambiar con las estaciones».",
+        "En la Tienda Nocturna ya se leen los nombres y los precios que antes se perdían sobre el fondo claro."
+      ]
+    },
+    {
+      "id": "2026-12-13-pack-SC-3.3.111",
+      "fecha": "2026-12-13",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.111",
+      "titulo": "Lite usa el mismo pack de recursos que PRO",
+      "puntos": [
+        "En PC, Lite descarga el mismo archivo que PRO para los Pokémon, los peluches y los demás cosméticos. Mantiene menos mods para equipos de gama media.",
+        "Cierra Minecraft, elige Lite en el launcher y pulsa Jugar para descargar el pack. SuperLite conserva sus texturas ligeras."
+      ]
+    },
+    {
+      "id": "2026-12-13-launcher-1.21.2",
+      "fecha": "2026-12-13",
+      "tipo": "launcher",
+      "version": "1.21.2",
+      "titulo": "Carga de los paquetes de recursos en Mac",
+      "puntos": [
+        "Si Minecraft desactivaba tus paquetes de recursos al arrancar en Mac, actualiza el launcher y vuelve a pulsar Jugar. Ya no hace falta cambiar los ajustes de Java."
+      ]
+    },
+    {
+      "id": "2026-12-13-pack-SC-3.3.110",
+      "fecha": "2026-12-13",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.110",
+      "titulo": "Los cosméticos recuperan el detalle en Lite",
+      "puntos": [
+        "Los picos, sombreros y armaduras que se veían pixelados en Lite vuelven a tener la misma resolución que en PRO.",
+        "Para actualizar, elige Lite en el launcher de PC y pulsa Jugar."
+      ]
+    },
+    {
+      "id": "2026-12-13-modpack-Busca-la-placa-morada-de-tu-legendario",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Busca la placa morada de tu legendario",
+      "puntos": [
+        "Al derrotar a un guardián con placa azul ganas una marca. Si tiene la placa dorada de alfa, ganas dos.",
+        "Cómo se usa: consigue al menos una marca. Cuando se rompa el aura, busca la placa morada «Tu legendario» y lanza una Ball. Solo tú ves esa placa."
+      ]
+    },
+    {
+      "id": "2026-12-13-modpack-Nuevas-barras-de-vida-en-Safari-y-Raids",
+      "fecha": "2026-12-13",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Nuevas barras de vida en Safari y Raids",
+      "puntos": [
+        "En Safari, el rótulo junto a la Safari Ball indica el rango del Pokémon. El número junto a la espada indica cuánto daño hace.",
+        "En Raids, la placa muestra las estrellas y cuántos jugadores están luchando. A partir de cinco estrellas, el jefe lleva alas rojas y doradas.",
+        "Cómo se usa: abre el juego desde el launcher para actualizarlo. Mira sobre cada Pokémon para ver sus PS durante el combate."
+      ]
+    },
+    {
+      "id": "2026-12-13-launcher-1.21.1",
+      "fecha": "2026-12-13",
+      "tipo": "launcher",
+      "version": "1.21.1",
+      "titulo": "Arranque de Minecraft en Mac y Linux",
+      "puntos": [
+        "Si al pulsar JUGAR el launcher usaba un Java de otro tipo de procesador, Minecraft podía quedarse sin abrir. Ahora comprueba que sean compatibles y busca el Java adecuado.",
+        "Actualiza el launcher y pulsa JUGAR. Los cambios de memoria y texturas de Lite y SuperLite ya se aplican también en Mac y Linux."
+      ]
+    },
+    {
+      "id": "2026-12-13-launcher-0.1.31",
+      "fecha": "2026-12-13",
+      "tipo": "launcher",
+      "version": "0.1.31",
+      "titulo": "Android elige el modpack según tu móvil",
+      "puntos": [
+        "En Ajustes puedes dejar el modpack en Automático o elegirlo a mano. Si ya elegiste uno, la app respeta tu elección.",
+        "SuperLite muestra los Pokémon sin skins especiales para ahorrar memoria. Lite conserva las skins y PRO añade más mods y animaciones.",
+        "Si falta memoria al cargar las texturas, Automático pasa de PRO a Lite o de Lite a SuperLite la próxima vez que pulses JUGAR."
+      ]
+    },
+    {
+      "id": "2026-12-13-pack-SC-3.3.109",
+      "fecha": "2026-12-13",
+      "tipo": "pack",
+      "clase": "cambio",
+      "version": "SC-3.3.109",
+      "titulo": "SuperLite descarga un pack más pequeño",
+      "puntos": [
+        "SuperLite conserva las mismas skins y cosméticos. Algunas skins se ven menos nítidas de cerca porque sus texturas ocupan menos memoria gráfica.",
+        "Si instalas SuperLite por primera vez, verás el terreno a 5 chunks de distancia. En una instalación nueva de Lite verás menos partículas y las entidades no proyectarán sombras.",
+        "Si ya jugabas, mantienes tus ajustes de vídeo.",
+        "Dónde: Elige Lite o SuperLite en el launcher de PC y pulsa Jugar para actualizar."
+      ]
+    },
+    {
+      "id": "2026-12-12-servidor-Mudkip-de-Navidad-conserva-su-skin-y-no-evoluciona",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Mudkip de Navidad: conserva su skin y no evoluciona",
+      "puntos": [
+        "Si tu Mudkip o tu Marshtomp lleva la skin de Navidad de 2026, no podrá evolucionar mientras la lleve puesta. Si lo intentas, el chat te avisa y tu Pokémon se queda como está.",
+        "Antes, al evolucionar de Mudkip a Marshtomp podías perder la skin, porque no existe para Marshtomp. Los Swampert que ya tienen la skin no cambian."
+      ]
+    },
+    {
+      "id": "2026-12-12-modpack-Menos-memoria-al-jugar-en-PC",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Menos memoria al jugar en PC",
+      "puntos": [
+        "El PokéNav ya no guarda una copia extra de las imágenes en la memoria del PC después de mostrarlas.",
+        "Si tienes hasta 4 GB asignados a Minecraft, el juego puede cargar menos texturas de Pokémon al arrancar. Las demás se cargan cuando aparecen. Abre el juego desde el launcher para actualizarlo."
+      ]
+    },
+    {
+      "id": "2026-12-12-movil-2.4.426",
+      "fecha": "2026-12-12",
+      "tipo": "movil",
+      "clase": "cambio",
+      "version": "2.4.426",
+      "titulo": "Texturas más ligeras en Móvil PRO",
+      "puntos": [
+        "En Móvil PRO puedes ver los mismos cosméticos con texturas que ocupan menos memoria gráfica.",
+        "Si instalas Móvil, Móvil Lite o Móvil PRO por primera vez, el juego empieza con un límite de 50 FPS. Si ya jugabas, conservas tu ajuste.",
+        "Dónde: Elige tu perfil en la app de Android y pulsa Jugar para actualizarlo."
+      ]
+    },
+    {
+      "id": "2026-12-12-pack-SC-3.3.108",
+      "fecha": "2026-12-12",
+      "tipo": "pack",
+      "clase": "cambio",
+      "version": "SC-3.3.108",
+      "titulo": "Cosméticos y objetos de Safari en SuperLite",
+      "puntos": [
+        "En SuperLite ya puedes ver los cosméticos, la cámara, los cebos y el silbato de Safari igual que en Lite.",
+        "Los dos perfiles usan texturas más pequeñas para que el pack ocupe menos memoria gráfica.",
+        "En Lite, Bobby viene desactivado. Si quieres ver más lejos el terreno que ya visitaste, actívalo en la lista de mods del launcher. Si ya lo tenías configurado, se respeta tu elección.",
+        "Dónde: Elige Lite o SuperLite en el launcher de PC y pulsa Jugar para actualizar el pack."
+      ]
+    },
+    {
+      "id": "2026-12-12-modpack-Apodos-en-la-ficha-del-Pokemon",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Apodos en la ficha del Pokémon",
+      "puntos": [
+        "Haz clic en el nombre para cambiar el apodo. Mientras escribes, el texto se ajusta al recuadro y deja visible el símbolo de género."
+      ]
+    },
+    {
+      "id": "2026-12-12-servidor-Busca-con-tus-palabras-en-la-PokeNav",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Busca con tus palabras en la PokéNav",
+      "puntos": [
+        "Cómo se usa: escribe «¿Dónde puedo vender mis peces?» en el buscador y pulsa Pesca para abrir el menú.",
+        "En Descubre, pulsa la flecha para ver otra sugerencia. Si hay una novedad sin leer, la verás primero.",
+        "Tus favoritos siguen en su sitio. Los huecos libres muestran primero lo último que abriste en esta sesión."
+      ]
+    },
+    {
+      "id": "2026-12-12-modpack-2.7.3",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "version": "2.7.3",
+      "titulo": "Bordes del TAB sin manchas negras",
+      "puntos": [
+        "Qué es: Quitamos las rayas negras que aparecían junto al marco y entre los textos de la parte inferior del TAB.",
+        "Cómo se usa: Mantén TAB y pulsa A o D para cambiar de pestaña."
+      ]
+    },
+    {
+      "id": "2026-12-12-servidor-Tus-favoritos-y-tu-siguiente-paso-al-abrir-la-PokeNav",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Tus favoritos y tu siguiente paso, al abrir la PokéNav",
+      "puntos": [
+        "Cómo se usa: marca con la estrella hasta cuatro favoritos. Los huecos libres muestran las funciones que más usas.",
+        "Pulsa Ahora para ir al paso de tu guía, a un evento o a una tarea pendiente. En Descubre encontrarás novedades y funciones que aún no has probado.",
+        "En los menús con varias secciones, pulsa la pestaña actual para cambiar de sección. El botón Pasos te señala dónde tocar."
+      ]
+    },
+    {
+      "id": "2026-12-12-modpack-2.6.5",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "version": "2.6.5",
+      "titulo": "Kanto y Kalos estrenan rótulos en el TAB",
+      "puntos": [
+        "Qué es: Busca la pagoda de Kanto o la torre de Kalos junto al número de jugadores. La pestaña roja te indica qué sección estás viendo.",
+        "Cómo se usa: Mantén TAB y pulsa A o D para cambiar de sección. Pulsa TAB dos veces para usar el ratón."
+      ]
+    },
+    {
+      "id": "2026-12-12-modpack-2.6.4",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.6.4",
+      "titulo": "Iconos y nombres de la Tienda SCC",
+      "puntos": [
+        "Las llaves, la ruleta y los tokens se ven más nítidos en la oferta del día.",
+        "Ahora puedes leer los nombres largos de los más vendidos y el premio del mes sin que se corten."
+      ]
+    },
+    {
+      "id": "2026-12-12-modpack-2.6.3",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.6.3",
+      "titulo": "Cambia de pestaña sin soltar TAB",
+      "puntos": [
+        "Qué es: Abre el panel en vivo para ver las actividades y los premios pendientes. En Avisos puedes volver a leer los mensajes de los últimos dos minutos.",
+        "Cómo se usa: Mantén TAB y pulsa A o D. La rueda pasa de página o cambia de pestaña si solo hay una página. Pulsa TAB dos veces para usar el ratón y abrir el panel en vivo."
+      ]
+    },
+    {
+      "id": "2026-12-12-pack-SC-3.3.107",
+      "fecha": "2026-12-12",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.107",
+      "titulo": "Tus skins al cambiar de forma",
+      "puntos": [
+        "Si una forma no tiene diseño propio, verás la skin base y un aviso en el probador.",
+        "El probador también te avisa si falta el diseño de una skin.",
+        "Corregimos detalles de Scolipede, Goodra y Diglett en sus versiones normales y shiny.",
+        "Para ver las skins en el móvil, usa el perfil normal o PRO. Móvil Lite las omite para ahorrar memoria."
+      ]
+    },
+    {
+      "id": "2026-12-12-servidor-Las-placas-de-rango-vuelven-a-animarse",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las placas de rango vuelven a animarse",
+      "puntos": [
+        "Qué es: Si elegías a mano una placa animada de rango, se quedaba quieta en el TAB y en el chat.",
+        "Cómo se usa: Mantén TAB unos segundos para ver el efecto. Si ya llevas la placa puesta, no tienes que volver a elegirla."
+      ]
+    },
+    {
+      "id": "2026-12-12-servidor-Fichas-de-producto-en-la-Tienda-SCC",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Fichas de producto en la Tienda SCC",
+      "puntos": [
+        "Qué es: al pulsar un producto de la Tienda SCC se abre su ficha, con una vista de lo que compras antes de pagar.",
+        "Cómo se usa: abre la Tienda SCC desde el PokéNav y pulsa cualquier producto. Desde la ficha lo añades al carrito o lo compras.",
+        "Los Pokémon se ven en 3D: arrástralos para girarlos y cambia entre Normal y Shiny.",
+        "En los tamaños ves a tu Pokémon al lado de tu personaje y eliges cuál de tu equipo probar.",
+        "Los colores del chat se prueban con tu propio mensaje, y comandos como /fly muestran 7 días, 30 días y para siempre en la misma ficha.",
+        "La prueba de rango compara sus ventajas con tu rango actual, y las megapiedras se compran de varias a la vez."
+      ]
+    },
+    {
+      "id": "2026-12-12-servidor-Raids-el-jefe-y-sus-subditos-llevan-placa-encima",
+      "fecha": "2026-12-12",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Raids: el jefe y sus súbditos llevan placa encima",
+      "puntos": [
+        "Qué es: una placa sobre el jefe de la raid y sobre cada súbdito, para saber de un vistazo a quién atacar y cuánta vida le queda.",
+        "Cómo lo notas: entra en una raid y verás las placas encima de los Pokémon, sin hacer nada.",
+        "El jefe lleva una placa dorada con su nombre, una estrella por cada nivel de la raid, la vida que le queda y cuántos jugadores están luchando contra él.",
+        "Los súbditos que salen durante la raid llevan una placa roja más pequeña con el nombre de su jefe y su vida.",
+        "El jefe brilla en dorado y los súbditos en rojo. Con shaders o en el móvil ese brillo no se ve; la placa se ve siempre."
+      ]
+    },
+    {
+      "id": "2026-12-12-modpack-2.6.1",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "2.6.1",
+      "titulo": "Doble TAB para ver amigos, staff y eventos",
+      "puntos": [
+        "Qué es: Puedes ver en qué región están tus amigos del chat, encontrar a alguien del staff para pedir ayuda y consultar los eventos activos.",
+        "Cómo se usa: Mantén TAB para ver la lista con rangos y placas. Pulsa TAB dos veces y haz clic en Buscar para encontrar a alguien por nombre. Cambia de pestaña con A y D."
+      ]
+    },
+    {
+      "id": "2026-12-12-modpack-0.2.12",
+      "fecha": "2026-12-12",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "0.2.12",
+      "titulo": "Las alas antiguas giran contigo",
+      "puntos": [
+        "Al girar rápido, las alas se quedaban atrás un instante. Ahora siguen el giro de tu cuerpo."
+      ]
+    },
+    {
       "id": "2026-12-12-launcher-1.21.0",
       "fecha": "2026-12-12",
       "tipo": "launcher",
@@ -68,6 +932,148 @@
         "Qué es: Al citar un mensaje, verás el nombre y parte del texto encima de donde escribes. El color indica de dónde viene. Violeta para Discord, azul para Kanto y verde para Kalos.",
         "Cómo se usa: Pulsa la flecha del mensaje. Toca la barra para volver al original o la X para cancelar. Puedes elegir otra cita sin perder lo que llevas escrito en ese canal.",
         "La campana junto a una cita de Discord indica que tu respuesta puede avisar al autor vinculado. Elegir la cita no le manda ningún aviso."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Salva-al-muneco-se-juega-solo-con-bolas-de-nieve",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Salva al muñeco se juega solo con bolas de nieve",
+      "puntos": [
+        "En este minijuego de Navidad ya no puedes sacar a tus Pokémon ni empezar combates. Antes tapaban las bolas de nieve de los demás.",
+        "También quitamos los Pokémon salvajes que aparecían en la arena sin ser del juego. Si ves alguno, avísanos por ticket."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Legendarios-vuelven-a-su-forma-al-quitar-el-objeto",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Legendarios: vuelven a su forma al quitar el objeto",
+      "puntos": [
+        "Zacian, Zamazenta, Giratina, Dialga, Palkia, Kyogre y Groudon se quedaban con la forma especial aunque les quitaras el objeto que la activa. Ahora vuelven a la normal.",
+        "Si alguno no cambia al quitarle el objeto, avísanos por ticket."
+      ]
+    },
+    {
+      "id": "2026-12-11-pack-SC-3.3.105",
+      "fecha": "2026-12-11",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.105",
+      "titulo": "Pantalones de Papá Noel sin mancha en el pecho",
+      "puntos": [
+        "Al ponerte los pantalones de Papá Noel salía una mancha roja en el pecho. Ya no sale, y se ven las dos piernas rojas con el borde blanco.",
+        "En SuperLite ya se ve también el traje de Guardabosques."
+      ]
+    },
+    {
+      "id": "2026-12-11-modpack-Poke-Balls-y-bayas-en-las-barras-de-vida-y-hambre",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "retoque",
+      "titulo": "Poké Balls y bayas en las barras de vida y hambre",
+      "puntos": [
+        "Los corazones llevan los colores de una Poké Ball y el hambre se muestra con bayas Aranja. Si llevas armadura, encima de los corazones ves escudos de Super Ball."
+      ]
+    },
+    {
+      "id": "2026-12-11-modpack-2.0.6",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.0.6",
+      "titulo": "Nombres de las cajas del PC y botones del PokéNav",
+      "puntos": [
+        "Si le pusiste nombre a una caja del PC, lo ves al cambiar de caja con las flechas. Antes no salía hasta pulsar el título.",
+        "Al liberar un Pokémon, las esquinas de los botones «Sí» y «No» tienen el color que elegiste para tu PC.",
+        "En modo oscuro, el número de tu nivel de experiencia vuelve a verse verde con el borde negro.",
+        "En el PokéNav, los botones de favoritos tienen todos el mismo tamaño y el texto ya no se pega a los iconos."
+      ]
+    },
+    {
+      "id": "2026-12-11-modpack-2.0.3",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.0.3",
+      "titulo": "Ya se ven las 92 piedras de la Caja Megapiedra",
+      "puntos": [
+        "En /llaves, la lista de premios se cortaba en el 64. Ahora puedes pasar de página hasta ver las 92 megapiedras.",
+        "Si sigues viendo 64, cierra el juego y ábrelo desde el launcher para actualizarlo."
+      ]
+    },
+    {
+      "id": "2026-12-11-modpack-2.1.2",
+      "fecha": "2026-12-11",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.1.2",
+      "titulo": "El menú de Esc sigue tu modo claro u oscuro",
+      "puntos": [
+        "Antes el menú de pausa tenía los mismos colores para todos. Ahora usa el modo que elegiste en el PokéNav.",
+        "Cómo se usa: pulsa Esc y toca la luna para pasar al modo oscuro, o el sol para volver al claro. El PokéNav cambia también.",
+        "Desde esa pantalla puedes abrir el PC, ver la misión diaria y los eventos, y cambiar de región."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Eventos-solo-te-avisamos-de-los-que-marques",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Eventos: solo te avisamos de los que marques",
+      "puntos": [
+        "Cómo se usa: abre /eventos y pulsa la campana del evento que te interese. Te llega un aviso 5 minutos antes y otro cuando empieza.",
+        "Antes los avisos de eventos salían en el chat de todo el mundo. Ahora, en el juego, solo los recibes si pulsaste la campana."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Copas-rapidas-de-4-u-8-jugadores",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Copas rápidas de 4 u 8 jugadores",
+      "puntos": [
+        "Qué es: un torneo corto de combates Pokémon, sin premios, que empieza cuando se juntan 4 u 8 jugadores de tu región. La búsqueda dura 10 minutos.",
+        "Cómo se usa: escribe /torneos copa 4 o /torneos copa 8 para jugar con tu equipo. Con /torneos copa metronomo juegas una copa de 4 con un Muk prestado.",
+        "Antes de cada combate ves los equipos y pulsas Aceptar. Para dejar de buscar, escribe /torneos copa salir."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Vota-que-minijuego-sale-en-la-Rueda",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Vota qué minijuego sale en la Rueda",
+      "puntos": [
+        "Qué es: entre varios minijuegos de la Rueda, los jugadores de Kanto y Kalos votan cuál se juega en un turno posterior. El turno que ya admite inscripciones no cambia.",
+        "Cómo se usa: escribe /rueda votar para ver las opciones y el comando de cada una. Si cambias de opinión, vuelve a votar y cuenta tu último voto.",
+        "Con /rueda avisos eliges de qué juegos te avisamos: todos, tus favoritos, solo en los que te apuntes o ninguno.",
+        "Con /rueda maestrias ves cuántas partidas llevas en cada juego y cómo marcarlo como favorito."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Mineria-el-pico-explica-como-usar-su-habilidad",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Minería: el pico explica cómo usar su habilidad",
+      "puntos": [
+        "Agáchate y haz clic derecho al aire para preparar la habilidad del pico. En habilidades como Veta Corta, el chat te dice cuántos segundos tienes para picar un bloque.",
+        "Si se acaba el tiempo sin picar, recuperas la carga.",
+        "Si haces ese clic sobre un bloque, el pico intenta una detonación. Cuando no se puede, el chat te recuerda que la habilidad se usa apuntando al aire."
+      ]
+    },
+    {
+      "id": "2026-12-11-servidor-Altar-de-Arceus-ya-puedes-confirmar-la-invocacion",
+      "fecha": "2026-12-11",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Altar de Arceus: ya puedes confirmar la invocación",
+      "puntos": [
+        "Con las 17 tablas listas, al pulsar el botón para invocar a Arceus la pantalla de confirmar se cerraba sola. Ahora se abre y puedes despertarlo.",
+        "Si te falta alguna tabla, el altar te dice de qué tipo es."
       ]
     },
     {
@@ -279,6 +1285,17 @@
         "Si apuntas a otro jugador que está junto al jefe, entras igual en el combate contra el jefe.",
         "Si ya estás combatiendo cerca del jefe, el juego te aparta un poco del centro para dejar sitio a los que llegan.",
         "Al apuntar a legendarios y jefes de raid ahora cuenta todo su cuerpo, así que es más fácil acertarles al lanzar tu Pokémon."
+      ]
+    },
+    {
+      "id": "2026-12-10-servidor-Caja-Combate-el-contador-ya-sube",
+      "fecha": "2026-12-10",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Caja Combate: el contador ya sube",
+      "puntos": [
+        "El contador de aperturas para elegir premio se quedaba en «0 de 10» aunque abrieras cajas, porque casi todos los premios lo ponían a cero.",
+        "Cada Caja Combate que abras suma una apertura, te toque el premio que te toque."
       ]
     },
     {
