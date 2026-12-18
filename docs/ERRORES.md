@@ -376,6 +376,7 @@ El texto de SC-04 depende de la causa que resume helios-core (`displayable` en e
 | Causa | Qué es | Qué hace el launcher |
 |---|---|---|
 | `ETIMEDOUT` y familia | No llegan los paquetes. Movistar y O2 durante los partidos | Cambia solo a la ruta directa, si responde con certificado válido |
+| `HTTP Response 520`-`524` (desde la 1.21.5) | Cloudflare no logró hablar con el origen (caído, lleno o lento). Visto el 17-12-2026 con 769 jugadores arrancando a la vez | Igual que `ETIMEDOUT`: la ruta directa no pasa por Cloudflare |
 | `ERR_SSL_WRONG_VERSION_NUMBER`, `EPROTO` | Contesta HTTP normal en el 443: portal cautivo (wifi de hotel o tren) o página de bloqueo sin TLS | Igual que `ETIMEDOUT` |
 | Error de certificado | Alguien contesta con un certificado que no es el nuestro | Diagnostica los dos caminos (abajo) |
 | `ENOSPC` | Disco lleno | Mensaje propio |

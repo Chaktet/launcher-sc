@@ -96,7 +96,11 @@ const SC_RE_TLS_CADENA = /SELF_SIGNED_CERT_IN_CHAIN|UNABLE_TO_GET_ISSUER_CERT|UN
 // (5006ms)." SIN el código ETIMEDOUT. Es justo lo que deja Movistar al tirar los
 // paquetes en un partido, y sin esto la ruta directa no se probaba nunca (18/10/2026,
 // "cambios automaticos 0/2" en el informe de soporte).
-const SC_RE_RED = /ETIMEDOUT|ENOTFOUND|ECONNREFUSED|ECONNRESET|EAI_AGAIN|ENETUNREACH|EHOSTUNREACH|ERR_SSL_WRONG_VERSION_NUMBER|ERR_SSL_PACKET_LENGTH_TOO_LONG|EPROTO|timed out/i
+// "HTTP Response 520-524": Cloudflare no pudo hablar con el origen (caído, lleno o
+// lento). helios-core lo deja así en `displayable`. La ruta directa no pasa por
+// Cloudflare, así que vale la pena probarla. Visto el 17/12/2026 a las 23:01 RD,
+// con 769 jugadores arrancando a la vez y "cambios automaticos 0/2".
+const SC_RE_RED = /ETIMEDOUT|ENOTFOUND|ECONNREFUSED|ECONNRESET|EAI_AGAIN|ENETUNREACH|EHOSTUNREACH|ERR_SSL_WRONG_VERSION_NUMBER|ERR_SSL_PACKET_LENGTH_TOO_LONG|EPROTO|timed out|HTTP Response 52[0-4]\b/i
 
 // Programas que abren el HTTPS del equipo firmándolo con su propia autoridad. Se
 // reconocen por una palabra del nombre del emisor y no por el nombre exacto,
