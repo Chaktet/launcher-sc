@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-19-servidor-Premio-por-abrir-funciones-del-PokeNav-que-nunca-usaste",
+      "fecha": "2026-12-19",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Premio por abrir funciones del PokéNav que nunca usaste",
+      "puntos": [
+        "Qué es: la primera vez que abres desde el PokéNav una función que nunca habías usado, te llevas Pokédólares y tokens.",
+        "Cómo se consigue: abre funciones desde el PokéNav. La casilla «Descubre» del inicio te propone una distinta cada día.",
+        "Ojo: vale para 20 funciones por cuenta y se cobran 2 al día. Si abres más, el resto te llega en los días siguientes al entrar."
+      ]
+    },
+    {
       "id": "2026-12-19-launcher-0.1.32",
       "fecha": "2026-12-19",
       "tipo": "launcher",
