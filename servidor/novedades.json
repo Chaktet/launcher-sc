@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-19-launcher-0.1.32",
+      "fecha": "2026-12-19",
+      "tipo": "launcher",
+      "version": "0.1.32",
+      "titulo": "Android cambia de modo gráfico si no salen las letras",
+      "puntos": [
+        "Si en tu móvil el juego abre con los botones y los menús vacíos, sin letras, ciérralo y pulsa JUGAR otra vez: la app prueba otro renderizador y te lo dice en la pantalla de inicio.",
+        "Si prefieres el de antes, lo cambias en Ajustes, en Renderizador.",
+        "Con la memoria en automático, la app calcula cuánta darle al juego según la que tu móvil tiene libre en ese momento y te avisa si va justa. Si la elegiste a mano, se respeta."
+      ]
+    },
+    {
       "id": "2026-12-19-servidor-Autofundido-ya-puedes-vender-lo-que-picas",
       "fecha": "2026-12-19",
       "tipo": "servidor",
