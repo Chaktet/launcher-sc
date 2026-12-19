@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-19-servidor-Guia-de-inicio-mas-corta-para-los-que-empiezan",
+      "fecha": "2026-12-19",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Guía de inicio más corta para los que empiezan",
+      "puntos": [
+        "Si eres nuevo, la guía empieza sola al entrar por primera vez: son seis pasos cortos, del PokéNav a tu primera captura. Si ya jugabas, la abres con /guia.",
+        "Las palabras importantes de sus bocadillos salen en color, para que veas de un vistazo lo que toca hacer."
+      ]
+    },
+    {
       "id": "2026-12-19-modpack-2.10.3",
       "fecha": "2026-12-19",
       "tipo": "modpack",
