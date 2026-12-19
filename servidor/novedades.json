@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-19-servidor-Gimnasios-Mew-Zygarde-50-y-Necrozma-permitidos",
+      "fecha": "2026-12-19",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Gimnasios: Mew, Zygarde 50 % y Necrozma permitidos",
+      "puntos": [
+        "En los gimnasios de individuales y de dobles ya puedes usar a Mew, a Zygarde 50 % y a Necrozma en su forma normal. La habilidad Veleta también está permitida.",
+        "Siguen prohibidos Zygarde Completo, Necrozma Melena Crepuscular, Necrozma Alas del Alba y Ultra Necrozma.",
+        "Cómo lo notas: al preparar el combate de gimnasio, estos Pokémon ya no salen en rojo y puedes retar al líder con ellos."
+      ]
+    },
+    {
       "id": "2026-12-18-modpack-El-PC-muestra-tu-color-en-la-vista-de-todas-las-cajas",
       "fecha": "2026-12-18",
       "tipo": "modpack",
