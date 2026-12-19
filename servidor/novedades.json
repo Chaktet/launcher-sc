@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-19-servidor-Autofundido-ya-puedes-vender-lo-que-picas",
+      "fecha": "2026-12-19",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Autofundido: ya puedes vender lo que picas",
+      "puntos": [
+        "Con /autosmelt encendido, lo que picabas con el pico de minería no se podía vender en el mercado.",
+        "Ahora, con el pico de minería, el mineral entra crudo en tu inventario y lo puedes vender. Con cualquier otro pico se funde como siempre."
+      ]
+    },
+    {
       "id": "2026-12-19-servidor-La-vision-nocturna-del-clan-ya-no-parpadea",
       "fecha": "2026-12-19",
       "tipo": "servidor",
