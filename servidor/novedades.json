@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-19-servidor-La-vision-nocturna-del-clan-ya-no-parpadea",
+      "fecha": "2026-12-19",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La visión nocturna del clan ya no parpadea",
+      "puntos": [
+        "El potenciador de visión nocturna del clan se quedaba parpadeando sin parar. Ahora la ves fija mientras esté activo.",
+        "Los demás potenciadores de efecto del clan, como velocidad o regeneración, ya no se cortan un instante cada pocos segundos."
+      ]
+    },
+    {
       "id": "2026-12-19-servidor-Gimnasios-Mew-Zygarde-50-y-Necrozma-permitidos",
       "fecha": "2026-12-19",
       "tipo": "servidor",
