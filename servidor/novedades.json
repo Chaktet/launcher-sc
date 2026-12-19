@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-19-servidor-Te-avisamos-cuando-abre-una-partida",
+      "fecha": "2026-12-19",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Te avisamos cuando abre una partida",
+      "puntos": [
+        "Qué es: cuando abre una partida de un minijuego, del Royale o de un torneo, o cuando un grupo de Dungeons busca gente, te sale un aviso en el chat.",
+        "Cómo se usa: pulsa [ENTRAR] en el aviso para unirte. En Dungeons te abre la lista de grupos abiertos para que elijas uno.",
+        "Al apuntarte, un título en pantalla te confirma que ya estás dentro.",
+        "Ojo: si estás en un combate o ya juegas otra actividad, no te llegan. Para apagarlos, abre Ajustes en el PokéNav y busca «Avisos y pantalla»."
+      ]
+    },
+    {
       "id": "2026-12-19-servidor-Premio-por-abrir-funciones-del-PokeNav-que-nunca-usaste",
       "fecha": "2026-12-19",
       "tipo": "servidor",
