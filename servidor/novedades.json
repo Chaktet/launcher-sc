@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-19-modpack-2.10.3",
+      "fecha": "2026-12-19",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.10.3",
+      "titulo": "El PokéNav te enseña lo que está pasando",
+      "puntos": [
+        "Cómo lo notas: en el inicio del PokéNav, la tarjeta «Ahora» enseña las partidas abiertas y los grupos que buscan gente. Púlsala y te lleva a ella.",
+        "En Jugar, «Con otros» se parte en dos pestañas: «Partidas» (minijuegos, torneos, eventos y juegos del día) y «Comunidad» (clanes y ranking).",
+        "Las casillas de Dungeons, Minijuegos, Torneos, Expediciones y Safari te dicen si hay algo abierto en ese momento."
+      ]
+    },
+    {
       "id": "2026-12-19-servidor-Te-avisamos-cuando-abre-una-partida",
       "fecha": "2026-12-19",
       "tipo": "servidor",
