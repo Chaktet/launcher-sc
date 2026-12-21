@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-21-servidor-El-PokeBuilder-ya-explica-el-cambio-de-forma-regional",
+      "fecha": "2026-12-21",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El PokéBuilder ya explica el cambio de forma regional",
+      "puntos": [
+        "Al pulsar «Forma regional» en el PokéBuilder salía un texto de ayuda y tapaba el aviso sobre tu Pokémon.",
+        "Ahora lees qué cambia y qué movimientos olvida antes de pagar. Si tu Pokémon no puede cambiar de forma, te dice el motivo.",
+        "Cierra el juego y vuelve a abrirlo para recibir el arreglo."
+      ]
+    },
+    {
       "id": "2026-12-19-servidor-Guia-de-inicio-mas-corta-para-los-que-empiezan",
       "fecha": "2026-12-19",
       "tipo": "servidor",
