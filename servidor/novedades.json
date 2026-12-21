@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-21-servidor-Vuelven-las-normas-de-Gimnasios-y-premios-de-Expediciones",
+      "fecha": "2026-12-21",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Vuelven las normas de Gimnasios y premios de Expediciones",
+      "puntos": [
+        "En Gimnasios, «Normas» vuelve a enseñar qué Pokémon, objetos, movimientos y habilidades están prohibidos.",
+        "En Expediciones, entra en Récords y pulsa «Ver premios» para leer qué gana cada puesto del top del mes.",
+        "Las dos pantallas solo enseñaban un texto de ayuda. Cierra el juego y vuelve a abrirlo para recibir el arreglo."
+      ]
+    },
+    {
       "id": "2026-12-21-pack-SC-3.3.125",
       "fecha": "2026-12-21",
       "tipo": "pack",
