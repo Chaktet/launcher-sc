@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-21-pack-SC-3.3.127",
+      "fecha": "2026-12-21",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.127",
+      "titulo": "Kingambit ya no se cae al salir de la Poké Ball",
+      "puntos": [
+        "El Kingambit con la skin de las 25 medallas se doblaba hasta el suelo durante varios segundos cada vez que lo sacabas. Ahora sale de pie.",
+        "Al Chien-Pao con la skin de Navidad se le separaban las patas del cuerpo al sacarlo. También está arreglado.",
+        "Cierra el juego y vuelve a entrar desde el launcher para descargar el arreglo."
+      ]
+    },
+    {
       "id": "2026-12-21-pack-SC-3.3.126",
       "fecha": "2026-12-21",
       "tipo": "pack",
