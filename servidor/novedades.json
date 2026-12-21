@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-21-pack-SC-3.3.126",
+      "fecha": "2026-12-21",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.126",
+      "titulo": "Infernape Gear 5 estrena ataques propios",
+      "puntos": [
+        "Qué es: la skin Gear 5 de Infernape ahora se mueve al atacar. En los golpes físicos estira el brazo con un puño gigante; en los especiales salta, se infla y aplasta con los dos puños.",
+        "Cómo se usa: saca tu Infernape con la skin Gear 5 en un combate y usa cualquier ataque.",
+        "También tiene un grito nuevo, se rasca la oreja cuando está quieto y ya no se le hunden los pies en el suelo.",
+        "Otras 48 skins ya no se quedan con los brazos en cruz, entre ellas algunas de Marshadow, Plusle, Minun y Hariyama."
+      ]
+    },
+    {
       "id": "2026-12-21-servidor-Vuelven-las-normas-de-Gimnasios-y-premios-de-Expediciones",
       "fecha": "2026-12-21",
       "tipo": "servidor",
