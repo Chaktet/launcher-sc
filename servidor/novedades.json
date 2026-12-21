@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-21-pack-SC-3.3.125",
+      "fecha": "2026-12-21",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.125",
+      "titulo": "Tu skin se mantiene al megaevolucionar",
+      "puntos": [
+        "Si tu Pokémon lleva una skin que no tiene un diseño propio para su mega, ahora conserva la misma skin al megaevolucionar. Antes salía un diseño que no era el suyo, sobre todo en Charizard.",
+        "Con Gigamax pasa lo mismo: se ve tu skin de siempre.",
+        "Las skins que ya tenían su mega dibujada la siguen usando, y han vuelto 17 que no se veían.",
+        "Varias skins de Lucario, Lopunny, Blaziken, Gardevoir, Meowth y otros ya no caminan con los brazos en cruz."
+      ]
+    },
+    {
       "id": "2026-12-21-servidor-El-PokeBuilder-ya-explica-el-cambio-de-forma-regional",
       "fecha": "2026-12-21",
       "tipo": "servidor",
