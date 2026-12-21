@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-21-servidor-Torre-tus-curaciones-no-valen-con-el-equipo-prestado",
+      "fecha": "2026-12-21",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Torre: tus curaciones no valen con el equipo prestado",
+      "puntos": [
+        "En la Torre de Batalla se podían usar objetos propios para curar o revivir a los Pokémon prestados, como Revivir Máximo o Baya Zanama. Ya no: sale un aviso y el objeto no se gasta.",
+        "En la tienda de la Torre, un aura que ya tienes sale como «Comprada» y no puedes pagarla otra vez. Para ponértela o quitártela, escribe /lujo estelas."
+      ]
+    },
+    {
       "id": "2026-12-21-servidor-Royale-evoluciona-desde-el-resumen-de-tu-Pokemon",
       "fecha": "2026-12-21",
       "tipo": "servidor",
