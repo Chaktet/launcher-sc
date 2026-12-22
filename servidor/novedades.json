@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-PokeNav-iconos-y-botones-sin-bordes-de-colores",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "PokéNav: iconos y botones sin bordes de colores",
+      "puntos": [
+        "Muchos iconos y botones del PokéNav tenían un borde violeta, una línea blanca o un cuadro alrededor. Ya no lo tienen.",
+        "Se nota sobre todo en el modo oscuro y en tiendas como MTs, Licencias, Expediciones o Canje.",
+        "Los dibujos son los mismos y todo sigue en el mismo sitio."
+      ]
+    },
+    {
       "id": "formas-skins-menus-2212",
       "fecha": "2026-12-22",
       "tipo": "servidor",
