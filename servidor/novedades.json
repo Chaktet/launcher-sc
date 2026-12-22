@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-modpack-2.12.0",
+      "fecha": "2026-12-22",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.12.0",
+      "titulo": "El juego pesa 160 MB menos y ya no salen menús viejos",
+      "puntos": [
+        "A veces, si el servidor tardaba en contestar, se abría la versión antigua de un menú. Ahora el juego vuelve a pedir el menú nuevo él solo.",
+        "Hemos borrado los menús antiguos: el juego ocupa 160 MB menos y arranca unos segundos antes.",
+        "Cierra el juego y ábrelo desde el launcher para tenerlo.",
+        "Si instalaste el juego a mano hace semanas, ahora los menús te saldrán como cofres. Para ver los nuevos, descarga el launcher en servidorcobblemon.es/como-jugar."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Expediciones-los-enemigos-aguantan-y-pegan-menos",
       "fecha": "2026-12-22",
       "tipo": "servidor",
