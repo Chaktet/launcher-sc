@@ -140,6 +140,38 @@ const guard = rutas => ({
     ok(e === null, 'vetado el bueno y roto el otro: null (= descargar el nuestro)')
     ok(fs.existsSync(sistemaBueno), 'vetar no borra el Java del sistema')
 
+    // Ticket #0415: la búsqueda del sistema no termina nunca.
+    const libre = path.join(base, 'launcher-0415')
+    fs.mkdirSync(libre, { recursive: true })
+    const colgado = { ...guard(() => []), getValidatableJavaPaths: () => new Promise(() => {}) }
+    const guardia = p => Promise.race([p, new Promise(r => setTimeout(() => r('COLGADO'), 3000))])
+    ok(await guardia(ScJava.elegir(dataDir, libre, '>=21 <22', colgado)) === null, 'búsqueda colgada y sin el nuestro: null sin esperar (= descargar)')
+    ok(await guardia(ScJava.elegir(dataDir, libre, '>=21 <22', colgado, true, 200)) === null, 'búsqueda colgada como reserva: corta al llegar al tope')
+    // En Mac helios busca en Contents/Home: aquí exeDe va directo a bin, igual que el falso guard.
+    crearJava(propio)
+    e = await guardia(ScJava.elegir(dataDir, libre, '>=21 <22', colgado))
+    ok(e && e.path === propio, 'búsqueda colgada con el nuestro ya bajado: se usa el nuestro')
+
+    // Lo mismo en helios (parche 13): sin PowerShell y con una versión sin JavaHome en el registro.
+    if(process.platform === 'win32'){
+        const cp = require('child_process')
+        const execReal = cp.exec
+        let conPowershell = false
+        cp.exec = (...a) => { conPowershell = true; return execReal(...a) }
+        const { win32DriveMounts, Win32RegistryJavaDiscoverer } = require('helios-core/java')
+        ok((await win32DriveMounts()).length === 1 && !conPowershell, 'las unidades se miran sin abrir PowerShell')
+        cp.exec = execReal
+        const winreg = require('winreg')
+        const { keyExists, keys } = winreg.prototype
+        winreg.prototype.keyExists = function(cb){ setImmediate(() => cb(null, this.key.endsWith('JDK'))) }
+        winreg.prototype.keys = function(cb){
+            setImmediate(() => cb(null, [{ key: this.key + '\\21', get: (_n, c) => c(new Error('sin JavaHome'), null) }]))
+        }
+        const r = await guardia(new Win32RegistryJavaDiscoverer().discover())
+        ok(Array.isArray(r) && r.length === 0, 'versión de Java sin JavaHome en el registro: la búsqueda termina')
+        Object.assign(winreg.prototype, { keyExists, keys })
+    }
+
     // Reparación: anotar y repetida
     ok(ScJava.reparacionReciente(dirLauncher) === false, 'sin reparaciones: no es repetida')
     ok(ScJava.anotarReparacion(dirLauncher) === false, 'primera reparación: no repetida')

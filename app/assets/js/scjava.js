@@ -319,8 +319,50 @@ async function validateSelectedJvm(root, range, guard = require('helios-core/jav
  * @param {object} javaGuard funciones de helios-core/java (inyectadas para poder probarlo).
  * @param {boolean} permitirSistema forzar que valga uno del sistema (la descarga falló).
  */
-async function elegir(dataDir, dirLauncher, rango, javaGuard, permitirSistema = false){
-    const rutas = [...new Set(await javaGuard.getValidatableJavaPaths(dataDir))]
+async function elegir(dataDir, dirLauncher, rango, javaGuard, permitirSistema = false, topeMs = TOPE_BUSQUEDA){
+    // El nuestro se mira directamente en su carpeta: buscar los del sistema puede no terminar
+    // nunca y solo sirve de reserva (ticket #0415: JUGAR se quedaba en «Comprobando el sistema»).
+    const [propio] = await aptosDe(rutasPropias(dataDir, javaGuard), dirLauncher, rango, javaGuard)
+    if(propio != null){
+        return propio
+    }
+    if(!permitirSistema && !propioBloqueadoReciente(dirLauncher)){
+        return null
+    }
+    const rutas = await conTope(javaGuard.getValidatableJavaPaths(dataDir), topeMs)
+    if(rutas == null){
+        logger.warn(`Buscar Java en el sistema no terminó en ${topeMs / 1000} s: se sigue sin él.`)
+        return null
+    }
+    const [delSistema] = await aptosDe([...new Set(rutas)], dirLauncher, rango, javaGuard)
+    return delSistema || null
+}
+
+// De sobra para un disco lento; solo se llega aquí cuando nuestro Java no sirve.
+const TOPE_BUSQUEDA = 20 * 1000
+
+/** Resultado de la promesa, o null si no termina a tiempo. */
+function conTope(promesa, ms){
+    let reloj
+    return Promise.race([
+        promesa,
+        new Promise(resolve => { reloj = setTimeout(() => resolve(null), ms) })
+    ]).finally(() => clearTimeout(reloj))
+}
+
+/** Instalaciones de Java dentro de <datos>/runtime/<arquitectura>. */
+function rutasPropias(dataDir, javaGuard){
+    const dir = path.join(dataDir, 'runtime', process.arch)
+    try {
+        return fs.readdirSync(dir).map(n => path.join(dir, n))
+            .filter(raiz => fs.existsSync(javaGuard.javaExecFromRoot(raiz)))
+    } catch(_e){
+        return [] // todavía no se ha bajado
+    }
+}
+
+/** Las que arrancan, están enteras y no están vetadas; la mejor primero. */
+async function aptosDe(rutas, dirLauncher, rango, javaGuard){
     const ajustes = await javaGuard.resolveJvmSettings(rutas)
     const aptos = javaGuard.filterApplicableJavaPaths(compatibleSettings(ajustes), rango)
         .filter(d => {
@@ -341,11 +383,7 @@ async function elegir(dataDir, dirLauncher, rango, javaGuard, permitirSistema = 
             return true
         })
     javaGuard.rankApplicableJvms(aptos)
-    const propio = aptos.find(d => esPropio(javaGuard.javaExecFromRoot(d.path), dataDir))
-    if(propio != null){
-        return propio
-    }
-    return permitirSistema || propioBloqueadoReciente(dirLauncher) ? (aptos[0] || null) : null
+    return aptos
 }
 
 // Variables de entorno que Java lee SOLA y que ganan a nuestros argumentos.

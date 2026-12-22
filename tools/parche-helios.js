@@ -63,6 +63,7 @@
 //    error suelto de Node. got 11 lo daba por definitivo: no reintentaba, la descarga de un mod
 //    se perdía al primer corte y el reintento huérfano saltaba después como error sin capturar.
 // 12. JSON de Mojang con bytes originales y copia local sin red (1.21.4) · MojangIndexProcessor
+// 13. La búsqueda de Java no se queda esperando (ticket #0415) · JavaGuard
 const fs = require('fs')
 const path = require('path')
 
@@ -466,3 +467,30 @@ parchear(path.join('dl', 'mojang', 'MojangIndexProcessor.js'), MARCA_INDICE, s =
     + '        }\n'
     + '    }\n',
     'JSON.stringify(res.body)', 'MojangIndexProcessor.loadContentWithRemoteFallback'), 'JSON de Mojang con copia local')
+
+// --- 13. La búsqueda de Java no se queda esperando (ticket #0415) -----------------------
+// helios preguntaba las unidades a PowerShell sin tiempo máximo: si PowerShell no responde, JUGAR se
+// quedaba en «Comprobando el sistema» para siempre. Ahora solo se mira la unidad de Windows, sin
+// PowerShell (además lo puntúan los antivirus); un Java de otra unidad sale por JAVA_HOME o el registro.
+// Una versión de Java sin JavaHome en el registro tampoco terminaba: `res` llega nulo.
+const MARCA_BUSQUEDA = '/* sc-busqueda-java */'
+parchear(path.join('java', 'JavaGuard.js'), MARCA_BUSQUEDA, s => {
+    s = reemplazarTramo(s,
+        'async function win32DriveMounts() {',
+        'async function getPathsOnAllDrivesWin32(paths) {',
+        'async function win32DriveMounts() {\n'
+        + '    ' + MARCA_BUSQUEDA + '\n'
+        + '    return [(process.env.SystemDrive || \'C:\') + \'\\\\\'];\n'
+        + '}\n',
+        'powershell.exe', 'JavaGuard.win32DriveMounts')
+    s = reemplazarLiteral(s, 'const jHome = res.value;', 'const jHome = res?.value;', 'JavaGuard.js')
+    s = reemplazarLiteral(s,
+        'if (!jHome.includes(\'(x86)\')) {',
+        'if (jHome != null && !jHome.includes(\'(x86)\')) {',
+        'JavaGuard.js')
+    // Un java.exe que no contesta (antivirus analizándolo) se descarta al minuto.
+    return reemplazarLiteral(s,
+        '-XshowSettings:properties -version`)).stderr;',
+        '-XshowSettings:properties -version`, { timeout: 60000, windowsHide: true })).stderr;',
+        'JavaGuard.js')
+}, 'búsqueda de Java sin PowerShell y con tiempo máximo')
