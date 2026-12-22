@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-21-servidor-Quien-es-quien-para-jugar-entre-amigos",
+      "fecha": "2026-12-21",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "¿Quién es quién? para jugar entre amigos",
+      "puntos": [
+        "Qué es: un modo del minijuego ¿Quién es quién? sin respuestas del juego. Preguntas a tu amigo por voz o por chat y decides tú si te fías de lo que contesta.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar, Minijuegos y ¿Quién es quién? Elige «Entre amigos», pulsa «Retar a un amigo» y busca su nombre en la lista.",
+        "En tu turno haces una pregunta, vas tachando a mano los Pokémon que descartas y pasas el turno. Si crees saber cuál es el secreto de tu amigo, pulsa «Adivinar».",
+        "El juego solo comprueba si has acertado. Si aciertas, ganas. Si fallas, pierdes el turno.",
+        "Al terminar se ven los dos Pokémon secretos, y ahí se descubre quién ha mentido. Este modo se juega siempre sin apuesta.",
+        "También hemos limpiado los iconos de este minijuego, que tenían manchas moradas en los bordes y se notaban sobre todo con el tema oscuro."
+      ]
+    },
+    {
       "id": "2026-12-21-servidor-Torre-tus-curaciones-no-valen-con-el-equipo-prestado",
       "fecha": "2026-12-21",
       "tipo": "servidor",
