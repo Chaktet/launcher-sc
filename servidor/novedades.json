@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-18-minijuegos-para-retar-a-los-lideres-de-gimnasio",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "18 minijuegos para retar a los líderes de gimnasio",
+      "puntos": [
+        "Qué es: para ponerte en la cola de un líder ahora necesitas un pase de gimnasio. Se gana superando un minijuego corto con tiempo límite.",
+        "Cómo se usa: en el PokéNav abre Gimnasios, entra en la pestaña Pase y pulsa «Jugar ahora». También vale escribir /pase. Te toca uno de los 18 minijuegos al azar.",
+        "Hay tiro con arco, buceo, un laberinto, una torre con lava, una carrera sobre Lapras, Diglett que asoman de sus agujeros y doce más. Cada uno tiene su propio mapa.",
+        "Un pase sirve para un combate con cualquier líder, en Kanto o en Kalos. Se gasta al empezar el combate: mientras esperas en la cola lo conservas.",
+        "Si el combate se anula o es el líder quien abandona, te devolvemos el pase.",
+        "Puedes jugar todas las veces que quieras y guardar hasta 3 pases. Si fallas varias veces seguidas, el juego te da más tiempo."
+      ]
+    },
+    {
       "id": "2026-12-22-modpack-2.11.0",
       "fecha": "2026-12-22",
       "tipo": "modpack",
