@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Arena-Pokemon-la-camara-ya-no-da-tirones",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Arena Pokémon: la cámara ya no da tirones",
+      "puntos": [
+        "La cámara se sacudía cada vez que pegabas o te pegaban. Ahora sigue a tu Pokémon sin esos tirones.",
+        "Maremoto, la definitiva de Blastoise, era un anillo blanco. Ahora se ve como una ola de agua que crece a su alrededor.",
+        "En el menú de Arena, Alakazam salía verdoso. Ahora los Pokémon se ven con sus colores."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-18-minijuegos-para-retar-a-los-lideres-de-gimnasio",
       "fecha": "2026-12-22",
       "tipo": "servidor",
