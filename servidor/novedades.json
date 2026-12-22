@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-vermega-mira-la-mega-de-tu-Pokemon-sin-la-piedra",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "/vermega: mira la mega de tu Pokémon sin la piedra",
+      "puntos": [
+        "Qué es: un comando para ver el diseño mega de tus Pokémon fuera de combate, sin tener su megapiedra. Lo tienen los rangos Ultra, Legendario, Élite, Maestro y Mega.",
+        "Cómo se usa: saca al Pokémon y escribe /vermega en el chat. Si tiene más de una mega, como Charizard, repítelo para ver la otra. Con /vermega quitar vuelve a su forma normal.",
+        "Ojo: solo cambia el aspecto, no sus estadísticas. Al entrar en un combate o guardarlo vuelve a su forma normal. Megaevolucionar en combate funciona igual que antes."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Arena-Pokemon-la-camara-ya-no-da-tirones",
       "fecha": "2026-12-22",
       "tipo": "servidor",
