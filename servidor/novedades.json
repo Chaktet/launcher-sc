@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Cambios-en-los-minijuegos-del-pase-de-gimnasio",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Cambios en los minijuegos del pase de gimnasio",
+      "puntos": [
+        "Cómo lo notas: al empezar cada minijuego sale un cartel con tres líneas que te dicen qué hacer. Si ya lo sabes, haz clic y empieza la cuenta atrás.",
+        "Pedido de bayas: había bayas tan parecidas que era fácil fallar. Ahora cada una tiene su color y su forma, y el pedido lleva sus nombres.",
+        "Simón de colores: empieza con tres notas y más despacio. Cada ronda tiene una nota más y va algo más rápida.",
+        "Sube que quema: camino nuevo, con columnas sobre la lava, una chimenea dentro del volcán y losas grises que se rompen al pisarlas.",
+        "Luz roja, luz verde: la avenida es más larga. A veces Gengar no se giraba para mirarte; ahora se gira siempre. El suelo de hielo y las rocas tienen tableros más grandes.",
+        "Botón Revisar, en Gimnasios: ahora dice si tu equipo es válido y qué tienes que cambiar en cada Pokémon."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-vermega-mira-la-mega-de-tu-Pokemon-sin-la-piedra",
       "fecha": "2026-12-22",
       "tipo": "servidor",
