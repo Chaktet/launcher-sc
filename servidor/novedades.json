@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Si-tu-rango-caduca-tus-objetos-van-al-Buzon",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Si tu rango caduca, tus objetos van al Buzón",
+      "puntos": [
+        "Los baúles de /vault que te da tu rango se cierran cuando caduca, y antes lo que tenías dentro se quedaba encerrado hasta volver a comprarlo.",
+        "Ahora esos objetos llegan solos a tu Buzón al minuto de entrar en Kanto o Kalos. También vale si tu rango caducó hace tiempo.",
+        "Cómo se usa: escribe /buzon y saca tus objetos. El baúl 1 y los que sigas teniendo no se tocan.",
+        "Ojo: si te cambiaste el nombre con /nick y tu rango ya no lo incluye, vuelves a tener tu nombre real."
+      ]
+    },
+    {
       "id": "2026-12-22-pack-SC-3.3.131",
       "fecha": "2026-12-22",
       "tipo": "pack",
