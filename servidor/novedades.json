@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Dungeons-y-Safari-ahora-se-pagan-con-energia",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Dungeons y Safari ahora se pagan con energía",
+      "puntos": [
+        "Qué es: para entrar en una dungeon ya no necesitas llave, y el Safari ya no cuesta ₽. Las dos cosas se pagan con tu energía.",
+        "Cómo se usa: abre Dungeons o Zona Safari desde Jugar en el PokéNav, o escribe /dungeons o /safari. Antes de entrar ves cuánto cuesta y cuánta energía tienes.",
+        "Dungeons: la primera del día cuesta 3 de energía y cada una siguiente, 1 más, hasta 8. Si la partida se cancela por un fallo del servidor, te la devolvemos.",
+        "Safari: la primera visita del día cuesta 2 de energía y cada una siguiente, 1 más, hasta 6. Con el Pase Guardabosques, la primera es gratis y las demás cuestan la mitad.",
+        "Tus fragmentos sirven: en Dungeons, «Cambiar fragmentos», 9 de cualquier tipo valen 1 ficha. Cada llave antigua también vale 1 ficha.",
+        "Ojo: los 9 fragmentos diarios ya no se recogen en el menú. Ahora te los llevas con tu primera victoria del día en Dungeons."
+      ]
+    },
+    {
       "id": "2026-12-22-modpack-2.11.1",
       "fecha": "2026-12-22",
       "tipo": "modpack",
