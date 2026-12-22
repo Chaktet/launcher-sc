@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-pack-SC-3.3.131",
+      "fecha": "2026-12-22",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.131",
+      "titulo": "Tinkaton Digital 2 vuelve a ser 2D",
+      "puntos": [
+        "La skin Digital 2 de Tinkaton se veía como un modelo 3D de colores. Vuelve a ser una silueta negra plana con el borde brillante, y la shiny lleva el borde rojo.",
+        "Volcarona, Kleavor y Arcanine de Pilares que se veían como el Pokémon normal ya muestran su skin."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-PokeNav-iconos-y-botones-sin-bordes-de-colores",
       "fecha": "2026-12-22",
       "tipo": "servidor",
