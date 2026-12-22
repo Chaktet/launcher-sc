@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-modpack-2.11.0",
+      "fecha": "2026-12-22",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.11.0",
+      "titulo": "PokéNav: elige el modo de juego y la moneda",
+      "puntos": [
+        "Cómo lo notas: Jugar, Mi equipo, Premios, Ir a y Mis cosas se abren con todo a la vista, sin ir pestaña por pestaña. Desliza hacia abajo, o pulsa una sección de la izquierda para ver solo lo suyo.",
+        "En Jugar hay un selector, «Modo de juego». Elige Raids, Dungeons, Zona Safari, Minijuegos, Casino u otro, y verás solo sus opciones.",
+        "Los gimnasios, las cacerías, la minería, la pesca y los clanes están en el modo «Clásico», que es el que sale al entrar.",
+        "En Tiendas eliges con qué moneda pagas. Salen solo las tiendas que la aceptan y, arriba, cuánto tienes de ella.",
+        "Ojo: si no ves el cambio, cierra el juego y vuelve a abrirlo desde el launcher."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Raids-arena-nueva-con-gradas-en-un-cenote-de-selva",
       "fecha": "2026-12-22",
       "tipo": "servidor",
