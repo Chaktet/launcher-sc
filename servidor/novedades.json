@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "dia-uber-viernes-entero",
+      "fecha": "2026-12-21",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El Día Uber de los gimnasios dura ahora todo el viernes",
+      "puntos": [
+        "Cada viernes, los gimnasios dejan usar casi todos los legendarios que el resto de la semana están prohibidos. Antes duraba 12 horas y ahora dura las 24 horas del viernes.",
+        "Cómo lo notas: escribe /gimnasios y entra en los gimnasios abiertos. Verás cuánto falta para el Día Uber, o cuánto queda si ya ha empezado.",
+        "Unos pocos siguen prohibidos ese día. Si llevas alguno, el juego te dice cuál tienes que cambiar antes del combate."
+      ]
+    },
+    {
       "id": "2026-12-21-servidor-Quien-es-quien-para-jugar-entre-amigos",
       "fecha": "2026-12-21",
       "tipo": "servidor",
