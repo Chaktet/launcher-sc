@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "formas-skins-menus-2212",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Tus Pokémon salen con su skin y su forma en más pantallas",
+      "puntos": [
+        "En la Herrería, los peluches, las transformaciones, las evoluciones y el PokéBuilder, un Pokémon regional con skin podía salir sin la skin o sin su forma regional. Ahora se ve con las dos.",
+        "Oricorio Pa'u y los Unown «!» y «?» salían dibujados con otra forma al vender, en el Wonder Trade, en la Pokédex del servidor, en tu perfil y en los torneos. Ahora sale la forma correcta.",
+        "El fallo era solo del dibujo de las pantallas: tus Pokémon nunca cambiaron."
+      ]
+    },
+    {
       "id": "dia-uber-viernes-entero",
       "fecha": "2026-12-21",
       "tipo": "servidor",
