@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-modpack-2.11.1",
+      "fecha": "2026-12-22",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.11.1",
+      "titulo": "Los menús ya tienen el borde entero",
+      "puntos": [
+        "A casi todos los menús les faltaba la línea negra de arriba y tenían huecos en el lado izquierdo. Ya salen enteros.",
+        "Se nota en la Tienda SCC, la Ruleta, los cosméticos, el buzón y el resto de menús, también en modo oscuro."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Cambios-en-los-minijuegos-del-pase-de-gimnasio",
       "fecha": "2026-12-22",
       "tipo": "servidor",
