@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Mineria-subes-de-nivel-y-consigues-planos-mucho-antes",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minería: subes de nivel y consigues planos mucho antes",
+      "puntos": [
+        "Cómo lo notas: los primeros niveles de /mineria piden mucha menos experiencia. Si ya habías picado, pica un bloque más con tu pico de minería y subirás al nivel que te toca. Nadie baja.",
+        "Los planos, que hacen falta para fabricar los picos del T3 en adelante, salen de cualquier mena. Antes cada uno pedía un bloque distinto y muchos más.",
+        "En /mineria, sección Planos, ves cuántas menas te faltan para que el siguiente te salga seguro. Lo que ya habías picado cuenta.",
+        "En /mineria, sección Contratos, ya puedes aceptar encargos desde el nivel 2 (antes, el 5). Si uno pide piedra, también valen la pizarra, el granito, la toba o la arenisca que hayas picado tú.",
+        "Aparecen más vetas ricas y geodas mientras picas. Como salen más a menudo, cada una da la mitad de Polvo.",
+        "Para fabricar el pico T4 basta una gema T1. Antes pedía una T2."
+      ]
+    },
+    {
       "id": "2026-12-22-modpack-2.12.0",
       "fecha": "2026-12-22",
       "tipo": "modpack",
