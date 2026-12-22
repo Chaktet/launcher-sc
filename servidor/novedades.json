@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Expediciones-los-enemigos-aguantan-y-pegan-menos",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Expediciones: los enemigos aguantan y pegan menos",
+      "puntos": [
+        "Desde finales de noviembre, los Pokémon que salen por oleadas tenían tanta vida y pegaban tan fuerte que mucha gente caía en la primera fase.",
+        "En Fácil, Normal, Difícil y Experto tienen ahora mucha menos vida y hacen menos daño. Cada dificultad sigue siendo más dura que la anterior.",
+        "Cómo lo notas: entra desde Expediciones en el PokéNav o escribe /expedicion y elige dificultad. Las oleadas caen antes y cada golpe te quita menos.",
+        "Si es tu primera vez, empieza por Fácil. En grupo se gana bastante más que en solitario.",
+        "Ojo: los minijefes, los jefes, los premios y la energía que cuesta entrar siguen igual. La dificultad Extrema tampoco cambia."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Dungeons-y-Safari-ahora-se-pagan-con-energia",
       "fecha": "2026-12-22",
       "tipo": "servidor",
