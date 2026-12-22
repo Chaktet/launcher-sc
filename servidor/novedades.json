@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Raids-arena-nueva-con-gradas-en-un-cenote-de-selva",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Raids: arena nueva con gradas en un cenote de selva",
+      "puntos": [
+        "Qué es: las raids pasan a un pozo de selva enorme, con el jefe en un altar en el centro y gradas alrededor.",
+        "Cómo se usa: abre las raids en el PokéNav y pulsa «Ir a la raid». Apareces en el pasillo de entrada, mirando al jefe.",
+        "Se combate desde cualquier grada, sin bajar: mira al jefe y pulsa R.",
+        "Si tienes rango con zona VIP, el botón «Ir a la zona VIP» te deja en un palco solo para VIP, a pocos pasos del jefe.",
+        "Si juegas sin el launcher, baja junto al jefe para empezar el combate."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Si-tu-rango-caduca-tus-objetos-van-al-Buzon",
       "fecha": "2026-12-22",
       "tipo": "servidor",
