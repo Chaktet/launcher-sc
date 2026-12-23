@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Aromas-el-Agricultor-atrae-Pokemon",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Aromas: el Agricultor atrae Pokémon",
+      "puntos": [
+        "Qué es: el Agricultor ya puede convertir flores y mentas en aromas. Si usas uno, durante 10 minutos te salen más Pokémon salvajes de un tipo, solo a ti.",
+        "Cómo se usa: desde el nivel 25 tienes un alambique junto a la entrada de tu campo. Haz clic en él, elige un aroma y sigue los tres pasos. Después lo usas, lo guardas o lo vendes.",
+        "Hay 18 aromas, uno para cada tipo de Pokémon. Cada uno pide tres ingredientes que plantas en tu campo, como menta roja, amapola y diente de león para el de fuego.",
+        "Para ver los que puedes hacer, abre el PokéNav, entra en Jugar, luego en Oficios y en Agricultor, y ve a «Mi campo». La pestaña «Aromas» te dice qué te falta para cada uno.",
+        "Si usas varios aromas del mismo tipo, el tiempo se suma hasta 30 minutos. No cambian la probabilidad de shiny ni atraen legendarios."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Cinco-oficios-nuevos-para-elegir",
       "fecha": "2026-12-23",
       "tipo": "servidor",
