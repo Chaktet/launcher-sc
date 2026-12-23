@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Oficios-el-PokeNav-y-el-hambre-arreglados",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Oficios: el PokéNav y el hambre, arreglados",
+      "puntos": [
+        "Al trabajar, la herramienta del oficio tapaba el PokéNav y no se podía abrir. Ahora está siempre en la última casilla de la barra: elígela y haz clic derecho. La herramienta vuelve sola a tu mano.",
+        "Trabajando en un oficio no se puede comer, y quien llegaba con hambre no podía correr. Ahora no pasas hambre mientras trabajas. Al salir tienes la misma comida que traías.",
+        "El cartel que te ofrece un minijuego desaparecía en cuanto seguías trabajando. Ahora espera a que termines lo que estás haciendo y vuelve a salir."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Entrena-contra-una-IA-antes-de-retar-al-lider",
       "fecha": "2026-12-23",
       "tipo": "servidor",
