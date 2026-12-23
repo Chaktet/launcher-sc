@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-modpack-Raids-la-R-llega-al-jefe-con-gente-delante",
+      "fecha": "2026-12-23",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Raids: la R llega al jefe con gente delante",
+      "puntos": [
+        "Antes, si otro jugador o su Pokémon estaba entre tú y el jefe, la R iba a él y tu combate no empezaba.",
+        "Ahora mira al jefe y pulsa R (en el móvil, el botón «Lanzar»): empieza tu combate aunque tengas a alguien delante.",
+        "Abre el juego desde el launcher o la app para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Expediciones-los-enemigos-ya-no-se-van-en-plena-pelea",
       "fecha": "2026-12-23",
       "tipo": "servidor",
