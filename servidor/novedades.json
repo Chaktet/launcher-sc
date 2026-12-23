@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Cinco-oficios-nuevos-para-elegir",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Cinco oficios nuevos para elegir",
+      "puntos": [
+        "Qué es: cinco oficios más, trece en total. Son Fotógrafo, Peluquero, Ranger, Tendero y Mecánico. Trabajas, vendes lo que consigues y ganas dinero, igual que en los otros ocho.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y luego en Oficios, elige uno y pulsa «Ir a trabajar». En Villa Faena, el pueblo de los oficios, cada uno tiene su puesto.",
+        "Fotógrafo: haces fotos a los Pokémon de un parque natural y completas un álbum de 108 especies. Peluquero: peinas a cada Pokémon como en la foto que trae y coleccionas 204 estilos.",
+        "Ranger: cuidas un refugio de Pokémon y, cuando la radio avisa, vas a ayudar al que tiene un problema. Tendero: llevas una tienda, pones tus precios y regateas con los clientes.",
+        "Mecánico: arreglas las máquinas de un barrio eléctrico con la ayuda de Rotom. De vez en cuando se va la luz y hay que unir los cables para que vuelva, solo o entre varios.",
+        "Cada oficio tiene sus niveles, sus mejoras y sus minijuegos. Puedes cambiar de uno a otro cuando quieras: no pierdes lo que llevas."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Oficios-los-minijuegos-te-dicen-que-hacer",
       "fecha": "2026-12-23",
       "tipo": "servidor",
