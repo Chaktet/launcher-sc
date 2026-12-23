@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Torre-dificultad-progresiva",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Torre de Batalla: dificultad progresiva y 515 Pokémon",
+      "puntos": [
+        "Cómo funciona ahora: los rivales de la Torre de Batalla empiezan fáciles y se ponen más difíciles en cada piso y en cada zona. El jefe del piso 7 es el más duro de su zona.",
+        "Cómo entrar: desde el PokéNav o con /torre.",
+        "Entre los Pokémon que te prestan y los de los rivales ya hay 515 distintos. Antes eran unos 250.",
+        "Los Pokémon prestados llegan entrenados del todo, así que pegan y aguantan más. Antes venían sin entrenar. Si robas o cambias un Pokémon del rival, se queda con los ataques que usó contra ti.",
+        "En cooperativo los rivales tienen la misma dificultad que en solitario. Antes jugaban siempre al máximo.",
+        "Ya no salen como premio de piso objetos que no servían de nada o hacían daño a tu Pokémon, como la Toxisfera."
+      ]
+    },
+    {
       "id": "2026-12-23-modpack-Raids-la-R-llega-al-jefe-con-gente-delante",
       "fecha": "2026-12-23",
       "tipo": "modpack",
