@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Raids-Huir-ya-te-saca-del-combate",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Raids: «Huir» ya te saca del combate",
+      "puntos": [
+        "Antes, al pulsar «Huir» en el combate contra un jefe de raid seguías dentro, y para salir tenías que alejarte 130 bloques.",
+        "Ahora sales del combate al momento, estés donde estés.",
+        "Si sales con el equipo herido, sigue contando como caída: esperas un poco, o pagas, y vuelves a entrar."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Legendarios-tu-copia-ya-no-sale-encima-de-las-demas",
       "fecha": "2026-12-23",
       "tipo": "servidor",
