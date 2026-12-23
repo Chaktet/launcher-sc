@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Expediciones-los-enemigos-ya-no-se-van-en-plena-pelea",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Expediciones: los enemigos ya no se van en plena pelea",
+      "puntos": [
+        "A una expedición entras con /expedicion o desde Expediciones en el PokéNav, y te enfrentas a oleadas de enemigos por fases.",
+        "Los enemigos que te perseguían desaparecían y volvían lejos de ti cada pocos segundos, sobre todo en la de Dragón. Ahora se quedan peleando contigo.",
+        "El botón «Salir de la expedición», que aparece en el chat mientras juegas una, no hacía nada al pulsarlo. Ahora te saca de la partida.",
+        "En la pantalla donde eliges dificultad, la vida y el daño de los enemigos se comparan con Normal: «vida x2» es el doble que en Normal."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Picar-en-el-Nether-y-en-el-End-ya-cuenta-para-Mineria",
       "fecha": "2026-12-22",
       "tipo": "servidor",
