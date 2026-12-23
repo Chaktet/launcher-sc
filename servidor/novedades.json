@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Legendarios-tu-copia-ya-no-sale-encima-de-las-demas",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Legendarios: tu copia ya no sale encima de las demás",
+      "puntos": [
+        "Al terminar una cacería, las copias del legendario salían todas en el mismo bloque y tu ball podía chocar con la de otro jugador.",
+        "Ahora se reparten alrededor del sitio, cada una en su hueco.",
+        "Otro arreglo, en la ruleta del casino: ahora sí sale un cohete de celebración encima de ti cuando ganas."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Torre-dificultad-progresiva",
       "fecha": "2026-12-23",
       "tipo": "servidor",
