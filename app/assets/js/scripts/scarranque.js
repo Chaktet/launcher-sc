@@ -11,6 +11,12 @@ let hasRPC = false
 const GAME_JOINED_REGEX = /\[.+\]: Sound engine started/
 const GAME_LAUNCH_REGEX = /^\[.+\]: (?:MinecraftForge .+ Initialized|ModLauncher .+ starting: .+|Loading Minecraft .+ with Fabric Loader .+)$/
 const MIN_LINGER = 5000
+// Tiempo máximo sin noticias del proceso que verifica y descarga (scvigila.js). Al verificar solo
+// avisa al acabar cada bloque, y al descargar, cada 1 %: por eso son tan largos.
+const SC_SILENCIO_VERIFICAR_MS = 6 * 60 * 1000
+const SC_SILENCIO_DESCARGAR_MS = 15 * 60 * 1000
+// Minecraft escribe su primera línea en 5-20 s; en un PC muy lento, menos de un minuto.
+const SC_SIN_SENAL_MS = 150 * 1000
 
 // ---------------------------------------------------------------------------
 // Modo conexión lenta · para redes que se caen al descargar
@@ -682,9 +688,9 @@ async function scDlAsyncInterno(login = true) {
     setLaunchDetails(Lang.queryJS('landing.dlAsync.validatingFileIntegrity'))
     let invalidFileCount = 0
     try {
-        invalidFileCount = await fullRepairModule.verifyFiles(percent => {
+        invalidFileCount = await ScVigila.conVigilancia(fullRepairModule.verifyFiles(percent => {
             setLaunchPercentage(percent)
-        })
+        }), fullRepairModule.childProcess, SC_SILENCIO_VERIFICAR_MS)
         setLaunchPercentage(100)
     } catch (err) {
         scFalloGestionado = true
@@ -706,9 +712,9 @@ async function scDlAsyncInterno(login = true) {
         setLaunchPercentage(0)
         scDlInicio(scBytesPendientes)
         try {
-            await fullRepairModule.download(percent => {
+            await ScVigila.conVigilancia(fullRepairModule.download(percent => {
                 setDownloadPercentage(percent)
-            })
+            }), fullRepairModule.childProcess, SC_SILENCIO_DESCARGAR_MS)
             setDownloadPercentage(100)
             scDlFin()
         } catch(err) {
@@ -849,6 +855,7 @@ async function scDlAsyncInterno(login = true) {
         const scInicioPartida = Date.now()
 
         const scAnotarSalida = function(data){
+            scParaSinSenal()
             scSalidaError.push(data)
             // stdout es mucho más hablador que stderr, así que se guarda más
             // margen; lo que importa siempre está al final.
@@ -862,6 +869,19 @@ async function scDlAsyncInterno(login = true) {
         // que no pasaba nada → la gente pulsaba JUGAR varias veces).
         let scHito = -1
         let scMargenHitos = null
+        // El juego nació pero no escribe nada: algo lo retiene (casi siempre el antivirus
+        // analizándolo) y la barra se quedaba en «Abriendo Minecraft» sin explicación.
+        let scSinSenal = null
+        const scParaSinSenal = () => {
+            if(scSinSenal == null){
+                return
+            }
+            clearTimeout(scSinSenal)
+            scSinSenal = null
+            if(typeof scCerrarAviso === 'function'){
+                scCerrarAviso('juego-sin-senal')
+            }
+        }
         // Barra progresiva: fase actual, cuándo empezó, lo medido y el último % pintado.
         const scEsperado = scDuracionesFases()
         const scMedido = []
@@ -1002,6 +1022,17 @@ async function scDlAsyncInterno(login = true) {
             }
             proc = scLanzado.juego != null ? scLanzado.juego : pb.build()
             const scJuegoActual = proc
+            scSinSenal = setTimeout(() => {
+                loggerLaunchSuite.warn(`Minecraft lleva ${SC_SIN_SENAL_MS / 1000} s abierto sin escribir nada.`)
+                if(typeof scMostrarAviso === 'function'){
+                    scMostrarAviso({
+                        clave: 'juego-sin-senal',
+                        kicker: Lang.queryJS('landing.launch.sinSenalKicker'),
+                        titulo: Lang.queryJS('landing.launch.sinSenalTitulo'),
+                        texto: Lang.queryJS('landing.launch.sinSenalTexto')
+                    })
+                }
+            }, SC_SIN_SENAL_MS)
             // El juego sobrevive al launcher (launchDetached): se anota en disco para
             // reconocerlo si el launcher se reabre con él aún abierto.
             const scPid = proc.pid
@@ -1036,6 +1067,7 @@ async function scDlAsyncInterno(login = true) {
             proc.on('error', scAlFallarProceso)
             function scAlFallarProceso(err){
                 loggerLaunchSuite.error('El proceso del juego no pudo arrancar.', err)
+                scParaSinSenal()
                 scParaAnimacion()
                 toggleLaunchArea(false)
                 proc = null
@@ -1049,6 +1081,7 @@ async function scDlAsyncInterno(login = true) {
             // sigue protegido por la marca de ScJuegoAbierto si el juego vive.
             proc.on('perdido', () => {
                 loggerLaunchSuite.warn('Se perdió el vigilante del juego.')
+                scParaSinSenal()
                 clearTimeout(scMargenHitos)
                 scParaAnimacion()
                 toggleLaunchArea(false)
@@ -1061,6 +1094,7 @@ async function scDlAsyncInterno(login = true) {
 
             // Si el juego muere o se cierra, restaurar el botón JUGAR.
             proc.on('close', (code, _signal, resultado) => {
+                scParaSinSenal()
                 clearTimeout(scMargenHitos)
                 scParaAnimacion()
                 toggleLaunchArea(false)

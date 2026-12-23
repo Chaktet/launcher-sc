@@ -41,6 +41,12 @@ let scPuertaReloj = null          // intervalo de la cuenta atrás en 'lista'
 let scPuertaToastHecho = ''       // versión ya avisada por notificación de Windows
 let scPuertaRelojBarra = null     // intervalo de la barra estimada al instalar
 let scPuertaVigiaInstalar = null  // tiempo límite de "Actualizando el launcher…"
+let scPuertaVigiaDescarga = null  // tiempo máximo sin noticias de la descarga
+
+// La descarga por la red de Electron no lleva tiempo máximo: parada, dejaba JUGAR tapado para siempre
+// y sin ningún botón. Pasado esto sin un solo aviso salen Reintentar, la web y «Jugar sin actualizar»;
+// si la descarga vuelve a moverse, la puerta sigue sola.
+const SC_PUERTA_LIMITE_DESCARGA = 120000
 
 // 1.17.21: si pasado este tiempo esta ventana sigue viva, el instalador no arrancó (quitAndInstall
 // cierra el launcher antes de instalar). Un jugador con un PC lento se quedó con la barra en
@@ -325,6 +331,13 @@ function scPuertaPinta(estado, extra = {}){
     if(estado !== 'lista'){
         scPuertaParaCuenta()
     }
+    clearTimeout(scPuertaVigiaDescarga)
+    if(estado === 'disponible' || estado === 'descargando'){
+        scPuertaVigiaDescarga = setTimeout(() => {
+            console.warn('[SC Puerta] La descarga de la actualización no avanza.')
+            scPuertaPinta('error')
+        }, SC_PUERTA_LIMITE_DESCARGA)
+    }
     if(estado !== 'instalando'){
         clearTimeout(scPuertaVigiaInstalar)
         scPuertaVigiaInstalar = null
@@ -381,8 +394,12 @@ function scPuertaPinta(estado, extra = {}){
         q('#scPuertaPct').textContent = ''
         barra = false
     } else if(estado === 'error'){
-        titulo = scPuertaTxt('tituloError', 'No se pudo descargar la actualización')
-        desc = scPuertaTxt('descError', 'Puede ser la conexión o el antivirus. Vuelve a intentarlo o descarga el launcher nuevo desde la web.')
+        titulo = extra.firma
+            ? scPuertaTxt('tituloFirma', 'Windows no puede comprobar la actualización')
+            : scPuertaTxt('tituloError', 'No se pudo descargar la actualización')
+        desc = extra.firma
+            ? scPuertaTxt('descFirma', 'Reintentar no lo va a arreglar. Descarga el launcher desde la web e instálalo encima del que tienes: tus cuentas, mods y mundos se quedan.')
+            : scPuertaTxt('descError', 'Puede ser la conexión o el antivirus. Vuelve a intentarlo o descarga el launcher nuevo desde la web.')
         boton = scPuertaTxt('botonError', 'Reintentar')
         web = scPuertaTxt('enlaceWeb', 'Descargar el launcher desde la web')
         saltar = scPuertaTxt('saltar', 'Jugar sin actualizar')
@@ -491,7 +508,9 @@ function scPuerta(evento, info){
                 // Solo si estaba esperando una descarga: un fallo al buscar (sin red al
                 // arrancar) no debe tapar nada, y una ya descargada sigue valiendo.
                 if(scPuertaEstado === 'disponible' || scPuertaEstado === 'descargando'){
-                    scPuertaPinta('error')
+                    // Windows con PowerShell estropeado: no puede leer la firma del instalador y falla
+                    // siempre (ticket #0415). La única salida es instalarlo a mano.
+                    scPuertaPinta('error', { firma: /Get-AuthenticodeSignature/.test(String(info != null && info.message || '')) })
                 }
                 break
         }

@@ -36,6 +36,7 @@ const ScVigilante             = require('./assets/js/scvigilante')
 const ScRendimiento           = require('./assets/js/screndimiento')
 const ScBorrados              = require('./assets/js/scborrados')
 const ScJava                  = require('./assets/js/scjava')
+const ScVigila                = require('./assets/js/scvigila')
 const { validateSelectedJvm } = ScJava
 
 // Launch Elements
@@ -212,6 +213,12 @@ document.getElementById('launch_button').addEventListener('click', async e => {
         // espera a la detección del antivirus y un doble clic lanzaría el juego debajo.
         seguir = !(await scAvisarJuegoPrevioAbierto()) && scComprobacionesPrevias()
             && !(await scAvisarArchivosBorrados())
+    } catch(err) {
+        // Son comprobaciones de ayuda: si una falla, se juega igual. Sin este catch el clic en
+        // JUGAR no hacía nada y no se decía nada (ticket #0415). El juego ya abierto lo vuelve a
+        // mirar dlAsync antes de lanzar.
+        loggerLanding.error('Fallo en las comprobaciones previas; se sigue con el arranque.', err)
+        seguir = true
     } finally {
         scComprobandoJugar = false
     }

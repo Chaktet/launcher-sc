@@ -407,6 +407,26 @@ Con un fallo de certificado, `scDiagnosticarTls()` lee el certificado que presen
 
 Máximo dos cambios automáticos de ruta por sesión (`SC_MAX_CAMBIOS_RUTA`), para que un fallo que no se arregla así no se convierta en un bucle. Volver a la normal cuando falla la directa no cuenta como cambio, y con el tope agotado se sigue diagnosticando, para que el mensaje sea del fallo actual.
 
+## Se queda parado sin ningún error (desde 1.21.6)
+
+«Comprobando el sistema 0 %» para siempre en la 1.21.5 o anterior (ticket #0415) es la búsqueda de Java esperando a un
+PowerShell estropeado. No son los drivers ni el perfil. Que instale la versión nueva a mano: en esos PC la actualización
+automática también falla (`Get-AuthenticodeSignature` en `launcher.log`).
+
+Desde la 1.21.6 cada paso tras JUGAR tiene un tiempo máximo y acaba en un código:
+
+| Paso | Máximo | Sale como |
+|---|---|---|
+| Buscar Java del sistema (solo si el nuestro falla) | 20 s | se sigue sin él |
+| Comprobar que Java arranca | 60 s | SC-14 si es el recién instalado |
+| Extraer Java | 10 min | SC-02 |
+| Verificar archivos sin noticias | 6 min | SC-03 |
+| Descargar sin avanzar un 1 % | 15 min | SC-04 |
+| Minecraft abierto sin escribir nada | 150 s | aviso «está tardando en abrir», sin código |
+| Descarga de la actualización del launcher parada | 2 min | «Reintentar» / web / «Jugar sin actualizar» |
+
+En `launcher.log`, tras «Launching game..» sale siempre «Buscando Java..» o «Validating files.».
+
 ## Avisos anónimos de error (desde 1.16.12)
 
 Cada fallo de arranque (`scFalloArranque`) envía, además de guardar el informe, una petición

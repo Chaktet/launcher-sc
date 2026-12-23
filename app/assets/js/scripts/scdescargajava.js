@@ -4,6 +4,9 @@
  */
 /* System (Java) Scan */
 
+// Son ~150 MB en 100 ficheros: de sobra para un disco duro lento con el antivirus analizando.
+const SC_EXTRAER_JAVA_MS = 10 * 60 * 1000
+
 /**
  * Asynchronously scan the system for valid Java installations.
  * 
@@ -12,6 +15,8 @@
 async function asyncSystemScan(effectiveJavaOptions, launchAfter = true){
 
     setLaunchDetails(Lang.queryJS('landing.systemScan.checking'))
+    // Con esto el ZIP de soporte dice dónde se paró (en el #0415 no había ni una línea).
+    loggerLanding.info('Buscando Java..')
     toggleLaunchArea(true)
     setLaunchPercentage(0, 100)
 
@@ -24,6 +29,8 @@ async function asyncSystemScan(effectiveJavaOptions, launchAfter = true){
         effectiveJavaOptions.supported,
         JavaGuardSc
     )
+
+    loggerLanding.info(jvmDetails == null ? 'Sin Java propio válido: se descarga.' : `Java elegido: ${jvmDetails.path}`)
 
     if(jvmDetails == null) {
         // Sin Java válido se descarga el nuestro directamente (1.17.11): preguntar «¿instalar
@@ -189,11 +196,23 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
         setLaunchDetails(eLStr + dotStr)
     }, 750)
 
-    const newJavaExec = await extractJdk(asset.path)
-
-    // Extraction complete, remove the loading from the OS progress bar.
-    remote.getCurrentWindow().setProgressBar(-1)
-    clearInterval(extractListener)
+    let newJavaExec
+    let topeExtraer
+    try {
+        // Con tope: un antivirus que retiene un fichero a medio extraer lo dejaba aquí sin fin.
+        newJavaExec = await Promise.race([
+            extractJdk(asset.path),
+            new Promise((_resolve, reject) => {
+                topeExtraer = setTimeout(() => reject(new Error('Java no terminó de extraerse a tiempo')), SC_EXTRAER_JAVA_MS)
+            })
+        ])
+    } finally {
+        // También si falla: el intervalo seguía escribiendo «Extrayendo Java» encima del
+        // siguiente intento.
+        clearTimeout(topeExtraer)
+        clearInterval(extractListener)
+        remote.getCurrentWindow().setProgressBar(-1)
+    }
 
     // ⚠ Comprobar que el Java recién instalado ARRANCA de verdad, antes de volver
     // a escanear. discoverBestJvmInstallation no mira los ficheros: EJECUTA cada

@@ -105,7 +105,7 @@ function scSondaJava(exe){
             if(nodeFs.statSync(exe).size === 0){
                 return resolve('vacio')
             }
-            require('child_process').execFile(exe, ['-version'], { timeout: 15000, windowsHide: true }, err => {
+            require('child_process').execFile(exe, ['-version'], { timeout: 15000, windowsHide: true, env: ScJava.entornoSinOpcionesJava().env }, err => {
                 if(err == null){
                     return resolve('ok')
                 }

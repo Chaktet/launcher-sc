@@ -11,7 +11,7 @@ const script = file => fs.readFileSync(path.join(__dirname, '../app/assets/js/sc
 
 function checkLinks(){
     const launch = script('scarranque')
-    const download = launch.indexOf('await fullRepairModule.download')
+    const download = launch.indexOf('fullRepairModule.download(')
     assert(download >= 0 && launch.indexOf('scQuitarAvisoEnlacesUnaVez()') > download)
     const source = script('scprevias').match(/function scQuitarAvisoEnlacesUnaVez\(\)\{[\s\S]*?\n\}/)[0]
     let playing = false

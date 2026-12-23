@@ -64,6 +64,7 @@
 //    se perdía al primer corte y el reintento huérfano saltaba después como error sin capturar.
 // 12. JSON de Mojang con bytes originales y copia local sin red (1.21.4) · MojangIndexProcessor
 // 13. La búsqueda de Java no se queda esperando (ticket #0415) · JavaGuard
+// 14. Java se comprueba igual que se lanza (ticket #0415) · JavaGuard
 const fs = require('fs')
 const path = require('path')
 
@@ -494,3 +495,26 @@ parchear(path.join('java', 'JavaGuard.js'), MARCA_BUSQUEDA, s => {
         '-XshowSettings:properties -version`, { timeout: 60000, windowsHide: true })).stderr;',
         'JavaGuard.js')
 }, 'búsqueda de Java sin PowerShell y con tiempo máximo')
+
+// --- 14. Java se comprueba igual que se lanza (ticket #0415) ----------------------------
+// - Sin cmd.exe por medio: un equipo con la consola bloqueada (colegio, control parental) daba el
+//   Java por malo, y el tiempo máximo mataba la consola y no el java colgado.
+// - Sin _JAVA_OPTIONS y compañía: el juego ya se lanza sin ellas (scjava.js), pero la comprobación
+//   las heredaba; con una opción que Java 21 no conoce salía SC-14 con un Java perfecto.
+// - Una propiedad sin «=» (valor de varias líneas) lanzaba un TypeError que tumbaba toda la búsqueda.
+const MARCA_COMPRUEBA = '/* sc-comprueba-java */'
+parchear(path.join('java', 'JavaGuard.js'), MARCA_COMPRUEBA, s => {
+    s = reemplazarLiteral(s,
+        '    const execAsync = (0, util_1.promisify)(child_process_1.exec);\n    let stderr;',
+        '    ' + MARCA_COMPRUEBA + '\n'
+        + '    const execAsync = (0, util_1.promisify)(child_process_1.execFile);\n'
+        + '    const env = Object.fromEntries(Object.entries(process.env)\n'
+        + '        .filter(([k]) => !/^(_JAVA_OPTIONS|JAVA_TOOL_OPTIONS|JDK_JAVA_OPTIONS)$/i.test(k)));\n'
+        + '    let stderr;',
+        'JavaGuard.js')
+    s = reemplazarLiteral(s,
+        'execAsync(`"${javaExecutable}" -XshowSettings:properties -version`, { timeout: 60000, windowsHide: true })',
+        'execAsync(javaExecutable, [\'-XshowSettings:properties\', \'-version\'], { timeout: 60000, windowsHide: true, env })',
+        'JavaGuard.js')
+    return reemplazarLiteral(s, 'const val = tmp[1].trim();', 'const val = (tmp[1] || \'\').trim();', 'JavaGuard.js')
+}, 'Java se comprueba sin consola y sin _JAVA_OPTIONS')
