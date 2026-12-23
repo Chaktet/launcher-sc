@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Picar-en-el-Nether-y-en-el-End-ya-cuenta-para-Mineria",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Picar en el Nether y en el End ya cuenta para Minería",
+      "puntos": [
+        "Lo que picabas en el Nether y en el End con tu pico de Minería no daba experiencia y no se podía vender. Ya está arreglado en Kanto y Kalos.",
+        "Con el pico T6 vendes piedra negra y arena de almas. Con el T7, también piedra luminosa y pepitas de oro. El cuarzo pide el T9 y la piedra del End, el T10.",
+        "Ojo: la netherrack no se vende con ningún pico, y lo que picaste allí antes del arreglo tampoco se puede vender."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Minijuegos-de-gimnasio-Simon-mas-facil-y-mas-tiempo",
       "fecha": "2026-12-22",
       "tipo": "servidor",
