@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Oficios-los-minijuegos-te-dicen-que-hacer",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Oficios: los minijuegos te dicen qué hacer",
+      "puntos": [
+        "Varios minijuegos de los oficios (en el PokéNav: Jugar, Oficios) empezaban sin explicación, o se tapaba al momento. Ahora lees qué hacer en cuanto empieza cada uno.",
+        "Mensajero: tu montura iba muy despacio. Ahora corre con solo pulsar la tecla de avanzar, y quien reparte por primera vez encuentra un buzón nada más llegar.",
+        "Agricultor: en «¡Topos en el huerto!» las plantas ya no tapan a los Diglett, y los Murkrow que van a por tu cosecha bajan cerca, donde los ves.",
+        "Leñador: ahora ves caer el árbol gigante y sabes cuántos golpes le faltan. Las ramas que caen se ven venir, así te da tiempo a apartarte.",
+        "Arqueólogo: en Voltorb Flip se leen los números de todas las cartas y puedes tocar todas las filas. La Gran excavación tiene un cartel donde empieza.",
+        "Mientras trabajas, el juego te deja elegir una de tres cartas con una ventaja. Ya no tapan lo que estás haciendo: esperan a que acabes."
+      ]
+    },
+    {
       "id": "2026-12-23-modpack-Ya-se-leen-los-numeros-de-las-barras",
       "fecha": "2026-12-23",
       "tipo": "modpack",
