@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Minijuegos-de-gimnasio-Simon-mas-facil-y-mas-tiempo",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minijuegos de gimnasio: Simón más fácil y más tiempo",
+      "puntos": [
+        "Simón de colores pide ahora 4 melodías, una menos que antes, y tienes 80 segundos. Casi nadie llegaba a la quinta.",
+        "Tienes más tiempo en ¿Cuál es el shiny?, en Buceo y en Busca y encuentra. En Buceo te basta con 7 escamas.",
+        "El Laberinto del bosque lo superaba todo el mundo, así que ahora tienes 60 segundos para salir.",
+        "Arreglado: los Diglett y otros Pokémon de los minijuegos salían a veces de espaldas. Ahora te miran de frente.",
+        "Cómo entrar: en el PokéNav abre Gimnasios, entra en la pestaña Pase y pulsa «Jugar ahora». También puedes escribir /pase. Si ganas, consigues un pase para la cola de un líder de gimnasio."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Mineria-el-primer-pico-saca-hierro-y-ya-no-se-gastan",
       "fecha": "2026-12-22",
       "tipo": "servidor",
