@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Mejoras-de-mineria-que-se-quedan-para-siempre",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Mejoras de minería que se quedan para siempre",
+      "puntos": [
+        "Qué es: cuatro mejoras de 20 niveles que compras con pokédólares y no se pierden nunca.",
+        "Cómo se usa: entra en /mineria y pulsa «Mejoras». Ahí ves cuánto cuesta el siguiente nivel de cada una.",
+        "Bolsa de mineral: lo que picas va a la bolsa y no te llena el inventario. Se vende con «Vender todo».",
+        "Linterna: marca con chispas las menas que tienes a la vista. Martillo: la pared de la excavación aguanta más golpes.",
+        "Vagoneta: vende tu bolsa sola mientras picas, cada cierto tiempo.",
+        "Regalo: la primera vez que piques con un pico T3, T6 y T8 tienes un día gratis de la licencia que rompe varios bloques a la vez."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Mineria-racha-golpe-perfecto-y-excavaciones",
       "fecha": "2026-12-23",
       "tipo": "servidor",
