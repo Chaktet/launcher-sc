@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Safari-huellas-nidos-y-grietas-moradas",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Safari: huellas, nidos y grietas moradas",
+      "puntos": [
+        "Qué es: mientras exploras la isla del Safari ahora te salen tres sorpresas con Pokémon raros, huevos y ámbar.",
+        "Cómo se usa: entra desde Jugar en el PokéNav o con /safari y sal del campamento. Un aviso en pantalla te dice cuándo hay una cerca.",
+        "Huellas: sigue las pisadas marrones del suelo. Al final te espera un Pokémon raro o muy raro.",
+        "Nidos: agáchate encima y aguanta 6 segundos. Puede salir un Pokémon o un huevo, que te llevas al terminar la visita.",
+        "Grietas: se abren 5 minutos en una zona. Agáchate al lado y te llevas ámbar, 2 Safari Balls y puntos Safari. Cada jugador coge lo suyo, y junto a la grieta sale un Pokémon muy raro.",
+        "Ojo: el ámbar de las grietas cuenta para el máximo de siempre por visita y por día."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Carrito-de-mina-baja-tres-cuevas-y-recoge-menas",
       "fecha": "2026-12-23",
       "tipo": "servidor",
