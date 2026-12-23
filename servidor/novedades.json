@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-launcher-1.21.6",
+      "fecha": "2026-12-22",
+      "tipo": "launcher",
+      "version": "1.21.6",
+      "titulo": "Launcher 1.21.6: atascado en «Comprobando el sistema»",
+      "puntos": [
+        "En algunos PC con Windows, al pulsar JUGAR la barra se quedaba en «Comprobando el sistema» al 0 % y no avanzaba, aunque reinstalaras. Ahora el launcher descarga lo que falta y sigue.",
+        "Si una descarga se queda parada, sale un error con su código para que podamos ayudarte. Antes la barra se quedaba puesta sin decir nada.",
+        "Se actualiza solo al abrirlo. Si te dice una y otra vez que no se pudo descargar la actualización, pulsa «Descargar el launcher desde la web» e instálalo encima: no pierdes nada."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-Mineria-subes-de-nivel-y-consigues-planos-mucho-antes",
       "fecha": "2026-12-22",
       "tipo": "servidor",
