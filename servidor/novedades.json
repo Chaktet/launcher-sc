@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Entrena-contra-una-IA-antes-de-retar-al-lider",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Entrena contra una IA antes de retar al líder",
+      "puntos": [
+        "Qué es: combates de práctica contra una IA. Lleva un equipo del tipo que elijas, con objetos, megaevolución y teracristalización, como el de un líder de gimnasio.",
+        "Cómo se usa: en el PokéNav abre Gimnasios y entra en la pestaña Entrenar, o escribe /entrenar. Elige el tipo, la dificultad y si quieres combate individual o doble.",
+        "En Medio la IA duda a veces. En Difícil juega bien. En Extremo trae el mejor equipo, cambia de Pokémon cuando le conviene y se adelanta a lo que vas a hacer.",
+        "Antes de empezar ves los dos equipos y ordenas el tuyo. Si llevas un Pokémon que está prohibido en los gimnasios, te lo avisa.",
+        "Luchas con copias curadas de tus Pokémon, a nivel 50 o 100. No gastas pase ni objetos, no hay premios y puedes repetirlo todas las veces que quieras.",
+        "Si estás en la cola de un líder y te llega el turno, el entrenamiento se para solo y te avisa."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Trabajos-ocho-oficios-para-elegir",
       "fecha": "2026-12-23",
       "tipo": "servidor",
