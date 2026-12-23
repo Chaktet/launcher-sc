@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Sumo-aviso-rojo-cuando-estas-cerca-del-borde",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Sumo: aviso rojo cuando estás cerca del borde",
+      "puntos": [
+        "En el minijuego SnorSumo, los bordes de la pantalla deben ponerse rojos cuando estás a punto de caerte del ring. Ese aviso no salía nunca.",
+        "Ya sale: a 3 bloques del borde ves un rojo suave, y a un paso de caer se pone fuerte."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Safari-huellas-nidos-y-grietas-moradas",
       "fecha": "2026-12-23",
       "tipo": "servidor",
