@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-modpack-Ya-se-leen-los-numeros-de-las-barras",
+      "fecha": "2026-12-23",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Ya se leen los números de las barras",
+      "puntos": [
+        "En las pantallas de Minería, las misiones del clan, el Safari y otras, el número escrito sobre la barra de progreso salía como una mancha oscura. Ahora se lee bien, también con el modo oscuro.",
+        "Las barras verdes tenían las esquinas mal cortadas. Ya encajan con su borde."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Oficios-el-PokeNav-y-el-hambre-arreglados",
       "fecha": "2026-12-23",
       "tipo": "servidor",
