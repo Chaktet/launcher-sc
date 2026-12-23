@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-22-servidor-Mineria-el-primer-pico-saca-hierro-y-ya-no-se-gastan",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minería: el primer pico saca hierro y ya no se gastan",
+      "puntos": [
+        "Cómo se usa: escribe /mineria, entra en Forja y recoge tu primer pico gratis (T1). Ahora saca carbón, hierro, cobre y lapislázuli, y pica más rápido. Antes el hierro no soltaba nada.",
+        "El pico T2 saca además redstone, oro, esmeralda y diamante.",
+        "Los picos de minería ya no se gastan ni hay que repararlos. Los que tenías gastados vuelven a estar enteros.",
+        "En /mineria tienes dos botones nuevos. «Vender todo» te enseña cuánto te pagan por lo que has picado y lo vende de una vez. «Llévame a picar» te lleva al mundo de recursos.",
+        "Vender minerales en /mineria da más dinero. Completar una geoda, una veta rica o un derrumbe da más experiencia.",
+        "Los talentos y objetos que hacían durar más el pico ahora dan otra cosa: Polvo de Mina, experiencia o carga. Si no ves los botones nuevos, cierra el juego y ábrelo otra vez."
+      ]
+    },
+    {
       "id": "2026-12-22-launcher-1.21.6",
       "fecha": "2026-12-22",
       "tipo": "launcher",
