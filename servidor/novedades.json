@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-La-mina-se-llena-de-Pokemon-Diglett-Onix-y-Steelix",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "La mina se llena de Pokémon: Diglett, Onix y Steelix",
+      "puntos": [
+        "Qué es: mientras picas pueden aparecer tres Pokémon que te dan premios. No quitan nada: si no te apetece, sigue picando.",
+        "Cómo se usa: no hay que apuntarse. Pica con tu pico de minería en el mundo de recursos y saldrán solos.",
+        "Diglett ladrón: cada 10 minutos más o menos asoma tres veces a tu alrededor. Golpéalo y suelta mineral; cuantas más veces le des, más suelta.",
+        "Onix, el guardián de roca, sustituye al gólem. Se le vence picando cerca de él, sin pelear.",
+        "Steelix de las Profundidades: despierta cada 3 horas y toda la región lo vence a la vez. Cada bloque que rompas, estés donde estés, le hace daño.",
+        "Si no quieres que salgan Diglett ni Steelix a tu lado, apágalos en /mineria, «Álbum de minerales», pestaña Ajustes."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Mejoras-de-mineria-que-se-quedan-para-siempre",
       "fecha": "2026-12-23",
       "tipo": "servidor",
