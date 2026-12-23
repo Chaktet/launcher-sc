@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Mineria-racha-golpe-perfecto-y-excavaciones",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Minería: racha, golpe perfecto y excavaciones",
+      "puntos": [
+        "Qué es: picar ya no es solo romper bloques. Llevas una racha, tienes un objetivo corto siempre a la vista y ganas paredes con tesoros enterrados.",
+        "Cómo se usa: pica con tu pico de minería (el primero es gratis en /mineria). La racha y el objetivo salen solos en el panel «Tu mina», a la derecha de la pantalla.",
+        "Racha: sube con cada bloque y te da hasta un 25 % más de experiencia de minería. Se pierde si pasas 20 segundos sin picar.",
+        "Golpe perfecto: cada 3 o 4 minutos sale una barra. Haz clic derecho cuando la marca pase por la zona dorada y la mena suelta el doble.",
+        "Excavación del Subsuelo: ganas una cada ocho objetivos y al cobrar un contrato. Ábrela en /mineria y saca fósiles, piedras evolutivas, gemas o pokédólares antes de que se derrumbe la pared.",
+        "Álbum: algunas menas sueltan piezas raras con su peso. Hay 55 para completar, en /mineria, «Álbum de minerales». Cierra el juego y ábrelo otra vez para tenerlo todo."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Raids-Huir-ya-te-saca-del-combate",
       "fecha": "2026-12-23",
       "tipo": "servidor",
