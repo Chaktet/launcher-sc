@@ -3,6 +3,23 @@
   "_nota": "Master copy of the news shown in the launcher's Noticias tab (launcher/news.xml) and in the in-game PokéNav Novedades (menu/novedades/*.md + indice.json). Publish with: node E:/RESOURCE-MC/herramientas/publica_noticias.js. The first entry is the featured one. 'ir' is an id of nav3/indice.tsv. 'texto' paragraphs: the first one is the short text (max 240 chars) the menu card shows.",
   "noticias": [
     {
+      "id": "oficios",
+      "fecha": "2026-12-23",
+      "color": "3F7A4E",
+      "etiqueta": "OFICIOS",
+      "titulo": "Trece oficios en Villa Faena",
+      "ir": "l_faena",
+      "boton": "Ir a Villa Faena",
+      "texto": [
+        "Cultiva un campo, cocina, haz fotos a los Pokémon o arregla máquinas con Rotom. Elige un oficio, vende lo que consigues y sube de nivel.",
+        "Para empezar, abre el PokéNav, entra en Jugar y luego en Oficios. Elige uno y pulsa «Ir a trabajar». En Villa Faena, el pueblo de los oficios, cada uno tiene su puesto.",
+        "Los trece son Agricultor, Ganadero, Leñador, Cocinero, Arqueólogo, Artesano de Poké Balls, Mensajero, Enfermero, Fotógrafo, Peluquero, Ranger, Tendero y Mecánico. Puedes cambiar de uno a otro cuando quieras sin perder lo que llevas.",
+        "Lo que consigues se guarda solo y lo cobras con «Vender todo». Con ese dinero, o con el material que ganas trabajando, compras mejores herramientas y ayudantes.",
+        "De vez en cuando sale un minijuego. Si lo haces bien, durante un rato sacas más o con mejor calidad. Si no te apetece, sigue trabajando y se va solo.",
+        "El último oficio en el que trabajaste sigue sacando productos mientras no juegas, unas horas al día. Tus niveles y tus mejoras son los mismos en Kanto y en Kalos."
+      ]
+    },
+    {
       "id": "navidad",
       "fecha": "2026-12-01",
       "color": "C52E3E",
