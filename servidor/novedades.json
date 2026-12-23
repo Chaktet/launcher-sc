@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Carrito-de-mina-baja-tres-cuevas-y-recoge-menas",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Carrito de mina: baja tres cuevas y recoge menas",
+      "puntos": [
+        "Qué es: un minijuego en el que bajas sentado en una vagoneta por tres cuevas y recoges las menas que hay sobre las vías.",
+        "Cómo se usa: abre /mineria, pulsa «Carrito de mina» y después «Jugar». Tus cosas se guardan y te las devolvemos al salir.",
+        "Con A y D cambias de vía y con Espacio saltas. Esquiva a los Geodude y a los Voltorb, y salta las vías rotas: al tercer golpe el carrito se rompe.",
+        "Puedes jugar las veces que quieras. El primer viaje que acabes cada día te da pokédólares, Polvo de Mina y experiencia de minería.",
+        "Cuantas más menas recojas, más premio. En «Esta semana» ves los diez mejores viajes."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-La-mina-se-llena-de-Pokemon-Diglett-Onix-y-Steelix",
       "fecha": "2026-12-23",
       "tipo": "servidor",
