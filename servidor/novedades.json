@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Expediciones-si-se-te-corta-la-conexion-vuelves-bien",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Expediciones: si se te corta la conexión, vuelves bien",
+      "puntos": [
+        "En una expedición (/expedicion) te enfrentas a oleadas de enemigos por fases, solo o en grupo.",
+        "Si se te cortaba la conexión dentro, volvías al servidor todavía ciego o envenenado. Ahora vuelves sin esos efectos. La partida se pierde igual que antes.",
+        "Cuando el último jugador en pie perdía la conexión, sus compañeros ya eliminados podían quedarse dentro como espectadores. Ahora salen todos."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Historia-diez-medallas-una-Liga-y-un-titulo-de-campeon",
       "fecha": "2026-12-24",
       "tipo": "servidor",
