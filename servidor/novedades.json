@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-pack-SC-3.3.138",
+      "fecha": "2026-12-24",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.138",
+      "titulo": "Tu skin ya no se pierde al megaevolucionar",
+      "puntos": [
+        "Si la skin de tu Pokémon no tiene un diseño propio de Mega o de Gigamax, ahora se queda igual al transformarse. Antes algunas salían con los colores rotos o perdían la ropa.",
+        "Corregidas: Gardevoir y Rayquaza, que salían enteros en rojo, y varias skins de Machamp, Butterfree, Snorlax, Eevee y Cinderace en Gigamax.",
+        "La Mega de Lopunny con la skin de Halloween se ve por fin como se dibujó: antes tenía los colores descolocados.",
+        "También vuelven skins que desaparecían si el Pokémon era shiny o hembra, como la de Kung Fu Panda en el Ninetales de Alola shiny."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Historia-arreglos-en-la-guia-y-en-los-dialogos",
       "fecha": "2026-12-24",
       "tipo": "servidor",
