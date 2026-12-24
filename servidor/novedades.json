@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-pack-SC-3.3.136",
+      "fecha": "2026-12-23",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.136",
+      "titulo": "Casi 700 skins ya se mueven en combate",
+      "puntos": [
+        "Qué es: a casi 700 skins exclusivas, míticas y legendarias les faltaban animaciones y en combate se quedaban quietas. Ya atacan, gritan, duermen y caen debilitadas.",
+        "Por ejemplo, Regigigas Exodia golpea con los dos puños, el Rillaboom navideño toca la batería y Po saca su dragón dorado.",
+        "Además, unas 200 skins de otras rarezas vuelven a gritar al salir o a caer al debilitarse. Antes el juego no lo mostraba.",
+        "Cómo lo notas: saca a combatir un Pokémon que lleve una de esas skins.",
+        "Ojo: cierra el juego y ábrelo desde el launcher o la app para que se descargue."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Oficios-sorpresas-al-trabajar-y-un-barco-entre-todos",
       "fecha": "2026-12-23",
       "tipo": "servidor",
