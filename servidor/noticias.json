@@ -3,6 +3,24 @@
   "_nota": "Master copy of the news shown in the launcher's Noticias tab (launcher/news.xml) and in the in-game PokéNav Novedades (menu/novedades/*.md + indice.json). Publish with: node E:/RESOURCE-MC/herramientas/publica_noticias.js. The first entry is the featured one. 'ir' is an id of nav3/indice.tsv. 'texto' paragraphs: the first one is the short text (max 240 chars) the menu card shows.",
   "noticias": [
     {
+      "id": "historia",
+      "fecha": "2026-12-24",
+      "color": "2F5FB0",
+      "etiqueta": "HISTORIA",
+      "titulo": "Historia: diez medallas y una Liga por ganar",
+      "ir": "historia",
+      "boton": "Abrir Historia",
+      "texto": [
+        "En Villaposta ha vuelto una medicina que ya estaba entregada. Echas una mano al cartero, descubres que falta una calle en el mapa y sales a averiguar quién la ha borrado.",
+        "Historia tiene su propio mapa, con diez gimnasios, trece Centros Pokémon y más de seiscientas personas con las que hablar. Al final esperan el Alto Mando y Noa, que empieza como tu primera rival.",
+        "Para entrar, abre el PokéNav, ve a Jugar y pulsa Historia, la primera tarjeta. También puedes escribir /historia. Cada jugador lleva su propia partida.",
+        "Puedes usar tu equipo o pedir uno prestado para cada duelo. Los líderes ponen un nivel máximo, y ganar no depende de llevar los Pokémon más fuertes del servidor.",
+        "La partida se guarda sola. Si sales, vuelves al sitio donde estabas, y otro día sigues donde lo dejaste, en Kanto o en Kalos.",
+        "Entre ciudad y ciudad aprendes a usar la Mega, los movimientos Z, la Tera y el Dinamax en combates de práctica con accesorios prestados.",
+        "Las medallas y las victorias importantes tienen premio una sola vez: dinero, llaves y la Megapulsera. Al ganar la Liga recibes una tirada de la Ruleta Pokémon y un título para llevar junto a tu nombre."
+      ]
+    },
+    {
       "id": "oficios",
       "fecha": "2026-12-23",
       "color": "3F7A4E",
