@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-Oficios-sorpresas-al-trabajar-y-un-barco-entre-todos",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Oficios: sorpresas al trabajar y un barco entre todos",
+      "puntos": [
+        "Qué es: mientras trabajas puede salir Togepi, que durante un minuto te da el doble, o una clienta que te hace un encargo mejor pagado. Al acabar el turno te llevas un cofre si has tenido buena racha.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar, elige un oficio y pulsa «Ir a trabajar». Las sorpresas salen solas. El turno dura 15 minutos, y con amigos o gente de tu clan ganas más experiencia.",
+        "Mensajero: hay un barco semanal que cargan todos los jugadores. Con 10 entregas tuyas en la semana te llevas 10 sellos cuando zarpa. También puedes hacer carreras de reparto de hasta 4 jugadores.",
+        "Artesano: desde el nivel 30 forja herramientas para los demás oficios, para ti o para un amigo conectado. Cuesta 25 Herrajes y 10 Balls de Plata o mejor, y da más calidad durante 5 turnos.",
+        "Tendero: en tu tienda salen productos que otros jugadores han vendido ese día, con su nombre. Cada semana hay una subasta.",
+        "Cocinero: unas flechas te guían en tu primer plato, y hay siete platos nuevos con lo que da el Ganadero. En el Mensajero, la montura ya no se queda quieta al salir."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-El-Carrito-de-mina-ya-se-abre-desde-mineria",
       "fecha": "2026-12-23",
       "tipo": "servidor",
