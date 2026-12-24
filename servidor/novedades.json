@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Agricultor-trabaja-con-mas-gente-en-los-campos-del-pueblo",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Agricultor: trabaja con más gente en los campos del pueblo",
+      "puntos": [
+        "Qué cambia: además de tu granja, puedes trabajar en los campos del pueblo con más jugadores. Al llegar te toca una parcela, y tus cultivos son los mismos en los dos sitios.",
+        "Cómo entrar: abre el PokéNav, entra en Jugar, elige Agricultor y, en «Resumen», pulsa «Trabajar en Villa Faena».",
+        "En el centro crece una calabaza gigante: haz clic en ella para regarla. Hacen falta riegos de todos, y al madurar cada uno que la regó y sigue allí recibe Fibra, el material de tus mejoras.",
+        "Desde el nivel 25 tienes en tu granja un alambique para hacer aromas, que atraen Pokémon salvajes de un tipo. Haz clic en él y elige uno en la pantalla.",
+        "Cada semana, entre todos los que hacen aromas se consigue una mejora: los de un tipo duran 15 minutos en vez de 10. En la pantalla de Aromas ves cuál y cuánto falta.",
+        "Los minijuegos (topos, lluvia y Murkrow) te dicen desde el principio con cuántos aciertos ganas."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Fotografo-exposicion-semanal-y-camara-para-todas-partes",
       "fecha": "2026-12-24",
       "tipo": "servidor",
