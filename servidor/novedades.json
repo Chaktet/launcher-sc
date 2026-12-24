@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Oficios-ya-se-ve-el-paisaje-entero",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Oficios: ya se ve el paisaje entero",
+      "puntos": [
+        "En la granja y en los demás mapas de los oficios, lo que estaba lejos se borraba. No se veían las montañas y de algunas estatuas solo aparecía la cara en el cielo.",
+        "Ahora se ven las montañas, las cascadas y las estatuas enteras desde que llegas.",
+        "Si sigues viendo el fondo borrado, tienes la distancia muy baja: pulsa Esc, entra en Opciones, luego en Gráficos, y sube «Renderizado» a 8 o más."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Oficios-decora-tu-granja-y-estrena-herramienta",
       "fecha": "2026-12-24",
       "tipo": "servidor",
