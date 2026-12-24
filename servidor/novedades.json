@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Historia-mas-Pokemon-flechas-de-guia-y-retos-en-ruta",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Historia: más Pokémon, flechas de guía y retos en ruta",
+      "puntos": [
+        "Dónde: en Historia, la aventura con mapa propio y gimnasios. Abre el PokéNav, entra en Jugar y pulsa la tarjeta Historia, o escribe /historia.",
+        "En casi todas sus rutas salen ahora 14 especies salvajes, el doble que antes. Ya no te encuentras siempre las mismas tres.",
+        "La guía es nueva: verás flechas grandes en el suelo hasta la persona con la que tienes que hablar, y un cartel con su nombre y a cuántos bloques está. Solo las ves tú.",
+        "Si pasas cerca por delante de un entrenador de ruta, le sale un «!» y empieza el combate. Si pasas por detrás, no te ve.",
+        "Lucha el primero de tu equipo que no pase del nivel máximo del reto. Si no tienes ninguno, el entrenador te ofrece un equipo prestado o seguir andando.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher. Así verás las fichas de todas las especies en la pestaña Rutas de Historia."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Entrenar-gimnasios-ya-puedes-elegir-Doble-y-Nivel-50",
       "fecha": "2026-12-24",
       "tipo": "servidor",
