@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Fotografo-exposicion-semanal-y-camara-para-todas-partes",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Fotógrafo: exposición semanal y cámara para todas partes",
+      "puntos": [
+        "Qué cambia: el oficio de Fotógrafo tiene una exposición con las diez mejores fotos de la semana, una por jugador. Cada lunes cambia qué Pokémon valen: una semana los del bosque, otra los de la cueva…",
+        "Cómo entrar: abre el PokéNav, entra en Jugar, elige Fotógrafo y pulsa «Ir a trabajar». Apareces en la Reserva, y junto a la entrada está la exposición. Su cartel dice qué Pokémon tocan esta semana.",
+        "Trabaja como siempre: si fotografías a uno de esos Pokémon, tu foto se presenta sola. Sube de puesto si sale centrado, cerca y de frente.",
+        "Cámara fuera de la Reserva: escribe /camara en cualquier mundo, mira a un Pokémon salvaje y agáchate. Esa foto se guarda en el álbum de tu oficio, pero no da dinero ni experiencia.",
+        "La cámara cambia de aspecto cada vez que la mejoras en la pantalla del Fotógrafo: hay siete."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Expediciones-si-se-te-corta-la-conexion-vuelves-bien",
       "fecha": "2026-12-24",
       "tipo": "servidor",
