@@ -872,6 +872,17 @@
       ]
     },
     {
+      "id": "2026-12-17-servidor-La-lluvia-ya-no-se-queda-puesta-para-siempre",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La lluvia ya no se queda puesta para siempre",
+      "puntos": [
+        "Si empezaba o paraba de llover en un mundo, en los demás podía quedarse una lluvia floja que no se iba. Ahora la lluvia solo se ve en su mundo y se acaba cuando toca.",
+        "En Hoenn (Kanto) y en Alola (Kalos) el tiempo estaba parado y nunca llovía. Ahora llueve y escampa como en los demás mundos de exploración."
+      ]
+    },
+    {
       "id": "2026-12-17-servidor-Gimnasios-de-dobles-sin-objetos-repetidos",
       "fecha": "2026-12-17",
       "tipo": "servidor",
