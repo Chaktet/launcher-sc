@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-23-servidor-El-Carrito-de-mina-ya-se-abre-desde-mineria",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Carrito de mina ya se abre desde /mineria",
+      "puntos": [
+        "Al pulsar «Carrito de mina» en /mineria salía «Ahora no se puede» y no dejaba jugar. Ya funciona: abre /mineria, pulsa la tarjeta y después «Jugar»."
+      ]
+    },
+    {
       "id": "2026-12-23-servidor-Aromas-el-Agricultor-atrae-Pokemon",
       "fecha": "2026-12-23",
       "tipo": "servidor",
