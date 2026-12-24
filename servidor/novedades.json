@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Historia-diez-medallas-una-Liga-y-un-titulo-de-campeon",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Historia: diez medallas, una Liga y un título de campeón",
+      "puntos": [
+        "Qué es: una aventura con mapa propio. Empiezas ayudando al cartero de Villaposta, ganas las medallas de diez gimnasios y te enfrentas al Alto Mando. Cada jugador lleva su propia partida.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y pulsa Historia, la primera tarjeta. También puedes escribir /historia.",
+        "Juegas con tu equipo o pides uno prestado. La partida se guarda sola: sales cuando quieras y otro día sigues donde lo dejaste, en Kanto o en Kalos.",
+        "Por el camino pruebas la Mega, los movimientos Z, la Tera y el Dinamax en combates de práctica. Los accesorios te los prestan.",
+        "Hay premios que se ganan una sola vez: dinero, llaves, la Megapulsera y una tirada de la Ruleta Pokémon. Quien gana la Liga consigue un título: elígelo en «Mis placas» y saldrá junto a tu nombre.",
+        "Ojo: si no ves la tarjeta de Historia, cierra el juego y vuelve a abrirlo desde el launcher para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-23-pack-SC-3.3.136",
       "fecha": "2026-12-23",
       "tipo": "pack",
