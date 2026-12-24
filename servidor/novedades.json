@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Entrenar-gimnasios-ya-puedes-elegir-Doble-y-Nivel-50",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Entrenar gimnasios: ya puedes elegir Doble y Nivel 50",
+      "puntos": [
+        "En PokéNav > Gimnasios > Entrenar, los botones «Doble» y «Nivel 50» contestaban «Ahora no se puede». Ya funcionan: púlsalos antes de empezar y el combate sale a dobles o a nivel 50."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Todos-los-juegos-a-la-vista-en-Jugar",
       "fecha": "2026-12-24",
       "tipo": "servidor",
