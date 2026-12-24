@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Oficios-decora-tu-granja-y-estrena-herramienta",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Oficios: decora tu granja y estrena herramienta",
+      "puntos": [
+        "Qué es: cambia el aspecto de tu granja de los oficios y el de la herramienta que llevas en la mano. Es solo decoración, no da dinero ni experiencia, y es para siempre. Ya se puede comprar.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar, elige un oficio y pulsa «Mi estilo». Ahí ves lo que hay, lo compras con SCC y lo pones o lo quitas cuando quieras.",
+        "Temas para la granja: Cerezo en flor, Nieve, Desierto, Costa y Bosque mágico. Cambian los árboles, los caminos y el suelo; tus cultivos y animales siguen igual.",
+        "Adornos: farola, banco, Poké Ball gigante, banderas y figuras de Pikachu, Snorlax, Eevee y Lapras. Caben seis a la vez. Y una herramienta dorada para cada uno de los trece oficios.",
+        "«Vender todos»: un botón en la pantalla «Resumen» de cualquier oficio que vende de una vez lo que tienes en todos. Lo que te piden en la pestaña «Encargos» no se vende.",
+        "«Venta por turno»: lo que sacas se vende solo cada 15 minutos de trabajo. Se enciende y se apaga en «Mi estilo»."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Agricultor-trabaja-con-mas-gente-en-los-campos-del-pueblo",
       "fecha": "2026-12-24",
       "tipo": "servidor",
