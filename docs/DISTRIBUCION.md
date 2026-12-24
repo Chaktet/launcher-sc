@@ -57,7 +57,9 @@ node E:/RESOURCE-MC/herramientas/firma-lista.js --estado    # FIRMADA / SIN FIRM
 - **Volver atrás:** publicar la `distribution.json` antigua y firmarla otra vez. El launcher rechaza una fecha de firma
   más vieja que la que ya tiene, no un contenido más viejo.
 - `distribution.json` se sigue publicando igual: la usan los launchers anteriores y las descargas sin launcher.
-- El Java de Windows va dentro de la firma; la herramienta comprueba antes su huella contra la de Adoptium.
+- El Java de Windows va dentro de la firma; la herramienta comprueba antes su huella contra la de Adoptium. Si es idéntico al de la
+  última lista firmada (nombre, tamaño y SHA-256) no vuelve a preguntar (Felix 24-12: Adoptium apagó su API por un incidente de
+  seguridad y no se podía firmar nada). Un Java distinto sigue exigiendo la respuesta de Adoptium.
 - **Clave:** `~/.sc-secrets/launcher-ed25519.pem` (copia en el respaldo diario). Si se pierde, hay que sacar una versión
   del launcher con otra clave pública en `sclista.js`; hasta instalarla, los jugadores siguen con la última lista firmada.
 
