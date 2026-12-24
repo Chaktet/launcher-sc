@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Historia-arreglos-en-la-guia-y-en-los-dialogos",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Historia: arreglos en la guía y en los diálogos",
+      "puntos": [
+        "La estela azul que te marca el camino se perdía a ratos o no volvía al pulsar «Seguir la pista». Ahora sale desde el sitio donde estés y te lleva hacia tu siguiente paso.",
+        "Al hablar con un vecino, el PokéNav aparecía y desaparecía entre frase y frase. Ahora solo cambia el texto del cuadro.",
+        "Ya se ve lo que cada vecino lleva en la mano, como la carta de Nela. Antes quedaba tapado por el brazo.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tener el arreglo de los diálogos."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Oficios-ya-se-ve-el-paisaje-entero",
       "fecha": "2026-12-24",
       "tipo": "servidor",
