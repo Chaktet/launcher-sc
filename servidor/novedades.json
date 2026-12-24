@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-pack-SC-3.3.139",
+      "fecha": "2026-12-24",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.139",
+      "titulo": "57 Pokémon ya gritan y caen debilitados como toca",
+      "puntos": [
+        "En 57 Pokémon, megas y Gigamax sin skin no se veía el grito o la caída al quedar debilitados: seguían de pie, quietos. Ya se ven los dos.",
+        "Entre ellos están Zekrom, Groudon, Solgaleo, Shaymin y Mega Garchomp.",
+        "Lo notarás en cualquier combate, al sacar a uno de ellos o cuando lo derrotan."
+      ]
+    },
+    {
       "id": "2026-12-24-pack-SC-3.3.138",
       "fecha": "2026-12-24",
       "tipo": "pack",
