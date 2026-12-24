@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Oficios-En-la-tienda-abre-lo-que-pulsas",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Oficios: «En la tienda» abre lo que pulsas",
+      "puntos": [
+        "En PokéNav > Jugar > Oficios, entra en un oficio y en «Mi estilo»: el botón «En la tienda» abre justo el tema, adorno o herramienta que pulsas. Antes salía la lista entera y había que buscarlo.",
+        "En PokéNav > Jugar, la tarjeta de Torneos ya se lee bien: dice a qué torneo te puedes apuntar y cuántos jugadores van. Antes el texto se salía de la tarjeta.",
+        "Para tener los dos arreglos, cierra el juego y vuelve a entrar desde el launcher."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Mineria-apaga-romper-varios-bloques-con-tu-licencia",
       "fecha": "2026-12-24",
       "tipo": "servidor",
