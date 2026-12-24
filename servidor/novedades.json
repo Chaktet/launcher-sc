@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Mineria-apaga-romper-varios-bloques-con-tu-licencia",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Minería: apaga romper varios bloques con tu licencia",
+      "puntos": [
+        "Qué es: un botón para que tu licencia de Veta Doble, Excavación o Vena en Cadena deje de romper varios bloques en cada golpe.",
+        "Cómo se usa: escribe /mineria area en el chat, o abre /mineria, entra en el Álbum y pulsa «Romper varios bloques» en Ajustes. Hazlo otra vez para encenderlo.",
+        "Apagado picas de uno en uno. Los días de tu licencia siguen contando igual.",
+        "Si compras o renuevas una de esas licencias, se enciende solo."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Historia-mas-Pokemon-flechas-de-guia-y-retos-en-ruta",
       "fecha": "2026-12-24",
       "tipo": "servidor",
