@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-24-servidor-Todos-los-juegos-a-la-vista-en-Jugar",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Todos los juegos, a la vista en Jugar",
+      "puntos": [
+        "En Jugar del PokéNav, la pestaña Combatir ya incluye Raids, Dungeons, Expediciones, Torre de Batalla y Ranked. Antes había que cambiar el «Modo de juego» para encontrarlos.",
+        "La Zona Safari está en Capturar. Minijuegos, Juegos del día, Navidad y Casino están en Comunidad.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y pulsa el juego que quieras. El botón «Modo de juego» sigue ahí, con las opciones de cada uno.",
+        "Ojo: si tenías el juego abierto, ciérralo y vuelve a entrar para verlo."
+      ]
+    },
+    {
       "id": "2026-12-24-pack-SC-3.3.139",
       "fecha": "2026-12-24",
       "tipo": "pack",
