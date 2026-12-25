@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-25-servidor-Lo-que-rompe-la-habilidad-del-pico-ya-se-vende",
+      "fecha": "2026-12-25",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Lo que rompe la habilidad del pico ya se vende",
+      "puntos": [
+        "Antes, los minerales que rompía Veta Corta, Veta Maestra u otra habilidad del pico no se podían vender. Ya se venden en el mercado.",
+        "Vale para lo que rompas desde ahora. El límite de ventas por día sigue igual.",
+        "Las licencias que rompen varios bloques siguen como antes: su extra no se vende."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Oficios-En-la-tienda-abre-lo-que-pulsas",
       "fecha": "2026-12-24",
       "tipo": "servidor",
