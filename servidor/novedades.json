@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Aviso-en-el-chat-cuando-sale-una-mascota-Epica-o-mejor",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Aviso en el chat cuando sale una mascota Épica o mejor",
+      "puntos": [
+        "Qué es: cuando a alguien le sale en El Nido una mascota Épica, Legendaria o Mítica, el chat dice quién la ha sacado y cuál es.",
+        "Cómo se usa: sale solo, para todos los que estén en esa región. Si pulsas el mensaje, se abre el Álbum de mascotas.",
+        "El aviso llega unos segundos después de abrir el huevo, para que tú la veas primero."
+      ]
+    },
+    {
       "id": "2026-12-26-modpack-Ojos-arreglados-en-45-mascotas",
       "fecha": "2026-12-26",
       "tipo": "modpack",
