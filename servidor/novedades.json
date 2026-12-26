@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Ya-puedes-comprar-y-vender-mascotas",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ya puedes comprar y vender mascotas",
+      "puntos": [
+        "Qué es: la GTS tiene una sección de Mascotas. Ahí compras las que venden otros jugadores y pones a la venta las tuyas, siempre en PokéDólares.",
+        "Cómo se usa: en el PokéNav, entra en Tiendas y pulsa Mercado de mascotas. Para vender, abre la GTS, pulsa Vender y luego Mascotas.",
+        "Puedes vender las que salieron de huevos comprados, cuando pasen 7 días desde que nacieron. Las de huevos gratis o pagados con SCC vinculados no se venden.",
+        "Una mascota que compres tarda también 7 días en poder venderse otra vez.",
+        "Ojo: si pones a la venta una mascota de tu Álbum, pierde la amistad aunque la retires, y sus adornos vuelven a tu armario.",
+        "Cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Guarda-tus-mascotas-repetidas",
       "fecha": "2026-12-26",
       "tipo": "servidor",
