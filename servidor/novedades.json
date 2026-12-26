@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-25-servidor-Avisos-del-servidor-con-menos-ruido",
+      "fecha": "2026-12-25",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Avisos del servidor con menos ruido",
+      "puntos": [
+        "Los consejos que salen en el chat cada 2 minutos ya no suenan. Los de la tienda conservan su campana, mucho más baja.",
+        "El rugido que anuncia un legendario salvaje y el sonido de cuando despierta se oyen a menos de la mitad de volumen."
+      ]
+    },
+    {
       "id": "2026-12-25-servidor-Mineria-que-saca-cada-pico-y-donde-caen-los-planos",
       "fecha": "2026-12-25",
       "tipo": "servidor",
