@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Arreglados-los-tirones-de-hoy-en-Kanto-y-Kalos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Arreglados los tirones de hoy en Kanto y Kalos",
+      "puntos": [
+        "Hoy el juego se quedaba parado a ratos, en Kanto hasta 19 segundos, cuando mucha gente hacía clic derecho en bloques a la vez.",
+        "Lo arreglamos a las 15:40 (hora de República Dominicana). No tienes que actualizar ni cambiar nada."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Aviso-en-el-chat-cuando-sale-una-mascota-Epica-o-mejor",
       "fecha": "2026-12-26",
       "tipo": "servidor",
