@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-25-servidor-Mineria-que-saca-cada-pico-y-donde-caen-los-planos",
+      "fecha": "2026-12-25",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minería: qué saca cada pico y dónde caen los planos",
+      "puntos": [
+        "La Forja de minería te dice qué minerales saca cada pico antes de hacerlo. El diamante sale desde el pico T2 y los escombros ancestrales (netherita), desde el T6.",
+        "Cómo se usa: escribe /mineria, entra en Forja y toca un pico de la lista. Debajo de lo que cuesta pone qué saca, y al lado de su plano, qué tienes que picar para que te caiga.",
+        "En el botón de ayuda de Minería está la lista entera (en móvil, míralo ahí): qué saca y qué puede vender cada pico, y el nivel de minería que pide cada plano para caer."
+      ]
+    },
+    {
       "id": "2026-12-25-servidor-Lo-que-rompe-la-habilidad-del-pico-ya-se-vende",
       "fecha": "2026-12-25",
       "tipo": "servidor",
