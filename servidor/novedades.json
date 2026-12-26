@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Guarda-tus-mascotas-repetidas",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Guarda tus mascotas repetidas",
+      "puntos": [
+        "Qué es: si te sale repetida una mascota de un huevo comprado, ahora puedes guardarla. Antes se gastaba sola en subir una estrella a la tuya.",
+        "Cómo se usa: al nacer la repetida, eliges entre usarla ya o guardarla. Las guardadas están en Mascotas, en el Álbum, botón «Repetidas». Desde ahí las usas cuando quieras.",
+        "Las de huevos gratis siguen subiendo estrellas directamente, salvo que la tuya venga de un huevo comprado: entonces también te pregunta.",
+        "Si tocas un botón apagado de las mascotas, te dice por qué no funciona. Por ejemplo, la Poké Tarta no se puede dar a una mascota con la energía llena.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Mascotas-vistelas-de-un-toque-y-mira-su-animacion",
       "fecha": "2026-12-26",
       "tipo": "servidor",
