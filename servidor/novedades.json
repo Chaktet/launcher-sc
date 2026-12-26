@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Historia-encargos-diarios-grupo-de-amigos-y-Latias",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Historia: encargos diarios, grupo de amigos y Latias",
+      "puntos": [
+        "Qué es: cosas para hacer cada día dentro de Historia, solo o con amigos. Dan dinero del juego y puntos de historia.",
+        "Cómo se usa: dentro de Historia, abre su diario y pulsa «Juntos». Ahí están los encargos, tu grupo, la clasificación y la tienda de puntos.",
+        "Encargos: tres al día. Recoges algo a un vecino y se lo llevas a otro. La lista te dice con quién hablar y en qué pueblo.",
+        "Grupo: viajan hasta cuatro jugadores. Cada uno sigue su propia historia y ves por dónde van los demás.",
+        "Los puntos de historia compran títulos y marcos para tu perfil.",
+        "Quien gane la Liga puede luchar por Latias una vez, junto a Tino en Villaposta, y repetir cada semana los diez líderes con equipos nuevos."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Historia-elige-tu-inicial-tambien-si-eres-veterano",
       "fecha": "2026-12-26",
       "tipo": "servidor",
