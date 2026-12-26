@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-El-Visor-de-mascotas-ya-no-mueve-los-adornos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Visor de mascotas ya no mueve los adornos",
+      "puntos": [
+        "Arreglado: en Mascotas, pestaña Visor, al tocar un adorno la lista cambiaba de orden. Ahora cada uno se queda en su sitio y se pone azul mientras lo pruebas. Si lo tocas otra vez, se lo quitas.",
+        "En la pestaña Vestir, la lista de tus mascotas tampoco salta cuando eliges llevar una contigo.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Ya-puedes-comprar-y-vender-mascotas",
       "fecha": "2026-12-26",
       "tipo": "servidor",
