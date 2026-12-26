@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Mascotas-nuevas-abre-huevos-y-llevalas-contigo",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Mascotas nuevas: abre huevos y llévalas contigo",
+      "puntos": [
+        "Qué es: 200 personajes de anime en miniatura que te siguen por el mundo. Cada uno camina, duerme y hace su propia técnica.",
+        "Cómo se usa: entra en el PokéNav, Tiendas, El Nido. Abre un huevo, elige uno de los tres y en la pestaña Álbum pulsa «Llevar». También sirve /mascotas.",
+        "Para qué sirve: cada mascota da un extra en un modo, como pesca, minería o raids. Empieza a contar cuando la llevas 10 minutos jugando.",
+        "En la pestaña Tienda hay 39 adornos: sombreros, gafas, ropa y armas. Cada uno te enseña a qué mascotas les vale.",
+        "Si tenías llaves del gachapón de la pesca, ahora son huevos: los encontrarás en El Nido, uno por cada llave.",
+        "Ojo: cierra el juego y ábrelo desde el launcher para descargar las mascotas. Sin eso no las verás."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Tu-perfil-ensena-las-medallas-que-ganas-en-Historia",
       "fecha": "2026-12-26",
       "tipo": "servidor",
