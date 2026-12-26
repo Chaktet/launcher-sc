@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Ya-no-te-asfixias-al-volver-tras-salir-en-un-oficio",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ya no te asfixias al volver tras salir en un oficio",
+      "puntos": [
+        "Si salías del juego estando en la plaza de Trabajos o en un oficio, al volver a entrar podías aparecer dentro de un bloque y asfixiarte.",
+        "Ahora, si sales estando en un oficio, al volver apareces en el spawn."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-El-Visor-de-mascotas-ya-no-mueve-los-adornos",
       "fecha": "2026-12-26",
       "tipo": "servidor",
