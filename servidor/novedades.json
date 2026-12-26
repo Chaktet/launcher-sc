@@ -49,6 +49,17 @@
       ]
     },
     {
+      "id": "2026-12-24-servidor-El-Pase-de-pesca-ya-suma-los-dias-en-las-dos-regiones",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Pase de pesca ya suma los días en las dos regiones",
+      "puntos": [
+        "Si renovabas el Pase de pesca en la otra región, no se sumaban los días que te quedaban. Ya se suman los 30 nuevos a los que tengas, lo renueves en Kanto o en Kalos.",
+        "La tienda y los menús de pesca enseñan tu pase y los días que le quedan en las dos regiones. Antes solo salía en la región donde lo compraste."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-Oficios-En-la-tienda-abre-lo-que-pulsas",
       "fecha": "2026-12-24",
       "tipo": "servidor",
