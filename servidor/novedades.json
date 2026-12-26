@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-modpack-Ojos-arreglados-en-45-mascotas",
+      "fecha": "2026-12-26",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Ojos arreglados en 45 mascotas",
+      "puntos": [
+        "Krilin y otras 44 mascotas tenían un ojo distinto del otro, como si le faltara un trozo. Ya se ven iguales los dos.",
+        "Cierra el juego y ábrelo otra vez desde el launcher para que se descargue el arreglo."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Mascotas-nuevas-abre-huevos-y-llevalas-contigo",
       "fecha": "2026-12-26",
       "tipo": "servidor",
