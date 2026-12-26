@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Historia-elige-tu-inicial-tambien-si-eres-veterano",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Historia: elige tu inicial, también si eres veterano",
+      "puntos": [
+        "Qué es: Historia es la aventura con diez medallas y una Liga. Ahora empiezas con un Pokémon inicial a elegir entre 27, y te dan Poké Balls y pociones.",
+        "Cómo se usa: abre el PokéNav, pulsa Jugar y entra en Historia. La primera vez te pregunta si juegas desde cero o con tu propio equipo.",
+        "Desde cero: tu equipo de siempre espera en el PC y vuelve cuando sales de Historia. Con el tuyo: tus Pokémon bajan de nivel solo durante cada duelo.",
+        "También eliges la dificultad (Relajado, Normal o Difícil). Se cambia en cualquier Centro Pokémon de Historia.",
+        "Los diálogos son nuevos, la gente pasea por los pueblos y Noa, tu rival, pelea a tu lado en un combate de dos contra dos.",
+        "Ojo: el inicial es uno por jugador y no se puede vender ni intercambiar. Lo verás con un candado."
+      ]
+    },
+    {
       "id": "2026-12-25-servidor-Ya-puedes-aceptar-los-3-contratos-de-mineria-del-dia",
       "fecha": "2026-12-25",
       "tipo": "servidor",
