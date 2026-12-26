@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-25-servidor-Ya-puedes-aceptar-los-3-contratos-de-mineria-del-dia",
+      "fecha": "2026-12-25",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ya puedes aceptar los 3 contratos de minería del día",
+      "puntos": [
+        "En la pantalla de contratos de Minería (/mineria contratos), los contratos anteriores salían como «Oferta caducada» y solo se podía aceptar el último.",
+        "Ahora puedes aceptar cualquiera de los que ves si tienes el nivel y el pico que pide, aunque ya tengas otro en marcha. Puedes llevar hasta 3 a la vez.",
+        "Cada día salen 3 contratos, uno cada 8 horas. Los que no aceptes se van cuando empieza el día siguiente."
+      ]
+    },
+    {
       "id": "2026-12-25-servidor-Avisos-del-servidor-con-menos-ruido",
       "fecha": "2026-12-25",
       "tipo": "servidor",
