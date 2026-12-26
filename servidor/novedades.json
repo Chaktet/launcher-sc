@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Tu-perfil-ensena-las-medallas-que-ganas-en-Historia",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Tu perfil enseña las medallas que ganas en Historia",
+      "puntos": [
+        "Qué es: una fila con las diez medallas de Historia en tu perfil. Las ganadas salen en color y las que faltan, en gris. La ve quien mire tu perfil.",
+        "Cómo se consigue: gana a un líder de gimnasio en Historia y su medalla se enciende sola. Míralo con /perfil.",
+        "Si terminas toda la historia, tu perfil lleva además un emblema de campeón que no se vende.",
+        "Cada medalla te da también una placa con su dibujo para llevar junto a tu nombre. La recoges en Historia, en Premios."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Historia-encargos-diarios-grupo-de-amigos-y-Latias",
       "fecha": "2026-12-26",
       "tipo": "servidor",
