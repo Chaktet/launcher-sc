@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Mascotas-vistelas-de-un-toque-y-mira-su-animacion",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Mascotas: vístelas de un toque y mira su animación",
+      "puntos": [
+        "Cómo se usa: en Mascotas, entra en la pestaña nueva «Vestir», elige una de las tuyas y toca un adorno para ponérselo. Si lo tocas otra vez, se lo quita.",
+        "Los adornos que no tienes los puedes probar ahí mismo, y al comprarlos se los pone a la mascota que estás viendo.",
+        "Cómo ver su animación: agáchate dos veces seguidas y la harán las mascotas que llevas. También la hacen solas si te quedas quieto unos segundos.",
+        "Hay buscador de mascotas en Vestir y en el Álbum, y de adornos en Vestir y en la Tienda. Las mascotas salen también por su serie, por ejemplo «naruto».",
+        "Arreglado: al cambiar de tipo de adorno en el Visor, la pantalla saltaba a otra mascota y el adorno podía acabar en ella.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Arreglados-los-tirones-de-hoy-en-Kanto-y-Kalos",
       "fecha": "2026-12-26",
       "tipo": "servidor",
