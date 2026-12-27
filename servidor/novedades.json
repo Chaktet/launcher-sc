@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Flechas-mas-pequenas-en-el-modo-Historia",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Flechas más pequeñas en el modo Historia",
+      "puntos": [
+        "Al caminar, verás hasta tres flechas con puntos turquesa entre ellas. En los giros, la flecha es un poco más grande.",
+        "Si prefieres seguir solo el texto, apaga las luces en «Estela y avisos» del diario."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Vende-una-mascota-desde-su-propia-ficha",
       "fecha": "2026-12-27",
       "tipo": "servidor",
