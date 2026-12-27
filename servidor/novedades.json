@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Consulta-los-encantamientos-de-tu-cana",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Consulta los encantamientos de tu caña",
+      "puntos": [
+        "Qué es: Puedes ver qué hace cada encantamiento y cuánto cambia al subir de nivel. Por ejemplo, Relanzamiento pasa del 24 % al 35 % al subir de III a IV.",
+        "Cómo se usa: En Pesca del PokéNav, elige tu caña en «Mis cañas» y pulsa «Ver encantamientos».",
+        "En la tienda de pesca, abre «Equipo». El botón «Efecto» te deja consultar un tomo sin comprarlo."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Cambian-los-premios-de-pesca-y-de-los-rangos",
       "fecha": "2026-12-27",
       "tipo": "servidor",
