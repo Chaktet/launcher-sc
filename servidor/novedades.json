@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Elige-tus-tres-Pokemon-de-Arena-y-desbloquea-mas",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Elige tus tres Pokémon de Arena y desbloquea más",
+      "puntos": [
+        "Cómo se usa: Escribe /arena y entra en Pokémon. Elige gratis un tanque, uno rápido y uno de ataque a distancia. Puedes probarlos todos en Práctica antes de confirmar. Cada elección es permanente.",
+        "Al terminar 3 combates contra otros jugadores puedes elegir otro Pokémon. Después, uno cada 5 combates. También cuentan las derrotas.",
+        "Para que cuente, participa hasta el final. Ambos equipos deben luchar. Las prácticas y las partidas canceladas no suman.",
+        "Mantén pulsado el botón de ataque para enlazar tres golpes. También puedes saltar y atacar en el aire. Para esquivar, pulsa Agacharse mientras te mueves.",
+        "Si el rival se aparta, gira la mira mientras lanzas Hidrobomba, Hidrobomba Ninja, Lanzallamas o Psicorrayo para seguirlo."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Consulta-los-encantamientos-de-tu-cana",
       "fecha": "2026-12-27",
       "tipo": "servidor",
