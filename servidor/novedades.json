@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-El-Peluquero-es-mas-facil-de-empezar",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El Peluquero es más fácil de empezar",
+      "puntos": [
+        "Para peinar a un Pokémon haces clic en la estrella que sale sobre él. Antes era pequeña y él se giraba solo; ahora es más grande, sale siempre de tu lado y él se queda quieto.",
+        "Cómo entrar: escribe /trabajos y elige Peluquero. Una flecha te señala qué tomar (cepillo, tijeras, tinte o adorno); después haz clic en la estrella cuando esté verde.",
+        "Hasta que llegues a nivel 5 de Peluquero, la estrella te espera, y equivocarte de herramienta o de color no te quita calidad.",
+        "Al terminar, el Pokémon se queda unos 6 segundos en la silla para que veas cómo ha quedado."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-El-Cocinero-ya-empieza-con-cuatro-platos",
       "fecha": "2026-12-26",
       "tipo": "servidor",
