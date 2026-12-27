@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Vende-una-mascota-desde-su-propia-ficha",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Vende una mascota desde su propia ficha",
+      "puntos": [
+        "Cómo se usa: en Mascotas, entra en el Álbum, toca una de las tuyas y pulsa Vender. Se abre la GTS con esa mascota ya elegida y solo te queda ponerle precio.",
+        "En el Álbum, botón Repetidas, «Vender en la GTS» hace lo mismo con la repetida que estés viendo.",
+        "Si todavía no se puede vender, te dice por qué. Las de huevos comprados se venden a los 7 días de nacer.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-El-Escondite-ya-no-se-queda-con-tus-objetos",
       "fecha": "2026-12-26",
       "tipo": "servidor",
