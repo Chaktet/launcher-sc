@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-El-Cocinero-ya-empieza-con-cuatro-platos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El Cocinero ya empieza con cuatro platos",
+      "puntos": [
+        "Antes, al empezar de cocinero, los clientes pedían siempre sopa de hongos. Ahora también piden puerro asado, confite baya y jugo de frutas.",
+        "Cómo entrar: escribe /trabajos y entra al Cocinero. El primer pedido es la sopa, para aprender, y después van cambiando.",
+        "Los platos nuevos llevan dos ingredientes cada uno y no hay que comprarlos. Si ya eras cocinero, también te salen."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Los-oficios-vuelven-a-abrirse",
       "fecha": "2026-12-26",
       "tipo": "servidor",
