@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Ahora-ves-que-ganas-con-cada-estrella-de-tus-mascotas",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ahora ves qué ganas con cada estrella de tus mascotas",
+      "puntos": [
+        "Cómo se usa: en Mascotas, toca una de las tuyas en el Álbum. Verás el bonus que da llevándola con las estrellas que tiene, y cuánto daría con una más.",
+        "Cada estrella sube un 10 % el bonus de esa mascota. Una Épica da +8 % con 1 estrella y +11,2 % con 5, que es el máximo.",
+        "Las estrellas se consiguen con repetidas. Al salir una, te dice de cuánto a cuánto pasa el bonus si la usas.",
+        "Las estrellas ya contaban antes. La ficha enseñaba siempre el bonus de 1 estrella.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para verlo."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Vende-una-mascota-desde-su-propia-ficha",
       "fecha": "2026-12-27",
       "tipo": "servidor",
