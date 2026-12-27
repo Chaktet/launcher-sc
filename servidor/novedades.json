@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-El-Escondite-ya-no-se-queda-con-tus-objetos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Escondite ya no se queda con tus objetos",
+      "puntos": [
+        "Si tenías un objeto cogido con el ratón, o en la cuadrícula de fabricar de tu inventario, al empezar una partida de Escondite lo perdías. Ahora lo recuperas al terminar.",
+        "Si llevas algo cogido y no te cabe en el inventario, no podrás entrar a la partida: guárdalo o deja un hueco libre y vuelve a apuntarte."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Los-letreros-de-los-oficios-ya-responden",
       "fecha": "2026-12-26",
       "tipo": "servidor",
