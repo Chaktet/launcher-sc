@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "gimnasios-dobles-objetos-1108",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Aviso de objetos repetidos en los gimnasios de dobles",
+      "puntos": [
+        "Qué es: si el retador lleva el mismo objeto en dos Pokémon, el líder recibe un aviso en la vista de equipos, la pantalla que se abre sola a los dos antes del combate.",
+        "Cómo se usa: si eres líder, pulsa «Cancelar combate» para que el retador lo cambie sin perder su puesto en la cola, o «Estoy listo» dos veces para aceptar. No verás qué objeto es ni quién lo lleva.",
+        "Si eres retador, al apuntarte a la cola del gimnasio te dice qué objeto llevas repetido para que lo cambies antes de que te llamen.",
+        "Si el retador cambia de Pokémon o de objetos en esa pantalla, el líder recibe un aviso. Si los cambia cuando ya estáis listos los dos, el combate se cancela y el retador sigue el primero de la cola."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Darumaka-de-Galar-ya-aparece-salvaje",
       "fecha": "2026-12-27",
       "tipo": "servidor",
