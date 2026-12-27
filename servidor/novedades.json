@@ -799,6 +799,18 @@
       ]
     },
     {
+      "id": "2026-12-22-servidor-El-Kraken-de-pesca-ya-se-puede-cazar",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Kraken de pesca ya se puede cazar",
+      "puntos": [
+        "El botón UNIRME del chat y el botón «Ir al lago» no te apuntaban a la caza, y por eso pescar no le quitaba vida al Kraken. Ahora los dos te apuntan.",
+        "Si ya estás en el lago cuando sale el Kraken, entras en la caza sin pulsar nada. Solo tienes que pescar allí.",
+        "Caben 6 cazadores y, si no has pulsado ningún botón, coges plaza con tu primer pez. Cada pez le quita vida y el premio se reparte según el daño."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-back-ya-no-te-deja-en-el-techo-del-spawn",
       "fecha": "2026-12-22",
       "tipo": "servidor",
