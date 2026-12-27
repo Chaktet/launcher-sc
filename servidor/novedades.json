@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Los-letreros-de-los-oficios-ya-responden",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los letreros de los oficios ya responden",
+      "puntos": [
+        "En los oficios de /trabajos, si hacías clic en las letras de carteles como «Haz clic y te explico», «Vender» o «Encargos», no pasaba nada.",
+        "Ya funcionan en todos los oficios: puedes hacer clic en las letras o justo debajo."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-El-Peluquero-es-mas-facil-de-empezar",
       "fecha": "2026-12-26",
       "tipo": "servidor",
