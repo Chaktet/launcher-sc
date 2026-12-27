@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "preview-formas-11011",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las skins y formas regionales ya salen antes del combate",
+      "puntos": [
+        "En la vista de equipos de los gimnasios y de los retos entre jugadores, algunos Pokémon salían con su aspecto normal aunque llevaran una skin u otra forma, como Landorus Tótem o Muk de Alola.",
+        "Ahora cada Pokémon se ve con la skin y la forma que lleva de verdad, en tu equipo y en el del rival. El fallo era solo del dibujo: en el combate siempre salieron bien."
+      ]
+    },
+    {
       "id": "gimnasios-dobles-objetos-1108",
       "fecha": "2026-12-27",
       "tipo": "servidor",
