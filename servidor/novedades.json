@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Juegos-del-dia-el-cofre-ya-dice-que-te-ha-tocado",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Juegos del día: el cofre ya dice qué te ha tocado",
+      "puntos": [
+        "Al pulsar «Abrir cofre» en Juegos del día (/jd) no salía qué premio te daban. Ahora se abre una ventana con todo lo que has recibido.",
+        "Si abres varios cofres a la vez, salen todos en una lista. Para ver la ventana, cierra el juego y vuelve a entrar una vez."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Ahora-ves-que-ganas-con-cada-estrella-de-tus-mascotas",
       "fecha": "2026-12-27",
       "tipo": "servidor",
