@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Carteles-nuevos-en-los-trece-oficios",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Carteles nuevos en los trece oficios",
+      "puntos": [
+        "Cómo se usa: entra con /trabajos ir y el nombre del oficio, por ejemplo «/trabajos ir cocinero». Los carteles tienen ahora fondo claro, letra oscura y dibujos.",
+        "Una mano pintada marca dónde hacer clic. Los carteles dorados avisan de algo especial, como un minijuego o una clienta famosa.",
+        "Al Cocinero, lo que pide cada cliente le sale en un solo bocadillo con el dibujo de cada ingrediente.",
+        "Si te sale una pieza de calidad Oro o mejor, ves una tarjeta dorada con lo que has ganado.",
+        "Si ves cuadritos en lugar de los carteles, cierra el juego y vuelve a abrirlo desde el launcher."
+      ]
+    },
+    {
       "id": "preview-formas-11011",
       "fecha": "2026-12-27",
       "tipo": "servidor",
