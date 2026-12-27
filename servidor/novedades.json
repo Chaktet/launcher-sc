@@ -2,6 +2,16 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-El-guardian-ALFA-ya-da-dos-marcas",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El guardián ALFA ya da dos marcas",
+      "puntos": [
+        "En las cacerías de legendarios, derrotar al ALFA solo te daba una marca. Ya recibes las dos que indica su cartel. Los guardianes normales siguen dando una."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Flechas-mas-pequenas-en-el-modo-Historia",
       "fecha": "2026-12-27",
       "tipo": "servidor",
