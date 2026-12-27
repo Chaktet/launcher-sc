@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Tus-mascotas-se-pueden-vender-al-cabo-de-1-dia",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Tus mascotas se pueden vender al cabo de 1 día",
+      "puntos": [
+        "Antes había que esperar 7 días desde que nacían o desde que las comprabas. Ahora es 1 día.",
+        "Vale también para las que ya tenías. Si tu mascota nació hace más de un día de un huevo comprado, ya puedes venderla.",
+        "Cómo se usa: en Mascotas, entra en el Álbum, toca una de las tuyas y pulsa Vender. Si todavía le falta, te dice cuánto.",
+        "Las de huevos gratis o pagados con SCC vinculados siguen sin poder venderse."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Carteles-nuevos-en-los-trece-oficios",
       "fecha": "2026-12-27",
       "tipo": "servidor",
