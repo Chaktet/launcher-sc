@@ -799,6 +799,16 @@
       ]
     },
     {
+      "id": "2026-12-22-servidor-back-ya-no-te-deja-en-el-techo-del-spawn",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "/back ya no te deja en el techo del spawn",
+      "puntos": [
+        "Si te ibas del spawn mientras volabas o saltabas, al volver con /back podías aparecer encima del techo. Ahora apareces en el suelo."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-18-minijuegos-para-retar-a-los-lideres-de-gimnasio",
       "fecha": "2026-12-22",
       "tipo": "servidor",
