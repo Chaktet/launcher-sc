@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-26-servidor-Los-oficios-vuelven-a-abrirse",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los oficios vuelven a abrirse",
+      "puntos": [
+        "Esta tarde los trece oficios de Villa Faena salían como «no está abierto ahora» y no se podía entrar a trabajar.",
+        "Ya puedes entrar otra vez en todos, en Kanto y en Kalos. Si te pasó, vuelve a probar con /trabajos."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Ya-no-te-asfixias-al-volver-tras-salir-en-un-oficio",
       "fecha": "2026-12-26",
       "tipo": "servidor",
