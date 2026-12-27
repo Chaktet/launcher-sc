@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Darumaka-de-Galar-ya-aparece-salvaje",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Darumaka de Galar ya aparece salvaje",
+      "puntos": [
+        "Qué es: Darumaka de Galar, de tipo Hielo, sale en estado salvaje en Kanto y Kalos. Antes solo se conseguía criando con uno que ya tuviera otro jugador.",
+        "Cómo se usa: búscalo en los biomas nevados y helados, al aire libre. Es poco común.",
+        "Para tener a Darmanitan de Galar, usa una piedra hielo en tu Darumaka de Galar. La PokéWiki ya explica los dos."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Juegos-del-dia-el-cofre-ya-dice-que-te-ha-tocado",
       "fecha": "2026-12-27",
       "tipo": "servidor",
