@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Cambian-los-premios-de-pesca-y-de-los-rangos",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Cambian los premios de pesca y de los rangos",
+      "puntos": [
+        "El premio estrella del Megalodón pasa de la mascota Guardián Anciano a un fragmento de megapiedra.",
+        "Los rangos, sus mejoras y los paquetes que daban llaves de pesca ahora dan la misma cantidad de tiradas para el gachapón de mascotas.",
+        "Cómo se usa: En el PokéNav, entra en «Tiendas» y abre «El Nido» para usar tus tiradas. También puedes escribir /mascotas."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-El-guardian-ALFA-ya-da-dos-marcas",
       "fecha": "2026-12-27",
       "tipo": "servidor",
