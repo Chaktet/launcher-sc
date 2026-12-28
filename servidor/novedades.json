@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Se-abre-un-cofre-al-escribir-menu",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "¿Se abre un cofre al escribir /menu?",
+      "puntos": [
+        "Si juegas en Java y ves un cofre, te faltan las pantallas del PokéNav. Con ellas puedes guardar favoritos y buscar objetos por nombre en la tienda.",
+        "Cómo se usa: en Kanto o Kalos, escribe /descargar o haz clic derecho en el robot «Descarga el launcher». Pulsa «Comparar» para ver los menús o «Descargar» para elegir tu dispositivo.",
+        "Entra con la misma cuenta para conservar tus Pokémon y tu progreso. Si prefieres seguir jugando, «Más tarde» pausa los avisos durante 15 minutos."
+      ]
+    },
+    {
       "id": "2026-12-27-modpack-chat-estilos-y-respuestas",
       "fecha": "2026-12-27",
       "tipo": "modpack",
