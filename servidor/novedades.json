@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-modpack-Si-te-faltan-SCC-el-juego-te-dice-cuantos",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Si te faltan SCC, el juego te dice cuántos",
+      "puntos": [
+        "Qué es: una ventana que sale cuando quieres algo de la Tienda SCC o un cosmético y no te alcanza. Muestra lo que cuesta, los SCC que tienes y los que te faltan.",
+        "Cómo se usa: abre la Tienda SCC con /tiendascc, pulsa «Recargar» en algo que no puedas pagar y elige un paquete. Se abre su página de pago en tu navegador.",
+        "El paquete marcado como «Recomendado» es el más pequeño que cubre lo que te falta.",
+        "«Volver» te devuelve a la tienda donde estabas, sin comprar nada.",
+        "Lo recibes al abrir el juego desde el launcher."
+      ]
+    },
+    {
       "id": "2026-12-28-modpack-El-registro-de-combate-ya-no-queda-tapado",
       "fecha": "2026-12-28",
       "tipo": "modpack",
