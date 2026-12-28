@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-servidor-Elige-tus-tres-Pokemon-de-Arena-y-desbloquea-mas",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Elige entre 40 Pokémon y juega clasificatorias en Arena",
+      "puntos": [
+        "Cómo se usa: Escribe /arena y prueba a los 40 en Práctica. En Pokémon, busca por nombre o clase. Elige gratis un tanque, uno rápido y uno a distancia. Cada elección es permanente.",
+        "Elige otro Pokémon al ganar 10 partidas y luego cada 20 victorias. Cuentan los duelos entre amigos si ambos equipos luchan. Las prácticas, empates y cancelaciones no suman.",
+        "Conservas tus Pokémon y elecciones ganadas. Para adelantarte, elige un Pokémon bloqueado en el plantel o en la selección y confirma la compra permanente por 300 SCC.",
+        "En Clasificatoria juegas 1 contra 1 en tu región. Kanto y Kalos comparten el Top 10. Abandonar desde la selección cuenta como derrota.",
+        "Apunta libremente. En PC, pulsa R para fijar al rival y mueve la mira para soltarlo. La E ya no abre el inventario en la Arena. Los básicos hacen menos daño y tienen una pausa tras el tercer golpe.",
+        "Busca por nombre en Con amigos y al invitar a un grupo. El PokéNav muestra tus estadísticas al terminar. Para repetir un amistoso, pulsad Revancha los dos antes de 45 segundos."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Flechas-para-empezar-en-los-trece-oficios",
       "fecha": "2026-12-28",
       "tipo": "servidor",
@@ -140,20 +155,6 @@
         "En Kanto y Kalos, busca la brújula sobre «Salir al mundo» nada más llegar. Puedes elegir tu inicial ahí o escribir /inicial en el chat.",
         "Cómo se usa: haz clic derecho en el Pokémon de la brújula y pulsa «Ir a Mundo Nuevo». Para ver otros destinos, usa /rtp. La estrella marca el mundo recomendado.",
         "Al llegar, busca un Pokémon salvaje y lánzale una Poké Ball. La guía te propone esa primera captura antes de buscar casa."
-      ]
-    },
-    {
-      "id": "2026-12-27-servidor-Elige-tus-tres-Pokemon-de-Arena-y-desbloquea-mas",
-      "fecha": "2026-12-27",
-      "tipo": "servidor",
-      "clase": "cambio",
-      "titulo": "Elige tus tres Pokémon de Arena y desbloquea más",
-      "puntos": [
-        "Cómo se usa: Escribe /arena y entra en Pokémon. Elige gratis un tanque, uno rápido y uno de ataque a distancia. Puedes probarlos todos en Práctica antes de confirmar. Cada elección es permanente.",
-        "Al terminar 3 combates contra otros jugadores puedes elegir otro Pokémon. Después, uno cada 5 combates. También cuentan las derrotas.",
-        "Para que cuente, participa hasta el final. Ambos equipos deben luchar. Las prácticas y las partidas canceladas no suman.",
-        "Mantén pulsado el botón de ataque para enlazar tres golpes. También puedes saltar y atacar en el aire. Para esquivar, pulsa Agacharse mientras te mueves.",
-        "Si el rival se aparta, gira la mira mientras lanzas Hidrobomba, Hidrobomba Ninja, Lanzallamas o Psicorrayo para seguirlo."
       ]
     },
     {
