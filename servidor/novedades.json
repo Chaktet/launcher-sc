@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-modpack-2.25.2",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.25.2",
+      "titulo": "Las pistas del oficio ya se leen completas",
+      "puntos": [
+        "Antes, las instrucciones del tutorial se mezclaban con las del oficio. Ahora, si escribes /trabajos ir artesano, puedes leer la indicación de la forja sin que se crucen los dos mensajes.",
+        "Al salir de la zona de oficios, vuelve la pista del tutorial y sigues en el mismo paso."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-El-credito-del-PokeBuilder-ya-vale-en-Kanto-y-en-Kalos",
       "fecha": "2026-12-28",
       "tipo": "servidor",
