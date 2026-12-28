@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Los-13-oficios-te-avisan-cuando-puedes-entregar-un-encargo",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Los 13 oficios te avisan cuando puedes entregar un encargo",
+      "puntos": [
+        "Cuando reúnas lo que pide el tablón, verás «Encargo listo». Puedes consultar el pedido sin volver a la plaza.",
+        "Cómo se usa: abre el chat y pulsa «Ver encargos». Si te interesa el pedido, pulsa «Entregar». Si cierras la lista, conservas tus productos.",
+        "Cada oficio te guía en tu primera tarea. Prueba /trabajos ir cocinero. La guía te señala qué ingrediente recoger y cuándo llevar los dos a la olla."
+      ]
+    },
+    {
       "id": "2026-12-28-modpack-Nuevos-disenos-y-gestos-para-tus-mascotas",
       "fecha": "2026-12-28",
       "tipo": "modpack",
