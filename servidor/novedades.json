@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-modpack-2.29.1",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.29.1",
+      "titulo": "El aviso del Pokémon inicial ya no tapa las pistas",
+      "puntos": [
+        "Si aún no has elegido a tu primer Pokémon, el recordatorio podía tapar las instrucciones de los oficios. Ahora vuelve a aparecer cuando sales de la zona de trabajos."
+      ]
+    },
+    {
       "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
       "fecha": "2026-12-28",
       "tipo": "modpack",
