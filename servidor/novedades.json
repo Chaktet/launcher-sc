@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
+      "fecha": "2026-12-27",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Mueve y cambia el tamaño del HUD en PC y móvil",
+      "puntos": [
+        "Qué es: Ahora puedes mover y cambiar el tamaño de cada parte del HUD por separado, desde el minimapa y «Tu cuenta» hasta el equipo, el chat y la barra de objetos.",
+        "Cómo se usa: Entra en PokéNav, abre Ajustes y pulsa Personalizar HUD. Elige un elemento y arrástralo por el centro para moverlo o por una esquina para cambiar su tamaño.",
+        "También puedes usar − y + para ajustar el tamaño del 50 al 150 %. Toca el porcentaje para volver al 100 %. Pulsa Listo y luego Guardar.",
+        "Usa Bloquear para dejarlo fijo. Con Ocultar y Mostrar eliges qué se ve mientras juegas. El chat siempre se abre por encima, sin mover a tus Pokémon.",
+        "La barra de objetos y los corazones se quedan en su sitio al cambiar de objeto. Actualiza desde el launcher o la app móvil para ver los cambios."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Se-abre-un-cofre-al-escribir-menu",
       "fecha": "2026-12-27",
       "tipo": "servidor",
@@ -26,20 +40,6 @@
         "Pasa el cursor por un mensaje para responder, guardarlo o elegir una de siete reacciones. Si estás en privados, pulsa la burbuja.",
         "Toca una cita para volver al mensaje original. Si prefieres responder sin avisar, pulsa la campana antes de enviar.",
         "Pulsa el reloj del chat y entra en Discord para revisar tu vínculo y elegir qué avisos quieres recibir."
-      ]
-    },
-    {
-      "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
-      "fecha": "2026-12-27",
-      "tipo": "modpack",
-      "clase": "nuevo",
-      "titulo": "Mueve el minimapa, el chat y tu equipo en PC y móvil",
-      "puntos": [
-        "Qué es: Puedes colocar el panel «Tu cuenta» a la izquierda o a la derecha y elegir dónde ver el minimapa, el chat, los avisos y tus Pokémon.",
-        "Cómo se usa: En el PokéNav, abre Ajustes y pulsa Personalizar HUD. Elige qué quieres mover y arrástralo o toca un hueco libre. Pulsa Listo y luego Guardar.",
-        "Si un panel te molesta, pulsa Ocultar. Para recuperarlo, vuelve a elegirlo y pulsa Mostrar. Usa Bloquear para dejar fija su posición.",
-        "Al abrir el chat, los mensajes se ven por encima del equipo y de la barra de objetos. Tus Pokémon ya no saltan al centro de la pantalla y la barra se queda en su sitio.",
-        "Actualiza el juego en el launcher o en la app móvil para ver la opción."
       ]
     },
     {
