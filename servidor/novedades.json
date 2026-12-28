@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-modpack-2.31.0",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "version": "2.31.0",
+      "titulo": "Cada torneo cuenta de qué va",
+      "puntos": [
+        "Qué es: un texto que escribe quien organiza el torneo, con lo que se hace y sus normas. Sale en la ficha del torneo y en el canal de torneos de Discord.",
+        "Cómo se usa: escribe /torneos y toca un torneo de la lista. Verás su descripción, y con el botón Premios lo que se gana.",
+        "Si se cancela un torneo o un evento, desaparece del juego y Discord avisa de que ya no se hace, con el motivo si el organizador lo escribió."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Ya-puedes-ir-al-Nether-y-al-End-desde-Viajar",
       "fecha": "2026-12-28",
       "tipo": "servidor",
