@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Las-ventajas-del-turno-ya-no-se-pierden-al-caminar",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las ventajas del turno ya no se pierden al caminar",
+      "puntos": [
+        "En los oficios, las tres cartas de ventaja desaparecían si caminabas un rato sin elegir. Ahora vuelven cuando te paras un segundo.",
+        "Si las cartas se van sin que elijas, te salen en el chat: pulsa el nombre de la que quieras y vale para el resto del turno.",
+        "Arqueólogo: al hacer clic en la arena ya no se ve tierra por un instante."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Los-13-oficios-te-avisan-cuando-puedes-entregar-un-encargo",
       "fecha": "2026-12-28",
       "tipo": "servidor",
