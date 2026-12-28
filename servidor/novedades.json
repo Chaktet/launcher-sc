@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-modpack-Nuevos-disenos-y-gestos-para-tus-mascotas",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Nuevos diseños y gestos para tus mascotas",
+      "puntos": [
+        "Las 200 mascotas cambian de aspecto. En su ficha, cada porcentaje indica qué mejora y cuánto aporta la mascota.",
+        "Cómo se usa: escribe /mascotas y abre Equipo para ver los bonus. En Vestidor puedes cambiarle la ropa y en Gestos puedes elegir qué animación hace."
+      ]
+    },
+    {
       "id": "2026-12-28-modpack-2.29.1",
       "fecha": "2026-12-28",
       "tipo": "modpack",
