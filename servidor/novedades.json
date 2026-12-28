@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Flechas-para-empezar-en-los-trece-oficios",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Flechas para empezar en los trece oficios",
+      "puntos": [
+        "Antes, las chispas se perdían de vista. Ahora unas flechas doradas en el suelo te marcan el camino y un cartel te dice qué hacer al llegar.",
+        "Cómo se usa: escribe /trabajos ir artesano y sigue las flechas hasta tu forja. Cuando te toque recoger bonguris, haz clic donde apunta la flecha.",
+        "Si arriba lees «Extra», es un reto opcional. Puedes seguir con la tarea del cartel."
+      ]
+    },
+    {
       "id": "2026-12-28-modpack-2.25.2",
       "fecha": "2026-12-28",
       "tipo": "modpack",
