@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Ya-puedes-ir-al-Nether-y-al-End-desde-Viajar",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ya puedes ir al Nether y al End desde Viajar",
+      "puntos": [
+        "En la pantalla Viajar del PokéNav, el Nether y el End salían como «Cerrado» y no se podían pulsar. Ya funcionan en Kanto y en Kalos.",
+        "Para ir, abre el PokéNav, entra en Viajar y pulsa la tarjeta del Nether o la del End.",
+        "Nether, End, Recursos, Mundo Nuevo, Hoenn y Sinnoh tienen cada uno su dibujo. Antes todos salían con un bloque de césped."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Las-ventajas-del-turno-ya-no-se-pierden-al-caminar",
       "fecha": "2026-12-28",
       "tipo": "servidor",
