@@ -3,6 +3,58 @@
   "_nota": "Master copy of the news shown in the launcher's Noticias tab (launcher/news.xml) and in the in-game PokéNav Novedades (menu/novedades/*.md + indice.json). Publish with: node E:/RESOURCE-MC/herramientas/publica_noticias.js. The first entry is the featured one. 'ir' is an id of nav3/indice.tsv. 'texto' paragraphs: the first one is the short text (max 240 chars) the menu card shows.",
   "noticias": [
     {
+      "id": "dia_comunitario",
+      "fecha": "2026-12-28",
+      "color": "2F5FB0",
+      "etiqueta": "DÍA COMUNITARIO",
+      "titulo": "¿Cuándo le tocó a Squirtle?",
+      "ir": "community",
+      "boton": "Ver Día comunitario",
+      "texto": [
+        "¿Te acuerdas de Blastoise, pero no de la fecha? Busca su nombre en Historial. El PokéNav te llevará al Día comunitario de Squirtle del 27 de diciembre.",
+        "En el PokéNav, entra en Jugar y pulsa Día comunitario. También puedes escribir /community menu.",
+        "En Inicio verás qué Pokémon viene y cuánto falta. Pulsa Recordármelo para recibir un aviso durante los diez minutos anteriores al evento. Tienes que estar jugando con la misma cuenta, en el mismo dispositivo y en la misma región.",
+        "En Historial puedes consultar 25 ediciones desde julio. Pulsa Resultados para ver cómo quedaste. En Mi progreso puedes buscar por Pokémon o por fecha entre las ediciones en las que participaste.",
+        "En Colección, pulsa Comparar para ver al Pokémon con y sin la skin del evento. Usa las flechas para ver sus evoluciones cuando estén disponibles.",
+        "De algunas ediciones antiguas solo quedan los resultados. Si ves «Sin datos» junto a una skin, falta el registro para saber si la capturaste."
+      ]
+    },
+    {
+      "id": "historia",
+      "fecha": "2026-12-24",
+      "color": "2F5FB0",
+      "etiqueta": "HISTORIA",
+      "titulo": "Historia: diez medallas y una Liga por ganar",
+      "ir": "historia",
+      "boton": "Abrir Historia",
+      "texto": [
+        "En Villaposta ha vuelto una medicina que ya estaba entregada. Echas una mano al cartero, descubres que falta una calle en el mapa y sales a averiguar quién la ha borrado.",
+        "Historia tiene su propio mapa, con diez gimnasios, trece Centros Pokémon y más de seiscientas personas con las que hablar. Al final esperan el Alto Mando y Noa, que empieza como tu primera rival.",
+        "Para entrar, abre el PokéNav, ve a Jugar y pulsa Historia, la primera tarjeta. También puedes escribir /historia. Cada jugador lleva su propia partida.",
+        "Puedes usar tu equipo o pedir uno prestado para cada duelo. Los líderes ponen un nivel máximo, y ganar no depende de llevar los Pokémon más fuertes del servidor.",
+        "La partida se guarda sola. Si sales, vuelves al sitio donde estabas, y otro día sigues donde lo dejaste, en Kanto o en Kalos.",
+        "Entre ciudad y ciudad aprendes a usar la Mega, los movimientos Z, la Tera y el Dinamax en combates de práctica con accesorios prestados.",
+        "Las medallas y las victorias importantes tienen premio una sola vez: dinero, llaves y la Megapulsera. Al ganar la Liga recibes una tirada de la Ruleta Pokémon y un título para llevar junto a tu nombre."
+      ]
+    },
+    {
+      "id": "oficios",
+      "fecha": "2026-12-23",
+      "color": "3F7A4E",
+      "etiqueta": "OFICIOS",
+      "titulo": "Trece oficios en Villa Faena",
+      "ir": "l_faena",
+      "boton": "Ir a Villa Faena",
+      "texto": [
+        "Cultiva un campo, cocina, haz fotos a los Pokémon o arregla máquinas con Rotom. Elige un oficio, vende lo que consigues y sube de nivel.",
+        "Para empezar, abre el PokéNav, entra en Jugar y luego en Oficios. Elige uno y pulsa «Ir a trabajar». En Villa Faena, el pueblo de los oficios, cada uno tiene su puesto.",
+        "Los trece son Agricultor, Ganadero, Leñador, Cocinero, Arqueólogo, Artesano de Poké Balls, Mensajero, Enfermero, Fotógrafo, Peluquero, Ranger, Tendero y Mecánico. Puedes cambiar de uno a otro cuando quieras sin perder lo que llevas.",
+        "Lo que consigues se guarda solo y lo cobras con «Vender todo». Con ese dinero, o con el material que ganas trabajando, compras mejores herramientas y ayudantes.",
+        "De vez en cuando sale un minijuego. Si lo haces bien, durante un rato sacas más o con mejor calidad. Si no te apetece, sigue trabajando y se va solo.",
+        "El último oficio en el que trabajaste sigue sacando productos mientras no juegas, unas horas al día. Tus niveles y tus mejoras son los mismos en Kanto y en Kalos."
+      ]
+    },
+    {
       "id": "navidad",
       "fecha": "2026-12-01",
       "color": "C52E3E",
@@ -75,19 +127,6 @@
         "Llegan Supereficaz, Ahorcado, Memotest, PokéGrilla, Rosco y El intruso. Entra desde el PokéNav o con /jd.",
         "Entran en el sorteo de cada día junto a ¿Quién es?, Pokédle y Pokéwordle.",
         "Necesitas el launcher o el pack móvil al día para ver su pantalla."
-      ]
-    },
-    {
-      "id": "gimnasios_t19",
-      "fecha": "2026-12-01",
-      "color": "C52E3E",
-      "etiqueta": "GIMNASIOS",
-      "titulo": "Temporada 19 de gimnasios",
-      "ir": "gimnasios",
-      "boton": "Ver gimnasios",
-      "texto": [
-        "Con 5 medallas te llevas un Beedrill, con 15 un Zygarde y con 25 un Kingambit, a nivel 50 y con la skin de gimnasio nueva.",
-        "En el móvil, descarga el pack nuevo para ver la skin."
       ]
     }
   ]

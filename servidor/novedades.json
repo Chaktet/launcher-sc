@@ -2,6 +2,1147 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-La-fruta-de-chorus-ya-no-te-saca-del-servidor",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La fruta de chorus ya no te saca del servidor",
+      "puntos": [
+        "Si comías una fruta de chorus y el servidor bloqueaba el teletransporte, podías perder la conexión. Ahora te quedas donde estabas y puedes seguir jugando.",
+        "Una sola fruta podía teletransportarte varias veces seguidas. Ahora das como máximo un salto y te quedas dentro del borde del mundo."
+      ]
+    },
+    {
+      "id": "community-archivo-28122026",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El próximo Pokémon y tu historial del Día comunitario",
+      "puntos": [
+        "Antes solo veías cuánto faltaba para el siguiente evento. En Inicio también puedes ver qué Pokémon viene y pulsar «Recordármelo» para que el juego te avise.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y busca «Día comunitario». También puedes escribir /community menu.",
+        "En Historial puedes consultar 25 ediciones desde julio. Prueba a escribir «Blastoise» y te saldrá la de Squirtle. Pulsa «Resultados» para ver cómo quedaste.",
+        "En Colección, pulsa «Comparar» para ver al Pokémon con y sin la skin del evento. Si pone «Sin datos», falta el registro de esa captura.",
+        "Ranking te enseña los diez primeros y tu puesto. En Mi progreso puedes buscar tus participaciones por Pokémon o por fecha.",
+        "En Tienda, busca un artículo o pulsa «Puedo canjear» para ver qué puedes conseguir con tus puntos."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Elige-tus-tres-Pokemon-de-Arena-y-desbloquea-mas",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Elige entre 40 Pokémon y juega clasificatorias en Arena",
+      "puntos": [
+        "Cómo se usa: Escribe /arena y prueba a los 40 en Práctica. En Pokémon, busca por nombre o clase. Elige gratis un tanque, uno rápido y uno a distancia. Cada elección es permanente.",
+        "Elige otro Pokémon al ganar 10 partidas y luego cada 20 victorias. Cuentan los duelos entre amigos si ambos equipos luchan. Las prácticas, empates y cancelaciones no suman.",
+        "Conservas tus Pokémon y elecciones ganadas. Para adelantarte, elige un Pokémon bloqueado en el plantel o en la selección y confirma la compra permanente por 300 SCC.",
+        "En Clasificatoria juegas 1 contra 1 en tu región. Kanto y Kalos comparten el Top 10. Abandonar desde la selección cuenta como derrota.",
+        "Apunta libremente. En PC, pulsa R para fijar al rival y mueve la mira para soltarlo. La E ya no abre el inventario en la Arena. Los básicos hacen menos daño y tienen una pausa tras el tercer golpe.",
+        "Busca por nombre en Con amigos y al invitar a un grupo. El PokéNav muestra tus estadísticas al terminar. Para repetir un amistoso, pulsad Revancha los dos antes de 45 segundos."
+      ]
+    },
+    {
+      "id": "2026-12-28-servidor-Flechas-para-empezar-en-los-trece-oficios",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Flechas para empezar en los trece oficios",
+      "puntos": [
+        "Antes, las chispas se perdían de vista. Ahora unas flechas doradas en el suelo te marcan el camino y un cartel te dice qué hacer al llegar.",
+        "Cómo se usa: escribe /trabajos ir artesano y sigue las flechas hasta tu forja. Cuando te toque recoger bonguris, haz clic donde apunta la flecha.",
+        "Si arriba lees «Extra», es un reto opcional. Puedes seguir con la tarea del cartel."
+      ]
+    },
+    {
+      "id": "2026-12-28-modpack-2.25.2",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "version": "2.25.2",
+      "titulo": "Las pistas del oficio ya se leen completas",
+      "puntos": [
+        "Antes, las instrucciones del tutorial se mezclaban con las del oficio. Ahora, si escribes /trabajos ir artesano, puedes leer la indicación de la forja sin que se crucen los dos mensajes.",
+        "Al salir de la zona de oficios, vuelve la pista del tutorial y sigues en el mismo paso."
+      ]
+    },
+    {
+      "id": "2026-12-28-servidor-El-credito-del-PokeBuilder-ya-vale-en-Kanto-y-en-Kalos",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El crédito del PokéBuilder ya vale en Kanto y en Kalos",
+      "puntos": [
+        "Las cuentas nuevas ganan crédito para el PokéBuilder al terminar el tutorial. Es el menú donde cambias los IVs, los EVs o la naturaleza de tus Pokémon (/cobblebuilder).",
+        "Antes ese crédito solo servía en la región donde acababas el tutorial, y en la otra el PokéBuilder te cobraba tokens.",
+        "Ahora puedes gastar el mismo crédito en las dos regiones. El PokéBuilder lo usa solo, antes que tus tokens."
+      ]
+    },
+    {
+      "id": "2026-12-28-servidor-No-puedes-entrar-por-la-version-de-Minecraft-o-los-mods",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "¿No puedes entrar por la versión de Minecraft o los mods?",
+      "puntos": [
+        "Si el servidor detecta que la versión de Minecraft o los mods no coinciden, el aviso te dice qué probar para entrar.",
+        "Cómo se usa: pulsa «Entrar en Discord» en el aviso para pedir ayuda. Si solo ves la dirección, escribe discord.gg/servidorcobblemon en tu navegador.",
+        "Para jugar necesitas Minecraft Java 1.21.1. Abre el launcher del servidor y pulsa «Jugar». Si añadiste mods, prueba con el paquete oficial sin extras."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Sigue-el-rastro-de-los-legendarios-en-el-mapa",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Sigue el rastro de los legendarios en el mapa",
+      "puntos": [
+        "Cómo se usa: abre /legendarios durante la cacería. Desde la segunda pista, el mapa marca en dorado la zona de búsqueda. El punto azul eres tú.",
+        "Desde la pista 3, pulsa «Medir señal» en el mundo del legendario. Guardarás tu posición. Cierra el mapa y avanza al menos 48 bloques en línea recta. La barra te dice cuánto te falta.",
+        "Cuando hayan pasado 5 segundos y estés a 48 bloques o más del punto, vuelve a /legendarios y pulsa «Comparar». Verás si te acercaste. ¿No ves el botón? Usa /legendarios estado.",
+        "La cuarta pista te orienta por el terreno. La quinta señala la columna de luz. Si ocultas la barra con «Pausar rastro», puedes volver con «Reanudar».",
+        "Con una marca ya puedes intentar atrapar tu propio legendario. En «Tu captura» verás tu probabilidad de éxito en cada lanzamiento.",
+        "Al terminar, vuelve a /legendarios para ver tus marcas, cuántos intentos usaste y con qué probabilidad empezarás la próxima cacería antes de ganar marcas."
+      ]
+    },
+    {
+      "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
+      "fecha": "2026-12-27",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Mueve y cambia el tamaño del HUD en PC y móvil",
+      "puntos": [
+        "Qué es: Ahora puedes mover y cambiar el tamaño de cada parte del HUD por separado, desde el minimapa y «Tu cuenta» hasta el equipo, el chat y la barra de objetos.",
+        "Cómo se usa: Entra en PokéNav, abre Ajustes y pulsa Personalizar HUD. Elige un elemento y arrástralo por el centro para moverlo o por una esquina para cambiar su tamaño.",
+        "También puedes usar − y + para ajustar el tamaño del 50 al 150 %. Toca el porcentaje para volver al 100 %. Pulsa Listo y luego Guardar.",
+        "Usa Bloquear para dejarlo fijo. Con Ocultar y Mostrar eliges qué se ve mientras juegas. El chat siempre se abre por encima, sin mover a tus Pokémon.",
+        "La barra de objetos y los corazones se quedan en su sitio al cambiar de objeto. Actualiza desde el launcher o la app móvil para ver los cambios."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Se-abre-un-cofre-al-escribir-menu",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "¿Se abre un cofre al escribir /menu?",
+      "puntos": [
+        "Si juegas en Java y ves un cofre, te faltan las pantallas del PokéNav. Con ellas puedes guardar favoritos y buscar objetos por nombre en la tienda.",
+        "Cómo se usa: en Kanto o Kalos, escribe /descargar o haz clic derecho en el robot «Descarga el launcher». Pulsa «Comparar» para ver los menús o «Descargar» para elegir tu dispositivo.",
+        "Entra con la misma cuenta para conservar tus Pokémon y tu progreso. Si prefieres seguir jugando, «Más tarde» pausa los avisos durante 15 minutos."
+      ]
+    },
+    {
+      "id": "2026-12-27-modpack-chat-estilos-y-respuestas",
+      "fecha": "2026-12-27",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Prueba 53 estilos de chat y responde con una cita",
+      "puntos": [
+        "Qué es: un probador para combinar 53 piezas de chat. Puedes probar cuatro temas, poner un fondo a tu chat y elegir marcos y burbujas para los privados.",
+        "Cómo se usa: pulsa el pincel del chat y entra en Temas. Con Probar ves el conjunto gratis. Con Comparar ves lo que llevas puesto sin perder la prueba. La estrella guarda una pieza en Favoritos.",
+        "Pulsa «10 piezas» o «9 piezas» para ver los precios. Pasa el ratón por cada pieza para saber qué cambia. Pulsa Comprar junto al precio para revisar el coste en SCC. Solo pagas al confirmar.",
+        "Pasa el cursor por un mensaje para responder, guardarlo o elegir una de siete reacciones. Si estás en privados, pulsa la burbuja.",
+        "Toca una cita para volver al mensaje original. Si prefieres responder sin avisar, pulsa la campana antes de enviar.",
+        "Pulsa el reloj del chat y entra en Discord para revisar tu vínculo y elegir qué avisos quieres recibir."
+      ]
+    },
+    {
+      "id": "2026-12-27-pack-SC-3.3.142",
+      "fecha": "2026-12-27",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.142",
+      "titulo": "El Ditto disfrazado de Giratina ya se ve entero",
+      "puntos": [
+        "La skin de Ditto con forma de Giratina salía hecha pedazos, sin cabeza ni alas. Ya se ve completa, también en shiny.",
+        "Para verla bien, cierra el juego y vuelve a entrar desde el launcher: el arreglo se descarga solo."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Cambian-los-premios-de-pesca-y-de-los-rangos",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Cambian los premios de pesca y de los rangos",
+      "puntos": [
+        "El premio estrella del Megalodón pasa de la mascota Guardián Anciano a un fragmento de megapiedra.",
+        "Los rangos, sus mejoras y los paquetes que daban llaves de pesca ahora dan la misma cantidad de tiradas para el gachapón de mascotas.",
+        "Cómo se usa: En el PokéNav, entra en «Tiendas» y abre «El Nido» para usar tus tiradas. También puedes escribir /mascotas.",
+        "Tus mascotas de pesca siguen en «Mis mascotas». Si quieres equipar una, pulsa «Poner». Ya no verás allí la pestaña del antiguo gachapón."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-De-tu-inicial-a-tu-primera-captura",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "De tu inicial a tu primera captura",
+      "puntos": [
+        "En Kanto y Kalos, busca la brújula sobre «Salir al mundo» nada más llegar. Puedes elegir tu inicial ahí o escribir /inicial en el chat.",
+        "Cómo se usa: haz clic derecho en el Pokémon de la brújula y pulsa «Ir a Mundo Nuevo». Para ver otros destinos, usa /rtp. La estrella marca el mundo recomendado.",
+        "Al llegar, busca un Pokémon salvaje y lánzale una Poké Ball. La guía te propone esa primera captura antes de buscar casa."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Consulta-los-encantamientos-de-tu-cana",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Consulta los encantamientos de tu caña",
+      "puntos": [
+        "Qué es: Puedes ver qué hace cada encantamiento y cuánto cambia al subir de nivel. Por ejemplo, Relanzamiento pasa del 24 % al 35 % al subir de III a IV.",
+        "Cómo se usa: En Pesca del PokéNav, elige tu caña en «Mis cañas» y pulsa «Ver encantamientos».",
+        "En la tienda de pesca, abre «Equipo». El botón «Efecto» te deja consultar un tomo sin comprarlo."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-El-guardian-ALFA-ya-da-dos-marcas",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El guardián ALFA ya da dos marcas",
+      "puntos": [
+        "En las cacerías de legendarios, derrotar al ALFA solo te daba una marca. Ya recibes las dos que indica su cartel. Los guardianes normales siguen dando una."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Flechas-mas-pequenas-en-el-modo-Historia",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Flechas más pequeñas en el modo Historia",
+      "puntos": [
+        "Al caminar, verás hasta tres flechas con puntos turquesa entre ellas. En los giros, la flecha es un poco más grande.",
+        "Si prefieres seguir solo el texto, apaga las luces en «Estela y avisos» del diario."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Vende-una-mascota-desde-su-propia-ficha",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Vende una mascota desde su propia ficha",
+      "puntos": [
+        "Cómo se usa: en Mascotas, entra en el Álbum, toca una de las tuyas y pulsa Vender. Se abre la GTS con esa mascota ya elegida y solo te queda ponerle precio.",
+        "En el Álbum, botón Repetidas, «Vender en la GTS» hace lo mismo con la repetida que estés viendo.",
+        "Si todavía no se puede vender, te dice por qué. Las de huevos comprados se venden 1 día después de nacer.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Tus-mascotas-se-pueden-vender-al-cabo-de-1-dia",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Tus mascotas se pueden vender al cabo de 1 día",
+      "puntos": [
+        "Antes había que esperar 7 días desde que nacían o desde que las comprabas. Ahora es 1 día.",
+        "Vale también para las que ya tenías. Si tu mascota nació hace más de un día de un huevo comprado, ya puedes venderla.",
+        "Cómo se usa: en Mascotas, entra en el Álbum, toca una de las tuyas y pulsa Vender. Si todavía le falta, te dice cuánto.",
+        "Las de huevos gratis o pagados con SCC vinculados siguen sin poder venderse."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Carteles-nuevos-en-los-trece-oficios",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Carteles nuevos en los trece oficios",
+      "puntos": [
+        "Cómo se usa: entra con /trabajos ir y el nombre del oficio, por ejemplo «/trabajos ir cocinero». Los carteles tienen ahora fondo claro, letra oscura y dibujos.",
+        "Una mano pintada marca dónde hacer clic. Los carteles dorados avisan de algo especial, como un minijuego o una clienta famosa.",
+        "Al Cocinero, lo que pide cada cliente le sale en un solo bocadillo con el dibujo de cada ingrediente.",
+        "Si te sale una pieza de calidad Oro o mejor, ves una tarjeta dorada con lo que has ganado.",
+        "Si ves cuadritos en lugar de los carteles, cierra el juego y vuelve a abrirlo desde el launcher."
+      ]
+    },
+    {
+      "id": "preview-formas-11011",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las skins y formas regionales ya salen antes del combate",
+      "puntos": [
+        "En la vista de equipos de los gimnasios y de los retos entre jugadores, algunos Pokémon salían con su aspecto normal aunque llevaran una skin u otra forma, como Landorus Tótem o Muk de Alola.",
+        "Ahora cada Pokémon se ve con la skin y la forma que lleva de verdad, en tu equipo y en el del rival. El fallo era solo del dibujo: en el combate siempre salieron bien."
+      ]
+    },
+    {
+      "id": "gimnasios-dobles-objetos-1108",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Aviso de objetos repetidos en los gimnasios de dobles",
+      "puntos": [
+        "Qué es: si el retador lleva el mismo objeto en dos Pokémon, el líder recibe un aviso en la vista de equipos, la pantalla que se abre sola a los dos antes del combate.",
+        "Cómo se usa: si eres líder, pulsa «Cancelar combate» para que el retador lo cambie sin perder su puesto en la cola, o «Estoy listo» dos veces para aceptar. No verás qué objeto es ni quién lo lleva.",
+        "Si eres retador, al apuntarte a la cola del gimnasio te dice qué objeto llevas repetido para que lo cambies antes de que te llamen.",
+        "Si el retador cambia de Pokémon o de objetos en esa pantalla, el líder recibe un aviso. Si los cambia cuando ya estáis listos los dos, el combate se cancela y el retador sigue el primero de la cola."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Darumaka-de-Galar-ya-aparece-salvaje",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Darumaka de Galar ya aparece salvaje",
+      "puntos": [
+        "Qué es: Darumaka de Galar, de tipo Hielo, sale en estado salvaje en Kanto y Kalos. Antes solo se conseguía criando con uno que ya tuviera otro jugador.",
+        "Cómo se usa: búscalo en los biomas nevados y helados, al aire libre. Es poco común.",
+        "Para tener a Darmanitan de Galar, usa una piedra hielo en tu Darumaka de Galar. La PokéWiki ya explica los dos."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Juegos-del-dia-el-cofre-ya-dice-que-te-ha-tocado",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Juegos del día: el cofre ya dice qué te ha tocado",
+      "puntos": [
+        "Al pulsar «Abrir cofre» en Juegos del día (/jd) no salía qué premio te daban. Ahora se abre una ventana con todo lo que has recibido.",
+        "Si abres varios cofres a la vez, salen todos en una lista. Para ver la ventana, cierra el juego y vuelve a entrar una vez."
+      ]
+    },
+    {
+      "id": "2026-12-27-servidor-Ahora-ves-que-ganas-con-cada-estrella-de-tus-mascotas",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Ahora ves qué ganas con cada estrella de tus mascotas",
+      "puntos": [
+        "Cómo se usa: en Mascotas, toca una de las tuyas en el Álbum. Verás el bonus que da llevándola con las estrellas que tiene, y cuánto daría con una más.",
+        "Cada estrella sube un 10 % el bonus de esa mascota. Una Épica da +8 % con 1 estrella y +11,2 % con 5, que es el máximo.",
+        "Las estrellas se consiguen con repetidas. Al salir una, te dice de cuánto a cuánto pasa el bonus si la usas.",
+        "Las estrellas ya contaban antes. La ficha enseñaba siempre el bonus de 1 estrella.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para verlo."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Ya-puedes-comprar-y-vender-mascotas",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ya puedes comprar y vender mascotas",
+      "puntos": [
+        "Qué es: la GTS tiene una sección de Mascotas. Ahí compras las que venden otros jugadores y pones a la venta las tuyas, siempre en PokéDólares.",
+        "Cómo se usa: en el PokéNav, entra en Tiendas y pulsa Mercado de mascotas. Para vender, abre la GTS, pulsa Vender y luego Mascotas.",
+        "Puedes vender las que salieron de huevos comprados, cuando pase 1 día desde que nacieron. Las de huevos gratis o pagados con SCC vinculados no se venden.",
+        "Una mascota que compres tarda también 1 día en poder venderse otra vez.",
+        "Ojo: si pones a la venta una mascota de tu Álbum, pierde la amistad aunque la retires, y sus adornos vuelven a tu armario.",
+        "Cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-El-Escondite-ya-no-se-queda-con-tus-objetos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Escondite ya no se queda con tus objetos",
+      "puntos": [
+        "Si tenías un objeto cogido con el ratón, o en la cuadrícula de fabricar de tu inventario, al empezar una partida de Escondite lo perdías. Ahora lo recuperas al terminar.",
+        "Si llevas algo cogido y no te cabe en el inventario, no podrás entrar a la partida: guárdalo o deja un hueco libre y vuelve a apuntarte."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Los-letreros-de-los-oficios-ya-responden",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los letreros de los oficios ya responden",
+      "puntos": [
+        "En los oficios de /trabajos, si hacías clic en las letras de carteles como «Haz clic y te explico», «Vender» o «Encargos», no pasaba nada.",
+        "Ya funcionan en todos los oficios: puedes hacer clic en las letras o justo debajo."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-El-Peluquero-es-mas-facil-de-empezar",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El Peluquero es más fácil de empezar",
+      "puntos": [
+        "Para peinar a un Pokémon haces clic en la estrella que sale sobre él. Antes era pequeña y él se giraba solo; ahora es más grande, sale siempre de tu lado y él se queda quieto.",
+        "Cómo entrar: escribe /trabajos y elige Peluquero. Una flecha te señala qué tomar (cepillo, tijeras, tinte o adorno); después haz clic en la estrella cuando esté verde.",
+        "Hasta que llegues a nivel 5 de Peluquero, la estrella te espera, y equivocarte de herramienta o de color no te quita calidad.",
+        "Al terminar, el Pokémon se queda unos 6 segundos en la silla para que veas cómo ha quedado."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-El-Cocinero-ya-empieza-con-cuatro-platos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El Cocinero ya empieza con cuatro platos",
+      "puntos": [
+        "Antes, al empezar de cocinero, los clientes pedían siempre sopa de hongos. Ahora también piden puerro asado, confite baya y jugo de frutas.",
+        "Cómo entrar: escribe /trabajos y entra al Cocinero. El primer pedido es la sopa, para aprender, y después van cambiando.",
+        "Los platos nuevos llevan dos ingredientes cada uno y no hay que comprarlos. Si ya eras cocinero, también te salen."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Los-oficios-vuelven-a-abrirse",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los oficios vuelven a abrirse",
+      "puntos": [
+        "Esta tarde los trece oficios de Villa Faena salían como «no está abierto ahora» y no se podía entrar a trabajar.",
+        "Ya puedes entrar otra vez en todos, en Kanto y en Kalos. Si te pasó, vuelve a probar con /trabajos."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Ya-no-te-asfixias-al-volver-tras-salir-en-un-oficio",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ya no te asfixias al volver tras salir en un oficio",
+      "puntos": [
+        "Si salías del juego estando en la plaza de Trabajos o en un oficio, al volver a entrar podías aparecer dentro de un bloque y asfixiarte.",
+        "Ahora, si sales estando en un oficio, al volver apareces en el spawn."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-El-Visor-de-mascotas-ya-no-mueve-los-adornos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Visor de mascotas ya no mueve los adornos",
+      "puntos": [
+        "Arreglado: en Mascotas, pestaña Visor, al tocar un adorno la lista cambiaba de orden. Ahora cada uno se queda en su sitio y se pone azul mientras lo pruebas. Si lo tocas otra vez, se lo quitas.",
+        "En la pestaña Vestir, la lista de tus mascotas tampoco salta cuando eliges llevar una contigo.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Guarda-tus-mascotas-repetidas",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Guarda tus mascotas repetidas",
+      "puntos": [
+        "Qué es: si te sale repetida una mascota de un huevo comprado, ahora puedes guardarla. Antes se gastaba sola en subir una estrella a la tuya.",
+        "Cómo se usa: al nacer la repetida, eliges entre usarla ya o guardarla. Las guardadas están en Mascotas, en el Álbum, botón «Repetidas». Desde ahí las usas cuando quieras.",
+        "Las de huevos gratis siguen subiendo estrellas directamente, salvo que la tuya venga de un huevo comprado: entonces también te pregunta.",
+        "Si tocas un botón apagado de las mascotas, te dice por qué no funciona. Por ejemplo, la Poké Tarta no se puede dar a una mascota con la energía llena.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Mascotas-vistelas-de-un-toque-y-mira-su-animacion",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Mascotas: vístelas de un toque y mira su animación",
+      "puntos": [
+        "Cómo se usa: en Mascotas, entra en la pestaña nueva «Vestir», elige una de las tuyas y toca un adorno para ponérselo. Si lo tocas otra vez, se lo quita.",
+        "Los adornos que no tienes los puedes probar ahí mismo, y al comprarlos se los pone a la mascota que estás viendo.",
+        "Cómo ver su animación: agáchate dos veces seguidas y la harán las mascotas que llevas. También la hacen solas si te quedas quieto unos segundos.",
+        "Hay buscador de mascotas en Vestir y en el Álbum, y de adornos en Vestir y en la Tienda. Las mascotas salen también por su serie, por ejemplo «naruto».",
+        "Arreglado: al cambiar de tipo de adorno en el Visor, la pantalla saltaba a otra mascota y el adorno podía acabar en ella.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tenerlo."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Arreglados-los-tirones-de-hoy-en-Kanto-y-Kalos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Arreglados los tirones de hoy en Kanto y Kalos",
+      "puntos": [
+        "Hoy el juego se quedaba parado a ratos, en Kanto hasta 19 segundos, cuando mucha gente hacía clic derecho en bloques a la vez.",
+        "Lo arreglamos a las 15:40 (hora de República Dominicana). No tienes que actualizar ni cambiar nada."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Aviso-en-el-chat-cuando-sale-una-mascota-Epica-o-mejor",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Aviso en el chat cuando sale una mascota Épica o mejor",
+      "puntos": [
+        "Qué es: cuando a alguien le sale en El Nido una mascota Épica, Legendaria o Mítica, el chat dice quién la ha sacado y cuál es.",
+        "Cómo se usa: sale solo, para todos los que estén en esa región. Si pulsas el mensaje, se abre el Álbum de mascotas.",
+        "El aviso llega unos segundos después de abrir el huevo, para que tú la veas primero."
+      ]
+    },
+    {
+      "id": "2026-12-26-modpack-Ojos-arreglados-en-45-mascotas",
+      "fecha": "2026-12-26",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Ojos arreglados en 45 mascotas",
+      "puntos": [
+        "Krilin y otras 44 mascotas tenían un ojo distinto del otro, como si le faltara un trozo. Ya se ven iguales los dos.",
+        "Cierra el juego y ábrelo otra vez desde el launcher para que se descargue el arreglo."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Mascotas-nuevas-abre-huevos-y-llevalas-contigo",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Mascotas nuevas: abre huevos y llévalas contigo",
+      "puntos": [
+        "Qué es: 200 personajes de anime en miniatura que te siguen por el mundo. Cada uno camina, duerme y hace su propia técnica.",
+        "Cómo se usa: entra en el PokéNav, Tiendas, El Nido. Abre un huevo, elige uno de los tres y en la pestaña Álbum pulsa «Llevar». También sirve /mascotas.",
+        "Para qué sirve: cada mascota da un extra en un modo, como pesca, minería o raids. Empieza a contar cuando la llevas 10 minutos jugando.",
+        "En la pestaña Tienda hay 39 adornos: sombreros, gafas, ropa y armas. Cada uno te enseña a qué mascotas les vale.",
+        "Si tenías llaves del gachapón de la pesca, ahora son huevos: los encontrarás en El Nido, uno por cada llave.",
+        "Ojo: cierra el juego y ábrelo desde el launcher para descargar las mascotas. Sin eso no las verás."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Tu-perfil-ensena-las-medallas-que-ganas-en-Historia",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Tu perfil enseña las medallas que ganas en Historia",
+      "puntos": [
+        "Qué es: una fila con las diez medallas de Historia en tu perfil. Las ganadas salen en color y las que faltan, en gris. La ve quien mire tu perfil.",
+        "Cómo se consigue: gana a un líder de gimnasio en Historia y su medalla se enciende sola. Míralo con /perfil.",
+        "Si terminas toda la historia, tu perfil lleva además un emblema de campeón que no se vende.",
+        "Cada medalla te da también una placa con su dibujo para llevar junto a tu nombre. La recoges en Historia, en Premios."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Historia-encargos-diarios-grupo-de-amigos-y-Latias",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Historia: encargos diarios, grupo de amigos y Latias",
+      "puntos": [
+        "Qué es: cosas para hacer cada día dentro de Historia, solo o con amigos. Dan dinero del juego y puntos de historia.",
+        "Cómo se usa: dentro de Historia, abre su diario y pulsa «Juntos». Ahí están los encargos, tu grupo, la clasificación y la tienda de puntos.",
+        "Encargos: tres al día. Recoges algo a un vecino y se lo llevas a otro. La lista te dice con quién hablar y en qué pueblo.",
+        "Grupo: viajan hasta cuatro jugadores. Cada uno sigue su propia historia y ves por dónde van los demás.",
+        "Los puntos de historia compran títulos y marcos para tu perfil.",
+        "Quien gane la Liga puede luchar por Latias una vez, junto a Tino en Villaposta, y repetir cada semana los diez líderes con equipos nuevos."
+      ]
+    },
+    {
+      "id": "2026-12-26-servidor-Historia-elige-tu-inicial-tambien-si-eres-veterano",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Historia: elige tu inicial, también si eres veterano",
+      "puntos": [
+        "Qué es: Historia es la aventura con diez medallas y una Liga. Ahora empiezas con un Pokémon inicial a elegir entre 27, y te dan Poké Balls y pociones.",
+        "Cómo se usa: abre el PokéNav, pulsa Jugar y entra en Historia. La primera vez te pregunta si juegas desde cero o con tu propio equipo.",
+        "Desde cero: tu equipo de siempre espera en el PC y vuelve cuando sales de Historia. Con el tuyo: tus Pokémon bajan de nivel solo durante cada duelo.",
+        "También eliges la dificultad (Relajado, Normal o Difícil). Se cambia en cualquier Centro Pokémon de Historia.",
+        "Los diálogos son nuevos, la gente pasea por los pueblos y Noa, tu rival, pelea a tu lado en un combate de dos contra dos.",
+        "Ojo: el inicial es uno por jugador y no se puede vender ni intercambiar. Lo verás con un candado."
+      ]
+    },
+    {
+      "id": "2026-12-25-servidor-Ya-puedes-aceptar-los-3-contratos-de-mineria-del-dia",
+      "fecha": "2026-12-25",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ya puedes aceptar los 3 contratos de minería del día",
+      "puntos": [
+        "En la pantalla de contratos de Minería (/mineria contratos), los contratos anteriores salían como «Oferta caducada» y solo se podía aceptar el último.",
+        "Ahora puedes aceptar cualquiera de los que ves si tienes el nivel y el pico que pide, aunque ya tengas otro en marcha. Puedes llevar hasta 3 a la vez.",
+        "Cada día salen 3 contratos, uno cada 8 horas. Los que no aceptes se van cuando empieza el día siguiente."
+      ]
+    },
+    {
+      "id": "2026-12-25-servidor-Avisos-del-servidor-con-menos-ruido",
+      "fecha": "2026-12-25",
+      "tipo": "servidor",
+      "clase": "retoque",
+      "titulo": "Avisos del servidor con menos ruido",
+      "puntos": [
+        "Los consejos que salen en el chat cada 2 minutos ya no suenan. Los de la tienda conservan su campana, mucho más baja.",
+        "El rugido que anuncia un legendario salvaje y el sonido de cuando despierta se oyen a menos de la mitad de volumen."
+      ]
+    },
+    {
+      "id": "2026-12-25-servidor-Mineria-que-saca-cada-pico-y-donde-caen-los-planos",
+      "fecha": "2026-12-25",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minería: qué saca cada pico y dónde caen los planos",
+      "puntos": [
+        "La Forja de minería te dice qué minerales saca cada pico antes de hacerlo. El diamante sale desde el pico T2 y los escombros ancestrales (netherita), desde el T6.",
+        "Cómo se usa: escribe /mineria, entra en Forja y toca un pico de la lista. Debajo de lo que cuesta pone qué saca, y al lado de su plano, qué tienes que picar para que te caiga.",
+        "En el botón de ayuda de Minería está la lista entera (en móvil, míralo ahí): qué saca y qué puede vender cada pico, y el nivel de minería que pide cada plano para caer."
+      ]
+    },
+    {
+      "id": "2026-12-25-servidor-Lo-que-rompe-la-habilidad-del-pico-ya-se-vende",
+      "fecha": "2026-12-25",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Lo que rompe la habilidad del pico ya se vende",
+      "puntos": [
+        "Antes, los minerales que rompía Veta Corta, Veta Maestra u otra habilidad del pico no se podían vender. Ya se venden en el mercado.",
+        "Vale para lo que rompas desde ahora. El límite de ventas por día sigue igual.",
+        "Las licencias que rompen varios bloques siguen como antes: su extra no se vende."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-El-Pase-de-pesca-ya-suma-los-dias-en-las-dos-regiones",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Pase de pesca ya suma los días en las dos regiones",
+      "puntos": [
+        "Si renovabas el Pase de pesca en la otra región, no se sumaban los días que te quedaban. Ya se suman los 30 nuevos a los que tengas, lo renueves en Kanto o en Kalos.",
+        "La tienda y los menús de pesca enseñan tu pase y los días que le quedan en las dos regiones. Antes solo salía en la región donde lo compraste."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Oficios-En-la-tienda-abre-lo-que-pulsas",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Oficios: «En la tienda» abre lo que pulsas",
+      "puntos": [
+        "En PokéNav > Jugar > Oficios, entra en un oficio y en «Mi estilo»: el botón «En la tienda» abre justo el tema, adorno o herramienta que pulsas. Antes salía la lista entera y había que buscarlo.",
+        "En PokéNav > Jugar, la tarjeta de Torneos ya se lee bien: dice a qué torneo te puedes apuntar y cuántos jugadores van. Antes el texto se salía de la tarjeta.",
+        "Para tener los dos arreglos, cierra el juego y vuelve a entrar desde el launcher."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Mineria-apaga-romper-varios-bloques-con-tu-licencia",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Minería: apaga romper varios bloques con tu licencia",
+      "puntos": [
+        "Qué es: un botón para que tu licencia de Veta Doble, Excavación o Vena en Cadena deje de romper varios bloques en cada golpe.",
+        "Cómo se usa: escribe /mineria area en el chat, o abre /mineria, entra en el Álbum y pulsa «Romper varios bloques» en Ajustes. Hazlo otra vez para encenderlo.",
+        "Apagado picas de uno en uno. Los días de tu licencia siguen contando igual.",
+        "Si compras o renuevas una de esas licencias, se enciende solo."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Historia-mas-Pokemon-flechas-de-guia-y-retos-en-ruta",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Historia: más Pokémon, flechas de guía y retos en ruta",
+      "puntos": [
+        "Dónde: en Historia, la aventura con mapa propio y gimnasios. Abre el PokéNav, entra en Jugar y pulsa la tarjeta Historia, o escribe /historia.",
+        "En casi todas sus rutas salen ahora 14 especies salvajes, el doble que antes. Ya no te encuentras siempre las mismas tres.",
+        "La guía es nueva: verás flechas grandes en el suelo hasta la persona con la que tienes que hablar, y un cartel con su nombre y a cuántos bloques está. Solo las ves tú.",
+        "Si pasas cerca por delante de un entrenador de ruta, le sale un «!» y empieza el combate. Si pasas por detrás, no te ve.",
+        "Lucha el primero de tu equipo que no pase del nivel máximo del reto. Si no tienes ninguno, el entrenador te ofrece un equipo prestado o seguir andando.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher. Así verás las fichas de todas las especies en la pestaña Rutas de Historia."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Entrenar-gimnasios-ya-puedes-elegir-Doble-y-Nivel-50",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Entrenar gimnasios: ya puedes elegir Doble y Nivel 50",
+      "puntos": [
+        "En PokéNav > Gimnasios > Entrenar, los botones «Doble» y «Nivel 50» contestaban «Ahora no se puede». Ya funcionan: púlsalos antes de empezar y el combate sale a dobles o a nivel 50."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Todos-los-juegos-a-la-vista-en-Jugar",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Todos los juegos, a la vista en Jugar",
+      "puntos": [
+        "En Jugar del PokéNav, la pestaña Combatir ya incluye Raids, Dungeons, Expediciones, Torre de Batalla y Ranked. Antes había que cambiar el «Modo de juego» para encontrarlos.",
+        "La Zona Safari está en Capturar. Minijuegos, Juegos del día, Navidad y Casino están en Comunidad.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y pulsa el juego que quieras. El botón «Modo de juego» sigue ahí, con las opciones de cada uno.",
+        "Ojo: si tenías el juego abierto, ciérralo y vuelve a entrar para verlo."
+      ]
+    },
+    {
+      "id": "2026-12-24-pack-SC-3.3.139",
+      "fecha": "2026-12-24",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.139",
+      "titulo": "57 Pokémon ya gritan y caen debilitados como toca",
+      "puntos": [
+        "En 57 Pokémon, megas y Gigamax sin skin no se veía el grito o la caída al quedar debilitados: seguían de pie, quietos. Ya se ven los dos.",
+        "Entre ellos están Zekrom, Groudon, Solgaleo, Shaymin y Mega Garchomp.",
+        "Lo notarás en cualquier combate, al sacar a uno de ellos o cuando lo derrotan."
+      ]
+    },
+    {
+      "id": "2026-12-24-pack-SC-3.3.138",
+      "fecha": "2026-12-24",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.138",
+      "titulo": "Tu skin ya no se pierde al megaevolucionar",
+      "puntos": [
+        "Si la skin de tu Pokémon no tiene un diseño propio de Mega o de Gigamax, ahora se queda igual al transformarse. Antes algunas salían con los colores rotos o perdían la ropa.",
+        "Corregidas: Gardevoir y Rayquaza, que salían enteros en rojo, y varias skins de Machamp, Butterfree, Snorlax, Eevee y Cinderace en Gigamax.",
+        "La Mega de Lopunny con la skin de Halloween se ve por fin como se dibujó: antes tenía los colores descolocados.",
+        "También vuelven skins que desaparecían si el Pokémon era shiny o hembra, como la de Kung Fu Panda en el Ninetales de Alola shiny."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Historia-arreglos-en-la-guia-y-en-los-dialogos",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Historia: arreglos en la guía y en los diálogos",
+      "puntos": [
+        "La estela azul que te marca el camino se perdía a ratos o no volvía al pulsar «Seguir la pista». Ahora sale desde el sitio donde estés y te lleva hacia tu siguiente paso.",
+        "Al hablar con un vecino, el PokéNav aparecía y desaparecía entre frase y frase. Ahora solo cambia el texto del cuadro.",
+        "Ya se ve lo que cada vecino lleva en la mano, como la carta de Nela. Antes quedaba tapado por el brazo.",
+        "Ojo: cierra el juego y vuelve a abrirlo desde el launcher para tener el arreglo de los diálogos."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Oficios-ya-se-ve-el-paisaje-entero",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Oficios: ya se ve el paisaje entero",
+      "puntos": [
+        "En la granja y en los demás mapas de los oficios, lo que estaba lejos se borraba. No se veían las montañas y de algunas estatuas solo aparecía la cara en el cielo.",
+        "Ahora se ven las montañas, las cascadas y las estatuas enteras desde que llegas.",
+        "Si sigues viendo el fondo borrado, tienes la distancia muy baja: pulsa Esc, entra en Opciones, luego en Gráficos, y sube «Renderizado» a 8 o más."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Oficios-decora-tu-granja-y-estrena-herramienta",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Oficios: decora tu granja y estrena herramienta",
+      "puntos": [
+        "Qué es: cambia el aspecto de tu granja de los oficios y el de la herramienta que llevas en la mano. Es solo decoración, no da dinero ni experiencia, y es para siempre. Ya se puede comprar.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar, elige un oficio y pulsa «Mi estilo». Ahí ves lo que hay, lo compras con SCC y lo pones o lo quitas cuando quieras.",
+        "Temas para la granja: Cerezo en flor, Nieve, Desierto, Costa y Bosque mágico. Cambian los árboles, los caminos y el suelo; tus cultivos y animales siguen igual.",
+        "Adornos: farola, banco, Poké Ball gigante, banderas y figuras de Pikachu, Snorlax, Eevee y Lapras. Caben seis a la vez. Y una herramienta dorada para cada uno de los trece oficios.",
+        "«Vender todos»: un botón en la pantalla «Resumen» de cualquier oficio que vende de una vez lo que tienes en todos. Lo que te piden en la pestaña «Encargos» no se vende.",
+        "«Venta por turno»: lo que sacas se vende solo cada 15 minutos de trabajo. Se enciende y se apaga en «Mi estilo»."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Agricultor-trabaja-con-mas-gente-en-los-campos-del-pueblo",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Agricultor: trabaja con más gente en los campos del pueblo",
+      "puntos": [
+        "Qué cambia: además de tu granja, puedes trabajar en los campos del pueblo con más jugadores. Al llegar te toca una parcela, y tus cultivos son los mismos en los dos sitios.",
+        "Cómo entrar: abre el PokéNav, entra en Jugar, elige Agricultor y, en «Resumen», pulsa «Trabajar en Villa Faena».",
+        "En el centro crece una calabaza gigante: haz clic en ella para regarla. Hacen falta riegos de todos, y al madurar cada uno que la regó y sigue allí recibe Fibra, el material de tus mejoras.",
+        "Desde el nivel 25 tienes en tu granja un alambique para hacer aromas, que atraen Pokémon salvajes de un tipo. Haz clic en él y elige uno en la pantalla.",
+        "Cada semana, entre todos los que hacen aromas se consigue una mejora: los de un tipo duran 15 minutos en vez de 10. En la pantalla de Aromas ves cuál y cuánto falta.",
+        "Los minijuegos (topos, lluvia y Murkrow) te dicen desde el principio con cuántos aciertos ganas."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Fotografo-exposicion-semanal-y-camara-para-todas-partes",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Fotógrafo: exposición semanal y cámara para todas partes",
+      "puntos": [
+        "Qué cambia: el oficio de Fotógrafo tiene una exposición con las diez mejores fotos de la semana, una por jugador. Cada lunes cambia qué Pokémon valen: una semana los del bosque, otra los de la cueva…",
+        "Cómo entrar: abre el PokéNav, entra en Jugar, elige Fotógrafo y pulsa «Ir a trabajar». Apareces en la Reserva, y junto a la entrada está la exposición. Su cartel dice qué Pokémon tocan esta semana.",
+        "Trabaja como siempre: si fotografías a uno de esos Pokémon, tu foto se presenta sola. Sube de puesto si sale centrado, cerca y de frente.",
+        "Cámara fuera de la Reserva: escribe /camara en cualquier mundo, mira a un Pokémon salvaje y agáchate. Esa foto se guarda en el álbum de tu oficio, pero no da dinero ni experiencia.",
+        "La cámara cambia de aspecto cada vez que la mejoras en la pantalla del Fotógrafo: hay siete."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Expediciones-si-se-te-corta-la-conexion-vuelves-bien",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Expediciones: si se te corta la conexión, vuelves bien",
+      "puntos": [
+        "En una expedición (/expedicion) te enfrentas a oleadas de enemigos por fases, solo o en grupo.",
+        "Si se te cortaba la conexión dentro, volvías al servidor todavía ciego o envenenado. Ahora vuelves sin esos efectos. La partida se pierde igual que antes.",
+        "Cuando el último jugador en pie perdía la conexión, sus compañeros ya eliminados podían quedarse dentro como espectadores. Ahora salen todos."
+      ]
+    },
+    {
+      "id": "2026-12-24-servidor-Historia-diez-medallas-una-Liga-y-un-titulo-de-campeon",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Historia: diez medallas, una Liga y un título de campeón",
+      "puntos": [
+        "Qué es: una aventura con mapa propio. Empiezas ayudando al cartero de Villaposta, ganas las medallas de diez gimnasios y te enfrentas al Alto Mando. Cada jugador lleva su propia partida.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y pulsa Historia, la primera tarjeta. También puedes escribir /historia.",
+        "Juegas con tu equipo o pides uno prestado. La partida se guarda sola: sales cuando quieras y otro día sigues donde lo dejaste, en Kanto o en Kalos.",
+        "Por el camino pruebas la Mega, los movimientos Z, la Tera y el Dinamax en combates de práctica. Los accesorios te los prestan.",
+        "Hay premios que se ganan una sola vez: dinero, llaves, la Megapulsera y una tirada de la Ruleta Pokémon. Quien gana la Liga consigue un título: elígelo en «Mis placas» y saldrá junto a tu nombre.",
+        "Ojo: si no ves la tarjeta de Historia, cierra el juego y vuelve a abrirlo desde el launcher para que se actualice."
+      ]
+    },
+    {
+      "id": "2026-12-23-pack-SC-3.3.136",
+      "fecha": "2026-12-23",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.136",
+      "titulo": "Casi 700 skins ya se mueven en combate",
+      "puntos": [
+        "Qué es: a casi 700 skins exclusivas, míticas y legendarias les faltaban animaciones y en combate se quedaban quietas. Ya atacan, gritan, duermen y caen debilitadas.",
+        "Por ejemplo, Regigigas Exodia golpea con los dos puños, el Rillaboom navideño toca la batería y Po saca su dragón dorado.",
+        "Además, unas 200 skins de otras rarezas vuelven a gritar al salir o a caer al debilitarse. Antes el juego no lo mostraba.",
+        "Cómo lo notas: saca a combatir un Pokémon que lleve una de esas skins.",
+        "Ojo: cierra el juego y ábrelo desde el launcher o la app para que se descargue."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Oficios-sorpresas-al-trabajar-y-un-barco-entre-todos",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Oficios: sorpresas al trabajar y un barco entre todos",
+      "puntos": [
+        "Qué es: mientras trabajas puede salir Togepi, que durante un minuto te da el doble, o una clienta que te hace un encargo mejor pagado. Al acabar el turno te llevas un cofre si has tenido buena racha.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar, elige un oficio y pulsa «Ir a trabajar». Las sorpresas salen solas. El turno dura 15 minutos, y con amigos o gente de tu clan ganas más experiencia.",
+        "Mensajero: hay un barco semanal que cargan todos los jugadores. Con 10 entregas tuyas en la semana te llevas 10 sellos cuando zarpa. También puedes hacer carreras de reparto de hasta 4 jugadores.",
+        "Artesano: desde el nivel 30 forja herramientas para los demás oficios, para ti o para un amigo conectado. Cuesta 25 Herrajes y 10 Balls de Plata o mejor, y da más calidad durante 5 turnos.",
+        "Tendero: en tu tienda salen productos que otros jugadores han vendido ese día, con su nombre. Cada semana hay una subasta.",
+        "Cocinero: unas flechas te guían en tu primer plato, y hay siete platos nuevos con lo que da el Ganadero. En el Mensajero, la montura ya no se queda quieta al salir."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-El-Carrito-de-mina-ya-se-abre-desde-mineria",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Carrito de mina ya se abre desde /mineria",
+      "puntos": [
+        "Al pulsar «Carrito de mina» en /mineria salía «Ahora no se puede» y no dejaba jugar. Ya funciona: abre /mineria, pulsa la tarjeta y después «Jugar»."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Aromas-el-Agricultor-atrae-Pokemon",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Aromas: el Agricultor atrae Pokémon",
+      "puntos": [
+        "Qué es: el Agricultor ya puede convertir flores y mentas en aromas. Si usas uno, durante 10 minutos te salen más Pokémon salvajes de un tipo, solo a ti.",
+        "Cómo se usa: desde el nivel 25 tienes un alambique junto a la entrada de tu campo. Haz clic en él, elige un aroma y sigue los tres pasos. Después lo usas, lo guardas o lo vendes.",
+        "Hay 18 aromas, uno para cada tipo de Pokémon. Cada uno pide tres ingredientes que plantas en tu campo, como menta roja, amapola y diente de león para el de fuego.",
+        "Para ver los que puedes hacer, abre el PokéNav, entra en Jugar, luego en Oficios y en Agricultor, y ve a «Mi campo». La pestaña «Aromas» te dice qué te falta para cada uno.",
+        "Si usas varios aromas del mismo tipo, el tiempo se suma hasta 30 minutos. No cambian la probabilidad de shiny ni atraen legendarios."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Cinco-oficios-nuevos-para-elegir",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Cinco oficios nuevos para elegir",
+      "puntos": [
+        "Qué es: cinco oficios más, trece en total. Son Fotógrafo, Peluquero, Ranger, Tendero y Mecánico. Trabajas, vendes lo que consigues y ganas dinero, igual que en los otros ocho.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y luego en Oficios, elige uno y pulsa «Ir a trabajar». En Villa Faena, el pueblo de los oficios, cada uno tiene su puesto.",
+        "Fotógrafo: haces fotos a los Pokémon de un parque natural y completas un álbum de 108 especies. Peluquero: peinas a cada Pokémon como en la foto que trae y coleccionas 204 estilos.",
+        "Ranger: cuidas un refugio de Pokémon y, cuando la radio avisa, vas a ayudar al que tiene un problema. Tendero: llevas una tienda, pones tus precios y regateas con los clientes.",
+        "Mecánico: arreglas las máquinas de un barrio eléctrico con la ayuda de Rotom. De vez en cuando se va la luz y hay que unir los cables para que vuelva, solo o entre varios.",
+        "Cada oficio tiene sus niveles, sus mejoras y sus minijuegos. Puedes cambiar de uno a otro cuando quieras: no pierdes lo que llevas."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Oficios-los-minijuegos-te-dicen-que-hacer",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Oficios: los minijuegos te dicen qué hacer",
+      "puntos": [
+        "Varios minijuegos de los oficios (en el PokéNav: Jugar, Oficios) empezaban sin explicación, o se tapaba al momento. Ahora lees qué hacer en cuanto empieza cada uno.",
+        "Mensajero: tu montura iba muy despacio. Ahora corre con solo pulsar la tecla de avanzar, y quien reparte por primera vez encuentra un buzón nada más llegar.",
+        "Agricultor: en «¡Topos en el huerto!» las plantas ya no tapan a los Diglett, y los Murkrow que van a por tu cosecha bajan cerca, donde los ves.",
+        "Leñador: ahora ves caer el árbol gigante y sabes cuántos golpes le faltan. Las ramas que caen se ven venir, así te da tiempo a apartarte.",
+        "Arqueólogo: en Voltorb Flip se leen los números de todas las cartas y puedes tocar todas las filas. La Gran excavación tiene un cartel donde empieza.",
+        "Mientras trabajas, el juego te deja elegir una de tres cartas con una ventaja. Ya no tapan lo que estás haciendo: esperan a que acabes."
+      ]
+    },
+    {
+      "id": "2026-12-23-modpack-Ya-se-leen-los-numeros-de-las-barras",
+      "fecha": "2026-12-23",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Ya se leen los números de las barras",
+      "puntos": [
+        "En las pantallas de Minería, las misiones del clan, el Safari y otras, el número escrito sobre la barra de progreso salía como una mancha oscura. Ahora se lee bien, también con el modo oscuro.",
+        "Las barras verdes tenían las esquinas mal cortadas. Ya encajan con su borde."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Oficios-el-PokeNav-y-el-hambre-arreglados",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Oficios: el PokéNav y el hambre, arreglados",
+      "puntos": [
+        "Al trabajar, la herramienta del oficio tapaba el PokéNav y no se podía abrir. Ahora está siempre en la última casilla de la barra: elígela y haz clic derecho. La herramienta vuelve sola a tu mano.",
+        "Trabajando en un oficio no se puede comer, y quien llegaba con hambre no podía correr. Ahora no pasas hambre mientras trabajas. Al salir tienes la misma comida que traías.",
+        "El cartel que te ofrece un minijuego desaparecía en cuanto seguías trabajando. Ahora espera a que termines lo que estás haciendo y vuelve a salir."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Entrena-contra-una-IA-antes-de-retar-al-lider",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Entrena contra una IA antes de retar al líder",
+      "puntos": [
+        "Qué es: combates de práctica contra una IA. Lleva un equipo del tipo que elijas, con objetos, megaevolución y teracristalización, como el de un líder de gimnasio.",
+        "Cómo se usa: en el PokéNav abre Gimnasios y entra en la pestaña Entrenar, o escribe /entrenar. Elige el tipo, la dificultad y si quieres combate individual o doble.",
+        "En Medio la IA duda a veces. En Difícil juega bien. En Extremo trae el mejor equipo, cambia de Pokémon cuando le conviene y se adelanta a lo que vas a hacer.",
+        "Antes de empezar ves los dos equipos y ordenas el tuyo. Si llevas un Pokémon que está prohibido en los gimnasios, te lo avisa.",
+        "Luchas con copias curadas de tus Pokémon, a nivel 50 o 100. No gastas pase ni objetos, no hay premios y puedes repetirlo todas las veces que quieras.",
+        "Si estás en la cola de un líder y te llega el turno, el entrenamiento se para solo y te avisa."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Trabajos-ocho-oficios-para-elegir",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Trabajos: ocho oficios para elegir",
+      "puntos": [
+        "Qué es: ocho oficios nuevos (Agricultor, Ganadero, Leñador, Cocinero, Arqueólogo, Artesano de Poké Balls, Mensajero y Enfermero). Trabajas, vendes lo que sacas y ganas dinero.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y, en Oficios, pulsa el que quieras. Después pulsa «Ir a trabajar». Para vender lo que sacas, pulsa «Vender todo» en la pantalla de tu oficio.",
+        "Agricultor, Ganadero y Leñador trabajan en su propia granja. Los demás, en Villa Faena, el pueblo de los oficios. Tus niveles, tus mejoras y tu granja son los mismos en Kanto y en Kalos.",
+        "El Cocinero mantiene la olla en su punto, el Artesano golpea el yunque a ritmo y el Mensajero lanza el correo desde su montura. Si fallas, el producto sale de calidad normal y no lo pierdes.",
+        "Las herramientas, los ayudantes y el resto de mejoras se compran con dinero o con el material que ganas trabajando.",
+        "El último oficio en el que trabajaste sigue sacando productos mientras no juegas, unas horas al día. Al volver, los vendes."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Sumo-aviso-rojo-cuando-estas-cerca-del-borde",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Sumo: aviso rojo cuando estás cerca del borde",
+      "puntos": [
+        "En el minijuego SnorSumo, los bordes de la pantalla deben ponerse rojos cuando estás a punto de caerte del ring. Ese aviso no salía nunca.",
+        "Ya sale: a 3 bloques del borde ves un rojo suave, y a un paso de caer se pone fuerte."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Safari-huellas-nidos-y-grietas-moradas",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Safari: huellas, nidos y grietas moradas",
+      "puntos": [
+        "Qué es: mientras exploras la isla del Safari ahora te salen tres sorpresas con Pokémon raros, huevos y ámbar.",
+        "Cómo se usa: entra desde Jugar en el PokéNav o con /safari y sal del campamento. Un aviso en pantalla te dice cuándo hay una cerca.",
+        "Huellas: sigue las pisadas marrones del suelo. Al final te espera un Pokémon raro o muy raro.",
+        "Nidos: agáchate encima y aguanta 6 segundos. Puede salir un Pokémon o un huevo, que te llevas al terminar la visita.",
+        "Grietas: se abren 5 minutos en una zona. Agáchate al lado y te llevas ámbar, 2 Safari Balls y puntos Safari. Cada jugador coge lo suyo, y junto a la grieta sale un Pokémon muy raro.",
+        "Ojo: el ámbar de las grietas cuenta para el máximo de siempre por visita y por día."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Carrito-de-mina-baja-tres-cuevas-y-recoge-menas",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Carrito de mina: baja tres cuevas y recoge menas",
+      "puntos": [
+        "Qué es: un minijuego en el que bajas sentado en una vagoneta por tres cuevas y recoges las menas que hay sobre las vías.",
+        "Cómo se usa: abre /mineria, pulsa «Carrito de mina» y después «Jugar». Tus cosas se guardan y te las devolvemos al salir.",
+        "Con A y D cambias de vía y con Espacio saltas. Esquiva a los Geodude y a los Voltorb, y salta las vías rotas: al tercer golpe el carrito se rompe.",
+        "Puedes jugar las veces que quieras. El primer viaje que acabes cada día te da pokédólares, Polvo de Mina y experiencia de minería.",
+        "Cuantas más menas recojas, más premio. En «Esta semana» ves los diez mejores viajes."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-La-mina-se-llena-de-Pokemon-Diglett-Onix-y-Steelix",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "La mina se llena de Pokémon: Diglett, Onix y Steelix",
+      "puntos": [
+        "Qué es: mientras picas pueden aparecer tres Pokémon que te dan premios. No quitan nada: si no te apetece, sigue picando.",
+        "Cómo se usa: no hay que apuntarse. Pica con tu pico de minería en el mundo de recursos y saldrán solos.",
+        "Diglett ladrón: cada 10 minutos más o menos asoma tres veces a tu alrededor. Golpéalo y suelta mineral; cuantas más veces le des, más suelta.",
+        "Onix, el guardián de roca, sustituye al gólem. Se le vence picando cerca de él, sin pelear.",
+        "Steelix de las Profundidades: despierta cada 3 horas y toda la región lo vence a la vez. Cada bloque que rompas, estés donde estés, le hace daño.",
+        "Si no quieres que salgan Diglett ni Steelix a tu lado, apágalos en /mineria, «Álbum de minerales», pestaña Ajustes."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Mejoras-de-mineria-que-se-quedan-para-siempre",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Mejoras de minería que se quedan para siempre",
+      "puntos": [
+        "Qué es: cuatro mejoras de 20 niveles que compras con pokédólares y no se pierden nunca.",
+        "Cómo se usa: entra en /mineria y pulsa «Mejoras». Ahí ves cuánto cuesta el siguiente nivel de cada una.",
+        "Bolsa de mineral: lo que picas va a la bolsa y no te llena el inventario. Se vende con «Vender todo».",
+        "Linterna: marca con chispas las menas que tienes a la vista. Martillo: la pared de la excavación aguanta más golpes.",
+        "Vagoneta: vende tu bolsa sola mientras picas, cada cierto tiempo.",
+        "Regalo: la primera vez que piques con un pico T3, T6 y T8 tienes un día gratis de la licencia que rompe varios bloques a la vez."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Mineria-racha-golpe-perfecto-y-excavaciones",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Minería: racha, golpe perfecto y excavaciones",
+      "puntos": [
+        "Qué es: picar ya no es solo romper bloques. Llevas una racha, tienes un objetivo corto siempre a la vista y ganas paredes con tesoros enterrados.",
+        "Cómo se usa: pica con tu pico de minería (el primero es gratis en /mineria). La racha y el objetivo salen solos en el panel «Tu mina», a la derecha de la pantalla.",
+        "Racha: sube con cada bloque y te da hasta un 25 % más de experiencia de minería. Se pierde si pasas 20 segundos sin picar.",
+        "Golpe perfecto: cada 3 o 4 minutos sale una barra. Haz clic derecho cuando la marca pase por la zona dorada y la mena suelta el doble.",
+        "Excavación del Subsuelo: ganas una cada ocho objetivos y al cobrar un contrato. Ábrela en /mineria y saca fósiles, piedras evolutivas, gemas o pokédólares antes de que se derrumbe la pared.",
+        "Álbum: algunas menas sueltan piezas raras con su peso. Hay 55 para completar, en /mineria, «Álbum de minerales». Cierra el juego y ábrelo otra vez para tenerlo todo."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Raids-Huir-ya-te-saca-del-combate",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Raids: «Huir» ya te saca del combate",
+      "puntos": [
+        "Antes, al pulsar «Huir» en el combate contra un jefe de raid seguías dentro, y para salir tenías que alejarte 130 bloques.",
+        "Ahora sales del combate al momento, estés donde estés.",
+        "Si sales con el equipo herido, sigue contando como caída: esperas un poco, o pagas, y vuelves a entrar."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Legendarios-tu-copia-ya-no-sale-encima-de-las-demas",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Legendarios: tu copia ya no sale encima de las demás",
+      "puntos": [
+        "Al terminar una cacería, las copias del legendario salían todas en el mismo bloque y tu ball podía chocar con la de otro jugador.",
+        "Ahora se reparten alrededor del sitio, cada una en su hueco.",
+        "Otro arreglo, en la ruleta del casino: ahora sí sale un cohete de celebración encima de ti cuando ganas."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Torre-dificultad-progresiva",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Torre de Batalla: dificultad progresiva y 515 Pokémon",
+      "puntos": [
+        "Cómo funciona ahora: los rivales de la Torre de Batalla empiezan fáciles y se ponen más difíciles en cada piso y en cada zona. El jefe del piso 7 es el más duro de su zona.",
+        "Cómo entrar: desde el PokéNav o con /torre.",
+        "Entre los Pokémon que te prestan y los de los rivales ya hay 515 distintos. Antes eran unos 250.",
+        "Los Pokémon prestados llegan entrenados del todo, así que pegan y aguantan más. Antes venían sin entrenar. Si robas o cambias un Pokémon del rival, se queda con los ataques que usó contra ti.",
+        "En cooperativo los rivales tienen la misma dificultad que en solitario. Antes jugaban siempre al máximo.",
+        "Ya no salen como premio de piso objetos que no servían de nada o hacían daño a tu Pokémon, como la Toxisfera."
+      ]
+    },
+    {
+      "id": "2026-12-23-modpack-Raids-la-R-llega-al-jefe-con-gente-delante",
+      "fecha": "2026-12-23",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Raids: la R llega al jefe con gente delante",
+      "puntos": [
+        "Antes, si otro jugador o su Pokémon estaba entre tú y el jefe, la R iba a él y tu combate no empezaba.",
+        "Ahora mira al jefe y pulsa R (en el móvil, el botón «Lanzar»): empieza tu combate aunque tengas a alguien delante.",
+        "Abre el juego desde el launcher o la app para que se actualice."
+      ]
+    },
+    {
+      "id": "2026-12-23-servidor-Expediciones-los-enemigos-ya-no-se-van-en-plena-pelea",
+      "fecha": "2026-12-23",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Expediciones: los enemigos ya no se van en plena pelea",
+      "puntos": [
+        "A una expedición entras con /expedicion o desde Expediciones en el PokéNav, y te enfrentas a oleadas de enemigos por fases.",
+        "Los enemigos que te perseguían desaparecían y volvían lejos de ti cada pocos segundos, sobre todo en la de Dragón. Ahora se quedan peleando contigo.",
+        "El botón «Salir de la expedición», que aparece en el chat mientras juegas una, no hacía nada al pulsarlo. Ahora te saca de la partida.",
+        "En la pantalla donde eliges dificultad, la vida y el daño de los enemigos se comparan con Normal: «vida x2» es el doble que en Normal."
+      ]
+    },
+    {
+      "id": "2026-12-22-servidor-El-Kraken-de-pesca-ya-se-puede-cazar",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El Kraken de pesca ya se puede cazar",
+      "puntos": [
+        "El botón UNIRME del chat y el botón «Ir al lago» no te apuntaban a la caza, y por eso pescar no le quitaba vida al Kraken. Ahora los dos te apuntan.",
+        "Si ya estás en el lago cuando sale el Kraken, entras en la caza sin pulsar nada. Solo tienes que pescar allí.",
+        "Caben 6 cazadores y, si no has pulsado ningún botón, coges plaza con tu primer pez. Cada pez le quita vida y el premio se reparte según el daño."
+      ]
+    },
+    {
+      "id": "2026-12-22-servidor-back-ya-no-te-deja-en-el-techo-del-spawn",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "/back ya no te deja en el techo del spawn",
+      "puntos": [
+        "Si te ibas del spawn mientras volabas o saltabas, al volver con /back podías aparecer encima del techo. Ahora apareces en el suelo."
+      ]
+    },
+    {
+      "id": "2026-12-22-servidor-18-minijuegos-para-retar-a-los-lideres-de-gimnasio",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "18 minijuegos para retar a los líderes de gimnasio",
+      "puntos": [
+        "Qué es: para ponerte en la cola de un líder ahora necesitas un pase de gimnasio. Se gana superando un minijuego corto con tiempo límite.",
+        "Cómo se usa: en el PokéNav abre Gimnasios, entra en la pestaña Pase y pulsa «Jugar ahora». También vale escribir /pase. Te toca uno de los 18 minijuegos al azar.",
+        "Hay tiro con arco, buceo, un laberinto, una torre con lava, una carrera sobre Lapras, Diglett que asoman de sus agujeros y doce más. Cada uno tiene su propio mapa.",
+        "Un pase sirve para un combate con cualquier líder, en Kanto o en Kalos. Se gasta al empezar el combate: mientras esperas en la cola lo conservas.",
+        "Si el combate se anula o el líder se desconecta, te devolvemos el pase.",
+        "Puedes jugar todas las veces que quieras y guardar hasta 3 pases. Si fallas varias veces seguidas, el juego te da más tiempo."
+      ]
+    },
+    {
+      "id": "2026-12-22-servidor-Picar-en-el-Nether-y-en-el-End-ya-cuenta-para-Mineria",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Picar en el Nether y en el End ya cuenta para Minería",
+      "puntos": [
+        "Lo que picabas en el Nether y en el End con tu pico de Minería no daba experiencia y no se podía vender. Ya está arreglado en Kanto y Kalos.",
+        "Con el pico T6 vendes piedra negra y arena de almas. Con el T7, también piedra luminosa y pepitas de oro. El cuarzo pide el T9 y la piedra del End, el T10.",
+        "Ojo: la netherrack no se vende con ningún pico, y lo que picaste allí antes del arreglo tampoco se puede vender."
+      ]
+    },
+    {
+      "id": "2026-12-22-servidor-Minijuegos-de-gimnasio-Simon-mas-facil-y-mas-tiempo",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minijuegos de gimnasio: Simón más fácil y más tiempo",
+      "puntos": [
+        "Simón de colores pide ahora 4 melodías, una menos que antes, y tienes 80 segundos. Casi nadie llegaba a la quinta.",
+        "Tienes más tiempo en ¿Cuál es el shiny?, en Buceo y en Busca y encuentra. En Buceo te basta con 7 escamas.",
+        "El Laberinto del bosque lo superaba todo el mundo, así que ahora tienes 60 segundos para salir.",
+        "Arreglado: los Diglett y otros Pokémon de los minijuegos salían a veces de espaldas. Ahora te miran de frente.",
+        "Cómo entrar: en el PokéNav abre Gimnasios, entra en la pestaña Pase y pulsa «Jugar ahora». También puedes escribir /pase. Si ganas, consigues un pase para la cola de un líder de gimnasio."
+      ]
+    },
+    {
+      "id": "2026-12-22-servidor-Mineria-el-primer-pico-saca-hierro-y-ya-no-se-gastan",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minería: el primer pico saca hierro y ya no se gastan",
+      "puntos": [
+        "Cómo se usa: escribe /mineria, entra en Forja y recoge tu primer pico gratis (T1). Ahora saca carbón, hierro, cobre y lapislázuli, y pica más rápido. Antes el hierro no soltaba nada.",
+        "El pico T2 saca además redstone, oro, esmeralda y diamante.",
+        "Los picos de minería ya no se gastan ni hay que repararlos. Los que tenías gastados vuelven a estar enteros.",
+        "En /mineria tienes dos botones nuevos. «Vender todo» te enseña cuánto te pagan por lo que has picado y lo vende de una vez. «Llévame a picar» te lleva al mundo de recursos.",
+        "Vender minerales en /mineria da más dinero. Completar una geoda, una veta rica o un derrumbe da más experiencia.",
+        "Los talentos y objetos que hacían durar más el pico ahora dan otra cosa: Polvo de Mina, experiencia o carga. Si no ves los botones nuevos, cierra el juego y ábrelo otra vez."
+      ]
+    },
+    {
       "id": "2026-12-22-launcher-1.21.6",
       "fecha": "2026-12-22",
       "tipo": "launcher",
@@ -120,21 +1261,6 @@
         "La cámara se sacudía cada vez que pegabas o te pegaban. Ahora sigue a tu Pokémon sin esos tirones.",
         "Maremoto, la definitiva de Blastoise, era un anillo blanco. Ahora se ve como una ola de agua que crece a su alrededor.",
         "En el menú de Arena, Alakazam salía verdoso. Ahora los Pokémon se ven con sus colores."
-      ]
-    },
-    {
-      "id": "2026-12-22-servidor-18-minijuegos-para-retar-a-los-lideres-de-gimnasio",
-      "fecha": "2026-12-22",
-      "tipo": "servidor",
-      "clase": "nuevo",
-      "titulo": "18 minijuegos para retar a los líderes de gimnasio",
-      "puntos": [
-        "Qué es: para ponerte en la cola de un líder ahora necesitas un pase de gimnasio. Se gana superando un minijuego corto con tiempo límite.",
-        "Cómo se usa: en el PokéNav abre Gimnasios, entra en la pestaña Pase y pulsa «Jugar ahora». También vale escribir /pase. Te toca uno de los 18 minijuegos al azar.",
-        "Hay tiro con arco, buceo, un laberinto, una torre con lava, una carrera sobre Lapras, Diglett que asoman de sus agujeros y doce más. Cada uno tiene su propio mapa.",
-        "Un pase sirve para un combate con cualquier líder, en Kanto o en Kalos. Se gasta al empezar el combate: mientras esperas en la cola lo conservas.",
-        "Si el combate se anula o es el líder quien abandona, te devolvemos el pase.",
-        "Puedes jugar todas las veces que quieras y guardar hasta 3 pases. Si fallas varias veces seguidas, el juego te da más tiempo."
       ]
     },
     {
@@ -432,6 +1558,17 @@
       "titulo": "El PC muestra tu color en la vista de todas las cajas",
       "puntos": [
         "Con un color del PC distinto del crema (Grafito, Rojo, Azul…), la vista de todas las cajas salía con fondo crema. Ya sale con tu color en PC y Móvil PRO."
+      ]
+    },
+    {
+      "id": "2026-12-17-servidor-La-lluvia-ya-no-se-queda-puesta-para-siempre",
+      "fecha": "2026-12-17",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La lluvia ya no se queda puesta para siempre",
+      "puntos": [
+        "Si empezaba o paraba de llover en un mundo, en los demás podía quedarse una lluvia floja que no se iba. Ahora la lluvia solo se ve en su mundo y se acaba cuando toca.",
+        "En Hoenn (Kanto) y en Alola (Kalos) el tiempo estaba parado y nunca llovía. Ahora llueve y escampa como en los demás mundos de exploración."
       ]
     },
     {
@@ -2339,6 +3476,20 @@
       ]
     },
     {
+      "id": "2026-12-08-servidor-Los-combates-usan-las-reglas-de-Pokemon-Champions",
+      "fecha": "2026-12-08",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Los combates usan las reglas de Pokémon Champions",
+      "puntos": [
+        "Cómo lo notas: la parálisis te deja sin atacar menos veces (12,5 % en vez de 25 %) y dormido nunca despiertas el primer turno y seguro que al tercero sí.",
+        "Deseo y Tormenta Arena, entre otros, pasan de 10 a 5 PP. Protección, Barrera Espinosa, Búnker y Escudo Real se quedan en 10 PP.",
+        "También cambian potencia, precisión o efecto de otros movimientos, como Fuerza Lunar o Avalancha. Puño Invisible sigue haciendo todo el daño contra Protección.",
+        "Por MT: Emboar aprende Relajo, Zangoose aprende Sorpresa y las evoluciones de Eevee, salvo Sylveon, aprenden Carantoña.",
+        "No se quita ningún movimiento, Pokémon ni objeto."
+      ]
+    },
+    {
       "id": "2026-12-08-modpack-Raids-Escondite-y-mas-pestanas-que-faltaban",
       "fecha": "2026-12-08",
       "tipo": "modpack",
@@ -3073,20 +4224,6 @@
         "En Crash, el premio crece mientras el cohete sube. Pulsa «Cobrar» antes de que explote o pierdes la apuesta.",
         "La pantalla del Casino enseña arriba los tres juegos más jugados de la semana. Los demás están más abajo, y puedes escribir el nombre de uno para encontrarlo.",
         "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para que te salgan."
-      ]
-    },
-    {
-      "id": "2026-12-08-servidor-Los-combates-usan-las-reglas-de-Pokemon-Champions",
-      "fecha": "2026-12-08",
-      "tipo": "servidor",
-      "clase": "cambio",
-      "titulo": "Los combates usan las reglas de Pokémon Champions",
-      "puntos": [
-        "Cómo lo notas: la parálisis te deja sin atacar menos veces (12,5 % en vez de 25 %) y dormido nunca despiertas el primer turno y seguro que al tercero sí.",
-        "Protección, Deseo y Tormenta Arena, entre otros, pasan de 10 a 5 PP.",
-        "También cambian potencia, precisión o efecto de otros movimientos, como Fuerza Lunar o Avalancha, y habilidades como Puño Invisible, que contra Protección solo hace el 25 % del daño.",
-        "Por MT: Emboar aprende Relajo, Zangoose aprende Sorpresa y las evoluciones de Eevee, salvo Sylveon, aprenden Carantoña.",
-        "No se quita ningún movimiento, Pokémon ni objeto."
       ]
     },
     {
