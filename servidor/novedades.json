@@ -582,6 +582,21 @@
       ]
     },
     {
+      "id": "2026-12-24-servidor-El-Pase-VIP-trae-mas-ventajas-y-es-mas-facil-de-comprar",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El Pase VIP trae más ventajas y es más fácil de comprar",
+      "puntos": [
+        "Qué es: el pase de batalla de pago que, además de la fila de premios VIP, da ventajas en las hunts (/hunts). Dura hasta el día 1 del mes siguiente.",
+        "En las hunts cobras un 20 % más de puntos y cada día tienes un segundo cambio de cacería gratis.",
+        "Cada semana recibes una Llave de evento al conectarte. En el pase de batalla subes de nivel con un 10 % más de XP.",
+        "Cómo se consigue: escribe /bp y pulsa «Conseguir Pase VIP». Ahora ese botón abre la tienda justo en los dos pases.",
+        "Si este mes ya compraste el pase normal, pasar al VIP te cuesta solo la diferencia. Lo tienes en /tienda, sección «Cajas y recursos», pestaña «Pase».",
+        "Las hunts diarias no daban el 20 % a quien tenía el Pase VIP sin rango Ultra o superior. Ya está corregido y los afectados reciben los puntos que faltaban."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-El-Pase-de-pesca-ya-suma-los-dias-en-las-dos-regiones",
       "fecha": "2026-12-24",
       "tipo": "servidor",
