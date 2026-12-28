@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
+      "fecha": "2026-12-27",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Mueve el minimapa, el chat y tu equipo en PC y móvil",
+      "puntos": [
+        "Qué es: Puedes colocar el panel «Tu cuenta» a la izquierda o a la derecha y elegir dónde ver el minimapa, el chat, los avisos y tus Pokémon.",
+        "Cómo se usa: En el PokéNav, abre Ajustes y pulsa Personalizar HUD. Elige qué quieres mover y arrástralo o toca un hueco libre. Pulsa Listo y luego Guardar.",
+        "Si un panel te molesta, pulsa Ocultar. Para recuperarlo, vuelve a elegirlo y pulsa Mostrar. Usa Bloquear para dejar fija su posición.",
+        "Actualiza el juego en el launcher o en la app móvil para ver la opción."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Sigue-el-rastro-de-los-legendarios-en-el-mapa",
       "fecha": "2026-12-27",
       "tipo": "servidor",
