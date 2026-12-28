@@ -14,6 +14,21 @@
       ]
     },
     {
+      "id": "2026-12-27-servidor-Sigue-el-rastro-de-los-legendarios-en-el-mapa",
+      "fecha": "2026-12-27",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Sigue el rastro de los legendarios en el mapa",
+      "puntos": [
+        "Cómo se usa: abre /legendarios durante la cacería. Desde la segunda pista, el mapa marca en dorado la zona de búsqueda. El punto azul eres tú.",
+        "Desde la pista 3, pulsa «Medir señal» en el mundo del legendario. Guardarás tu posición. Cierra el mapa y avanza al menos 48 bloques en línea recta. La barra te dice cuánto te falta.",
+        "Cuando hayan pasado 5 segundos y estés a 48 bloques o más del punto, vuelve a /legendarios y pulsa «Comparar». Verás si te acercaste. ¿No ves el botón? Usa /legendarios estado.",
+        "La cuarta pista te orienta por el terreno. La quinta señala la columna de luz. Si ocultas la barra con «Pausar rastro», puedes volver con «Reanudar».",
+        "Con una marca ya puedes intentar atrapar tu propio legendario. En «Tu captura» verás tu probabilidad de éxito en cada lanzamiento.",
+        "Al terminar, vuelve a /legendarios para ver tus marcas, cuántos intentos usaste y con qué probabilidad empezarás la próxima cacería antes de ganar marcas."
+      ]
+    },
+    {
       "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
       "fecha": "2026-12-27",
       "tipo": "modpack",
@@ -52,20 +67,6 @@
         "Pasa el cursor por un mensaje para responder, guardarlo o elegir una de siete reacciones. Si estás en privados, pulsa la burbuja.",
         "Toca una cita para volver al mensaje original. Si prefieres responder sin avisar, pulsa la campana antes de enviar.",
         "Pulsa el reloj del chat y entra en Discord para revisar tu vínculo y elegir qué avisos quieres recibir."
-      ]
-    },
-    {
-      "id": "2026-12-27-servidor-Sigue-el-rastro-de-los-legendarios-en-el-mapa",
-      "fecha": "2026-12-27",
-      "tipo": "servidor",
-      "clase": "cambio",
-      "titulo": "Sigue el rastro de los legendarios en el mapa",
-      "puntos": [
-        "Cómo se usa: abre /legendarios durante la cacería. Desde la segunda pista, el mapa marca en dorado la zona de búsqueda. El punto azul eres tú.",
-        "Con la tercera pista, pulsa «Medir señal». Avanza al menos 48 bloques y deja pasar cinco segundos entre lecturas para saber si te acercas.",
-        "La cuarta pista te orienta por el terreno. La quinta señala la columna de luz. Si ocultas la barra con «Pausar rastro», puedes volver con «Reanudar».",
-        "Con una marca ya puedes intentar atrapar tu propio legendario. En «Tu captura» verás tu probabilidad de éxito en cada lanzamiento.",
-        "Al terminar, vuelve a /legendarios para ver tus marcas, cuántos intentos usaste y con qué probabilidad empezarás la próxima cacería antes de ganar marcas."
       ]
     },
     {
