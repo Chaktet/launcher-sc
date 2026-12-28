@@ -3,6 +3,23 @@
   "_nota": "Master copy of the news shown in the launcher's Noticias tab (launcher/news.xml) and in the in-game PokéNav Novedades (menu/novedades/*.md + indice.json). Publish with: node E:/RESOURCE-MC/herramientas/publica_noticias.js. The first entry is the featured one. 'ir' is an id of nav3/indice.tsv. 'texto' paragraphs: the first one is the short text (max 240 chars) the menu card shows.",
   "noticias": [
     {
+      "id": "dia_comunitario",
+      "fecha": "2026-12-28",
+      "color": "2F5FB0",
+      "etiqueta": "DÍA COMUNITARIO",
+      "titulo": "¿Cuándo le tocó a Squirtle?",
+      "ir": "community",
+      "boton": "Ver Día comunitario",
+      "texto": [
+        "¿Te acuerdas de Blastoise, pero no de la fecha? Busca su nombre en Historial. El PokéNav te llevará al Día comunitario de Squirtle del 27 de diciembre.",
+        "En el PokéNav, entra en Jugar y pulsa Día comunitario. También puedes escribir /community menu.",
+        "En Inicio verás qué Pokémon viene y cuánto falta. Pulsa Recordármelo para recibir un aviso durante los diez minutos anteriores al evento. Tienes que estar jugando con la misma cuenta, en el mismo dispositivo y en la misma región.",
+        "En Historial puedes consultar 25 ediciones desde julio. Pulsa Resultados para ver cómo quedaste. En Mi progreso puedes buscar por Pokémon o por fecha entre las ediciones en las que participaste.",
+        "En Colección, pulsa Comparar para ver al Pokémon con y sin la skin del evento. Usa las flechas para ver sus evoluciones cuando estén disponibles.",
+        "De algunas ediciones antiguas solo quedan los resultados. Si ves «Sin datos» junto a una skin, falta el registro para saber si la capturaste."
+      ]
+    },
+    {
       "id": "historia",
       "fecha": "2026-12-24",
       "color": "2F5FB0",
@@ -110,19 +127,6 @@
         "Llegan Supereficaz, Ahorcado, Memotest, PokéGrilla, Rosco y El intruso. Entra desde el PokéNav o con /jd.",
         "Entran en el sorteo de cada día junto a ¿Quién es?, Pokédle y Pokéwordle.",
         "Necesitas el launcher o el pack móvil al día para ver su pantalla."
-      ]
-    },
-    {
-      "id": "gimnasios_t19",
-      "fecha": "2026-12-01",
-      "color": "C52E3E",
-      "etiqueta": "GIMNASIOS",
-      "titulo": "Temporada 19 de gimnasios",
-      "ir": "gimnasios",
-      "boton": "Ver gimnasios",
-      "texto": [
-        "Con 5 medallas te llevas un Beedrill, con 15 un Zygarde y con 25 un Kingambit, a nivel 50 y con la skin de gimnasio nueva.",
-        "En el móvil, descarga el pack nuevo para ver la skin."
       ]
     }
   ]
