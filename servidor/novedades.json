@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Mueve y cambia el tamaño del HUD en PC y móvil",
+      "puntos": [
+        "Qué es: Puedes colocar y ajustar por separado el minimapa, el equipo, el chat, «Tu cuenta», la barra de objetos y los demás elementos del HUD.",
+        "Cómo se usa: En PokéNav, abre Ajustes y entra en Personalizar HUD. Pulsa Modo libre y toca un elemento. Arrástralo por el centro para moverlo o por una esquina para cambiar su tamaño.",
+        "Pulsa Capa para elegir qué panel queda delante o detrás cuando se cruzan los bordes. La mira, la salud y los avisos importantes quedan protegidos. El chat se abre siempre por encima.",
+        "Con − y + ajustas el tamaño del 50 al 150 %. Toca el porcentaje para volver al 100 %. Puedes bloquear elementos y ocultarlos mientras juegas. La barra se queda fija al cambiar de objeto.",
+        "Pulsa Guardar para conservar los cambios. Volver te lleva a la lista para seguir editando. Actualiza desde el launcher o la app móvil."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-La-fruta-de-chorus-ya-no-te-saca-del-servidor",
       "fecha": "2026-12-28",
       "tipo": "servidor",
@@ -103,20 +117,6 @@
         "La cuarta pista te orienta por el terreno. La quinta señala la columna de luz. Si ocultas la barra con «Pausar rastro», puedes volver con «Reanudar».",
         "Con una marca ya puedes intentar atrapar tu propio legendario. En «Tu captura» verás tu probabilidad de éxito en cada lanzamiento.",
         "Al terminar, vuelve a /legendarios para ver tus marcas, cuántos intentos usaste y con qué probabilidad empezarás la próxima cacería antes de ganar marcas."
-      ]
-    },
-    {
-      "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
-      "fecha": "2026-12-27",
-      "tipo": "modpack",
-      "clase": "nuevo",
-      "titulo": "Mueve y cambia el tamaño del HUD en PC y móvil",
-      "puntos": [
-        "Qué es: Ahora puedes mover y cambiar el tamaño de cada parte del HUD por separado, desde el minimapa y «Tu cuenta» hasta el equipo, el chat y la barra de objetos.",
-        "Cómo se usa: Entra en PokéNav, abre Ajustes y pulsa Personalizar HUD. Elige un elemento y arrástralo por el centro para moverlo o por una esquina para cambiar su tamaño.",
-        "También puedes usar − y + para ajustar el tamaño del 50 al 150 %. Toca el porcentaje para volver al 100 %. Pulsa Listo y luego Guardar.",
-        "Usa Bloquear para dejarlo fijo. Con Ocultar y Mostrar eliges qué se ve mientras juegas. El chat siempre se abre por encima, sin mover a tus Pokémon.",
-        "La barra de objetos y los corazones se quedan en su sitio al cambiar de objeto. Actualiza desde el launcher o la app móvil para ver los cambios."
       ]
     },
     {
