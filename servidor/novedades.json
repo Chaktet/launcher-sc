@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-27-pack-SC-3.3.142",
+      "fecha": "2026-12-27",
+      "tipo": "pack",
+      "clase": "arreglo",
+      "version": "SC-3.3.142",
+      "titulo": "El Ditto disfrazado de Giratina ya se ve entero",
+      "puntos": [
+        "La skin de Ditto con forma de Giratina salía hecha pedazos, sin cabeza ni alas. Ya se ve completa, también en shiny.",
+        "Para verla bien, cierra el juego y vuelve a entrar desde el launcher: el arreglo se descarga solo."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Cambian-los-premios-de-pesca-y-de-los-rangos",
       "fecha": "2026-12-27",
       "tipo": "servidor",
