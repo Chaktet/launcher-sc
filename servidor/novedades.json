@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-modpack-El-registro-de-combate-ya-no-queda-tapado",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "El registro de combate ya no queda tapado",
+      "puntos": [
+        "Con la pantalla pequeña o la interfaz grande, el cuadro «INFO COMBATE» salía encima del registro de combate (la lista de lo que pasa en cada turno) y no se leía bien ninguno de los dos.",
+        "Si a la derecha no hay sitio, «INFO COMBATE» sale ahora a la izquierda, entre tu equipo y los botones de combate.",
+        "El registro tampoco tapa ya los iconos del equipo rival en combates individuales y dobles.",
+        "Si ya habías movido alguno de los dos cuadros, se queda donde lo dejaste.",
+        "Lo recibes al abrir el juego desde el launcher, en PC y en móvil."
+      ]
+    },
+    {
       "id": "2026-12-28-modpack-2.31.0",
       "fecha": "2026-12-28",
       "tipo": "modpack",
