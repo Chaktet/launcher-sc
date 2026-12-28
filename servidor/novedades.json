@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "community-archivo-28122026",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El próximo Pokémon y tu historial del Día comunitario",
+      "puntos": [
+        "Antes solo veías cuánto faltaba para el siguiente evento. En Inicio también puedes ver qué Pokémon viene y pulsar «Recordármelo» para que el juego te avise.",
+        "Cómo se usa: abre el PokéNav, entra en Jugar y busca «Día comunitario». También puedes escribir /community menu.",
+        "En Historial puedes consultar 25 ediciones desde julio. Prueba a escribir «Blastoise» y te saldrá la de Squirtle. Pulsa «Resultados» para ver cómo quedaste.",
+        "En Colección, pulsa «Comparar» para ver al Pokémon con y sin la skin del evento. Si pone «Sin datos», falta el registro de esa captura.",
+        "Ranking te enseña los diez primeros y tu puesto. En Mi progreso puedes buscar tus participaciones por Pokémon o por fecha.",
+        "En Tienda, busca un artículo o pulsa «Puedo canjear» para ver qué puedes conseguir con tus puntos."
+      ]
+    },
+    {
       "id": "2026-12-27-servidor-Elige-tus-tres-Pokemon-de-Arena-y-desbloquea-mas",
       "fecha": "2026-12-28",
       "tipo": "servidor",
