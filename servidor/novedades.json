@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-El-credito-del-PokeBuilder-ya-vale-en-Kanto-y-en-Kalos",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El crédito del PokéBuilder ya vale en Kanto y en Kalos",
+      "puntos": [
+        "Las cuentas nuevas ganan crédito para el PokéBuilder al terminar el tutorial. Es el menú donde cambias los IVs, los EVs o la naturaleza de tus Pokémon (/cobblebuilder).",
+        "Antes ese crédito solo servía en la región donde acababas el tutorial, y en la otra el PokéBuilder te cobraba tokens.",
+        "Ahora puedes gastar el mismo crédito en las dos regiones. El PokéBuilder lo usa solo, antes que tus tokens."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-No-puedes-entrar-por-la-version-de-Minecraft-o-los-mods",
       "fecha": "2026-12-28",
       "tipo": "servidor",
