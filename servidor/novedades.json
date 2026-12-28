@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-No-puedes-entrar-por-la-version-de-Minecraft-o-los-mods",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "¿No puedes entrar por la versión de Minecraft o los mods?",
+      "puntos": [
+        "Si el servidor detecta que la versión de Minecraft o los mods no coinciden, el aviso te dice qué probar para entrar.",
+        "Cómo se usa: pulsa «Entrar en Discord» en el aviso para pedir ayuda. Si solo ves la dirección, escribe discord.gg/servidorcobblemon en tu navegador.",
+        "Para jugar necesitas Minecraft Java 1.21.1. Abre el launcher del servidor y pulsa «Jugar». Si añadiste mods, prueba con el paquete oficial sin extras."
+      ]
+    },
+    {
       "id": "2026-12-27-modpack-Mueve-el-minimapa-el-chat-y-tu-equipo-en-PC-y-movil",
       "fecha": "2026-12-27",
       "tipo": "modpack",
