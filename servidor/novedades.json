@@ -1065,6 +1065,18 @@
       ]
     },
     {
+      "id": "2026-12-22-servidor-Torre-sin-objetos-propios-ni-Dinamax",
+      "fecha": "2026-12-22",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Torre: ni objetos propios ni Dinamax con el equipo prestado",
+      "puntos": [
+        "Con el equipo prestado de la Torre de Batalla ya no puedes usar tus bayas, curaciones ni caramelos, tampoco en pleno combate. Sale un aviso y el objeto no se gasta.",
+        "Los Pokémon prestados ya no pueden dinamaxizar, aunque lleves la Muñequera Dinamax. Con tus propios Pokémon, fuera de la Torre, sigue igual.",
+        "Dentro de la Torre ya no se pueden tirar objetos, porque antes desaparecían. Ahora se quedan en tu inventario y sale un aviso."
+      ]
+    },
+    {
       "id": "2026-12-22-servidor-El-Kraken-de-pesca-ya-se-puede-cazar",
       "fecha": "2026-12-22",
       "tipo": "servidor",
