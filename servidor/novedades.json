@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-La-fruta-de-chorus-ya-no-te-saca-del-servidor",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La fruta de chorus ya no te saca del servidor",
+      "puntos": [
+        "Si comías una fruta de chorus y el servidor bloqueaba el teletransporte, podías perder la conexión. Ahora te quedas donde estabas y puedes seguir jugando.",
+        "Una sola fruta podía teletransportarte varias veces seguidas. Ahora das como máximo un salto y te quedas dentro del borde del mundo."
+      ]
+    },
+    {
       "id": "community-archivo-28122026",
       "fecha": "2026-12-28",
       "tipo": "servidor",
