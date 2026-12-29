@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-2.36.0",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "version": "2.36.0",
+      "titulo": "Encuentra cada botón con la guía del PokéNav",
+      "puntos": [
+        "Cómo se usa: escribe /guia y elige «Primeros pasos». Practicarás con Kits sin recoger nada. También puedes entrar desde el botón «?» del PokéNav.",
+        "Activa «Modo ayuda» y toca una función para saber qué hace. Pulsa «Enséñame dónde está» para ver qué botones tienes que tocar.",
+        "Las novedades ya no interrumpen la partida. Léelas en «Novedades» de la guía cuando quieras. En «Ajustes» puedes silenciar las pistas.",
+        "Tus retos y premios siguen en «Retos de bienvenida». También puedes abrirlos con /guia retos."
+      ]
+    },
+    {
       "id": "2026-12-28-modpack-Gorros-gafas-y-botas-de-tus-mascotas",
       "fecha": "2026-12-28",
       "tipo": "modpack",
