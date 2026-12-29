@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-modpack-Gorros-gafas-y-botas-de-tus-mascotas",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Gorros, gafas y botas de tus mascotas",
+      "puntos": [
+        "Al combinar algunos gorros y gafas, una pieza tapaba la otra. Ajustamos cómo quedan en cada mascota y añadimos detalles a los diez trajes.",
+        "Las botas de Luffy ya no se ven torcidas ni pierden la suela cuando te alejas.",
+        "El moño de Netero se veía suelto de lejos. Ya se distingue la cinta que lo sujeta."
+      ]
+    },
+    {
       "id": "2026-12-28-modpack-INFO-COMBATE-ya-no-se-equivoca-de-Pokemon",
       "fecha": "2026-12-28",
       "tipo": "modpack",
