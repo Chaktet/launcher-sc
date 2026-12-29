@@ -844,6 +844,19 @@
       ]
     },
     {
+      "id": "2026-12-24-servidor-Safari-el-acertijo-de-las-letras-Unown",
+      "fecha": "2026-12-24",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Safari: el acertijo de las letras Unown",
+      "puntos": [
+        "Qué es: en las Ruinas del Cielo, una zona del Safari, sale un corro de letras Unown en el suelo. Si formas la palabra, te llevas ámbar, 2 Safari Balls y puntos Safari.",
+        "Cómo se usa: entra al Safari desde Jugar en el PokéNav o con /safari y ve a las Ruinas del Cielo. Un aviso te dice que han salido las letras.",
+        "Busca el cartel morado que flota sobre el corro: ahí está la palabra. Pisa sus letras en ese orden.",
+        "Ojo: si pisas una letra que no toca, empiezas la palabra otra vez. Hay letras de más para despistar."
+      ]
+    },
+    {
       "id": "2026-12-24-servidor-El-Pase-VIP-trae-mas-ventajas-y-es-mas-facil-de-comprar",
       "fecha": "2026-12-24",
       "tipo": "servidor",
