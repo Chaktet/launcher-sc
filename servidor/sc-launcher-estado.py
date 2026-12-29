@@ -6,7 +6,8 @@ Runs every minute from cron on OVH-A (/etc/cron.d/sc-launcher-estado) and writes
 (Cloudflare does not cache .json there: cf-cache-status DYNAMIC).
 
 Read-only on everything it touches:
-- players: Minecraft status ping to each region on localhost (the same ping the server list does);
+- players: Minecraft status ping to each region on localhost (the same ping the server list does), plus the other
+  servers of a region when /etc/sc-launcher/salas.json names them;
 - events: SELECT on SCEventos' table, with the credentials of Kanto's SCEventos config (never printed);
 - past events: historial.json beside estado.json (SCEventos' tables + SCTorneos' champion);
 - notice: /etc/sc-launcher/aviso.json, edited by hand when there is maintenance, e.g.
@@ -34,6 +35,9 @@ RUEDA = '/home/ubuntu/Kanto/plugins/SCRueda/proximos.json'
 CERROJO = '/run/sc-launcher-estado.lock'
 REGIONES = [('kanto', 'Kanto', 25580), ('kalos', 'Kalos', 25599)]
 NOMBRES = {'kanto': 'Kanto', 'kalos': 'Kalos'}
+# Other servers of a region, {"<region id>": ["<host>:<port>", ...]}. Their addresses are not in this repository, which is
+# public. No file = each region is only its main server.
+SALAS = '/etc/sc-launcher/salas.json'
 DIAS = 60
 PLAZO_PING = 3.0          # seconds for the whole ping of one region
 MAX_RESPUESTA = 64 * 1024  # a status reply is a few KB
@@ -78,11 +82,34 @@ class Lector:
         raise IOError('varint demasiado largo')
 
 
-def jugadores(puerto):
-    """Online players of a region via the status ping, or None if it does not answer properly."""
+def salas():
+    """{region id: [(host, port), ...]} from SALAS. Anything unreadable counts as no other servers."""
     try:
-        with socket.create_connection(('127.0.0.1', puerto), timeout=PLAZO_PING) as s:
-            host = b'127.0.0.1'
+        with open(SALAS, encoding='utf8') as f:
+            datos = json.load(f)
+        salida = {}
+        for rid, lista in datos.items():
+            for x in lista:
+                host, _, puerto = str(x).rpartition(':')
+                if rid in NOMBRES and host and puerto.isdigit() and 0 < int(puerto) < 65536:
+                    salida.setdefault(rid, []).append((host, int(puerto)))
+        return salida
+    except Exception:
+        return {}
+
+
+def en_region(puerto, otros):
+    """Players of a region on all its servers. None while the main one does not answer: it is the way in, so the region
+    counts as closed. Another server that does not answer has nobody in."""
+    n = jugadores(puerto)
+    return None if n is None else n + sum(jugadores(p, h) or 0 for h, p in otros)
+
+
+def jugadores(puerto, servidor='127.0.0.1'):
+    """Online players of a server via the status ping, or None if it does not answer properly."""
+    try:
+        with socket.create_connection((servidor, puerto), timeout=PLAZO_PING) as s:
+            host = servidor.encode('ascii')
             hs = varint(0) + varint(767) + varint(len(host)) + host + struct.pack('>H', puerto) + varint(1)
             s.sendall(varint(len(hs)) + hs + b'\x01\x00')
             r = Lector(s, PLAZO_PING)
@@ -382,8 +409,9 @@ def main():
     except BlockingIOError:
         sys.exit(0)  # the previous run is still working
     estado = {'version': 1, 'actualizado': int(time.time() * 1000), 'regiones': [], 'eventos': None, 'aviso': aviso()}
+    otros = salas()
     for rid, nombre, puerto in REGIONES:
-        n = jugadores(puerto)
+        n = en_region(puerto, otros.get(rid, []))
         estado['regiones'].append({'id': rid, 'nombre': nombre, 'online': n is not None, 'jugadores': n})
     try:
         estado['eventos'] = eventos()
