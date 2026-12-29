@@ -117,6 +117,52 @@
 @media(max-width:1000px){#scSkinPanel{width:min(calc(870 * var(--u)),calc(100vw - 32px))}#scSkinPanel.compacto{width:min(600px,calc(100vw - 32px))}}
 @media(prefers-reduced-motion:reduce){#scSkin *,#scSkin *:before,#scSkin *:after{animation:none!important;transition:none!important}#scSkin .progress-track span{transform:translateX(90%)}}
 
+/* Use the title's space for the invitation. Keep the play controls, banner
+   characters and pause button visible in both themes. The link opens the steps. */
+@supports (top: anchor(center)) {
+    #sc2Hero { anchor-name: --sc-home-title; }
+    body:has(#scAvisoUpd[data-clave='vincularSkin']:not([hidden])) :is(#sc2Kicker, #sc2Hero > span, #sc2Sub) {
+        visibility: hidden;
+    }
+    #scAvisoUpd[data-clave='vincularSkin']:not([hidden]) {
+        position-anchor: --sc-home-title;
+        top: anchor(center);
+        left: anchor(left);
+        bottom: auto !important;
+        transform: translateY(-50%);
+        animation: none;
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        width: min(350px, 31vw) !important;
+        gap: 10px 14px;
+        background: none !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        clip-path: none;
+    }
+    #scAvisoUpd[data-clave='vincularSkin'] .scAvisoTextos { grid-column: 1 / -1; width: 100%; }
+    #scAvisoUpd[data-clave='vincularSkin'] .scAvisoTexto { display: none; }
+    #scAvisoUpd[data-clave='vincularSkin'] .scAvisoTitulo {
+        font: 700 21px/30px var(--pk-font-body) !important;
+    }
+    #scAvisoUpd[data-clave='vincularSkin'] .scAvisoCerrar {
+        width: 36px;
+        height: 36px;
+        font: 700 23px/1 var(--pk-font-body);
+        color: var(--pk-ink) !important;
+        background: var(--pk-paper);
+        box-shadow: var(--pk-sh-btn);
+        clip-path: var(--pk-corner-4);
+    }
+    #scAvisoUpd[data-clave='vincularSkin'] .scAvisoCerrar:hover { color: var(--pk-red) !important; }
+    @media (max-height: 650px), (max-width: 1000px) {
+        #scAvisoUpd[data-clave='vincularSkin']:not([hidden]) { row-gap: 6px; }
+        #scAvisoUpd[data-clave='vincularSkin'] .scAvisoTextos { gap: 0; }
+        #scAvisoUpd[data-clave='vincularSkin'] .scAvisoTitulo { font-size: 18px !important; line-height: 26px !important; }
+        #scAvisoUpd[data-clave='vincularSkin'] .scAvisoAccion { min-height: 35px; }
+    }
+}
+
 /* La sugerencia de cambiar skin, solo en la pestaña Jugar: seguía al jugador por Ajustes,
    Novedades y Eventos tapando contenido. Al volver a Jugar sigue ahí. */
 body:has(#sc2TabJugar:not([aria-current])) #scAvisoUpd[data-clave='vincularSkin'],

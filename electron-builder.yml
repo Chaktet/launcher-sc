@@ -35,6 +35,13 @@ files:
   - '!servidor{,/**}'
   - '!.github{,/**}'
   - '!electron-builder.firmado.yml'
+  # Electron uses the Node entry points. Keep native Node modules, runtime data,
+  # source licenses and both import/require targets. Exclude Bare-only prebuilds
+  # (including phone simulators), browser bundles of Luxon, and debug source maps.
+  - '!node_modules/**/*.bare'
+  - '!node_modules/**/*.map'
+  - '!node_modules/luxon/build/{amd,cjs-browser,global}/**'
+  - '!node_modules/luxon/src/**'
 
 # Linux: script de arranque que quita el sandbox solo donde el sistema lo bloquea.
 afterPack: 'build/afterpack.js'
