@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-Ahorra-para-un-Pokemon-o-un-objeto-del-GTS",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Ahorra para un Pokémon o un objeto del GTS",
+      "puntos": [
+        "Qué es: Si te faltan Pokédólares para una compra en el GTS, puedes usar el precio del anuncio como meta de ahorro.",
+        "Cómo se usa: En la pantalla de confirmación, pulsa «Ahorrar en Banco». Revisa el nombre y el importe antes de confirmar la meta.",
+        "Ojo: La meta no reserva el anuncio ni compra nada."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-Mira-que-ventas-cuentan-para-los-precios-del-GTS",
       "fecha": "2026-12-29",
       "tipo": "modpack",
