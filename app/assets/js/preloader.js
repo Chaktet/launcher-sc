@@ -36,16 +36,23 @@ LangLoader.setupLanguage()
  * @param {HeliosDistribution} data 
  */
 function onDistroLoad(data){
-    if(data != null){
-        
-        const previous = ConfigManager.getSelectedServer()
-        const selected = require('./screndimiento').initialProfile(data.servers, previous)
-        if(selected && selected !== previous){
-            ConfigManager.setSelectedServer(selected)
-            ConfigManager.save()
+    let available = data != null
+    if(available){
+        try {
+            const previous = ConfigManager.getSelectedServer()
+            const selected = require('./screndimiento').initialProfile(data.servers, previous)
+            if(selected && selected !== previous){
+                ConfigManager.setSelectedServer(selected)
+                ConfigManager.save()
+            }
+        } catch(err) {
+            logger.error('Could not prepare the initial profile', err)
+            available = false
         }
     }
-    ipcRenderer.send('distributionIndexDone', data != null)
+    // The renderer may still be parsing its scripts when the IPC response arrives.
+    window.scDistributionReady = available
+    ipcRenderer.send('distributionIndexDone', available)
 }
 
 // Ensure Distribution is downloaded and cached.

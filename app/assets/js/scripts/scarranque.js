@@ -552,7 +552,7 @@ async function scDlAsyncInterno(login = true) {
     // Intento nuevo: la línea TLS del informe solo debe hablar de este.
     scTlsCache = null
 
-    setLaunchDetails(Lang.queryJS('landing.dlAsync.loadingServerInfo'))
+    setLaunchDetails(Lang.queryJS('landing.dlAsync.loadingServerInfo'), 'Check', !login)
 
     let distro
 
@@ -632,6 +632,8 @@ async function scDlAsyncInterno(login = true) {
         }
     }
 
+    const packTransfer = require('./assets/js/sccancelpack')
+    if(packTransfer.busy()) return
     const fullRepairModule = new FullRepair(
         ConfigManager.getCommonDirectory(),
         ConfigManager.getInstanceDirectory(),
@@ -649,6 +651,7 @@ async function scDlAsyncInterno(login = true) {
     const disabledMods = scDisabledMods(serv)
     fullRepairModule.spawnReceiver({
         SC_OPTIONAL_OFF: disabledMods,
+        SC_CANCEL_PACK: login ? '1' : '0',
         SC_DESCARGAS_PARALELAS: String(scLento ? SC_PARALELAS_LENTO : SC_PARALELAS_NORMAL),
         SC_MODO_LENTO: scLento ? '1' : '0',
         // Caché de validación y hash en paralelo (tools/parche-helios.js).
@@ -663,9 +666,12 @@ async function scDlAsyncInterno(login = true) {
     // vista mientras la descarga seguía por detrás. El orden está garantizado: el
     // aviso y el cierre son eventos distintos, y el catch pone la marca en la
     // microtarea del rechazo, antes de que llegue el cierre.
+    packTransfer.track(fullRepairModule.childProcess)
     let scFalloGestionado = false
+    let stoppingPack = false
 
     fullRepairModule.childProcess.on('error', (err) => {
+        if(stoppingPack) return
         // Falso SC-05 (24-25/10, 11 avisos con ERR_IPC_DISCONNECTED, siempre detrás de un
         // SC-03): el receptor manda su error y sale con process.exit(1) en el acto, y
         // helios-core llama a disconnect() al recibirlo; si el canal ya se había cerrado,
@@ -697,7 +703,7 @@ async function scDlAsyncInterno(login = true) {
     })
 
     loggerLaunchSuite.info('Validating files.')
-    setLaunchDetails(Lang.queryJS('landing.dlAsync.validatingFileIntegrity'))
+    setLaunchDetails(Lang.queryJS('landing.dlAsync.validatingFileIntegrity'), 'Check')
     let invalidFileCount = 0
     try {
         invalidFileCount = await ScVigila.conVigilancia(fullRepairModule.verifyFiles(percent => {
@@ -720,13 +726,29 @@ async function scDlAsyncInterno(login = true) {
 
     if(invalidFileCount > 0) {
         loggerLaunchSuite.info('Downloading files.')
-        setLaunchDetails(Lang.queryJS('landing.dlAsync.downloadingFiles'))
+        setLaunchDetails(Lang.queryJS('landing.dlAsync.downloadingFiles'), 'Download')
         setLaunchPercentage(0)
         scDlInicio(scBytesPendientes)
         try {
-            await ScVigila.conVigilancia(fullRepairModule.download((percent, transfer) => {
-                setDownloadPercentage(percent, transfer)
-            }), fullRepairModule.childProcess, SC_SILENCIO_DESCARGAR_MS)
+            const completed = await packTransfer.run(
+                fullRepairModule.childProcess, login ? document.getElementById('scCancelPack') : null,
+                () => fullRepairModule.download((percent, transfer) => {
+                    if(!stoppingPack) setDownloadPercentage(percent, transfer)
+                }),
+                () => {
+                    stoppingPack = true
+                    scFalloGestionado = true
+                    setLaunchDetails(Lang.queryJS('landing.sc2.cancelling'))
+                }, SC_SILENCIO_DESCARGAR_MS)
+            if(!completed){
+                scDlFin()
+                remote.getCurrentWindow().setProgressBar(-1)
+                setLaunchDetails(Lang.queryJS('landing.sc2.cancelled'))
+                await new Promise(resolve => setTimeout(resolve, 1500))
+                toggleLaunchArea(false)
+                document.getElementById('launch_button').focus()
+                return
+            }
             setDownloadPercentage(100)
             scDlFin()
         } catch(err) {
@@ -769,7 +791,7 @@ async function scDlAsyncInterno(login = true) {
 
     fullRepairModule.destroyReceiver()
 
-    setLaunchDetails(Lang.queryJS('landing.dlAsync.preparingToLaunch'))
+    setLaunchDetails(Lang.queryJS(login ? 'landing.dlAsync.preparingToLaunch' : 'landing.sc2.applying'), 'Start', !login)
 
     const mojangIndexProcessor = new MojangIndexProcessor(
         ConfigManager.getCommonDirectory(),
@@ -849,7 +871,7 @@ async function scDlAsyncInterno(login = true) {
         const authUser = ConfigManager.getSelectedAccount()
         loggerLaunchSuite.info(`Sending selected account (${authUser.displayName}) to ProcessBuilder.`)
         let pb = new ProcessBuilder(serv, versionData, modLoaderData, authUser, remote.app.getVersion())
-        setLaunchDetails(Lang.queryJS('landing.dlAsync.launchingGame'))
+        setLaunchDetails(Lang.queryJS('landing.dlAsync.launchingGame'), 'Start')
 
         // const SERVER_JOINED_REGEX = /\[.+\]: \[CHAT\] [a-zA-Z0-9_]{1,16} joined the game/
         const SERVER_JOINED_REGEX = new RegExp(`\\[.+\\]: \\[CHAT\\] ${authUser.displayName} joined the game`)
@@ -947,7 +969,7 @@ async function scDlAsyncInterno(login = true) {
             }
             scGuardarDuracionesFases(scMedido)
             setLaunchPercentage(100)
-            setLaunchDetails(Lang.queryJS('landing.dlAsync.doneEnjoyServer'))
+            setLaunchDetails(Lang.queryJS('landing.dlAsync.doneEnjoyServer'), 'Done')
             setTimeout(() => toggleLaunchArea(false), 3000)
             // The game window is up: out of the way until Minecraft closes.
             if(ConfigManager.getMinimizarAlJugar()){
@@ -1172,7 +1194,7 @@ async function scDlAsyncInterno(login = true) {
         scModoReparacion = false
         remote.getCurrentWindow().setProgressBar(-1)
         setLaunchPercentage(100)
-        setLaunchDetails(Lang.queryJS(scReinstalando ? 'landing.sc2.reinstallDone' : 'landing.sc2.repairDone'))
+        setLaunchDetails(Lang.queryJS(scReinstalando ? 'landing.sc2.reinstallDone' : 'landing.sc2.repairDone'), 'Done', true)
         scReinstalando = false
         setTimeout(() => toggleLaunchArea(false), 2500)
     }

@@ -1,92 +1,95 @@
-<div id="landingContainer" style="display: none;">
-    <!-- Header: brand, sections and account. -->
-    <div id="upper">
-        <div id="sc2Brand">
-            <div id="image_seal_container">
-                <img id="image_seal" src="assets/images/SealCircle.png" alt=""/>
-            </div>
-            <div id="sc2BrandText">
-                <span id="sc2BrandKicker"><%- lang('landing.sc2.brandKicker') %></span>
-                <span id="sc2BrandName"><%- lang('landing.sc2.brandName') %></span>
-            </div>
+<div id="landingContainer" class="scPort" style="display: none;">
+    <div id="scScene" aria-hidden="true">
+        <div id="scScenery">
+            <div class="scPartner"><img alt="" src="./assets/images/puerto/squirtle.webp"></div>
         </div>
-        <nav id="sc2Nav" aria-label="<%- lang('landing.sc2.navLabel') %>">
-            <button class="sc2Tab" id="sc2TabJugar" type="button" aria-current="page"><img alt="" src="./assets/images/winter/bd_ball.png"><%- lang('landing.sc2.tabJugar') %></button>
-            <button class="sc2Tab" id="sc2TabEventos" type="button"><img alt="" src="./assets/images/winter/eventos.png"><%- lang('landing.sc2.tabEventos') %></button>
-            <button class="sc2Tab" id="newsButton" type="button"><img alt="" src="./assets/images/winter/novedades.png">
-                <span id="newsButtonText"><%- lang('landing.sc2.tabNovedades') %></span>
-                <span id="newsButtonAlert" style="display: none;"></span>
-            </button>
-            <button class="sc2Tab" id="sc2TabGaleria" type="button"><img alt="" src="./assets/images/winter/camara.png"><%- lang('landing.sc2.tabGaleria') %></button>
-            <button class="sc2Tab" id="settingsMediaButton" type="button"><img alt="" src="./assets/images/winter/ajustes.png"><%- lang('landing.sc2.tabAjustes') %></button>
-        </nav>
-        <div id="user_content" role="button" tabindex="0">
-            <div id="avatarContainer">
-                <span id="avatarCabeza" aria-hidden="true" hidden></span>
-                <button id="avatarOverlay" type="button" aria-label="<%- lang('landing.usernameEditButton') %>"></button>
+    </div>
+    <div id="upper">
+        <aside class="scRail">
+            <div id="sc2Brand"><img id="image_seal" src="./assets/images/LoadingSeal.png" alt="SC"></div>
+            <nav id="sc2Nav" aria-label="<%- lang('landing.sc2.navLabel') %>">
+                <button class="sc2Tab" id="sc2TabJugar" type="button" aria-current="page"><img alt="" src="./assets/images/pokenav/bd_ball.png"><%- lang('landing.sc2.tabJugar') %></button>
+                <button class="sc2Tab" id="sc2TabEventos" type="button"><img alt="" src="./assets/images/pokenav/eventos.png"><%- lang('landing.sc2.tabEventos') %></button>
+                <button class="sc2Tab" id="newsButton" type="button"><img alt="" src="./assets/images/pokenav/novedades.png">
+                    <span id="newsButtonText"><%- lang('landing.sc2.tabNovedades') %></span>
+                    <span id="newsButtonAlert" style="display: none;"></span>
+                </button>
+                <button class="sc2Tab" id="sc2TabGaleria" type="button"><img alt="" src="./assets/images/pokenav/camara.png"><%- lang('landing.sc2.tabGaleria') %></button>
+                <button class="sc2Tab" id="settingsMediaButton" type="button"><img alt="" src="./assets/images/pokenav/ajustes.png"><%- lang('landing.sc2.tabAjustes') %></button>
+            </nav>
+            <button id="scHelp" type="button" aria-haspopup="dialog"><img alt="" src="./assets/images/pokenav/t7_llave_inglesa.png"><%- lang('landing.sc2.help') %></button>
+        </aside>
+        <div class="scTopLine">
+            <div id="sc2Links">
+                <a href="<%- lang('landing.sc2.webURL') %>" class="sc2Link" id="sc2Web"><span class="sc2LinkIcon sc2IconWeb"></span><%- lang('landing.sc2.web') %></a>
+                <a href="<%- lang('landing.mediaTiendaURL') %>" class="sc2Link" id="tiendaURL"><span class="sc2LinkIcon sc2IconShop"></span><%- lang('landing.mediaTienda') %></a>
+                <a href="<%- lang('landing.mediaDiscordURL') %>" class="sc2Link" id="discordURL"><span class="sc2LinkIcon sc2IconDiscord"></span><%- lang('landing.mediaDiscord') %></a>
             </div>
-            <div id="user_meta">
-                <span id="user_text"><%- lang('landing.usernamePlaceholder') %></span>
-                <span id="user_role"><%- lang('landing.sc2.manageAccount') %></span>
+            <div id="user_content" role="button" tabindex="0">
+                <div id="avatarContainer">
+                    <span id="avatarCabeza" aria-hidden="true" hidden></span>
+                    <button id="avatarOverlay" type="button" aria-label="<%- lang('landing.usernameEditButton') %>"></button>
+                </div>
+                <div id="user_meta">
+                    <span id="user_text"><%- lang('landing.usernamePlaceholder') %></span>
+                    <span id="user_role"><%- lang('landing.sc2.manageAccount') %></span>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Body: launch column on the left, cards on the right. -->
     <div id="lower">
-        <div id="winterScene">
-            <canvas width="1350" height="450" aria-hidden="true"></canvas>
-            <button type="button" aria-pressed="false" aria-label="<%= lang('landing.sc2.winterMotion') %>"></button>
-        </div>
         <div id="left">
-            <span id="sc2Kicker"><%- lang('landing.sc2.kicker') %></span>
-            <h1 id="sc2Hero"><span class="winterCopy"><%= lang('landing.sc2.winterFirst') %><br><strong><%= lang('landing.sc2.winterSecond') %></strong></span><span class="regularCopy"><%- lang('landing.sc2.heroLine1') %><br><%- lang('landing.sc2.heroLine2') %></span></h1>
-            <p id="sc2Sub"><span class="winterCopy"><%= lang('landing.sc2.winterSub') %></span><span class="regularCopy"><%- lang('landing.sc2.sub') %></span></p>
-            <div id="sc2Panel" class="sc2Frame">
+            <div class="scHeading">
+                <span id="sc2Kicker"><%- lang('landing.sc2.brandKicker') %></span>
+                <h1 id="sc2Hero"><%- lang('landing.sc2.brandName') %></h1>
+                <p id="sc2Sub"></p>
                 <div id="server_status_wrapper">
                     <span id="landingPlayerLabel"><%- lang('landing.serverStatus') %></span>
                     <span id="player_count"><%- lang('landing.serverStatusPlaceholder') %></span>
                     <div id="sc2Regiones" hidden></div>
                 </div>
-                <div class="sc2Rule"></div>
-                <div id="sc2Profile">
-                    <div id="sc2ProfileText">
-                        <button id="server_selection_button" type="button"><%- lang('landing.launchButtonPlaceholder') %></button>
-                        <span id="profile_hint"></span>
-                    </div>
-                    <button id="sc2ProfileChange" class="sc2Btn sc2BtnSecondary" type="button"><%- lang('landing.sc2.tune') %></button>
-                </div>
+            </div>
+            <div id="sc2Panel">
                 <div id="launch_content">
-                    <button id="launch_button" type="button" aria-label="<%- lang('landing.launchButton') %>"></button>
+                    <button id="launch_button" type="button" aria-label="<%- lang('landing.launchButton') %>">
+                        <img alt="" src="./assets/images/pokenav/bd_ball.png"><b aria-hidden="true"></b>
+                    </button>
+                    <button id="sc2ProfileChange" type="button">
+                        <img src="./assets/images/pokenav/ajustes.png" alt="">
+                        <span id="server_selection_button"><%- lang('landing.launchButtonPlaceholder') %></span>
+                        <span id="profile_hint"></span>
+                    </button>
                 </div>
-                <div id="launch_details">
-                    <span id="launch_details_text"><%- lang('landing.launchDetails') %></span>
+                <div id="launch_details" style="display: none">
+                    <div class="scStatusLine">
+                        <span id="launch_details_text" role="status"><%- lang('landing.launchDetails') %></span>
+                        <span id="launch_progress_label">0%</span>
+                    </div>
                     <div id="launch_details_right">
-                        <progress id="launch_progress" value="0" max="100"></progress>
+                        <progress id="launch_progress" aria-labelledby="launch_details_text" value="0" max="100"></progress>
                         <div id="sc2ProgressTrack" aria-hidden="true"><div id="sc2ProgressFill"></div></div>
                     </div>
                     <div id="sc2ProgressMeta">
-                        <span id="launch_progress_label">0%</span>
                         <span id="sc2DlBytes"></span>
+                        <span id="sc2DlSpeed"></span>
                     </div>
-                    <span id="sc2DlSpeed"></span>
+                    <div class="scProgressButtons">
+                        <button type="button" id="scProgressMore" aria-haspopup="dialog"><%- lang('landing.sc2.moreDetails') %></button>
+                        <button type="button" id="scCancelPack" hidden><%- lang('landing.sc2.cancelPack') %></button>
+                    </div>
                 </div>
-            </div>
-            <div id="sc2Tools">
-                <button id="sc2Repair" class="sc2Link sc2Tool" type="button"><span class="sc2LinkIcon sc2IconRepair"></span><%- lang('landing.sc2.repair') %></button>
-                <button id="sc2Zip" class="sc2Link sc2Tool" type="button"><span class="sc2LinkIcon sc2IconZip"></span><%- lang('landing.sc2.zip') %></button>
-                <button id="sc2Reinstall" class="sc2Link sc2Tool" type="button"><span class="sc2LinkIcon sc2IconReinstall"></span><%- lang('landing.sc2.reinstall') %></button>
             </div>
         </div>
         <div id="center">
-            <div id="sc2EventCard" class="sc2Frame" hidden>
+            <div id="sc2EventCard" class="scBrief" hidden>
                 <span class="sc2CardKicker" id="sc2EventKicker"></span>
                 <span class="sc2EventTitle" id="sc2EventTitle"></span>
                 <span class="sc2CardSub" id="sc2EventWhen"></span>
                 <span class="sc2EventCount" id="sc2EventCount"></span>
                 <button id="sc2EventCalendar" type="button" aria-label="<%- lang('landing.sc2.openCalendar') %>"></button>
             </div>
-            <button id="sc2NewsCard" class="sc2Frame" type="button">
+            <button id="sc2NewsCard" class="scBrief" type="button">
                 <span class="sc2CardKicker"><%- lang('landing.sc2.newsKicker') %></span>
                 <span class="sc2CardTitle"><%- lang('landing.sc2.newsTitle') %></span>
                 <span class="sc2CardSub"><%- lang('landing.sc2.newsSub') %></span>
@@ -94,19 +97,27 @@
             </button>
         </div>
     </div>
-
-    <!-- Footer: version, site and external links. -->
     <div id="sc2Footer">
         <button id="sc_version_badge" type="button">
             <span id="sc_version_text"></span>
         </button>
-        <span id="sc2Site">servidorcobblemon.es</span>
-        <div id="sc2Links">
-            <a href="<%- lang('landing.sc2.webURL') %>" class="sc2Link" id="sc2Web"><span class="sc2LinkIcon sc2IconWeb"></span><%- lang('landing.sc2.web') %></a>
-            <a href="<%- lang('landing.mediaTiendaURL') %>" class="sc2Link" id="tiendaURL"><span class="sc2LinkIcon sc2IconShop"></span><%- lang('landing.mediaTienda') %></a>
-            <a href="<%- lang('landing.mediaDiscordURL') %>" class="sc2Link" id="discordURL"><span class="sc2LinkIcon sc2IconDiscord"></span><%- lang('landing.mediaDiscord') %></a>
-        </div>
     </div>
+    <dialog id="scHelpDialog" aria-labelledby="scHelpTitle">
+        <div id="scHelpBody"></div>
+        <div id="sc2Tools">
+            <button id="sc2Repair" class="sc2Link sc2Tool" type="button"><span class="sc2LinkIcon sc2IconRepair"></span><%- lang('landing.sc2.repair') %></button>
+            <button id="sc2Zip" class="sc2Link sc2Tool" type="button"><span class="sc2LinkIcon sc2IconZip"></span><%- lang('landing.sc2.zip') %></button>
+            <button id="sc2Reinstall" class="sc2Link sc2Tool" type="button"><span class="sc2LinkIcon sc2IconReinstall"></span><%- lang('landing.sc2.reinstall') %></button>
+        </div>
+    </dialog>
+    <dialog id="scProgressDialog" aria-labelledby="scProgressTitle">
+        <form method="dialog">
+            <h2 id="scProgressTitle"><%- lang('landing.sc2.moreDetails') %></h2>
+            <button type="submit" aria-label="<%= lang('landing.sc2.closeLandscape') %>">×</button>
+        </form>
+        <ol id="scProgressSteps"></ol>
+        <p id="scProgressInfo"></p>
+    </dialog>
 
     <!-- Events view: month calendar + the selected day's events. -->
     <div id="sc2EventosView" aria-hidden="true">
@@ -115,16 +126,16 @@
                 <button id="sc2CalPrev" type="button" aria-label="<%- lang('landing.sc2.calPrev') %>"></button>
                 <span id="sc2CalMes"></span>
                 <button id="sc2CalNext" type="button" aria-label="<%- lang('landing.sc2.calNext') %>"></button>
-                <button type="button" id="winterToday" class="sc2NewsSwitchBtn"><%- lang('landing.sc2.calToday') %></button>
+                <button type="button" id="scToday" class="sc2NewsSwitchBtn"><%- lang('landing.sc2.calToday') %></button>
                 <div id="sc2CalSwitch" role="tablist">
                     <button class="sc2NewsSwitchBtn" id="sc2CalTabMes" type="button" role="tab" aria-selected="true"><%- lang('landing.sc2.calTabMes') %></button>
                     <button class="sc2NewsSwitchBtn" id="sc2CalTabAnteriores" type="button" role="tab" aria-selected="false"><%- lang('landing.sc2.calTabAnteriores') %></button>
                 </div>
             </div>
             <div id="sc2CalBody">
-                <section id="winterMonth" aria-labelledby="sc2CalMes">
+                <section id="scMonth" aria-labelledby="sc2CalMes">
                     <div id="sc2CalGrid" role="grid"></div>
-                    <div id="winterLegend"><span><%- lang('landing.sc2.calScheduled') %></span><span><%- lang('landing.sc2.calEnded') %></span></div>
+                    <div id="scLegend"><span><%- lang('landing.sc2.calScheduled') %></span><span><%- lang('landing.sc2.calEnded') %></span></div>
                 </section>
                 <div id="sc2CalDia">
                     <span id="sc2CalDiaTitulo"></span>
@@ -140,17 +151,20 @@
             <div id="sc2GaleriaHeader">
                 <span id="sc2GaleriaTitulo"><%- lang('landing.sc2.galleryTitle') %></span>
                 <span id="sc2GaleriaCuenta"></span>
-                <button type="button" id="winterLandscapes"><%= lang('landing.sc2.viewLandscapes') %></button>
+                <button type="button" id="scLandscapes"><%= lang('landing.sc2.viewLandscapes') %></button>
                 <button id="sc2GaleriaCarpeta" class="sc2Btn sc2BtnSecondary" type="button"><%- lang('landing.sc2.galleryFolder') %></button>
             </div>
             <div id="sc2GaleriaGrid"></div>
-            <dialog id="winterAlbum" aria-labelledby="winterAlbumTitle">
-                <strong id="winterAlbumTitle"><%= lang('landing.sc2.viewLandscapes') %></strong>
-                <img alt="">
-                <div id="winterChoices"></div>
+            <dialog id="scAlbum" aria-labelledby="scAlbumTitle">
+                <strong id="scAlbumTitle"><%= lang('landing.sc2.viewLandscapes') %></strong>
+                <div id="scPreviewBox">
+                    <img alt="">
+                    <div class="scPartner" aria-hidden="true"><img alt="" src="./assets/images/puerto/squirtle.webp"></div>
+                </div>
+                <div id="scChoices"></div>
                 <p role="status"></p>
-                <button type="button" id="winterApply"><%= lang('landing.sc2.applyLandscape') %></button>
-                <button type="button" id="winterClose"><%= lang('landing.sc2.closeLandscape') %></button>
+                <button type="button" id="scApply"><%= lang('landing.sc2.applyLandscape') %></button>
+                <button type="button" id="scClose"><%= lang('landing.sc2.closeLandscape') %></button>
             </dialog>
         </div>
     </div>
@@ -220,7 +234,8 @@
     <script src="./assets/js/scripts/scinformes.js"></script>
     <script src="./assets/js/scripts/scprevias.js"></script>
     <script src="./assets/js/scripts/scdescargajava.js"></script>
-    <script src="./assets/js/scripts/scnavidad.js"></script>
+    <script src="./assets/js/scripts/scpaisajes.js"></script>
+    <script src="./assets/js/scripts/scprogreso.js"></script>
     <script src="./assets/js/scripts/landing.js"></script>
     <script src="./assets/js/scripts/scarranque.js"></script>
     <script src="./assets/js/scripts/scnoticiasvista.js"></script>
@@ -230,4 +245,5 @@
     <script src="./assets/js/scripts/eventos.js"></script>
     <script src="./assets/js/scripts/novedades.js"></script>
     <script src="./assets/js/scripts/avisos.js"></script>
+    <script src="./assets/js/scripts/scayuda.js"></script>
 </div>

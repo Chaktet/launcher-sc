@@ -1,4 +1,4 @@
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta name="color-scheme" content="only light">
     <meta name="darkreader-lock">
@@ -34,10 +34,26 @@
     <link type="text/css" rel="stylesheet" href="./assets/css/scpuerta.css">
     <link type="text/css" rel="stylesheet" href="./assets/css/scpantallas.css">
     <link type="text/css" rel="stylesheet" href="./assets/css/scpokenav.css">
-    <link rel="stylesheet" href="./assets/css/scnavidad.css">
+    <link rel="stylesheet" href="./assets/css/sccontroles.css">
+    <link rel="stylesheet" href="./assets/css/scentrada.css">
+    <link rel="stylesheet" href="./assets/css/scpuerto.css">
+    <link rel="stylesheet" href="./assets/css/scayuda.css">
 </head>
 <body bkid="<%=bkid%>">
     <%- include('frame') %>
+    <div id="loadingContainer" class="sc-opening" role="status" aria-atomic="true">
+      <div class="sc-opening-panel sc-opening-upper"></div><div class="sc-opening-panel sc-opening-lower"></div>
+      <div class="sc-opening-signal">
+        <div class="sc-opening-reticle">
+          <div class="sc-opening-axis"></div><div class="sc-opening-orbit"></div><div class="sc-opening-dial"></div>
+          <img class="sc-opening-seal" fetchpriority="high" src="assets/images/LoadingSeal.png" alt="">
+        </div>
+        <div class="sc-opening-wordmark"><span>SC</span> Launcher</div>
+        <div class="sc-opening-beam"></div>
+        <div class="sc-opening-label" id="scOpeningStatus" data-checking="<%= lang('scopening.checking') %>"><%= lang('scopening.loading') %></div>
+      </div>
+    </div>
+    <script src="./assets/js/scripts/scentrada.js"></script>
     <div id="main">
         <%- include('welcome') %>
         <%- include('login') %>
@@ -47,13 +63,5 @@
         <%- include('landing') %>
     </div>
     <%- include('overlay') %>
-    <div id="loadingContainer">
-        <div id="loadingContent">
-            <div id="loadSpinnerContainer">
-                <img id="loadCenterImage" src="assets/images/LoadingSeal.png">
-                <img id="loadSpinnerImage" class="rotating" src="assets/images/LoadingText.png">
-            </div>
-        </div>
-    </div>
 </body>
 </html>

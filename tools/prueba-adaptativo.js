@@ -125,6 +125,11 @@ function progressDisplay(){
     display.progress(95, { network: 0, mixed: true })
     assert.equal(labels.sc2DlSpeed.textContent, 'landing.sc2.reusing')
     assert.equal(labels.sc2DlBytes.textContent, '95 MB / 100 MB')
+    display.start(47 * MB)
+    display.progress(2)
+    assert.equal(labels.sc2DlBytes.textContent, '963 KB / 47 MB')
+    display.progress(5)
+    assert.equal(labels.sc2DlBytes.textContent, '2,4 MB / 47 MB')
 }
 
 async function recovery(){

@@ -2639,6 +2639,10 @@ function scPintarFondos(){
         img.onerror = () => img.remove()
         img.src = ScFondos.miniatura(f)
         mini.append(alt, img)
+        if(f.id === ScFondos.INCLUIDO.id){
+            mini.classList.add('scPortPreview')
+            mini.append(document.querySelector('#scScenery .scPartner').cloneNode(true))
+        }
         if(f.id === nuevoId){
             const n = document.createElement('span')
             n.id = 'scFondoNuevo-' + sufijo

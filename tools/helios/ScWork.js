@@ -114,4 +114,4 @@ function partial(asset){
     return dir ? path.join(dir, 'part-' + process.pid + '-' + slot(asset)) : asset.path + '.sc-' + asset.hash + '.part'
 }
 
-module.exports = { prepare, temporary, partial }
+module.exports = { prepare, temporary, partial, managed: asset => roots.has(asset) }

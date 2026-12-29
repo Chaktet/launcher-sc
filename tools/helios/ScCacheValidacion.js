@@ -29,6 +29,8 @@ const VERSION_FORMATO = 1
 // mods, un perfil que el jugador ya no usa). Sin esto el JSON solo crecería.
 const CADUCIDAD_MS = 30 * 24 * 3600 * 1000
 
+// Identity evidence stays in this process and is never serialized into the cache.
+const staged = new WeakMap()
 let entradas = null
 let sucio = false
 const stats = { aciertos: 0, hasheados: 0, fallidos: 0 }
@@ -126,7 +128,11 @@ async function validar(ruta, algo, hash, original){
         try {
             const st2 = await fs.promises.stat(ruta)
             if(st2.size === st.size && st2.mtimeMs === st.mtimeMs){
-                mapa.set(k, { s: st.size, m: st.mtimeMs, a: algo, h: hash, t: Math.floor(Date.now() / 86400000) })
+                const entry = { s: st.size, m: st.mtimeMs, a: algo, h: hash, t: Math.floor(Date.now() / 86400000) }
+                mapa.set(k, entry)
+                if(pathMod.basename(ruta).startsWith('tmp-') && Number.isSafeInteger(st.ino) && st.ino && st.ino === st2.ino && st.dev === st2.dev){
+                    staged.set(entry, st2)
+                }
                 sucio = true
             }
         } catch(_e){ /* se validará la próxima vez */ }
@@ -137,6 +143,24 @@ async function validar(ruta, algo, hash, original){
         sucio = true
     }
     return false
+}
+
+// Only a file hashed in this transfer and renamed on the same volume can keep its entry.
+async function moved(source, destination){
+    if(!entradas) return
+    const key = clave(source)
+    const entry = entradas.get(key)
+    if(entradas.delete(key)) sucio = true
+    if(!destination) return
+    const target = clave(destination)
+    if(entradas.delete(target)) sucio = true
+    const before = staged.get(entry)
+    if(!before) return
+    const after = await fs.promises.lstat(destination).catch(() => null)
+    if(after?.isFile() && before.dev === after.dev && before.ino === after.ino
+        && before.size === after.size && before.mtimeMs === after.mtimeMs){
+        entradas.set(target, entry)
+    }
 }
 
 /** Escribe el JSON (atómico: temporal + rename). Nunca lanza. */
@@ -190,4 +214,4 @@ function resumen(){
     return `caché de validación: ${stats.aciertos} sin releer, ${stats.hasheados} hasheados, ${stats.fallidos} no válidos`
 }
 
-module.exports = { validar, guardar, mapaConcurrente, resumen, _stats: stats }
+module.exports = { validar, moved, guardar, mapaConcurrente, resumen, _stats: stats }

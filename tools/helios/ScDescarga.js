@@ -15,6 +15,9 @@ const fs = require('fs')
 const pathMod = require('path')
 const Zip = require('./ScZip')
 const Work = require('./ScWork')
+// Sources are siblings in tools; the installed cache lives next to FileUtils.
+const Cache = fs.existsSync(pathMod.join(__dirname, 'ScCacheValidacion.js'))
+    ? require('./ScCacheValidacion') : require('../common/util/ScCacheValidacion')
 
 const INTENTOS = 3
 
@@ -120,12 +123,14 @@ async function reutilizar(asset, indice, validar){
             try {
                 if(await validar(tmp, asset.algo, asset.hash)){
                     await fs.promises.rename(tmp, asset.path)
+                    await Cache.moved?.(tmp, asset.path)
                     if(Zip.resumable(asset)){
                         await Zip.clearPartial(asset)
                     }
                     return true
                 }
             } finally {
+                await Cache.moved?.(tmp)
                 await fs.promises.unlink(tmp).catch(() => {})
             }
         } catch(_e){
@@ -148,7 +153,26 @@ function urlIntento(url, intento){
  * @param {object} o { distribution, bajar(url, ruta, progreso), validar(ruta, algo, hash), alRecibir(bytes, transfer), log }
  * @returns {Promise<{copiados: number, bajados: number, repetidos: number}>}
  */
-async function descargarTodo(assets, { distribution, server, bajar, validar, alRecibir, log, fetch }){
+async function descargarTodo(assets, options){
+    // Only the receiver serving a normal launch opts in. It can stop while all writes
+    // are staged, never during validation, cache persistence or post-download processing.
+    if(process.env.SC_CANCEL_PACK !== '1' || !process.send || !assets.every(asset => Work.managed?.(asset))){
+        return transfer(assets, options)
+    }
+    const stop = message => {
+        if(message?.action === 'scCancelPack') process.exit(0)
+    }
+    process.on('message', stop)
+    try {
+        process.send({ response: 'scPackReady' })
+        return await transfer(assets, options)
+    } finally {
+        process.removeListener('message', stop)
+        if(process.connected) process.send({ response: 'scPackFinished' })
+    }
+}
+
+async function transfer(assets, { distribution, server, bajar, validar, alRecibir, log, fetch }){
     const indice = indicePorMd5(distribution)
     const res = { copiados: 0, bajados: 0, repetidos: 0 }
     let recibido = 0
@@ -214,7 +238,9 @@ async function descargarTodo(assets, { distribution, server, bajar, validar, alR
         }
         for(let intento = 1; intento <= INTENTOS; intento++){
             // Preserve any installed archive and resumable prefix if a full fallback fails.
-            const stage = Zip.resumable(asset)
+            const resumable = Zip.resumable(asset)
+            const stage = resumable || Work.managed?.(asset)
+            let installed = false
             const file = stage ? Work.temporary(asset) : asset.path
             try {
                 let previous = 0
@@ -227,13 +253,16 @@ async function descargarTodo(assets, { distribution, server, bajar, validar, alR
                     if(stage){
                         await fs.promises.mkdir(pathMod.dirname(asset.path), { recursive: true })
                         await fs.promises.rename(file, asset.path)
-                        await Zip.clearPartial(asset)
+                        installed = true
+                        await Cache.moved?.(file, asset.path)
+                        if(resumable) await Zip.clearPartial(asset)
                     }
                     res.bajados++
                     return
                 }
             } finally {
-                if(stage){
+                if(stage && !installed){
+                    await Cache.moved?.(file)
                     await fs.promises.unlink(file).catch(() => {})
                 }
             }

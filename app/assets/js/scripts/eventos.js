@@ -197,6 +197,11 @@ function scPintarRegiones(){
         } else {
             valor.textContent = Lang.queryJS('landing.sc2.regionPlayers', { n: Number(r.jugadores).toLocaleString('es-ES') })
         }
+        fila.title = nombre.textContent + ' · ' + valor.textContent
+        if(r.online && Number.isFinite(r.jugadores)){
+            valor.setAttribute('aria-label', valor.textContent)
+            valor.textContent = Number(r.jugadores).toLocaleString('es-ES')
+        }
         fila.append(nombre, valor)
         caja.append(fila)
     }
@@ -215,6 +220,7 @@ function scPintarTarjeta(){
         card.classList.add('sc2EventAviso')
         scElem('sc2EventKicker').textContent = Lang.queryJS(aviso.tipo === 'mantenimiento' ? 'landing.sc2.maintenance' : 'landing.sc2.notice')
         scElem('sc2EventTitle').textContent = String(aviso.titulo || '')
+        card.title = aviso.texto
         scElem('sc2EventWhen').textContent = aviso.texto
         scElem('sc2EventCount').textContent = ''
         scElem('sc2EventCalendar').hidden = true
@@ -232,11 +238,13 @@ function scPintarTarjeta(){
     card.classList.toggle('sc2EventLive', enCurso)
     scElem('sc2EventKicker').textContent = Lang.queryJS(enCurso ? 'landing.sc2.liveEvent' : 'landing.sc2.nextEvent')
     scElem('sc2EventTitle').textContent = ev.nombre
-    scElem('sc2EventWhen').textContent = Lang.queryJS('landing.sc2.whenLine', {
-        dia: scNombreDia(ev.inicio), region: String(ev.region || '') })
-    scElem('sc2EventCount').textContent = enCurso
-        ? Lang.queryJS('landing.sc2.endsIn', { t: scCuentaAtras(ev.fin - ahora) })
-        : Lang.queryJS('landing.sc2.startsIn', { t: scCuentaAtras(ev.inicio - ahora) })
+    const where = String(ev.region || '')
+    const when = Lang.queryJS(enCurso ? 'landing.sc2.eventLeft' : 'landing.sc2.eventIn',
+        { t: scCuentaAtras((enCurso ? ev.fin : ev.inicio) - ahora) })
+    scElem('sc2EventWhen').textContent = [where, when].filter(Boolean).join(' · ')
+    scElem('sc2EventCount').textContent = scNombreDia(ev.inicio)
+    card.title = [ev.nombre, scNombreDia(ev.inicio), where, when].filter(Boolean).join(' · ')
+    scElem('sc2EventCalendar').setAttribute('aria-description', card.title)
     scElem('sc2EventCalendar').hidden = false
     card.hidden = false
 }
@@ -344,7 +352,7 @@ function scTarjetaEvento(e, conFecha){
     if(!e.pasado){
         const favorite = document.createElement('button')
         favorite.type = 'button'
-        favorite.className = 'winterFavorite'
+        favorite.className = 'scFavorite'
         const key = JSON.stringify([e.id ?? e.nombre, e.inicio, e.region])
         const read = () => {
             try {
@@ -544,7 +552,7 @@ function scCambiarMes(delta){
         : prefijo < hoy.slice(0, 8) ? conEvento[conEvento.length - 1] : conEvento[0]) || prefijo + '01'
     scPintarCalendario()
 }
-scElem('winterToday').addEventListener('click', () => {
+scElem('scToday').addEventListener('click', () => {
     const today = scPartes(scAhora())
     scCalMes = { y: today.y, m: today.m }
     scCalDia = today.clave

@@ -8,22 +8,22 @@ const targets = {
     galleryTab: '#sc2TabGaleria', settingsTab: '#settingsMediaButton', playTab: '#sc2TabJugar',
     skinHeader: '#scSkinPanel .panel-head', skinDrop: '#scSkinDrop', skinModels: '#scSkinPanel .model',
     skinFooter: '#scSkinPanel .panel-foot', skinTitle: '#scSkinTitulo', account: '#user_content',
-    calendarHeader: '#sc2CalHeader', month: '#winterMonth', galleryHeader: '#sc2GaleriaHeader',
-    newsControls: '.sc2NewsSwitchBtn', filters: '.sc2NovFiltro', album: '#winterAlbum',
-    support: '#sc2Tools', repair: '#sc2Repair', hero: '#left', sceneArt: '#winterScene canvas',
+    calendarHeader: '#sc2CalHeader', month: '#scMonth', galleryHeader: '#sc2GaleriaHeader',
+    newsControls: '.sc2NewsSwitchBtn', filters: '.sc2NovFiltro', album: '#scAlbum',
+    support: '#sc2Tools', repair: '#sc2Repair', hero: '#left', sceneArt: '#scScenery',
     home: '#landingContainer', play: '#launch_button', tabs: '.sc2Tab',
     links: '#sc2Links .sc2Link', banner: '#sc2NewsCard', event: '#sc2EventCard',
     news: '#sc2NewsFrame', calendar: '#sc2EventosFrame', gallery: '#sc2GaleriaFrame',
     settings: '#settingsContainer', settingsTabs: '.settingsNavItem', skin: '#scSkinPanel',
     skinButtons: '#scSkinPanel .btn', skinTabs: '#scSkinPanel .tab',
     preview: '#scSkinPanel .preview-stage', title: '#sc2Hero', subtitle: '#sc2Sub',
-    tools: '#winterTools', profile: '#sc2ProfileChange', nav: '#sc2Nav',
+    tools: '#scTools', profile: '#sc2ProfileChange', nav: '#sc2Nav',
     galleryIcon: '#sc2TabGaleria img', newsIcon: '#newsButton img',
     eventsIcon: '#sc2TabEventos img', settingsIcon: '#settingsMediaButton img',
-    notice: '#overlayDesc', window: '#frameBar', scene: '#winterScene'
+    notice: '#overlayDesc', window: '#frameBar', scene: '#scScene'
 }
-const labels = { news: '#newsButtonText', play: '#launch_button', kicker: '#sc2Kicker', subtitle: '#sc2Sub .winterCopy' }
-const optional = { landscapes: '#winterLandscapes', motion: '#winterScene button', featured: '#sc2NewsCard', eventCard: '#sc2EventCard', reminders: null }
+const labels = { news: '#newsButtonText', play: '#launch_button', kicker: '#sc2Kicker', subtitle: '#sc2Sub' }
+const optional = { landscapes: '#scLandscapes', motion: '.scPreference', featured: '#sc2NewsCard', eventCard: '#sc2EventCard', reminders: null }
 const units = { fontSize: [12, 34], paddingInline: [0, 28], gap: [0, 24], borderRadius: [0, 20], marginTop: [-8, 16], letterSpacing: [0, 3] }
 const colors = ['color', 'backgroundColor', 'borderColor']
 const root = 'https://raw.githubusercontent.com/Chaktet/launcher-sc/main/servidor/ui/'
@@ -97,9 +97,10 @@ function css(data, images){
                     props.push('border-image:none', 'background:' + url + ' center/100% 100% no-repeat')
                 }
             } else if(key === 'face'){
-                const art = { ice: '10', blue: '11', play: '12', paper: 'paper' }
-                const slice = value === 'paper' ? '112 fill / 24px' : '0 fill / 0 / 6px 0 1px'
-                props.push('border-image:' + (value === 'plain' ? 'none' : 'url(./assets/images/winter/' + art[value] + '.png) ' + slice))
+                props.push('border-image:' + (value === 'paper' ? 'url(./assets/images/pokenav/paper.png) 112 fill / 24px' : 'none'))
+                if(['ice','blue','play'].includes(value)){
+                    props.push('background:var(--sc-' + value + ')')
+                }
             } else if(key === 'animation'){
                 props.push('animation:' + (value === 'none' ? 'none' : 'scLive' + value + ' 2s ease-in-out infinite'))
             } else {

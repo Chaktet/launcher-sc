@@ -59,9 +59,110 @@ async function checkFiles(){
     }
 }
 
+async function checkStaging(){
+    const cache = require('./helios/ScCacheValidacion')
+    const work = require('./helios/ScWork')
+    const queue = require('./helios/ScDescarga')
+    process.env.SC_CACHE_VALIDACION = path.join(root, 'cache.json')
+    process.env.SC_VALIDACION_COMPLETA = '0'
+    const file = path.join(root, 'pack', 'options.txt')
+    const hash = crypto.createHash('sha1').update('good').digest('hex')
+    const asset = { id: 'options', path: file, url: 'local', size: 4, algo: 'sha1', hash }
+    await work.prepare([asset], root, path.join(root, 'instances'), 'test')
+    assert(work.managed(asset))
+    fs.mkdirSync(path.dirname(file))
+    fs.writeFileSync(file, 'old')
+    const download = callback => queue.descargarTodo([asset], {
+        bajar: async (_url, destination) => {
+            assert.notEqual(destination, file)
+            assert.equal(fs.readFileSync(file, 'utf8'), 'old')
+            callback(destination)
+        },
+        validar, alRecibir(){}, log: { warn(){} }
+    })
+    await assert.rejects(download(destination => {
+        fs.writeFileSync(destination, 'go')
+        throw new Error('offline')
+    }), /offline/)
+    await assert.rejects(download(destination => fs.writeFileSync(destination, 'bad!')), { code: 'SC_HASH' })
+    let count = 0
+    const result = await download(destination => fs.writeFileSync(destination, ++count === 2 ? 'good' : 'bad!'))
+    assert.equal(result.repetidos, 1)
+    assert.equal(fs.readFileSync(file, 'utf8'), 'good')
+    assert.deepEqual(fs.readdirSync(path.dirname(work.temporary(asset))), ['owner'])
+    await cache.guardar()
+    const entries = JSON.parse(fs.readFileSync(process.env.SC_CACHE_VALIDACION)).f
+    assert.equal(Object.keys(entries).length, 1)
+    assert(!Object.keys(entries)[0].includes('.sc-transfer-'))
+    const reads = cache._stats.hasheados
+    assert(await validar(file, 'sha1', hash))
+    assert.equal(cache._stats.hasheados, reads)
+
+    // A different file with the same size and timestamp must never inherit the temporary's hash.
+    const source = work.temporary(asset)
+    fs.writeFileSync(source, 'good')
+    fs.writeFileSync(file, 'bad!')
+    for(const f of [source, file]) fs.utimesSync(f, 1000000000, 1000000000)
+    assert(await validar(source, 'sha1', hash))
+    await cache.moved(source, file)
+    assert(!await validar(file, 'sha1', hash))
+}
+
+async function checkCancellation(){
+    const { EventEmitter } = require('node:events')
+    const transfer = require('../app/assets/js/sccancelpack')
+    for(const outcome of ['normal', 'repair', 'old', 'error', 'cancel', 'cancelExit', 'cancelLate', 'cancelError']){
+        const child = Object.assign(new EventEmitter(), { connected: true })
+        const button = Object.assign(new EventTarget(), { hidden: true })
+        let requests = 0
+        child.send = message => {
+            assert.equal(message.action, 'scCancelPack')
+            requests++
+        }
+        child.disconnect = () => {
+            child.connected = false
+            child.emit('close', 0)
+        }
+        let finish, fail
+        const work = new Promise((resolve, reject) => { finish = resolve; fail = reject })
+        transfer.track(child)
+        const run = transfer.run(child, outcome === 'repair' ? null : button, () => work, () => {}, 1000)
+        assert(button.hidden)
+        if(outcome !== 'old') child.emit('message', { response: 'scPackReady' })
+        assert.equal(button.hidden, outcome === 'old' || outcome === 'repair')
+        if(outcome.startsWith('cancel')){
+            button.dispatchEvent(new Event('click'))
+            button.dispatchEvent(new Event('click'))
+            assert(button.disabled && transfer.busy())
+            assert.equal(requests, 1)
+            if(outcome === 'cancel') child.disconnect()
+            else if(outcome === 'cancelExit'){
+                child.connected = false
+                child.emit('exit', 0)
+            } else if(outcome === 'cancelError') fail(new Error('offline'))
+            else finish()
+            assert.equal(await run, false)
+            assert.equal(child.connected, false)
+        } else if(outcome === 'error'){
+            fail(new Error('offline'))
+            await assert.rejects(run, /offline/)
+        } else {
+            child.emit('message', { response: 'scPackFinished' })
+            assert(button.hidden)
+            finish()
+            assert.equal(await run, true)
+        }
+        if(child.connected) child.disconnect()
+        assert(button.hidden && !transfer.busy())
+        assert.equal(child.listenerCount('message') + child.listenerCount('close') + child.listenerCount('exit'), 0)
+    }
+}
+
 async function run(){
     try {
         checkLinks()
+        await checkCancellation()
+        await checkStaging()
         await checkFiles()
     } finally {
         fs.rmSync(root, { recursive: true, force: true })

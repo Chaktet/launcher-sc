@@ -8,6 +8,7 @@ if(profileHint != null){
     // Memoria que usará el juego y, si el PC pide el otro perfil, la recomendación.
     const refreshProfileHint = () => {
         const sel = ConfigManager.getSelectedServer() || ''
+        let suggestion = ''
         const nivel = ScRendimiento.nivelDePerfil(sel)
         let texto = Lang.queryJS({ pro: 'landing.sc2.profilePro', lite: 'landing.sc2.profileLite', superlite: 'landing.sc2.profileSuperLite' }[nivel])
         try {
@@ -24,10 +25,10 @@ if(profileHint != null){
                 }
             }
             // Only suggest a profile that exists in the distribution.
-            const recId = ScRendimiento.perfilDisponible(DistroAPI.distribution?.servers || [])
+            const recId = ConfigManager.getAdaptive() ? null : ScRendimiento.perfilDisponible(DistroAPI.distribution?.servers || [])
             const rec = ScRendimiento.nivelDePerfil(recId)
             if(!ConfigManager.getAdaptive() && recId != null && rec !== nivel){
-                texto += ' · ' + Lang.queryJS({ pro: 'landing.sc2.suggestPro', lite: 'landing.sc2.suggestLite', superlite: 'landing.sc2.suggestSuperLite' }[rec])
+                suggestion = Lang.queryJS({ pro: 'landing.sc2.suggestPro', lite: 'landing.sc2.suggestLite', superlite: 'landing.sc2.suggestSuperLite' }[rec])
             }
         } catch(e){
             // Sin configuración de Java aún (primer arranque): se queda el texto del perfil.
@@ -38,9 +39,14 @@ if(profileHint != null){
             button.textContent = title
         }
         profileHint.textContent = texto
+        const change = document.getElementById('sc2ProfileChange')
+        change.title = [button.title, texto, suggestion].filter(Boolean).join(' · ')
+        change.setAttribute('aria-description', change.title)
     }
     window.scRefrescarPistaPerfil = refreshProfileHint
-    refreshProfileHint()
+    // Wait for the real server. A provisional label would force WebGL
+    // initialization while the browser is still parsing the opening screen.
+    if(document.getElementById('server_selection_button').dataset.manual) refreshProfileHint()
     // Reengancha cuando cambie la seleccion (el texto del boton selector cambia al elegir).
     const selObserver = new MutationObserver(refreshProfileHint)
     selObserver.observe(document.getElementById('server_selection_button'), { childList: true, subtree: true })
@@ -112,7 +118,7 @@ document.getElementById('sc2Repair').addEventListener('click', async e => {
         const id = ConfigManager.getSelectedServer()
         if(ScJava.needsRepair(ConfigManager.getJavaExecutable(id), ConfigManager.getDataDirectory(), JavaGuardSc)){
             toggleLaunchArea(true)
-            setLaunchDetails(Lang.queryJS('landing.launch.javaReplacing'))
+            setLaunchDetails(Lang.queryJS('landing.sc2.getJava'), 'Java', true)
             setLaunchPercentage(0)
             const server = (await DistroAPI.getDistribution()).getServerById(id)
             if(!await downloadJava(server.effectiveJavaOptions, false)){
@@ -130,7 +136,7 @@ document.getElementById('sc2Repair').addEventListener('click', async e => {
     scReinstalando = false
     scModoReparacion = true
     scInvalidarCacheValidacion('reparar archivos')
-    setLaunchDetails(Lang.queryJS('landing.sc2.repairChecking'))
+    setLaunchDetails(Lang.queryJS('landing.sc2.repairChecking'), 'Check', true)
     toggleLaunchArea(true)
     setLaunchPercentage(0)
     dlAsync(false)
@@ -171,7 +177,7 @@ async function scReinstalarDesdeCero(){
         }
         const id = ConfigManager.getSelectedServer()
         const instancias = ConfigManager.getInstanceDirectory()
-        setLaunchDetails(Lang.queryJS('landing.sc2.reinstallRunning'))
+        setLaunchDetails(Lang.queryJS('landing.sc2.reinstallRunning'), 'Check', true)
         toggleLaunchArea(true)
         setLaunchPercentage(0)
         const r = ScReinstalar.vaciarInstancia(instancias, id)

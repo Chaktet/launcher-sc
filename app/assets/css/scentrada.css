@@ -1,0 +1,98 @@
+/* A single pass while the launcher prepares the first view. No polling or frame loop. */
+.sc-opening {
+    --sc-reveal: .44s;
+    --sc-diameter: min(47.5vh,48vw);
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 400;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    font-family: var(--pk-font-body);
+    line-height: 1.15;
+    color: #fffaf0;
+    visibility: hidden;
+    transition: visibility 0s linear var(--sc-reveal);
+}
+.sc-opening[hidden] { display: none !important; }
+.sc-opening:not([data-ready]) { visibility: visible; transition: none; }
+.sc-opening *, .sc-opening *::before, .sc-opening *::after { box-sizing: border-box; }
+.sc-opening-seal { display: block; object-fit: contain; }
+@media (orientation: portrait) {
+    .sc-opening { --sc-diameter: min(70vw,48vh); }
+}
+.sc-opening-panel{position:absolute;left:0;right:0;height:calc(50% + 1px);overflow:hidden;transition:transform var(--sc-reveal) cubic-bezier(.75,0,.2,1)}
+.sc-opening-panel::before{content:"";position:absolute;left:0;width:100%;height:calc(200% - 2px);
+background:linear-gradient(130deg,#ab102b 0 4.4%,#fd4050 4.42% 4.6%,#620e29 4.63% 5%,transparent 5.02% 5.56%,#ffca4c 5.6% 5.84%,transparent 5.9% 94.1%,#ffca4c 94.16% 94.4%,transparent 94.44% 95%,#620e29 95.02% 95.37%,#fd4050 95.4% 95.58%,#ab102b 95.6%),
+radial-gradient(circle at 50% 42%,#0a477a 0%,#102c54cb 23%,#071937bd 53%,#050f24 90%),
+repeating-linear-gradient(0deg,#458dcc48 0 1px,transparent 1px 7vh),
+repeating-linear-gradient(90deg,#458dcc48 0 1px,transparent 1px 7vh),#092e5c}
+.sc-opening-upper{top:0;transform:translateY(-102%)}
+.sc-opening-upper::before{top:0}
+.sc-opening-lower{bottom:0;transform:translateY(102%)}
+.sc-opening-lower::before{bottom:0}
+.sc-opening-upper::after,.sc-opening-lower::after{content:"";position:absolute;left:0;right:0;height:3px;bottom:0;background:linear-gradient(90deg,#456db585,#37c8ff 29%,#e2ffff,#37c8ff 71%,#456db585);opacity:1;box-shadow:0 0 24px #23aeff;transition:opacity .14s ease}
+.sc-opening-lower::after{top:0;bottom:auto}
+.sc-opening:not([data-ready]) .sc-opening-panel{transform:none;transition:none}
+.sc-opening:not([data-ready]) .sc-opening-panel::after{opacity:0;transition:none}
+.sc-opening-signal{display:flex;flex-direction:column;align-items:center;position:relative;justify-content:center;opacity:0;transform:scale(1.065);transition:opacity .22s ease-in,transform .22s}
+.sc-opening:not([data-ready]) .sc-opening-signal{opacity:1;transform:none;transition:none}
+.sc-opening-reticle{position:relative;width:var(--sc-diameter);height:var(--sc-diameter);aspect-ratio:1;display:grid;place-items:center;margin-bottom:calc(var(--sc-diameter)*.08)}
+.sc-opening-reticle::before,.sc-opening-reticle::after,.sc-opening-orbit,.sc-opening-dial,.sc-opening-dial::before,.sc-opening-axis{position:absolute;inset:0;border-radius:50%;content:"";display:block}
+.sc-opening-reticle::before{background:radial-gradient(circle at 47% 45%,#1579bd66 13%,#071a3f69 59%,#246ac85e 64%,transparent 69%);border:1px solid #89d9ff3d;box-shadow:0 0 1.6em #179dff35,inset 0 0 1.7em #288fff29}
+.sc-opening-reticle::after{inset:7%;border:1px solid #74c8ff82;box-shadow:0 0 13px #1b97f154}
+.sc-opening-axis{inset:49.5% -51%;border-radius:0;background:linear-gradient(90deg,transparent,#39caff 16%,#dcfeff 19.6%,transparent 19.8% 20.8%,#86deff 20.87% 22.54%,transparent 22.7% 77.3%,#86deff 77.46% 79.13%,transparent 79.2% 80.2%,#dcfeff 80.4%,#39caff 84%,transparent);transform:skew(-18deg)}
+.sc-opening-orbit{inset:-2%;background:conic-gradient(from -10deg,#ffce4c 20deg,transparent 20deg 60deg,#45caff 60deg 109deg,transparent 109deg 166deg,#ffce4c 166deg 214deg,transparent 214deg 271deg,#45caff 271deg 320deg,transparent 320deg);-webkit-mask-image:radial-gradient(closest-side,transparent 97.2%,#000 97.6% 99.4%,transparent 99.8%)}
+.sc-opening-dial{inset:1.4%;background:repeating-conic-gradient(#a1d9ff85 0 1deg,transparent 1deg 4.5deg);-webkit-mask-image:radial-gradient(closest-side,transparent 95%,#000 95.4% 99.7%,transparent 100%)}
+.sc-opening-seal{width:90%;height:90%;position:relative;image-rendering:pixelated;filter:drop-shadow(0 calc(.021 * var(--sc-diameter)) 0 #020f23) drop-shadow(0 0 .7em #2785d863)}
+.sc-opening-wordmark{text-transform:uppercase;font:700 calc(var(--sc-diameter)*.123)/1.1 var(--pk-font-pixel);letter-spacing:-.066em;color:#fff8ea;text-shadow:.026em .065em #306cc3,.044em .1em #020c20}
+.sc-opening-wordmark span{color:#ffd460;text-shadow:.026em .065em #c35421,.044em .1em #020c20}
+.sc-opening-beam{height:clamp(3px,.58vh,8px);margin:calc(var(--sc-diameter)*.062) 0 calc(var(--sc-diameter)*.047);width:calc(var(--sc-diameter)*.94);background:#1f4575;box-shadow:0 1px 1px #071428;overflow:hidden;transform:skewX(-23deg)}
+.sc-opening-beam::before{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,#1286ef,#7feaff 85%,#fff);transform-origin:left}
+.sc-opening-label{font-weight:550;font-size:clamp(14px,calc(var(--sc-diameter)*.06),38px);letter-spacing:.012em;color:#d0e7ff}
+.sc-opening .sc-opening-seal{animation:sc-boot-crest .61s cubic-bezier(.28,.85,.42,1) both}
+.sc-opening .sc-opening-orbit{animation:sc-boot-spin 2.05s cubic-bezier(.1,.7,.45,.99) both}
+.sc-opening .sc-opening-dial{animation:sc-boot-counter 2.08s ease-out both}
+.sc-opening .sc-opening-axis{animation:sc-boot-scan .68s .03s cubic-bezier(.2,.6,.3,1) both}
+.sc-opening .sc-opening-beam::before{animation:sc-boot-power 1.87s cubic-bezier(.3,.62,.63,1) both}
+.sc-opening .sc-opening-wordmark{animation:sc-boot-arrive .46s ease-out both}
+@keyframes sc-boot-crest{0%{transform:scale(.81);opacity:.78}67%{transform:scale(1.045);opacity:1}100%{transform:scale(1)}}
+@keyframes sc-boot-spin{from{transform:rotate(-230deg)}to{transform:rotate(0)}}
+@keyframes sc-boot-counter{from{transform:rotate(75deg)}to{transform:rotate(0)}}
+@keyframes sc-boot-power{from{transform:scaleX(.01)}to{transform:scaleX(1)}}
+@keyframes sc-boot-scan{0%{transform:scaleX(.23) skew(-18deg);opacity:0}100%{transform:scaleX(1) skew(-18deg);opacity:1}}
+@keyframes sc-boot-arrive{from{transform:translateY(6px);opacity:.78}to{transform:translateY(0);opacity:1}}
+/* The OS setting also applies if it changes while the launcher starts. */
+@media (prefers-reduced-motion: reduce) {
+    .sc-opening, .sc-opening *, .sc-opening *::before, .sc-opening *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+:is([data-sc-still],[data-pause-scene]) .sc-opening,
+:is([data-sc-still],[data-pause-scene]) .sc-opening *,
+:is([data-sc-still],[data-pause-scene]) .sc-opening *::before,
+:is([data-sc-still],[data-pause-scene]) .sc-opening *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Keep the native window controls accessible while the first view loads. */
+#loadingContainer.sc-opening {
+    position: fixed;
+    inset: var(--sc2-bar, 22px) 0 0;
+    width: auto;
+    height: auto !important;
+    display: grid;
+    background: transparent;
+    transition: visibility 0s linear var(--sc-reveal);
+}
+#loadingContainer.sc-opening:not([data-ready]) { transition: none; }
+#loadingContainer.sc-opening::before { content: none; }
+#loadingContainer.sc-opening[data-still] *,
+#loadingContainer.sc-opening[data-still] *::before,
+#loadingContainer.sc-opening[data-still] *::after {
+    animation: none !important;
+    transition: none !important;
+}

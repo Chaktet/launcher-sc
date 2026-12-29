@@ -1,0 +1,114 @@
+/* Native top layer keeps both panels independent of landing and settings scroll areas. */
+:is(#scHelpDialog,#scSearchDialog) {
+    box-sizing: border-box;
+    width: min(510px, 94vw);
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 0 22px 22px;
+    border: 2px solid #6688ac;
+    border-radius: 18px;
+    background: #0e2440;
+    box-shadow: 0 0 0 2px #000f25, 0 18px 38px #000a;
+    color: #f8fcff;
+    font: 550 18px/1.35 var(--pk-font-body, sans-serif);
+    text-align: left;
+    overscroll-behavior: contain;
+    color-scheme: dark;
+    -webkit-app-region: no-drag;
+}
+:is(#scHelpDialog,#scSearchDialog)::backdrop { background: #01091eb0; }
+:is(#scHelpDialog,#scSearchDialog) header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    margin: 0 -22px 17px;
+    padding: 0 13px 0 22px;
+    background: linear-gradient(#d91d3f,#a40c2b);
+    border-bottom: 1px solid #ffffff45;
+}
+:is(#scHelpDialog,#scSearchDialog) h2 {
+    font: 800 21px/1.25 var(--pk-font-body, sans-serif);
+    margin: 0;
+}
+:is(#scHelpDialog,#scSearchDialog) header button {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    color: white;
+    font: bold 26px/1 sans-serif;
+    background: transparent;
+}
+:is(#scHelpDialog,#scSearchDialog) header button:hover { background: #0002; }
+:is(#scHelpDialog,#scSearchDialog) p { margin: 0 0 10px; font: inherit; }
+#scHelpDialog #sc2Tools, #scSearchResults {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+    margin: 0 !important;
+}
+#scHelpDialog #sc2Tools :is(button,summary), #scSearchDialog :is(input,#scSearchResults button) {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    height: auto !important;
+    padding: 9px 15px !important;
+    color: #f8fcff !important;
+    background: #17395f !important;
+    border: 1px solid #76a5db80 !important;
+    border-radius: 10px;
+    font: 600 18px/1.35 var(--pk-font-body, sans-serif) !important;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    flex: none;
+}
+#scHelpDialog #sc2Tools :is(#scHelpJava,button:hover,summary:hover),
+#scSearchDialog #scSearchResults button:hover {
+    background: #1067d7 !important;
+    border-color: #91cfff !important;
+}
+#scHelpDialog #sc2Tools #scHelpJava:hover { background: #0758b7 !important; }
+#scHelpDialog #sc2Tools #sc2Reinstall {
+    margin-top: 10px;
+    background: #9c1632 !important;
+}
+#scHelpDialog #sc2Tools #sc2Reinstall:hover { background: #bf193c !important; }
+#scSearchDialog > input[type=search]:enabled {
+    cursor: text;
+    background: #091b34 !important;
+    margin-bottom: 10px;
+    user-select: text;
+}
+#scSearchDialog input::placeholder { color: #bcd0e5; }
+#scSearchDialog :is(input,#scSearchResults button) { text-align: left; }
+#scSearchResults {
+    max-height: min(382px, 92dvh - 192px);
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 5px;
+    margin: -5px !important;
+}
+#scSearchDialog [role=status]:empty { display: none; }
+#scSearchDialog [role=status] { margin: 10px 0 0; }
+#scSearchDialog[aria-busy] { cursor: wait; }
+:is(#scHelpDialog,#scSearchDialog) :is(button,summary,input):focus-visible,
+#settingsContainer .settingsTab [data-sc-target]:focus,
+#settingsContainer .settingsTab .toggleSwitch input[data-sc-target]:focus + .toggleSwitchSlider {
+    outline: 3px solid #fff !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #0265ce !important;
+}
+@media (max-width: 480px) {
+    :is(#scHelpDialog,#scSearchDialog) { padding: 0 14px 14px; }
+    :is(#scHelpDialog,#scSearchDialog) header { margin: 0 -14px 14px; padding-left: 14px; }
+}
+/* Legacy CSS hides the checkbox itself. Expose only the searched control to keyboard focus. */
+#settingsContainer .toggleSwitch input[data-sc-target] { display: block; }

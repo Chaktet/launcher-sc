@@ -1,12 +1,15 @@
 :root {
     color-scheme: only light;
-    --winter-ink: #0c203b;
-    --winter-blue: #16365c;
-    --winter-tab: url(../images/winter/10.png);
+    --sc-ice: linear-gradient(#d9f2ff, #98c9ff);
+    --sc-blue: linear-gradient(#2873cb, #083885);
+    --sc-play: linear-gradient(#258fff, #075edc 52%, #0744ba);
+    --sc-control-ink: #0c203b;
+    --sc-control-blue: #16365c;
+    --sc-control-face: var(--sc-ice);
 }
 body::before {
     top: var(--sc2-bar);
-    border-image: url(../images/winter/red.png) 116 fill / 2.4vw;
+    border-image: url(../images/pokenav/red.png) 116 fill / 2.4vw;
     box-shadow: none;
 }
 #frameBar { background: #970f1b !important; }
@@ -21,10 +24,10 @@ body :is(#sc2Panel,#sc2EventCard,#sc2NewsCard,#user_content,#sc2EventosFrame,#sc
     background: transparent !important;
     box-shadow: none !important;
     clip-path: none !important;
-    border-image: url(../images/winter/paper.png) 112 fill / min(2.4vw,32px) !important;
-    color: var(--winter-ink) !important;
-    --pk-ink: var(--winter-ink);
-    --pk-muted: var(--winter-blue);
+    border-image: url(../images/pokenav/paper.png) 112 fill / min(2.4vw,32px) !important;
+    color: var(--sc-control-ink) !important;
+    --pk-ink: var(--sc-control-ink);
+    --pk-muted: var(--sc-control-blue);
     --pk-green: #175530;
     --pk-red: #9a1c32;
 }
@@ -32,14 +35,14 @@ body :is(#sc2Panel,#sc2EventCard,#sc2NewsCard,#user_content,#sc2Tools) *,
 body .sc2Tab, body #sc2Links a, body :is(#sc2Hero,#sc2Kicker,#sc2Sub) {
     -webkit-text-fill-color: currentColor !important;
 }
-body #sc2Tools .sc2Tool { color: var(--winter-blue) !important; }
+body #sc2Tools .sc2Tool { color: var(--sc-control-blue) !important; }
 body #sc2Tools .sc2LinkIcon {
     mask: none !important;
     background: var(--tool) center / contain no-repeat !important;
 }
-#sc2Repair { --tool: url(../images/winter/t7_llave_inglesa.png); }
-#sc2Zip { --tool: url(../images/winter/caja_kit.png); }
-#sc2Reinstall { --tool: url(../images/winter/martillo.png); }
+#sc2Repair { --tool: url(../images/pokenav/t7_llave_inglesa.png); }
+#sc2Zip { --tool: url(../images/pokenav/caja_kit.png); }
+#sc2Reinstall { --tool: url(../images/pokenav/martillo.png); }
 body #landingContainer #sc2EventCalendar {
     background: transparent !important;
     box-shadow: none !important;
@@ -49,12 +52,12 @@ body #sc2EventCalendar::after {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: url(../images/winter/nv_bola_nieve.png) center / contain no-repeat !important;
+    background: url(../images/pokenav/eventos.png) center / contain no-repeat !important;
     box-shadow: none !important;
 }
 body #sc2EventCalendar::before { display: none !important; }
 body #sc2NewsCard .sc2Chevron {
-    background: url(../images/winter/nv_casa_nevada.png) center / contain no-repeat !important;
+    background: url(../images/pokenav/novedades.png) center / contain no-repeat !important;
     clip-path: none !important;
 }
 body #sc2NewsCard .sc2Chevron::before { display: none !important; }
@@ -74,16 +77,18 @@ body #landingContainer :is(#sc2EventCalendar,#sc2NewsCard .sc2Chevron) {
 body :is(#sc2Nav,#scAjustesNav) .sc2Tab,
 body #landingContainer #sc2Links .sc2Link,
 body #sc2Panel #sc2ProfileChange {
-    background: transparent !important;
-    border-image: var(--winter-tab) 0 fill / 0 / 9px 0 2px !important;
-    box-shadow: none !important;
+    background: var(--sc-control-face) !important;
+    border: 1px solid #16385e !important;
+    border-image: none !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 2px #ffffff66,inset 0 -3px #05346e55,0 2px #102943 !important;
     clip-path: none !important;
-    color: var(--winter-ink) !important;
+    color: var(--sc-control-ink) !important;
     text-shadow: none !important;
     gap: 6px;
 }
 body :is(#sc2Nav,#scAjustesNav) .sc2Tab[aria-current] {
-    --winter-tab: url(../images/winter/11.png);
+    --sc-control-face: var(--sc-blue);
     color: white !important;
     text-shadow: 0 2px #081944 !important;
 }
@@ -92,9 +97,11 @@ body #sc2Panel #sc2ProfileChange, body #landingContainer #sc2Links .sc2Link {
     min-width: 84px;
 }
 body #sc2Panel #launch_button {
-    background: transparent !important;
-    border-image: url(../images/winter/12.png) 0 fill / 0 / 12px 0 3px !important;
-    box-shadow: none !important;
+    background: var(--sc-play) !important;
+    border: 1px solid #16385e !important;
+    border-image: none !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 2px #ffffff66,inset 0 -3px #05346e55,0 2px #102943 !important;
     clip-path: none !important;
     justify-content: center;
     position: relative;
@@ -110,7 +117,7 @@ body #launch_button::after {
     top: 54%;
     translate: 0 -50%;
     clip-path: none;
-    background: url(../images/winter/bola_cubica.png) center / contain no-repeat !important;
+    background: url(../images/pokenav/bola_cubica.png) center / contain no-repeat !important;
 }
 body :is(.sc2Tab,#sc2Links a,#sc2ProfileChange,#launch_button,#sc2NewsCard,#sc2EventCalendar):hover {
     filter: brightness(1.08);
@@ -119,70 +126,11 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
     outline: 3px solid #e4930a !important;
     outline-offset: 1px !important;
 }
-#winterScene, .winterCopy, [data-winter] .regularCopy { display: none; }
-[data-winter] .winterCopy { display: inline; }
-[data-winter] #landingContainer > #lower::before,
-[data-winter] #landingContainer > #lower::after { display: none; }
-[data-winter] #winterScene {
-    display: block;
-    position: relative;
-    grid-area: 1 / 1 / 6 / -1;
-    container-type: size;
-    overflow: hidden;
-    border: 3px solid #213753;
-    border-radius: 9px;
-    background: #fff5da;
-    box-shadow: 0 3px #8fa7bb;
-}
-#winterScene canvas {
-    position: absolute;
-    right: 0;
-    width: max(75%, 300cqh);
-    height: auto;
-    top: 65%;
-    transform: translateY(-65%);
-    background: var(--sc-fondo) center / 100% 100%;
-}
-#winterScene::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(90deg,#fff5da 25%,transparent 42%);
-}
-#winterScene button {
-    position: absolute;
-    right: 9px;
-    top: 8px;
-    width: 34px;
-    height: 34px;
-    border: 2px solid #fff;
-    border-radius: 8px;
-    background: #081938dc;
-    cursor: pointer;
-}
-#winterScene button::before {
-    content: '';
-    display: block;
-    margin: auto;
-    width: 12px;
-    height: 14px;
-    background: white;
-    clip-path: polygon(0 0,100% 50%,0 100%);
-}
-#winterScene button[aria-pressed=true]::before { background: linear-gradient(90deg,white 33%,transparent 33% 67%,white 67%); clip-path: none; }
-[data-winter] #sc2Hero { font-size: clamp(17px,1.8vw,34px) !important; line-height: 1.45 !important; }
-#winterScene ~ #left #sc2Hero strong { color: #991932; }
-[data-winter] #sc2Sub { font-size: clamp(13px,1.32vw,18px) !important; font-weight: 600 !important; }
 @media (max-width: 1040px) {
     .sc2Tab img { width: 17px; height: 17px; }
     body #landingContainer #sc2Links .sc2Link { min-width: 72px; }
     body #sc2Panel #sc2ProfileChange { min-width: 74px; }
     body #launch_button::after { left: 14%; width: 30px; }
-}
-@media (max-height: 600px) {
-    [data-winter] #sc2Hero { font-size: 16px !important; line-height: 1.15 !important; }
-    [data-winter] #sc2Sub { margin-bottom: 0 !important; }
 }
 #frameButton_restoredown[data-maximized]::before {
     width: 10px;
@@ -231,15 +179,16 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
 #sc2NewsFrame .sc2NovClase-retoque .sc2NovEtiqueta { color: #493474; background: #ebe2ff; }
 #sc2NewsFrame .sc2NovFiltroN { opacity: 1; }
 
-/* Compact controls share the artwork without stretching the wooden ends. */
-#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,.sc2NovVerMas,#sc2GaleriaCarpeta,#winterLandscapes,.winterFavorite,#winterAlbum button,#newsErrorRetry),
-#settingsContainer :is(.settingsNavItem,#settingsNavDone,#settingsNavViewLogs,#settingsNavViewLauncherLogs,.settingsAddAuthAccount,.settingsSwitchServerButton,#settingsRpFolder,#settingsRpImport,#settingsShadersImport,.settingsFileSelButton,#settingsUpdateActionButton,#winterTools) {
-    background: transparent !important;
-    border: none !important;
-    border-image: var(--winter-tab) 0 fill / 0 / 6px 0 1px !important;
+/* Keep calendar, gallery and settings controls consistent at all sizes. */
+#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,.sc2NovVerMas,#sc2GaleriaCarpeta,#scLandscapes,.scFavorite,#scAlbum button,#newsErrorRetry),
+#settingsContainer :is(.settingsNavItem,#settingsNavDone,#settingsNavViewLogs,#settingsNavViewLauncherLogs,.settingsAddAuthAccount,.settingsSwitchServerButton,#settingsRpFolder,#settingsRpImport,#settingsShadersImport,.settingsFileSelButton,#settingsUpdateActionButton,#scTools) {
+    background: var(--sc-control-face) !important;
+    border: 1px solid #16385e !important;
+    border-image: none !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 2px #ffffff66,inset 0 -3px #05346e55,0 2px #102943 !important;
     clip-path: none !important;
-    box-shadow: none !important;
-    color: var(--winter-label, #0b203b) !important;
+    color: var(--sc-control-label, #0b203b) !important;
     -webkit-text-fill-color: currentColor !important;
     text-shadow: none !important;
     cursor: pointer;
@@ -247,25 +196,25 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
     text-align: center !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: 7px 21px 2px !important;
+    padding: 4px 17px !important;
 }
 #landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro)[aria-selected=true],
-#landingContainer :is(.winterFavorite,#winterAlbum button)[aria-pressed=true],
-#landingContainer #winterApply, #settingsContainer #settingsNavDone, #settingsContainer .settingsNavItem[selected] {
-    --winter-tab: url(../images/winter/11.png);
-    --winter-label: white;
+#landingContainer :is(.scFavorite,#scAlbum button)[aria-pressed=true],
+#landingContainer #scApply, #settingsContainer #settingsNavDone, #settingsContainer .settingsNavItem[selected] {
+    --sc-control-face: var(--sc-blue);
+    --sc-control-label: white;
 }
-#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,#sc2GaleriaCarpeta,#winterLandscapes,.winterFavorite,#winterAlbum button):hover,
-#settingsContainer :is(.settingsNavItem,#settingsNavDone,#winterTools):hover { filter: brightness(1.09); }
+#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,#sc2GaleriaCarpeta,#scLandscapes,.scFavorite,#scAlbum button):hover,
+#settingsContainer :is(.settingsNavItem,#settingsNavDone,#scTools):hover { filter: brightness(1.09); }
 #landingContainer :is(#sc2CalNext,#sc2CalPrev,#newsNavigateLeft,#newsNavigateRight,.sc2CalDiaBtn) {
     clip-path: none;
     border-radius: 6px !important;
 }
-#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,.winterFavorite,#winterAlbum button,#winterLandscapes):focus-visible,
+#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,.scFavorite,#scAlbum button,#scLandscapes):focus-visible,
 #settingsContainer .settingsNavItem:focus-visible { outline: 3px solid #b35b00 !important; outline-offset: -3px !important; }
 #sc2GaleriaHeader #sc2GaleriaCarpeta { margin-left: 0; }
-#winterLandscapes { margin-left: auto; }
-#winterAlbum {
+#scLandscapes { margin-left: auto; }
+#scAlbum {
     width: min(740px,80vw);
     max-height: 82vh;
     overflow: auto;
@@ -275,29 +224,31 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
     border: 4px solid #193e6f;
     border-radius: 12px;
     text-align: center;
-    color: var(--winter-ink);
+    color: var(--sc-control-ink);
 }
-#winterAlbum::backdrop { background: #0a173dcc; }
-#winterAlbum img { display: block; width: 100%; height: 32vh; object-fit: contain; margin: 10px auto; }
-#winterChoices { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-#winterTools, #winterAlbum button, #winterLandscapes, .winterFavorite {
+#scAlbum::backdrop { background: #0a173dcc; }
+#scPreviewBox { position: relative; width: min(100%, 56.86vh); aspect-ratio: 1672/941; margin: 10px auto; }
+#scPreviewBox > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.scPortPreview .scPartner { z-index: 1; pointer-events: none; }
+#scChoices { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#scTools, #scAlbum button, #scLandscapes, .scFavorite {
     padding: 7px 18px;
     min-height: 38px;
     font: 700 15px/1.3 var(--pk-font-body);
     align-self: center;
 }
-.winterFavorite { margin-top: 8px; }
-#winterSupport, .winterPreference {
+.scFavorite { margin-top: 8px; }
+#scSupport, .scPreference {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
     padding: 10px 4px;
-    color: var(--winter-ink);
+    color: var(--sc-control-ink);
     font: 600 16px/1.35 var(--pk-font-body);
 }
-#winterSupport p { flex: 1 1 260px; margin: 0; }
-#winterMotionSetting { appearance: auto; accent-color: #15488e; width: 20px; height: 20px; }
+#scSupport p { flex: 1 1 260px; margin: 0; }
+#scMotionSetting { appearance: auto; accent-color: #15488e; width: 20px; height: 20px; }
 #sc2GaleriaGrid .sc2Foto { padding: 9px; border-radius: 6px; background: #fff9ea; }
 
 /* Center content within the painted face below the snow line. */
@@ -318,7 +269,7 @@ body #landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro) {
     display: inline-flex !important;
     padding: 8px 21px 2px !important;
 }
-body #landingContainer #sc2EventosFrame.sc2VerAnteriores :is(#winterToday,#winterMonth) { display: none !important; }
+body #landingContainer #sc2EventosFrame.sc2VerAnteriores :is(#scToday,#scMonth) { display: none !important; }
 
 /* The calendar is a fitted seven-column tray with a separate scrolling agenda. */
 body #sc2CalHeader { gap: 9px !important; padding: 0 !important; border: 0 !important; }
@@ -331,7 +282,7 @@ body :is(#sc2CalHeader,#sc2NewsFrame) :is(#sc2CalPrev,#sc2CalNext,#newsNavigateL
     border-radius: 12px !important;
 }
 body :is(#sc2CalHeader,#sc2NewsFrame) :is(#sc2CalPrev,#sc2CalNext,#newsNavigateLeft,#newsNavigateRight)::before { background: #ffdc6f !important; }
-#winterMonth {
+#scMonth {
     display: flex;
     flex: 0 0 41%;
     box-sizing: border-box;
@@ -342,15 +293,15 @@ body :is(#sc2CalHeader,#sc2NewsFrame) :is(#sc2CalPrev,#sc2CalNext,#newsNavigateL
     box-shadow: inset 0 3px #79cfff,inset 0 -3px #061836;
     border-radius: 15px;
 }
-#winterMonth #sc2CalGrid {
+#scMonth #sc2CalGrid {
     flex: 1;
     grid-template-columns: repeat(7,minmax(0,1fr)) !important;
     grid-template-rows: 22px repeat(var(--weeks,6),minmax(0,1fr));
     gap: clamp(3px,.7vh,8px) !important;
 }
-#winterMonth .sc2CalSemana { color: #fff !important; }
-#winterMonth .sc2CalSemana:nth-child(n+6) { color: #ffdc72 !important; }
-#winterMonth .sc2CalDiaBtn {
+#scMonth .sc2CalSemana { color: #fff !important; }
+#scMonth .sc2CalSemana:nth-child(n+6) { color: #ffdc72 !important; }
+#scMonth .sc2CalDiaBtn {
     display: grid;
     place-items: center;
     padding: 0 !important;
@@ -361,15 +312,15 @@ body :is(#sc2CalHeader,#sc2NewsFrame) :is(#sc2CalPrev,#sc2CalNext,#newsNavigateL
     border-radius: 8px !important;
     font-size: clamp(14px,2.5vh,21px) !important;
 }
-#winterMonth .sc2CalConEvento { background: linear-gradient(#ffefbd,#ffca57) !important; box-shadow: inset 0 -3px #c27e19 !important; }
-#winterMonth .sc2CalSoloPasados { background: linear-gradient(#c5dfec,#91b7d3) !important; }
-#winterMonth .sc2CalHoy { outline: 2px solid #ffda5a !important; }
-#winterMonth .sc2CalDiaBtn[aria-selected=true] {
+#scMonth .sc2CalConEvento { background: linear-gradient(#ffefbd,#ffca57) !important; box-shadow: inset 0 -3px #c27e19 !important; }
+#scMonth .sc2CalSoloPasados { background: linear-gradient(#c5dfec,#91b7d3) !important; }
+#scMonth .sc2CalHoy { outline: 2px solid #ffda5a !important; }
+#scMonth .sc2CalDiaBtn[aria-selected=true] {
     background: linear-gradient(#d92840,#93142e) !important;
     box-shadow: inset 0 0 0 2px white,inset 0 -5px #70102a !important;
     color: white !important;
 }
-#winterMonth .sc2CalConEvento::after,#winterLegend span::before {
+#scMonth .sc2CalConEvento::after,#scLegend span::before {
     content: "";
     width: 9px !important;
     height: 9px !important;
@@ -380,16 +331,16 @@ body :is(#sc2CalHeader,#sc2NewsFrame) :is(#sc2CalPrev,#sc2CalNext,#newsNavigateL
     right: 4px;
     bottom: 4px !important;
 }
-#winterMonth .sc2CalSoloPasados::after,#winterLegend span:last-child::before { filter: grayscale(1); }
-#winterLegend,#winterLegend span { display: flex; justify-content: center; align-items: center; gap: 6px; }
-#winterLegend { color: white; gap: 18px; padding-top: 8px; font: 700 14px/20px var(--pk-font-body); }
+#scMonth .sc2CalSoloPasados::after,#scLegend span:last-child::before { filter: grayscale(1); }
+#scLegend,#scLegend span { display: flex; justify-content: center; align-items: center; gap: 6px; }
+#scLegend { color: white; gap: 18px; padding-top: 8px; font: 700 14px/20px var(--pk-font-body); }
 body #sc2CalDia { padding: 0 6px 4px 0 !important; border: 0; gap: 10px !important; }
 body #sc2CalDiaTitulo {
     position: sticky;
     top: 0;
     z-index: 1;
     padding: 8px 10px 8px 52px;
-    background: url(../images/winter/eventos.png) 12px center / 30px no-repeat,linear-gradient(115deg,#142e60,#225ca5);
+    background: url(../images/pokenav/eventos.png) 12px center / 30px no-repeat,linear-gradient(115deg,#142e60,#225ca5);
     border-radius: 10px;
     color: white !important;
     box-shadow: inset 0 -3px #0b2148;
@@ -405,7 +356,7 @@ body #sc2CalLista .sc2CalEvento, body #sc2CalLista .sc2CalMsg {
 }
 body #sc2CalLista .sc2CalEventoNombre {
     padding-left: 34px;
-    background: url(../images/winter/bola_cubica.png) left center / 25px no-repeat;
+    background: url(../images/pokenav/bola_cubica.png) left center / 25px no-repeat;
     font-family: var(--pk-font-body) !important;
 }
 body #sc2CalLista .sc2CalEventoHora { color: #15467a !important; }
@@ -414,33 +365,27 @@ body #sc2CalLista .sc2CalEventoPodio {
     background: #ffecaf;
     border-radius: 6px;
 }
-body #sc2CalLista .winterFavorite { align-self: start; }
-#winterMonth .sc2CalDiaBtn:is(:focus-visible,:hover) { outline: 2px solid white !important; filter: brightness(1.1); }
+body #sc2CalLista .scFavorite { align-self: start; }
+#scMonth .sc2CalDiaBtn:is(:focus-visible,:hover) { outline: 2px solid white !important; filter: brightness(1.1); }
 @media (max-height: 640px), (max-width: 980px) {
-    #winterMonth { padding: 4px 8px; }
-    #winterLegend { padding-top: 4px; font-size: 12px; }
-    #winterMonth .sc2CalConEvento::after { width: 6px !important; height: 6px !important; right: 2px; bottom: 3px !important; }
+    #scMonth { padding: 4px 8px; }
+    #scLegend { padding-top: 4px; font-size: 12px; }
+    #scMonth .sc2CalConEvento::after { width: 6px !important; height: 6px !important; right: 2px; bottom: 3px !important; }
     body #sc2CalDiaTitulo { font-size: 17px !important; padding-block: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    body :is(.sc2Tab,#sc2Links a,#sc2ProfileChange,#launch_button,.sc2NewsSwitchBtn,.sc2NovFiltro,.settingsNavItem,.sc2CalDiaBtn,#sc2CalNext,#sc2CalPrev,.winterFavorite,#winterLandscapes,#sc2GaleriaCarpeta,#settingsNavDone,#winterTools) {
+    :root:not([data-sc-still]) body :is(.sc2Tab,#sc2Links a,#sc2ProfileChange,#launch_button,.sc2NewsSwitchBtn,.sc2NovFiltro,.settingsNavItem,.sc2CalDiaBtn,#sc2CalNext,#sc2CalPrev,.scFavorite,#scLandscapes,#sc2GaleriaCarpeta,#settingsNavDone,#scTools) {
         transition: scale 150ms ease-out, filter 150ms ease-out !important;
     }
-    body :is(.sc2Tab,#sc2Links a,#sc2ProfileChange,#launch_button,.sc2NewsSwitchBtn,.sc2NovFiltro,.settingsNavItem,.sc2CalDiaBtn,#sc2CalNext,#sc2CalPrev,.winterFavorite,#winterLandscapes,#sc2GaleriaCarpeta,#settingsNavDone,#winterTools):not(:disabled,:active):is(:hover,:focus-visible) {
+    :root:not([data-sc-still]) body :is(.sc2Tab,#sc2Links a,#sc2ProfileChange,#launch_button,.sc2NewsSwitchBtn,.sc2NovFiltro,.settingsNavItem,.sc2CalDiaBtn,#sc2CalNext,#sc2CalPrev,.scFavorite,#scLandscapes,#sc2GaleriaCarpeta,#settingsNavDone,#scTools):not(:disabled,:active):is(:hover,:focus-visible) {
         scale: 1.015;
         filter: brightness(1.08);
     }
-    body:where(:has(#winterScene button[aria-pressed=true])) #launch_button:enabled::after { animation: ballRock 4s ease-in-out infinite; }
-    body #sc2Panel #launch_button:enabled:is(:hover,:focus-visible)::after { animation: ballHop 410ms ease-out both, ballLift 410ms ease-out; }
-    body .sc2Tab:is(:hover,:focus-visible) img,
-    body #sc2NewsCard:hover .sc2Chevron,body #sc2EventCalendar:hover::after { animation: ballHop 410ms ease-out both; }
+    :root:not([data-sc-still]) body #sc2Panel #launch_button:enabled:is(:hover,:focus-visible)::after { animation: ballHop 410ms ease-out both, ballLift 410ms ease-out; }
+    :root:not([data-sc-still]) body .sc2Tab:is(:hover,:focus-visible) img,
+    :root:not([data-sc-still]) body #sc2NewsCard:hover .sc2Chevron,:root:not([data-sc-still]) body #sc2EventCalendar:hover::after { animation: ballHop 410ms ease-out both; }
 }
 @keyframes ballLift { 45% { transform: translateY(-3px); } }
-@keyframes ballRock {
-    0%,75%,100% { rotate: 0deg; }
-    81%,94% { rotate: -9deg; }
-    88% { rotate: 11deg; }
-}
 @keyframes ballHop {
     0% { rotate: 0deg; scale: 1; }
     45% { rotate: -14deg; scale: 1.08; transform-origin: center bottom; }
@@ -451,35 +396,36 @@ body #sc2CalLista .winterFavorite { align-self: start; }
 /* Use one continuous painted face even at fractional zoom. */
 body #scSkin #scSkinPanel:not(.atencion) {
     background: transparent !important;
-    border-image: url(../images/winter/paper.png) 112 fill / 24px !important;
+    border-image: url(../images/pokenav/paper.png) 112 fill / 24px !important;
     box-shadow: none !important;
     clip-path: none !important;
 }
 body #scSkin .panel-head h2 {
     color: #842029 !important;
     padding-left: 1.65em;
-    background: url(../images/winter/nv_bola_nieve.png) left center / 1.4em auto no-repeat;
+    background: url(../images/pokenav/bola_cubica.png) left center / 1.4em auto no-repeat;
     font-size: clamp(17px,2vw,25px) !important;
 }
 body #scSkin .panel-head, body #scSkin .panel-foot { border-color: #c8a86e !important; }
 body #scSkin .preview-stage {
-    background: #d9efff url(../images/winter/nv_casa_nevada.png) right bottom / 42% auto no-repeat !important;
+    background: linear-gradient(#d3ebff,#f3fbff) !important;
     border-radius: 8px;
 }
 body #scSkin .dropzone:not(.dragging) { background: #f4fbff !important; outline-color: #477fb3 !important; }
 body #scSkin .model:has(input:checked) { background: #e0f3eb !important; box-shadow: inset 0 0 0 3px #136445 !important; }
 body #scSkin .model input { accent-color: #136445 !important; }
 body #scSkin #scSkinPanel :is(.btn,.tab) {
-    background: transparent !important;
-    border: none !important;
-    border-image: var(--winter-tab) 0 fill / 0 / 6px 0 1px !important;
-    box-shadow: none !important;
+    background: var(--sc-control-face) !important;
+    border: 1px solid #16385e !important;
+    border-image: none !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 2px #ffffff66,inset 0 -3px #05346e55,0 2px #102943 !important;
     clip-path: none !important;
-    color: var(--winter-ink) !important;
+    color: var(--sc-control-ink) !important;
     padding-inline: 20px !important;
 }
 body #scSkin #scSkinPanel :is(.btn.primary,.tab[aria-selected=true]) {
-    --winter-tab: url(../images/winter/11.png);
+    --sc-control-face: var(--sc-blue);
     color: white !important;
 }
 body #scSkin #scSkinPanel :is(.btn,.tab):disabled { filter: grayscale(1); opacity: .65; }

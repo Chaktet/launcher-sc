@@ -33,6 +33,14 @@ const RE_FICHERO = /^[a-z0-9][a-z0-9.-]{0,79}\.(webp|png|jpg)$/
 
 // El fondo que trae el instalador: siempre disponible, sin red.
 const INCLUIDO = {
+    id: 'puerto-2026-12',
+    nombre: 'Puerto de la Liga',
+    fecha: '2026-12-29',
+    incluido: true,
+    archivos: { 1920: 'assets/images/puerto/puerto.webp' }
+}
+
+const VALLE = {
     id: 'valle-2026-10',
     nombre: 'Valle Cobblemon',
     fecha: '2026-10-12',
@@ -40,13 +48,8 @@ const INCLUIDO = {
     archivos: { 1280: 'assets/images/ui/fondo-1280.webp', 1920: 'assets/images/ui/fondo-1920.webp' }
 }
 
-const WINTER = {
-    id: 'mercado-2026-12',
-    nombre: 'Navidad en Cobblemon',
-    fecha: '2026-12-11',
-    incluido: true,
-    archivos: { 1920: 'assets/images/winter/mercado.png' }
-}
+// Retire both the bundled market and the separate remote scene, even with a cached catalog.
+const RETIRED = new Set(['mercado-2026-12', 'navidad-2026-12'])
 
 function dirFondos(){
     return path.join(ConfigManager.getLauncherDirectory(), 'fondos')
@@ -98,11 +101,8 @@ function catalogo(){
     try {
         remotos = validar(JSON.parse(fs.readFileSync(rutaCatalogoLocal(), 'utf8'))) || []
     } catch { /* sin copia: solo el incluido */ }
-    const lista = remotos.filter(f => f.id !== WINTER.id).map(f => f.id === INCLUIDO.id ? { ...INCLUIDO, nombre: f.nombre } : f)
-    if(!lista.some(f => f.id === INCLUIDO.id)){
-        lista.push(INCLUIDO)
-    }
-    lista.push(WINTER)
+    const lista = remotos.filter(f => !RETIRED.has(f.id) && f.id !== INCLUIDO.id && f.id !== VALLE.id)
+    lista.push(VALLE, INCLUIDO)
     // Por fecha; a igual fecha manda el orden del catálogo.
     return lista.map((f, i) => ({ f, i })).sort((a, b) => a.f.fecha.localeCompare(b.f.fecha) || a.i - b.i).map(x => x.f)
 }
@@ -161,8 +161,12 @@ function efectivo(){
     const lista = catalogo()
     const nuevo = masNuevo(lista)
     if(nuevo.id !== ConfigManager.getFondoNuevoVisto() && disponible(nuevo)){
+        // Preserve a player's own landscape during the transition to the new home.
+        const retiring = nuevo.id === INCLUIDO.id || RETIRED.has(ConfigManager.getFondoNuevoVisto())
         ConfigManager.setFondoNuevoVisto(nuevo.id)
-        ConfigManager.setFondoElegido(null)
+        if(!retiring || RETIRED.has(ConfigManager.getFondoElegido())){
+            ConfigManager.setFondoElegido(null)
+        }
         ConfigManager.save()
     }
     const elegido = ConfigManager.getFondoElegido()
@@ -181,13 +185,12 @@ function efectivo(){
  */
 function ponerEnVentana(src, fondo = null){
     // La franja de la portada es mucho más baja que la imagen: cada fondo dice qué altura se ve,
-    // para no cortar cabezas (el de Navidad). Sin dato, el 54 % de siempre (scpokenav.css).
+    // para no cortar cabezas. Sin dato, el 54 % de siempre (scpokenav.css).
     if(fondo != null && fondo.encuadre != null){
         document.documentElement.style.setProperty('--sc-encuadre', fondo.encuadre + '%')
     } else {
         document.documentElement.style.removeProperty('--sc-encuadre')
     }
-    document.documentElement.toggleAttribute('data-winter', fondo?.id === WINTER.id)
     document.body.style.backgroundImage = `url("${src}")`
     document.documentElement.style.setProperty('--sc-fondo', `url("${new URL(src, document.baseURI).href}")`)
 }
@@ -277,19 +280,20 @@ function pareceImagen(datos){
 }
 
 /**
- * Baja las imágenes de un fondo que falten (con su sha256 si el catálogo lo da). Basta
- * con UNA resolución en disco: si la otra no baja (sin red), el fondo sigue siendo
- * elegible con la que hay (revisión de Codex). Solo falla si no queda ninguna.
+ * Fetch only the resolution we need. Try the other one if the preferred image fails.
  */
 async function descargar(fondo){
     if(fondo == null || fondo.incluido){
         return true
     }
     let ultimoError = null
-    for(const [ancho, nombre] of Object.entries(fondo.archivos)){
+    const order = anchoPreferido() === '1920' ? ['1920', '1280'] : ['1280', '1920']
+    for(const ancho of order){
+        const nombre = fondo.archivos[ancho]
+        if(!nombre) continue
         const local = path.join(dirFondos(), nombre)
         if(fs.existsSync(local)){
-            continue
+            return true
         }
         try {
             const datos = await pedirConRespaldo(RUTA_FICHEROS + nombre, MAX_IMAGEN)
@@ -301,6 +305,7 @@ async function descargar(fondo){
                 throw new Error('no es una imagen: ' + nombre)
             }
             escribirAtomico(local, datos)
+            return true
         } catch(e){
             ultimoError = e
         }

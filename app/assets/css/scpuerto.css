@@ -1,0 +1,768 @@
+/* SC Launcher • Puerto de la Liga. The window bar is outside this container.
+   Size the scenery and its foreground on a single, static 1672 × 941 plane. */
+#landingContainer.scPort {
+    container-type: size;
+    isolation: isolate;
+    --rail: clamp(92px, min(9.3vw, 15.6vh), 142px);
+    --indent: calc(var(--rail) + 5.6vw);
+    --content: min(36.2vw, 59vh);
+    --copy: clamp(17px, min(1.83vw, 2.95vh), 35px);
+    --base: clamp(15px, min(1.56vw, 2.42vh), 30px);
+    --event: clamp(85px, 14.3vh, 191px);
+    --foot: 5.4vh;
+    --corner: clamp(10px, 1vw, 18px);
+    --yellow: #ffcf4f;
+    --title: 'Silkscreen', monospace;
+    --body: 'Source Sans 3', sans-serif;
+    background: #06152d !important;
+}
+#landingContainer.scPort::before, .scPort #lower::before, .scPort #lower::after,
+.scPort #sc2Brand::before, .scPort #sc2Brand::after, .scRail .sc2Tab::after,
+.scPort #sc2Panel::before, .scPort #sc2Panel::after, .scPort #launch_button::after,
+.scPort #sc2EventCalendar::before, .scPort .sc2LinkIcon, .scPort .sc2Chevron {
+    display: none !important;
+}
+.scPort #scScene {
+    position: absolute !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    z-index: -1 !important;
+    background: #06152d !important;
+    pointer-events: none;
+    overflow: clip;
+    clip-path: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.scPort #scScenery {
+    position: absolute;
+    inset: 0;
+    background: var(--sc-fondo) center var(--sc-encuadre, 54%) / cover no-repeat;
+}
+body[data-sc-fondo="puerto-2026-12"] #scScenery {
+    inset: 50% 0 auto auto;
+    width: min(max(100cqw, 177.68cqh), 191cqh);
+    aspect-ratio: 1672 / 941;
+    transform: translateY(-50%);
+    background-size: 100% 100%;
+}
+/* On ultrawide displays only, soften the exposed edge of the illustration.
+   In the usual aspect ratios the entire left edge is behind the sidebar. */
+@media (min-aspect-ratio: 178/100) {
+    body[data-sc-fondo="puerto-2026-12"] #scScenery { mask-image: linear-gradient(to right, transparent, black 21%); }
+}
+.scPartner { display: none; }
+body[data-sc-fondo="puerto-2026-12"] #scScenery .scPartner, .scPortPreview .scPartner {
+    display: block;
+    position: absolute;
+    left: 57.47%;
+    top: 50.10%;
+    width: 13.45%;
+    aspect-ratio: 1;
+}
+.scPartner img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.scPartner::before {
+    position: absolute;
+    content: '';
+    left: 10%;
+    bottom: 3.1%;
+    width: 84%;
+    height: 8.5%;
+    transform: rotate(-4deg);
+    background: radial-gradient(ellipse at 56% 55%, #391724ed 7%, #44191cbd 38%, #39121c4d 56%, transparent 74%);
+}
+.scPort #scScene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #061226fe 1%, #081933f4 14%, #081831dc 29%, #06172bad 40%, #05182955 49%, #071b310c 58%, transparent 61%),
+                linear-gradient(0deg, #0614239a, transparent 19%, transparent 83%, #091c3d54 108%);
+}
+
+/* Only the home chrome is reset. Inner views, OS controls and dialogs keep
+   their own layout, keyboard behavior and normal [hidden] or inline display. */
+@layer scHome {
+    :where(.scPort) :where(#upper, #sc2Footer, #sc2Brand, #image_seal, #sc2Nav, .scRail button,
+    .scRail button img, #sc2Links, #sc2Links a, #user_content, #user_meta, #user_text, #user_role,
+    #left, #center, #sc2Kicker, #sc2Hero, #sc2Sub, #sc2Panel, #launch_button, #sc2ProfileChange,
+    #server_selection_button, #profile_hint, .sc2Region, .sc2RegionNombre, .sc2RegionValor,
+    #landingPlayerLabel, #sc2ProgressMeta, #sc2DlSpeed, #sc2DlBytes, #launch_details_text,
+    #launch_progress_label, #sc2ProgressTrack, #sc2ProgressFill, .scBrief span, #sc2EventCalendar) {
+        all: unset !important;
+        box-sizing: border-box !important;
+    }
+    .scPort :is(#upper, #sc2Footer) { display: contents !important; }
+    .scPort :is(#upper, #lower, #sc2Footer) {
+        color: #fffaf0 !important;
+        font: 550 var(--base)/1.15 var(--body) !important;
+    }
+    .scPort :is(#upper, #lower, #sc2Footer) :is(button, a, [role="button"]) {
+        cursor: pointer !important;
+        transition: transform .16s ease, background-color .16s ease, color .16s ease !important;
+    }
+    .scPort :is(#upper, #lower, #sc2Footer) :focus-visible {
+        outline: 3px solid white !important;
+        outline-offset: 2px !important;
+        box-shadow: 0 0 0 6px #1678ed !important;
+    }
+    .scPort :is(#upper, #lower, #sc2Footer) [hidden] { display: none !important; }
+    .scPort #sc2Brand {
+        display: flex !important;
+        width: 100% !important;
+        height: min(13.9cqh, 9vw) !important;
+    }
+    .scPort #image_seal {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        filter: drop-shadow(0 2px 0 #631026) !important;
+    }
+    .scPort #sc2Nav {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: clamp(4px, 1.03cqh, 14px) !important;
+    }
+    .scPort .scRail button {
+        display: flex !important;
+        position: relative !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-direction: column !important;
+        gap: .45cqh !important;
+        height: min(11.1cqh, 8.3vw) !important;
+        width: 100% !important;
+        font-size: clamp(14px, min(1.39vw, 2.28vh), 22px) !important;
+        font-weight: 670 !important;
+        text-shadow: 0 1.5px #540821 !important;
+        border-radius: var(--corner) !important;
+    }
+    .scPort .scRail button img {
+        width: clamp(26px, min(3.65vw, 6.07cqh), 66px) !important;
+        height: clamp(26px, min(3.65vw, 6.07cqh), 66px) !important;
+        filter: drop-shadow(0 2px 1px #350f2c6b) !important;
+    }
+    .scPort .scRail button:hover { background-color: #520d285e !important; }
+    .scPort .scRail [aria-current] {
+        background: linear-gradient(#173c67, #092446) !important;
+        box-shadow: inset 0 2px #5c91c3, 0 0 0 2px #450e23, 0 3px 0 #ff7983 !important;
+        text-shadow: 0 1.5px #0d1d3b !important;
+    }
+    .scPort .scRail button::before { content: none !important; }
+    .scPort .scRail button[aria-current]::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 23% auto auto 0 !important;
+        width: 4px !important;
+        height: 53% !important;
+        border-radius: 0 4px 4px 0 !important;
+        background: #ffcf40 !important;
+        box-shadow: 0 0 9px #ffd53f88 !important;
+    }
+    .scPort #sc2Links {
+        display: flex !important;
+        gap: 2.4vw !important;
+        align-items: center !important;
+    }
+    .scPort #sc2Links a {
+        display: flex !important;
+        align-items: center !important;
+        font-weight: 610 !important;
+        gap: .52em !important;
+        min-height: 39px !important;
+        color: #e3edff !important;
+        text-shadow: 0 1px 3px #05101e !important;
+    }
+    .scPort #sc2Links a::after {
+        content: '' !important;
+        width: .53em !important;
+        height: .53em !important;
+        background: linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%) !important;
+        border-top: 2px solid !important;
+        border-right: 2px solid !important;
+        opacity: .76 !important;
+    }
+    .scPort #user_content {
+        display: flex !important;
+        align-items: center !important;
+        background: #091c35eb !important;
+        box-shadow: inset 0 1px #ffffff30, 0 3px 10px #0518294f !important;
+        border-radius: var(--corner) !important;
+        padding: .31em 1em .31em .35em !important;
+        border: 1px solid #a5cef899 !important;
+        gap: .65em !important;
+    }
+    .scPort #user_meta { display: grid !important; }
+    .scPort #user_text { font-weight: 680 !important; }
+    .scPort #user_role { font-size: .85em !important; color: #bcdbfb !important; }
+    .scPort #avatarContainer {
+        width: 2.21em !important;
+        height: 2.21em !important;
+        background: linear-gradient(#2264ab, #184272) !important;
+        border-radius: .45em !important;
+        border: 1px solid #6ba2d8 !important;
+        box-shadow: none !important;
+    }
+    .scPort #user_content::after, .scPort #sc2ProfileChange::after, .scPort .scBrief:not(.sc2EventAviso)::after {
+        content: '' !important;
+        position: static !important;
+        width: .49em !important;
+        height: .49em !important;
+        background: none !important;
+        border: solid currentColor !important;
+        border-width: 0 .13em .13em 0 !important;
+        transform: rotate(-45deg) !important;
+        opacity: .85 !important;
+    }
+    .scPort #user_content::after { transform: rotate(45deg) !important; margin-bottom: .18em !important; }
+    .scPort #sc2Links a:hover, .scPort #sc2ProfileChange:hover { color: var(--yellow) !important; }
+
+    .scPort #lower {
+        position: absolute !important;
+        inset: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        clip-path: none !important;
+        overflow: visible !important;
+        z-index: 1 !important;
+    }
+    .scPort #left {
+        display: flex !important;
+        position: absolute !important;
+        inset: 15% auto calc(var(--event) + var(--foot) + 2.2cqh) var(--indent) !important;
+        width: var(--content) !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: clamp(24px, 6.5cqh, 90px) !important;
+    }
+    .scPort #sc2Kicker {
+        display: flex !important;
+        align-items: center !important;
+        gap: .7em !important;
+        color: var(--yellow) !important;
+        font: 700 clamp(15px, min(1.6vw, 2.7vh), 29px)/1.2 var(--title) !important;
+        letter-spacing: .085em !important;
+        text-shadow: 0 2px #151a34 !important;
+    }
+    .scPort #sc2Kicker::before {
+        content: '' !important;
+        width: 1.55em !important;
+        height: .72em !important;
+        background: repeating-linear-gradient(to right, #ffce4a 0 24%, transparent 24% 38%) !important;
+        transform: skewX(-23deg) !important;
+        margin-left: .18em !important;
+    }
+    .scPort #sc2Hero {
+        display: block !important;
+        font: 700 calc(var(--content) * .129)/1.33 var(--title) !important;
+        margin: 0 0 .22em -.065em !important;
+        color: #fff8e6 !important;
+        letter-spacing: -.066em !important;
+        text-transform: uppercase !important;
+        white-space: nowrap !important;
+        text-shadow: .033em .06em #4079b7, .062em .107em #17375e, 0 .15em .14em #050e2080 !important;
+    }
+    .scPort #sc2Sub:not(:empty) { display: block !important; margin-bottom: .6em !important; }
+    .scPort #server_status_wrapper {
+        position: static !important;
+        display: flex;
+        align-items: center !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: .2em .8em !important;
+        border: 0 !important;
+        padding: 0 !important;
+        font-size: var(--copy) !important;
+        text-shadow: 0 2px 3px #020919 !important;
+        line-height: 1.35 !important;
+    }
+    .scPort #sc2Regiones:not([hidden]) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: .1em .8em !important;
+        flex-direction: row !important;
+        width: auto !important;
+    }
+    .scPort .sc2Region {
+        display: flex !important;
+        align-items: center !important;
+        gap: .41em !important;
+        color: white !important;
+        font-weight: 675 !important;
+    }
+    .scPort .sc2Region + .sc2Region { border-left: 1px solid #b6d6ee4b !important; padding-left: .8em !important; }
+    .scPort .sc2Region::before {
+        content: '' !important;
+        position: static !important;
+        margin: 0 !important;
+        display: block !important;
+        width: .47em !important;
+        height: .47em !important;
+        border-radius: 50% !important;
+        background: #67ee9f !important;
+        box-shadow: 0 0 9px #52ff9759 !important;
+    }
+    .scPort .sc2RegionNombre::before { display: none !important; }
+    .scPort .sc2RegionValor, .scPort #player_count {
+        font: 550 var(--copy)/1.35 var(--body) !important;
+        color: #d9ecff !important;
+    }
+    .scPort .sc2RegionOff::before { background: #ff8391 !important; box-shadow: none !important; }
+    .scPort .sc2RegionOff .sc2RegionValor { color: #ffbdc8 !important; font-size: .85em !important; }
+    .scPort #landingPlayerLabel { color: #d6e4f8 !important; font-size: .86em !important; }
+    .scPort #server_status_wrapper:has(#sc2Regiones:not([hidden])) #landingPlayerLabel { order: 1 !important; }
+    .scPort #server_status_wrapper:has(.sc2RegionOff) #landingPlayerLabel { display: none !important; }
+    .scPort #sc2Panel {
+        display: flex !important;
+        height: max(153px, min(24.6cqh, 16vw)) !important;
+        width: 100% !important;
+        align-items: center !important;
+    }
+    .scPort :is(#launch_content, #launch_details) {
+        position: static !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: 100% !important;
+        gap: clamp(9px, 1.76cqh, 25px) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .scPort #launch_button {
+        display: flex !important;
+        position: relative !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        height: 55% !important;
+        min-height: 64px !important;
+        width: 100% !important;
+        padding: 0 6.5% !important;
+        font: 700 calc(var(--content) * .103)/1.35 var(--title) !important;
+        letter-spacing: -.045em !important;
+        text-transform: uppercase !important;
+        color: white !important;
+        text-shadow: 0 .065em #052675 !important;
+        background: linear-gradient(116deg, #53dfff44 0 18%, transparent 18.4% 79%, #042fa083 79.3% 81%, transparent 81.5% 100%),
+                    linear-gradient(#28a8ff, #0874f7 49%, #0659dc 50%, #0945bb) !important;
+        border-radius: calc(var(--corner) * 1.28) !important;
+        border: 2px solid #abebff !important;
+        box-shadow: inset 0 .075em #ffffff5e, inset 0 -.15em #072c99, 0 .105em #071e5d, 0 0 0 3px #041737, 0 .34em .7em #020d2699 !important;
+    }
+    .scPort #launch_button::before {
+        all: unset !important;
+        content: attr(aria-label) !important;
+        margin-bottom: .09em !important;
+    }
+    .scPort #launch_button::after {
+        display: block !important;
+        content: '' !important;
+        position: absolute !important;
+        inset: auto auto 0 29% !important;
+        width: 42% !important;
+        height: .106em !important;
+        background: #ffd557 !important;
+        box-shadow: 0 0 0 2px #61321e !important;
+        transform: skew(-28deg) !important;
+        border-radius: 2px !important;
+    }
+    .scPort #launch_button:disabled { opacity: .57 !important; cursor: default !important; }
+    .scPort #upper button:active, .scPort #sc2ProfileChange:active { transform: translateY(2px) !important; }
+    .scPort #launch_button:hover:enabled {
+        box-shadow: inset 0 .075em #ffffff7a, inset 0 -.15em #072c99, 0 .105em #071e5d, 0 0 0 3px #96deff, 0 .34em .7em #020d2699 !important;
+        transform: translateY(-2px) !important;
+    }
+    .scPort #launch_button:active:enabled {
+        transform: translateY(3px) !important;
+        box-shadow: inset 0 4px 5px #00196b98, 0 .06em #07296b !important;
+    }
+    .scPort #sc2ProfileChange {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        align-self: center !important;
+        min-height: 40px !important;
+        gap: .35em !important;
+        padding: .18em .5em 0 !important;
+        color: #ecf6ff !important;
+        text-shadow: 0 1px 3px #05101e, 0 0 9px #031427 !important;
+        font-weight: 570 !important;
+    }
+    .scPort #profile_hint { font-weight: 660 !important; }
+    .scPort #profile_hint:not(:empty)::before { content: '· ' !important; }
+    .scPort #sc2ProfileChange::after { margin: .14em 0 0 .36em !important; }
+    .scPort #sc2ProfileChange:hover { color: var(--yellow) !important; }
+
+    .scPort #center {
+        display: block !important;
+        position: absolute !important;
+        left: var(--indent) !important;
+        bottom: var(--foot) !important;
+        height: var(--event) !important;
+        width: var(--content) !important;
+    }
+    .scPort .scBrief {
+        position: relative !important;
+        width: 100% !important;
+        height: 100% !important;
+        grid-template-columns: 15% minmax(0, 1fr) auto !important;
+        grid-template-rows: auto auto auto !important;
+        align-items: center !important;
+        align-content: center !important;
+        gap: 0 1.09em !important;
+        box-sizing: border-box !important;
+        padding: 0 1.25em 0 1.02em !important;
+        background: linear-gradient(105deg, #143356f5, #0b1d35db) !important;
+        border: 1px solid #719cc885 !important;
+        border-radius: var(--corner) !important;
+        box-shadow: 0 4px 11px #02112c46, inset 0 1px #d3f1ff20 !important;
+        color: white !important;
+        font: 550 var(--base)/1.3 var(--body) !important;
+        text-align: left !important;
+        clip-path: none !important;
+    }
+    .scPort .scBrief::before {
+        display: block !important;
+        content: '' !important;
+        position: static !important;
+        grid-area: 1 / 1 / 4 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: center / contain no-repeat url('../images/pokenav/eventos.png') !important;
+        pointer-events: none !important;
+    }
+    .scPort #sc2NewsCard::before { background-image: url('../images/pokenav/novedades.png') !important; }
+    .scPort .scBrief:not(.sc2EventAviso)::after {
+        grid-area: 1 / 3 / 4 !important;
+        color: var(--yellow) !important;
+    }
+    .scPort .scBrief span {
+        grid-column: 2 !important;
+        white-space: nowrap !important;
+        text-overflow: ellipsis !important;
+        overflow: hidden !important;
+    }
+    .scPort .scBrief .sc2CardKicker {
+        font-size: .81em !important;
+        letter-spacing: .086em !important;
+        text-transform: uppercase !important;
+        font-weight: 740 !important;
+        color: #ffcf56 !important;
+    }
+    .scPort .scBrief :is(.sc2CardTitle, .sc2EventTitle) { font-size: 1.24em !important; font-weight: 685 !important; }
+    .scPort .scBrief .sc2CardSub { font-size: .98em !important; color: #d1e5ff !important; }
+    .scPort .scBrief :is(.sc2Chevron, #sc2EventCount) { display: none !important; }
+    .scPort .scBrief.sc2EventLive .sc2CardKicker { color: #87edb9 !important; }
+    .scPort .scBrief.sc2EventAviso {
+        grid-template-columns: 1fr !important;
+        overflow-y: auto !important;
+        align-content: safe center !important;
+        padding: .3em .85em !important;
+        background: linear-gradient(110deg, #581927f5, #301627f5) !important;
+    }
+    .scPort .scBrief.sc2EventAviso::before { display: none !important; }
+    .scPort .scBrief.sc2EventAviso span { grid-column: 1 !important; white-space: normal !important; overflow: visible !important; }
+    .scPort #sc2EventCalendar { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: inherit !important; }
+    .scPort #sc2EventCalendar::after { content: none !important; }
+    .scPort :is(.scBrief:not(.sc2EventAviso), #user_content, #sc_version_badge):hover {
+        background-color: #11365a !important;
+        border-color: #c1e7ff !important;
+    }
+
+    .scPort #sc_version_badge {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: absolute !important;
+        inset: auto 3.1vw 3.5cqh auto !important;
+        z-index: 3 !important;
+        font: 600 clamp(14px, 1.24vw, 25px)/1.25 var(--body) !important;
+        color: #eff7ff !important;
+        gap: .59em !important;
+        padding: .55em .8em !important;
+        min-height: 36px !important;
+        text-shadow: 0 1px #00224c !important;
+        border-radius: calc(var(--corner) * .8) !important;
+        background: #071c35e8 !important;
+        border: 1px solid #cce7ff86 !important;
+    }
+    .scPort #sc_version_badge::before { border-radius: 50% !important; }
+    .scPort :is(#sc2EventosView, #sc2GaleriaView, #newsContainer) {
+        inset: max(13cqh, 78px) 2vw max(11.5cqh, 64px) calc(var(--rail) + 2vw) !important;
+        background: var(--pk-cream) !important;
+        border-radius: var(--corner) !important;
+        box-shadow: 0 5px 16px #010b2f52, 0 0 0 3px #1f3b5b !important;
+        box-sizing: border-box !important;
+        padding: min(1.8cqh, 20px) !important;
+    }
+    .scPort:is(.sc2NewsOpen, .sc2GaleriaOpen, .sc2EventosOpen) #lower { display: none !important; }
+    .scPort #launch_details {
+        box-sizing: border-box !important;
+        border: 1px solid #6b9bd0 !important;
+        border-radius: var(--corner) !important;
+        background: linear-gradient(117deg, #143969fa, #0a2040fa) !important;
+        padding: .56em 1em .36em !important;
+        gap: min(.47em, 1.14cqh) !important;
+        color: #f8fcff !important;
+        box-shadow: inset 0 1px #a1d6ff36, 0 4px 10px #010f2788 !important;
+    }
+    .scPort #launch_details_text {
+        font-size: 1.15em !important;
+        line-height: 1.18 !important;
+        font-weight: 710 !important;
+        text-wrap: pretty !important;
+    }
+    .scPort #launch_progress_label {
+        color: #ffda63 !important;
+        font-size: 1.17em !important;
+        font-weight: 710 !important;
+    }
+    .scPort #launch_details_right { width: 100% !important; margin: 0 !important; }
+    .scPort #sc2ProgressMeta {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: .15em .6em !important;
+        flex-wrap: wrap !important;
+        color: #e7f2ff !important;
+        font-size: .93em !important;
+        line-height: 1.24 !important;
+        font-variant-numeric: tabular-nums !important;
+    }
+    .scPort #sc2ProgressMeta:not(:has(span:not(:empty))) { display: none !important; }
+    .scPort #sc2DlBytes::before { content: none !important; }
+    .scPort #sc2DlSpeed { color: #bfdbff !important; }
+    .scPort #sc2ProgressTrack {
+        display: block !important;
+        width: 100% !important;
+        height: clamp(12px, 1.94vh, 28px) !important;
+        border: 2px solid #06172c !important;
+        background: #0c213f !important;
+        box-shadow: 0 1px 0 #6a9cc5 !important;
+        overflow: hidden !important;
+        border-radius: .28em !important;
+    }
+    .scPort #sc2ProgressFill {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: linear-gradient(#b7fbff, #67daff 28%, #198dfc 68%, #0d6dd2) !important;
+        transform: scaleX(var(--fraction, 0)) !important;
+        transform-origin: left !important;
+    }
+    @media (max-height: 600px), (max-width: 880px) {
+        .scPort #sc2Nav { gap: .51cqh !important; }
+        .scPort .scRail button { height: clamp(44px, 12.9cqh, 68px) !important; gap: 0 !important; font-size: clamp(12px, 1.42vw, 14px) !important; }
+        .scPort .scRail button img { width: min(4.54vw, 8.3cqh) !important; height: min(4.54vw, 8.3cqh) !important; }
+        .scPort #sc2Brand { height: clamp(44px, 14cqh, 74px) !important; }
+        .scPort #left { top: 14cqh !important; bottom: calc(var(--event) + var(--foot) + 1.2cqh) !important; gap: clamp(9px, 3.4cqh, 23px) !important; }
+        .scPort #sc2Hero { font-size: calc(var(--content) * .123) !important; line-height: 1.28 !important; margin-bottom: .15em !important; }
+        .scPort #sc2Panel { height: clamp(126px, 30cqh, 152px) !important; }
+        .scPort #launch_content { gap: 6px !important; }
+        .scPort #launch_button { min-height: 46px !important; height: 51% !important; }
+        .scPort #sc2ProfileChange { min-height: 42px !important; }
+        .scPort #launch_details { padding: 6px 10px !important; gap: clamp(3px, 1.25cqh, 7px) !important; }
+        .scPort #sc2ProgressTrack { height: 10px !important; }
+        .scPort .scBrief { gap: 0 .8em !important; padding: 0 .92em !important; line-height: 1.18 !important; }
+        .scPort .scBrief :is(.sc2CardTitle, .sc2EventTitle) { font-size: 1.15em !important; }
+        .scPort #sc_version_badge { right: 2.5vw !important; bottom: 2.6cqh !important; font-size: 13px !important; }
+        .scPort :is(#sc2EventosView, #sc2GaleriaView, #newsContainer) { top: 71px !important; bottom: 57px !important; }
+    }
+}
+
+.scRail, .scTopLine { position: absolute; display: flex; z-index: 4; align-items: center; justify-content: space-between; }
+.scRail {
+    box-sizing: border-box;
+    inset: 0 auto 0 0;
+    width: var(--rail);
+    flex-direction: column;
+    padding: 1.4cqh .6vw 2.2cqh;
+    background: linear-gradient(90deg, #ff616e56, #ff1f3600 18%, #8a071313 83%, #71001d57), linear-gradient(180deg, #e4213d, #c00c2d 40%, #980b29 98%);
+    border-right: 3px solid #5c071e;
+    box-shadow: inset -2px 0 #ff638056, inset 0 0 0 2px #ff75864a, 1px 0 #ff869e55, 7px 0 18px #02081340;
+}
+.scRail::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 3px;
+    bottom: 1.1cqh;
+    border-block: 1px solid #5c0a23;
+    box-shadow: 0 1px #ff7d8991;
+    transform: skew(-24deg);
+}
+.scTopLine { inset: 3.4cqh 3.1vw auto var(--indent); }
+.scRail #newsButtonAlert {
+    position: absolute !important;
+    inset: 8% 14% auto auto !important;
+    width: .57em !important;
+    height: .57em !important;
+    background: #ffd75a !important;
+    border: 1px solid #6b1f11 !important;
+    border-radius: 50% !important;
+}
+.scPort #launch_content { display: flex; }
+body:has(#sc2TabJugar[aria-current]) #scAvisoUpd:not([data-clave='vincularSkin']):not([hidden]) {
+    left: auto;
+    right: 3.1vw;
+    transform: none;
+    width: min(40vw, 560px) !important;
+    box-sizing: border-box;
+    animation: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+    clip-path: none;
+    border-radius: 12px;
+}
+#scAvisoUpd:not([data-clave='vincularSkin']) .scAvisoTextos { grid-column: 1 / -1; }
+#scAvisoUpd:not([data-clave='vincularSkin']) .scAvisoCerrar { min-height: 38px; min-width: 38px; }
+.scPort #launch_button img { order: -1; width: 16%; max-height: 78%; object-fit: contain; filter: drop-shadow(0 .075em .028em #061e59ac); }
+.scPort #launch_button b { display: flex; gap: .06em; filter: drop-shadow(.05em .07em 0 #143076); }
+.scPort #launch_button b::before, .scPort #launch_button b::after {
+    content: '';
+    width: .49em;
+    height: .71em;
+    clip-path: polygon(0 0, 52% 0, 100% 50%, 52% 100%, 0 100%, 49% 50%);
+    background: linear-gradient(white 3%, #ffde60 8% 49%, #ffb02a 50%);
+}
+.scPort #sc2ProfileChange img { width: 1.44em; margin-right: .18em; }
+.scPort #center .scBrief:not([hidden]) { display: grid !important; }
+.scPort #center #sc2EventCard:not([hidden]) + #sc2NewsCard { display: none !important; }
+.scPort .scStatusLine, .scProgressButtons {
+    display: flex;
+    align-items: center;
+    gap: .7em;
+    width: 100%;
+    justify-content: space-between;
+}
+.scProgressButtons button, #scFindSettings {
+    min-height: 36px;
+    font: 650 .94em/1.2 'Source Sans 3', sans-serif;
+    color: #e7f6ff;
+    padding: .18em .6em;
+    border-radius: .5em;
+    border: 1px solid #81b8e993;
+    background: #174474;
+    cursor: pointer;
+}
+.scProgressButtons button:hover, #scFindSettings:hover { background: #2965a9; }
+#scCancelPack { border-color: #f1869980; background: #812441; }
+#scCancelPack:hover { background: #a32847; }
+#scProgressDialog {
+    width: min(91vw, 510px);
+    max-height: 90vh;
+    border: 2px solid #6688ac;
+    box-shadow: 0 12px 40px #01071670;
+    border-radius: 18px;
+    outline: 2px solid #000f25;
+    background: #0e2440;
+    color: #f8fcff;
+    font: 550 18px/1.35 'Source Sans 3', sans-serif;
+    margin: auto;
+    padding: 0;
+}
+#scProgressDialog::backdrop { background: #030e22aa; }
+#scProgressDialog form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 0 13px 0 22px;
+    border-bottom: 1px solid #ffffff45;
+    background: linear-gradient(#d91d3f, #a40c2b);
+}
+#scProgressDialog h2 { font-size: 1.18em; margin: 0; }
+#scProgressDialog form button { color: white; width: 44px; height: 44px; font-size: 32px; border-radius: 10px; }
+#scProgressDialog form button:hover { background: #880d28; }
+#scProgressSteps { display: grid; gap: .35em; padding: 0 1em; }
+#scProgressSteps li { display: flex; justify-content: space-between; gap: .5em; background: #112c4e; padding: .47em .7em; border-radius: 8px; }
+#scProgressSteps li span { color: #c0d9eb; }
+#scProgressSteps [aria-current] { background: #21599a; }
+#scProgressSteps [aria-current] span { color: #ffcf4f; }
+#scProgressInfo { margin: 0 1.5em 1em; font-variant-numeric: tabular-nums; }
+#settingsContainer #scAjustesCabecera { grid-template-columns: 1fr auto auto; column-gap: 1.2em; }
+#scFindSettings {
+    grid-area: 1 / 2;
+    align-self: center;
+    font-size: 16px;
+    display: inline-flex;
+    gap: .72em;
+    align-items: center;
+    border: 1px solid #baddff;
+    min-height: 40px;
+}
+#scFindSettings kbd { font: 550 .88em/1.25 'Source Sans 3', sans-serif; border: 1px solid #8ab7e0; border-radius: 4px; padding: .08em .36em; }
+#scAjustesMarca { grid-area: 1 / 3; }
+
+@media (min-aspect-ratio: 202/100) {
+    #landingContainer.scPort { --indent: calc(var(--rail) + 7vw); }
+}
+@media (max-aspect-ratio: 149/100) {
+    #landingContainer.scPort { --indent: calc(var(--rail) + 3.4vw); --content: 36.4vw; }
+    body[data-sc-fondo="puerto-2026-12"] #scScenery { right: -4.5vw; }
+}
+@media (max-aspect-ratio: 138/100) {
+    #landingContainer.scPort { --indent: calc(var(--rail) + 2.5vw); --content: min(34vw, 58vh); }
+    body[data-sc-fondo="puerto-2026-12"] #scScenery { right: -6.2vw; }
+}
+@media (max-aspect-ratio: 126/100) {
+    body[data-sc-fondo="puerto-2026-12"] #scScenery {
+        width: 128vw;
+        right: -6vw;
+        background-image: linear-gradient(#06152d, transparent 11%, transparent 89%, #06152d), var(--sc-fondo);
+    }
+    .scPort #scScene::after { background: linear-gradient(90deg,#061226 2%,#081933f4 14%,#081831d9 33%,transparent 57%),linear-gradient(0deg,#071833 0%,transparent 26%,transparent 74%,#071833 100%); }
+}
+@media (max-height: 600px), (max-width: 880px) {
+    #landingContainer.scPort {
+        --rail: clamp(78px, min(10.1vw, 17.5vh), 83px);
+        --indent: calc(var(--rail) + 4.6vw);
+        --content: min(40vw, 73vh);
+        --base: clamp(14px, min(1.74vw, 3vh), 18px);
+        --copy: clamp(15px, min(2.18vw, 3.8vh), 20px);
+        --event: clamp(68px, 15.3vh, 79px);
+        --foot: 4.9vh;
+    }
+    .scRail { padding: .6cqh 6px 1.5cqh; border-right: 2px solid #680d25; }
+    .scRail::after { display: none; }
+    .scTopLine { top: 2.6cqh; right: 2.5vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scPort *, .scPort *::before, .scPort *::after { transition: none !important; animation: none !important; }
+}
+
+/* Keep all nine settings categories and the three utility buttons visible on
+   short windows. Tab order follows the visual order across each row. */
+@media (max-height: 675px) {
+    #settingsContainer #settingsNavItemsContent {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(5, minmax(35px, 1fr)) auto;
+        gap: 4px !important;
+        height: 100% !important;
+        box-sizing: border-box;
+    }
+    #settingsNavItemsContent .settingsNavItem {
+        box-sizing: border-box;
+        height: 100% !important;
+        justify-content: center;
+        padding-inline: 3px !important;
+        font-size: 15px !important;
+        white-space: nowrap;
+        min-width: 0;
+    }
+    #settingsNavItemsContent :is(#settingsNavUpdate, #settingsNavContentBottom) { grid-column: 1 / -1; }
+    #settingsNavItemsContent #settingsNavContentBottom { position: static !important; }
+}

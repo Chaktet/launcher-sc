@@ -14,7 +14,7 @@ const SC_EXTRAER_JAVA_MS = 10 * 60 * 1000
  */
 async function asyncSystemScan(effectiveJavaOptions, launchAfter = true){
 
-    setLaunchDetails(Lang.queryJS('landing.systemScan.checking'))
+    setLaunchDetails(Lang.queryJS('landing.systemScan.checking'), 'Java', false)
     // Con esto el ZIP de soporte dice dónde se paró (en el #0415 no había ni una línea).
     loggerLanding.info('Buscando Java..')
     toggleLaunchArea(true)
@@ -240,6 +240,8 @@ async function scExtraerJava(effectiveJavaOptions, dataDir, progress){
     let received = 0
     const bajar = async a => {
         received = 0
+        setLaunchDetails(Lang.queryJS('landing.sc2.getJava'), 'Java')
+        setLaunchPercentage(0)
         scDlInicio(a.size)
         try {
             await downloadFile(a.url, a.path, ({ transferred }) => {

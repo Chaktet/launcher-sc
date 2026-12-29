@@ -9,13 +9,14 @@
             <img src="./assets/images/SealCircle.png" alt="">
             <span><small><%- lang('landing.sc2.brandKicker') %></small><b><%- lang('landing.sc2.brandName') %></b></span>
         </div>
-        <!-- Las mismas pestañas de la portada, en el mismo sitio. data-sc-ir: botón de la portada al que llevan. -->
+        <button id="scFindSettings" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><%- lang('landing.sc2.findSettings') %><kbd>Ctrl+K</kbd></button>
+        <!-- data-sc-ir links to the corresponding launcher section. -->
         <nav id="scAjustesNav" aria-label="<%- lang('landing.sc2.navLabel') %>">
-            <button class="sc2Tab" type="button" data-sc-ir="sc2TabJugar"><img alt="" src="./assets/images/winter/bd_ball.png"><%- lang('landing.sc2.tabJugar') %></button>
-            <button class="sc2Tab" type="button" data-sc-ir="sc2TabEventos"><img alt="" src="./assets/images/winter/eventos.png"><%- lang('landing.sc2.tabEventos') %></button>
-            <button class="sc2Tab" type="button" data-sc-ir="newsButton"><img alt="" src="./assets/images/winter/novedades.png"><%- lang('landing.sc2.tabNovedades') %></button>
-            <button class="sc2Tab" type="button" data-sc-ir="sc2TabGaleria"><img alt="" src="./assets/images/winter/camara.png"><%- lang('landing.sc2.tabGaleria') %></button>
-            <button class="sc2Tab" type="button" aria-current="page"><img alt="" src="./assets/images/winter/ajustes.png"><%- lang('landing.sc2.tabAjustes') %></button>
+            <button class="sc2Tab" type="button" data-sc-ir="sc2TabJugar"><img alt="" src="./assets/images/pokenav/bd_ball.png"><%- lang('landing.sc2.tabJugar') %></button>
+            <button class="sc2Tab" type="button" data-sc-ir="sc2TabEventos"><img alt="" src="./assets/images/pokenav/eventos.png"><%- lang('landing.sc2.tabEventos') %></button>
+            <button class="sc2Tab" type="button" data-sc-ir="newsButton"><img alt="" src="./assets/images/pokenav/novedades.png"><%- lang('landing.sc2.tabNovedades') %></button>
+            <button class="sc2Tab" type="button" data-sc-ir="sc2TabGaleria"><img alt="" src="./assets/images/pokenav/camara.png"><%- lang('landing.sc2.tabGaleria') %></button>
+            <button class="sc2Tab" type="button" aria-current="page"><img alt="" src="./assets/images/pokenav/ajustes.png"><%- lang('landing.sc2.tabAjustes') %></button>
         </nav>
     </div>
     <div id="settingsContainerLeft">
@@ -378,12 +379,12 @@
                     </div>
                     <span class="scFondoCantidad" id="scFondoCantidad"></span>
                 </div>
-                <label class="winterPreference"><input id="winterMotionSetting" type="checkbox"> <%= lang('landing.sc2.winterMotion') %></label>
+                <label class="scPreference"><input id="scMotionSetting" type="checkbox"> <%= lang('landing.sc2.interfaceMotion') %></label>
                 <div class="scFondoLista" id="scFondoLista" role="radiogroup" aria-labelledby="scFondoTitulo" aria-describedby="scFondoAyuda"></div>
-                <div id="winterSupport">
+                <div id="scSupport">
                     <strong><%= lang('landing.sc2.supportTools') %></strong>
                     <p><%= lang('landing.sc2.supportHint') %></p>
-                    <button id="winterTools" type="button"><%= lang('landing.sc2.goTools') %></button>
+                    <button id="scTools" type="button"><%= lang('landing.sc2.goTools') %></button>
                 </div>
                 <p class="scFondoSr" id="scFondoAnuncio" role="status" aria-live="polite" aria-atomic="true"></p>
             </section>

@@ -62,6 +62,7 @@ function toggleLaunchArea(loading){
         launch_details.style.display = 'flex'
         launch_content.style.display = 'none'
     } else {
+        ScProgreso.close()
         launch_details.style.display = 'none'
         launch_content.style.display = 'inline-flex'
     }
@@ -72,8 +73,9 @@ function toggleLaunchArea(loading){
  * 
  * @param {string} details The new text for the loading details.
  */
-function setLaunchDetails(details){
+function setLaunchDetails(details, stage, repairOnly){
     launch_details_text.innerHTML = details
+    ScProgreso.stage(stage, repairOnly)
 }
 
 /**
@@ -82,10 +84,11 @@ function setLaunchDetails(details){
  * @param {number} percent Percentage (0-100)
  */
 function setLaunchPercentage(percent){
-    launch_progress.setAttribute('max', 100)
-    launch_progress.setAttribute('value', percent)
-    launch_progress_label.innerHTML = percent + '%'
-    document.getElementById('sc2ProgressFill').style.width = Math.max(0, Math.min(100, percent)) + '%'
+    const value = Number.isFinite(percent) ? Math.max(0, Math.min(100, percent)) : 0
+    launch_progress.value = value
+    const label = Math.trunc(value) + '%'
+    if(launch_progress_label.textContent !== label) launch_progress_label.textContent = label
+    document.getElementById('sc2ProgressFill').style.setProperty('--fraction', value / 100)
 }
 
 /* Download speed and time left, from real bytes.
@@ -102,6 +105,8 @@ function scFormatoBytes(b){
     if(b >= 1073741824){
         return (b / 1073741824).toFixed(2).replace('.', ',') + ' GB'
     }
+    if(b > 0 && b < 1048576) return Math.max(1, Math.round(b / 1024)) + ' KB'
+    if(b > 0 && b < 10485760) return (b / 1048576).toFixed(1).replace(/\.0$/, '').replace('.', ',') + ' MB'
     return Math.round(b / 1048576) + ' MB'
 }
 
@@ -270,7 +275,7 @@ document.getElementById('launch_button').addEventListener('click', async e => {
             await asyncSystemScan(server.effectiveJavaOptions)
         } else {
 
-            setLaunchDetails(Lang.queryJS('landing.launch.pleaseWait'))
+            setLaunchDetails(Lang.queryJS('landing.launch.pleaseWait'), 'Java', false)
             toggleLaunchArea(true)
             setLaunchPercentage(0, 100)
 
@@ -420,7 +425,7 @@ function updateSelectedAccount(authUser){
             })
         }
     }
-    user_text.innerHTML = username
+    user_text.textContent = username
     scMarcarCambiarSkin(authUser)
 }
 
@@ -489,16 +494,12 @@ function updateSelectedServer(serv, manual = false){
 }
 // Real text is set in uibinder.js on distributionIndexDone.
 server_selection_button.textContent = Lang.queryJS('landing.selectedServer.loading')
-server_selection_button.onclick = async e => {
+document.getElementById('sc2ProfileChange').onclick = async e => {
     e.currentTarget.blur()
     await prepareSettings()
     switchView(getCurrentView(), VIEWS.settings, 500, 500, () => {
         settingsNavItemListener(document.querySelector('[rSc="settingsTabMods"]'), false)
     })
-}
-document.getElementById('sc2ProfileChange').onclick = e => {
-    e.currentTarget.blur()
-    server_selection_button.click()
 }
 
 // true mientras el ping al servidor siga fallando (para avisar una sola vez).

@@ -10,9 +10,6 @@ const AuthManager   = require('./assets/js/authmanager')
 const ConfigManager = require('./assets/js/configmanager')
 const { DistroAPI } = require('./assets/js/distromanager')
 
-let rscShouldLoad = false
-let fatalStartupError = false
-
 // Mapping of each view to their container IDs.
 const VIEWS = {
     landing: '#landingContainer',
@@ -86,47 +83,75 @@ function getCurrentView(){
     return currentView
 }
 
-let mainUIStarted = false
+function useBundledLandscape(){
+    const src = 'assets/images/puerto/puerto.webp'
+    try {
+        const catalog = require('./assets/js/scfondos')
+        catalog.ponerEnVentana(src, catalog.INCLUIDO)
+    } catch {
+        const url = `url("${new URL(src, document.baseURI).href}")`
+        document.documentElement.style.setProperty('--sc-fondo', url)
+        document.body.style.backgroundImage = url
+    }
+    document.body.dataset.scFondo = 'puerto-2026-12'
+    return src
+}
+
+async function prepareStartupLandscape(){
+    // Both catalog.imagen() and the emergency fallback resolve to local files.
+    // Decode the player's actual choice alongside settings, reusing the CSS URL.
+    let catalog, src
+    try {
+        catalog = require('./assets/js/scfondos')
+        const choice = catalog.efectivo()
+        src = catalog.imagen(choice)
+        if(!src) throw new Error('Missing local landscape')
+        catalog.ponerEnVentana(src, choice)
+        document.body.dataset.scFondo = choice.id
+    } catch(err) {
+        loggerUICore.warn('Loading the bundled landscape', err)
+        src = useBundledLandscape()
+    }
+
+    const selected = document.body.dataset.scFondo
+    const image = new Image()
+    image.src = src
+    const decoded = image.decode().catch(async () => {
+        // A corrupt cached picture must not overwrite a newer choice.
+        if(document.body.dataset.scFondo !== selected || selected === 'puerto-2026-12') return
+        image.src = useBundledLandscape()
+        await image.decode().catch(() => {})
+    })
+
+    // Do not strand the launcher on a stalled disk or decoder.
+    let deadline
+    try {
+        await Promise.race([decoded, new Promise(resolve => { deadline = setTimeout(resolve, 250) })])
+    } finally {
+        clearTimeout(deadline)
+    }
+    if(catalog) catalog.refrescar().catch(() => {})
+}
+
+function finishOpening(immediate = false){
+    if(window.scOpening){
+        window.scOpening.finish(immediate)
+    } else {
+        document.getElementById('loadingContainer').hidden = true
+    }
+}
 
 async function showMainUI(data){
-    mainUIStarted = true
+    window.scOpening?.preparing()
 
     if(!isDev){
         loggerAutoUpdater.info('Initializing..')
         ipcRenderer.send('autoUpdateAction', 'initAutoUpdater', ConfigManager.getAllowPrerelease())
     }
 
-    await prepareSettings(true)
+    await Promise.all([prepareStartupLandscape(), prepareSettings(true)])
     updateSelectedServer(data.getServerById(ConfigManager.getSelectedServer()))
     refreshServerStatus()
-
-    // Antes había 1,75 s de esperas fijas (setTimeout 750 + fadeIn 1000 de jQuery)
-    // que no hacían ningún trabajo útil y encima solapaban el fundido con el
-    // spinner girando. Ahora se muestra en cuanto está listo, con transición CSS.
-    // Fondo (1.16.13, scfondos.js): el que toca según el catálogo que ya hay en disco
-    // (el incluido si no hay otro), puesto al momento; el catálogo se refresca después
-    // en segundo plano y, si ha salido uno nuevo, se cambia solo al bajar su imagen.
-    // 1280 basta hasta ese ancho; ventanas mayores o de alta densidad, el de 1920.
-    try {
-        const ScFondos = require('./assets/js/scfondos')
-        const fondo = ScFondos.efectivo()
-        const src = ScFondos.imagen(fondo)
-        ScFondos.ponerEnVentana(src, fondo)
-        document.body.setAttribute('data-sc-fondo', fondo.id)
-        // Si esa imagen no carga (fichero dañado), el incluido: nunca sin fondo.
-        const prueba = new Image()
-        prueba.onerror = () => {
-            ScFondos.ponerEnVentana(ScFondos.imagen(ScFondos.INCLUIDO))
-            document.body.setAttribute('data-sc-fondo', ScFondos.INCLUIDO.id)
-        }
-        prueba.src = src
-        ScFondos.refrescar().catch(() => {})
-    } catch(e){
-        loggerUICore.warn('Fondos: se usa el incluido', e)
-        document.body.style.backgroundImage = window.innerWidth * window.devicePixelRatio > 1400
-            ? 'url(\'assets/images/ui/fondo-1920.webp\')'
-            : 'url(\'assets/images/ui/fondo-1280.webp\')'
-    }
     $('#main').show()
 
     const isLoggedIn = Object.keys(ConfigManager.getAuthAccounts()).length > 0
@@ -149,7 +174,7 @@ async function showMainUI(data){
     }
     const vistaInicial = document.querySelector(currentView)
     vistaInicial.style.display = 'block'
-    vistaInicial.classList.add('sc-view-in')
+    finishOpening()
 
     // Hardware detection runs before the landing page. No profile prompt on first play.
     if(typeof scPreguntarAbrirConWindows === 'function'){
@@ -160,12 +185,6 @@ async function showMainUI(data){
         setTimeout(() => scRevisarPartidasCerradas(), 1500)
     }
 
-    // Detener el giro ANTES de ocultar, para dejar de animar cuanto antes.
-    $('#loadSpinnerImage').removeClass('rotating')
-    const loading = document.getElementById('loadingContainer')
-    loading.setAttribute('hidden-fade', '')
-    setTimeout(() => { loading.style.display = 'none' }, 320)
-
     // Disable tabbing to the news container.
     initNews().then(() => {
         $('#newsContainer *').attr('tabindex', '-1')
@@ -173,27 +192,24 @@ async function showMainUI(data){
 }
 
 function showFatalStartupError(){
-    setTimeout(() => {
-        $('#loadingContainer').fadeOut(250, () => {
-            document.getElementById('overlayContainer').style.background = 'none'
-            setOverlayContent(
-                Lang.queryJS('uibinder.startup.fatalErrorTitle'),
-                Lang.queryJS('uibinder.startup.fatalErrorMessage'),
-                // Reintentar es lo primero que hay que ofrecer: la causa mas
-                // habitual es un corte pasajero de conexion, y antes la unica
-                // salida era cerrar el launcher y volver a abrirlo a mano.
-                Lang.queryJS('uibinder.startup.retryButton'),
-                Lang.queryJS('uibinder.startup.closeButton')
-            )
-            setOverlayHandler(() => {
-                remote.getCurrentWindow().reload()
-            })
-            setDismissHandler(() => {
-                remote.getCurrentWindow().close()
-            })
-            toggleOverlay(true, true)
-        })
-    }, 750)
+    finishOpening(true)
+    document.getElementById('overlayContainer').style.background = 'none'
+    setOverlayContent(
+        Lang.queryJS('uibinder.startup.fatalErrorTitle'),
+        Lang.queryJS('uibinder.startup.fatalErrorMessage'),
+        // Reintentar es lo primero que hay que ofrecer: la causa mas
+        // habitual es un corte pasajero de conexion, y antes la unica
+        // salida era cerrar el launcher y volver a abrirlo a mano.
+        Lang.queryJS('uibinder.startup.retryButton'),
+        Lang.queryJS('uibinder.startup.closeButton')
+    )
+    setOverlayHandler(() => {
+        remote.getCurrentWindow().reload()
+    })
+    setDismissHandler(() => {
+        remote.getCurrentWindow().close()
+    })
+    toggleOverlay(true, true)
 }
 
 /**
@@ -489,79 +505,33 @@ function setSelectedAccount(uuid){
     validateSelectedAccount()
 }
 
-// Synchronous Listener
-document.addEventListener('readystatechange', async () => {
+// The preload script owns distribution requests, offline fallback and timeouts.
+// A cached result can arrive before this listener exists. Consume it exactly once.
+async function startLauncher(){
+    const available = typeof window.scDistributionReady === 'boolean'
+        ? window.scDistributionReady
+        : await new Promise(resolve => ipcRenderer.once('distributionIndexDone', (_, ok) => resolve(ok)))
 
-    if (document.readyState === 'interactive' || document.readyState === 'complete'){
-        if(rscShouldLoad){
-            rscShouldLoad = false
-            if(!fatalStartupError){
-                const data = await DistroAPI.getDistribution()
-                await showMainUI(data)
-            } else {
-                showFatalStartupError()
-            }
-        } 
+    if(document.readyState === 'loading'){
+        await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
     }
-
-}, false)
-
-// Actions that must be performed after the distribution index is downloaded.
-ipcRenderer.on('distributionIndexDone', async (event, res) => {
-    if(res) {
-        const data = await DistroAPI.getDistribution()
-        syncModConfigurations(data)
-        ensureJavaSettings(data)
-        if(document.readyState === 'interactive' || document.readyState === 'complete'){
-            await showMainUI(data)
-        } else {
-            rscShouldLoad = true
-        }
-    } else {
-        fatalStartupError = true
-        if(document.readyState === 'interactive' || document.readyState === 'complete'){
-            showFatalStartupError()
-        } else {
-            rscShouldLoad = true
-        }
-    }
-})
-
-// Rescate anti-carrera: si la distribución cargó tan rápido (caché local) que el
-// evento 'distributionIndexDone' se emitió ANTES de registrar el listener de arriba,
-// el evento se pierde y el launcher se queda en la pantalla de carga para siempre.
-// Comprobamos tras unos segundos y arrancamos manualmente si nadie lo hizo.
-setTimeout(async () => {
-    if(!mainUIStarted && !fatalStartupError && !rscShouldLoad){
-        console.log('[UIBinder] Evento de distribución perdido por carrera — arrancando manualmente.')
+    if(available){
         try {
             const data = await DistroAPI.getDistribution()
-            // Volver a mirarlo: mientras se esperaba la distribución, el evento
-            // de verdad ha podido llegar y arrancar la interfaz. Sin esta
-            // segunda comprobación showMainUI corría dos veces en cualquier
-            // arranque que pasara de 3 s, y las vistas quedaban descuadradas.
-            if(mainUIStarted || fatalStartupError){
-                return
-            }
             if(data != null){
                 syncModConfigurations(data)
                 ensureJavaSettings(data)
-                if(document.readyState === 'interactive' || document.readyState === 'complete'){
-                    await showMainUI(data)
-                } else {
-                    rscShouldLoad = true
-                }
-            } else {
-                fatalStartupError = true
-                showFatalStartupError()
+                await showMainUI(data)
+                return
             }
         } catch(err) {
-            console.error('[UIBinder] Rescate falló:', err)
-            fatalStartupError = true
-            showFatalStartupError()
+            loggerUICore.warn('Failed to initialize the launcher', err)
         }
     }
-}, 3000)
+    showFatalStartupError()
+}
+
+startLauncher()
 
 // Util for development
 async function devModeToggle() {
