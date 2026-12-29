@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Expediciones-Normal-es-mas-facil",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Expediciones: Normal es más fácil",
+      "puntos": [
+        "En una expedición te enfrentas a oleadas de enemigos y a un jefe, solo o en grupo. En dificultad Normal, los enemigos de las oleadas tienen ahora un 20 % menos de vida y hacen un 25 % menos de daño.",
+        "El jefe, los premios y la energía que gastas son los mismos. Las demás dificultades no cambian.",
+        "Cómo se usa: escribe /expedicion, elige una expedición y entra en dificultad Normal."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Menos-cierres-al-entrar-desde-movil-iPhone-y-consola",
       "fecha": "2026-12-29",
       "tipo": "servidor",
