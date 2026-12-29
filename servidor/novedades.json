@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Royale-ya-puedes-salir-si-te-quedas-atascado",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Royale: ya puedes salir si te quedas atascado",
+      "puntos": [
+        "Antes no se podía romper ningún bloque en la partida del Royale, y quien caía en un hueco se quedaba encerrado. Ahora puedes romperlos con la mano y salir.",
+        "Los bloques que rompes no te dan nada, y los cofres y las plataformas de salto no se pueden romper."
+      ]
+    },
+    {
       "id": "2026-12-28-modpack-Si-te-faltan-SCC-el-juego-te-dice-cuantos",
       "fecha": "2026-12-28",
       "tipo": "modpack",
