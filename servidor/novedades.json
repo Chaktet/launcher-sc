@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-El-desafio-relampago-de-pesca-dice-que-peces-cuentan",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El desafío relámpago de pesca dice qué peces cuentan",
+      "puntos": [
+        "Qué es: los desafíos relámpago son retos de una hora entre clanes. Hay dos cada noche y gana el primer clan que llega a su objetivo.",
+        "En el de pesca cuentan los peces Diamante, Esmeralda, Maldito y Bendito. Antes ponía «peces raros» y parecía que valía cualquier especie rara o épica.",
+        "Si lo que haces no suma para tu clan, el chat te avisa al empezar el desafío. Para sumar la semana siguiente, juega 3 horas esta semana y lleva al menos 7 días en el clan cuando acabe.",
+        "Cómo se usa: escribe /clan desafio para ver el reto, el objetivo de tu clan y cuánto lleváis."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-Retoma-tu-partida-en-Para-ti",
       "fecha": "2026-12-29",
       "tipo": "modpack",
