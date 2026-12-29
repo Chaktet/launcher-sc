@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-Descubre-que-Pokemon-te-faltan-en-cada-region",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Descubre qué Pokémon te faltan en cada región",
+      "puntos": [
+        "Qué es: En «Mi álbum» puedes consultar tu Pokédex por región o por tipo. Verás cuántos Pokémon has registrado y cuáles has visto sin registrar.",
+        "Cómo se usa: En PokéNav abre «Hoy», entra en «Para ti» y sigue «Rutas» → «Colección» → «Mi álbum». Elige una región o pulsa «Ver tipos».",
+        "Usa «Filtrar» para ver los que te faltan. Si abres una ficha de PokéWiki, «Volver» te lleva a la misma página del álbum."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-Elige-tu-ruta-de-entrenador-en-PokeNav",
       "fecha": "2026-12-29",
       "tipo": "modpack",
