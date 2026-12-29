@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Busca-grupo-antes-de-entrar-en-una-mazmorra",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Busca grupo antes de entrar en una mazmorra",
+      "puntos": [
+        "Qué es: Puedes buscar un grupo del mismo tipo y modo sin gastar energía.",
+        "Cómo se usa: Abre /dungeons, elige la mazmorra y pulsa «Jugar solo». En la preparación, toca «Buscar grupo».",
+        "Si prefieres seguir a solas, pulsa «Volver». Una vez dentro, abre /dungeons y elige «Qué hacer ahora» para consultar tus objetivos."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Que-te-falta-para-completar-el-contrato-semanal",
       "fecha": "2026-12-28",
       "tipo": "servidor",
