@@ -1,4 +1,68 @@
-// No continuous scene loop. Respect the old opt-out, the OS preference and the live pause.
+// The artwork is optional. Its observer must never delay startup or poll the game.
+document.addEventListener('DOMContentLoaded', () => {
+    if(typeof window.scHarborMotion !== 'function') return
+    const byId = id => document.getElementById(id)
+    const scene = byId('scScenery')
+    let setRunning
+    try {
+        setRunning = window.scHarborMotion(scene)
+    } catch {
+        return
+    }
+    let visible = false
+    const nativeFocus = typeof ipcRenderer !== 'undefined'
+    let foreground = false
+    if(nativeFocus){
+        ipcRenderer.on('sc-window-active', (_event, active) => {
+            foreground = active === true
+            update()
+        })
+    }
+    function update(){
+        if(!setRunning) return
+        try {
+            const active = visible && (nativeFocus ? foreground : document.hasFocus()) && !document.hidden &&
+                document.body.dataset.scFondo === 'puerto-2026-12' &&
+                !document.documentElement.matches('[data-sc-still],[data-sc-game-hidden],[data-pause-scene]') &&
+                byId('loadingContainer').hidden && getCurrentView() === VIEWS.landing &&
+                byId('sc2TabJugar').hasAttribute('aria-current') &&
+                byId('launch_details').style.display === 'none' && proc == null &&
+                !document.querySelector('#main[overlay],dialog[open],#scSkinPanel:not([hidden]),#scPuerta[visible]') &&
+                !ConfigManager.getBatterySaver() &&
+                // Live styles can replace the picture without changing the player's selection.
+                getComputedStyle(scene).backgroundImage.includes('/puerto/puerto.webp')
+            // Use the already selected pack and browser hints, never probe WebGL or read files.
+            const server = active && ConfigManager.getSelectedServer()
+            const full = server && !/lite/i.test(server) && navigator.hardwareConcurrency >= 6 && navigator.deviceMemory >= 8
+            setRunning(active, !full)
+        } catch {
+            // A broken decoration must not affect launching, updates or account views.
+            setRunning = null
+            scene.querySelector('.scBreeze')?.remove()
+        }
+    }
+    new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting
+        update()
+    }).observe(scene)
+    const changes = new MutationObserver(records => {
+        if(records.some(({ target }) => target.matches(
+            'html,body,head,#main,#loadingContainer,#sc2TabJugar,#scSkinPanel,#scPuerta,#server_selection_button,dialog'
+        ))) update()
+    })
+    changes.observe(document.documentElement, {
+        subtree: true, attributes: true,
+        attributeFilter: ['data-sc-still', 'data-sc-game-hidden', 'data-pause-scene', 'data-sc-fondo', 'overlay', 'hidden', 'open', 'visible', 'aria-current']
+    })
+    changes.observe(document.head, { childList: true })
+    changes.observe(byId('server_selection_button'), { attributes: true, attributeFilter: ['title'] })
+    for(const event of ['focus', 'blur', 'sc-fondo-cambiado']) window.addEventListener(event, update)
+    document.addEventListener('visibilitychange', update)
+    document.addEventListener('sc-launch-area', update)
+    byId('settingsBattery').addEventListener('change', update)
+}, { once: true })
+
+// Respect the old opt-out, the OS preference and the live pause.
 ;(() => {
     const root = document.documentElement
     const setting = document.getElementById('scMotionSetting')

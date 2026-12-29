@@ -66,6 +66,8 @@ function toggleLaunchArea(loading){
         launch_details.style.display = 'none'
         launch_content.style.display = 'inline-flex'
     }
+    // The game close handler clears proc immediately after restoring this area.
+    queueMicrotask(() => document.dispatchEvent(new Event('sc-launch-area')))
 }
 
 /**

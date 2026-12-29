@@ -1,0 +1,199 @@
+/* Puerto de la Liga. The upper controls and the companion are separate layers. */
+.scBreeze {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    display: none;
+    overflow: hidden;
+}
+.scBreeze[data-sc-motion] { display: block; }
+.scBreeze > span {
+    position: absolute;
+    display: block;
+    animation: var(--wind) var(--period, 12s) var(--lag, 0s) linear infinite both;
+}
+.scBreeze .scSlice { background-image: url('../images/puerto/brisa.webp'); background-repeat: no-repeat; }
+
+/* The camera looks down towards the near bank. Ripples spread out as they approach. */
+.scBreeze .scTide {
+    --wind: scSurface;
+    --period: 2.4s;
+    transform-origin: 50% -45%;
+}
+.scBreeze .scTide0 { --lag: -.18s; }
+.scBreeze .scTide1 { --lag: -1.38s; }
+.scBreeze .scTide2 { --lag: -.74s; --period: 2s; }
+.scBreeze .scTide3 { --lag: -1.74s; --period: 2s; }
+@keyframes scSurface {
+    0% { opacity: 0; transform: translate3d(.63%, .2%, 0) scaleY(.941); }
+    22% { opacity: .31; }
+    42% { opacity: .71; }
+    55% { opacity: .74; }
+    77% { opacity: .37; }
+    100% { opacity: 0; transform: translate3d(-.74%, .23%, 0) scaleY(1.04); }
+}
+.scBreeze .scInlet { --wind: scInlet; --period: 2s; }
+@keyframes scInlet {
+    0% { opacity: 0; transform: translate3d(4%, -2%, 0); }
+    48% { opacity: .7; }
+    100% { opacity: 0; transform: translate3d(-2%, 6%, 0); }
+}
+
+/* Wind across two clearings above the roof. */
+.scBreeze .scCumulus { --wind: scHighCloud; --lag: -3.5s; }
+.scBreeze .scWisp { --wind: scLowCloud; --lag: -8s; }
+@keyframes scHighCloud {
+    0% { opacity: 0; transform: translate3d(10%, -14%, 0); }
+    21% { opacity: .66; }
+    55% { opacity: .77; }
+    75% { opacity: .6; }
+    100% { opacity: 0; transform: translate3d(-167%, 16%, 0); }
+}
+@keyframes scLowCloud {
+    0% { opacity: 0; transform: translate3d(0, 0, 0); }
+    18% { opacity: .41; }
+    51% { opacity: .62; }
+    78% { opacity: .56; }
+    100% { opacity: 0; transform: translate3d(-211%, -13%, 0); }
+}
+.scBreeze .scRays {
+    --wind: scBeam;
+    transform-origin: 92% 4%;
+    animation-timing-function: ease-in-out;
+}
+@keyframes scBeam {
+    0%, 100% { opacity: .42; transform: rotate(2deg); }
+    24% { opacity: .9; transform: rotate(-3.8deg); }
+    48% { opacity: .55; transform: rotate(-.5deg); }
+    70% { opacity: .79; transform: rotate(-2deg); }
+}
+.scBreeze .scMotes { --wind: scDust; --period: 6s; --lag: -2s; }
+@keyframes scDust {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(4deg); }
+    29% { opacity: .75; }
+    62% { opacity: .51; }
+    100% { opacity: 0; transform: translate3d(-38%, 62%, 0) rotate(-9deg); }
+}
+.scBreeze .scHearth, .scBreeze .scLantern {
+    --wind: scAmber;
+    --period: 4s;
+    background: radial-gradient(ellipse at center, #fff4a8ad, #ff9f3985 23%, #ff8c263a 41%, #ff912000 70%);
+    animation-timing-function: ease-in-out;
+}
+.scBreeze .scLantern { --period: 3s; --lag: -1.5s; }
+.scBreeze .scNear { --period: 2.4s; --lag: -.8s; }
+@keyframes scAmber {
+    0%, 100% { opacity: .18; transform: scale(.84); }
+    31% { opacity: .67; transform: scale(1.04); }
+    57% { opacity: .47; transform: scale(.94); }
+    72% { opacity: .73; transform: scale(1.03); }
+}
+/* Wind-borne leaves land on the water 60% into their flight. The other
+   bank is half a cycle behind. Each ring starts at its leaf's splash point. */
+.scBreeze .scLeaf { --wind: scGust; }
+.scBreeze .scVine { --wind: scArc; --lag: -6s; }
+.scBreeze .scWake {
+    --wind: scWake;
+    border-radius: 50%;
+    background: radial-gradient(ellipse closest-side, transparent 48%, #ffe8adbb 52%, #1268a2b0 57%, transparent 61% 83%, #a8eafadb 89%, #17678eee 92%, transparent 98%);
+}
+.scBreeze .scLeftBank { --lag: -6s; }
+@keyframes scWake {
+    0%, 59.99% { opacity: 0; transform: scale(.08); }
+    61% { opacity: .95; transform: scale(.24); }
+    64% { opacity: .66; transform: scale(.63); }
+    68% { opacity: .29; transform: scale(.92); }
+    73%, 100% { opacity: 0; transform: scale(1.16); }
+}
+@keyframes scGust {
+    0% { opacity: 0; transform: translate3d(0%, 0%, 0) rotate(12deg) rotateX(18deg); }
+    1.67% { opacity: 0.5; transform: translate3d(-60.29%, 50.68%, 0) rotate(10.27deg) rotateX(52.91deg); }
+    3.33% { opacity: 1; transform: translate3d(-127.17%, 110.48%, 0) rotate(6deg) rotateX(82.43deg); }
+    5% { opacity: 1; transform: translate3d(-193.01%, 184.25%, 0) rotate(2.46deg) rotateX(103.11deg); }
+    6.67% { transform: translate3d(-248.79%, 270.3%, 0) rotate(3.01deg) rotateX(114.71deg); }
+    8.33% { transform: translate3d(-288.14%, 361.2%, 0) rotate(8.98deg) rotateX(120.27deg); }
+    10% { transform: translate3d(-310.54%, 447.25%, 0) rotate(18.5deg) rotateX(125deg); }
+    11.67% { transform: translate3d(-322.3%, 521.02%, 0) rotate(27.07deg) rotateX(134.44deg); }
+    13.33% { transform: translate3d(-334.88%, 580.82%, 0) rotate(29.48deg) rotateX(152.39deg); }
+    15% { transform: translate3d(-360.97%, 631.5%, 0) rotate(22.5deg) rotateX(179.62deg); }
+    16.67% { transform: translate3d(-409.82%, 682.18%, 0) rotate(6.75deg) rotateX(213.49deg); }
+    18.33% { transform: translate3d(-483.41%, 741.98%, 0) rotate(-12.99deg) rotateX(248.99deg); }
+    20% { transform: translate3d(-574.99%, 815.75%, 0) rotate(-29.43deg) rotateX(280.52deg); }
+    21.67% { transform: translate3d(-670.64%, 901.8%, 0) rotate(-35.81deg) rotateX(303.9deg); }
+    23.33% { transform: translate3d(-753.47%, 992.7%, 0) rotate(-28.86deg) rotateX(317.92deg); }
+    25% { transform: translate3d(-809.07%, 1078.75%, 0) rotate(-10.46deg) rotateX(324.73deg); }
+    26.67% { transform: translate3d(-830.43%, 1152.52%, 0) rotate(12.86deg) rotateX(329.11deg); }
+    28.33% { transform: translate3d(-820.42%, 1212.32%, 0) rotate(32.45deg) rotateX(336.7deg); }
+    30% { transform: translate3d(-791.24%, 1263%, 0) rotate(41deg) rotateX(352deg); }
+    31.67% { transform: translate3d(-760.64%, 1313.68%, 0) rotate(35.57deg) rotateX(376.7deg); }
+    33.33% { transform: translate3d(-746.38%, 1373.48%, 0) rotate(18.74deg) rotateX(409.11deg); }
+    35% { transform: translate3d(-760.64%, 1447.25%, 0) rotate(-2.54deg) rotateX(444.73deg); }
+    36.67% { transform: translate3d(-806.32%, 1533.3%, 0) rotate(-19.84deg) rotateX(477.92deg); }
+    38.33% { transform: translate3d(-876.36%, 1624.2%, 0) rotate(-26.81deg) rotateX(503.9deg); }
+    40% { transform: translate3d(-956.36%, 1710.25%, 0) rotate(-21.57deg) rotateX(520.52deg); }
+    41.67% { transform: translate3d(-1029.42%, 1784.02%, 0) rotate(-7.33deg) rotateX(528.99deg); }
+    43.33% { transform: translate3d(-1081.61%, 1843.82%, 0) rotate(9.36deg) rotateX(533.49deg); }
+    45% { transform: translate3d(-1106.14%, 1894.5%, 0) rotate(21.5deg) rotateX(539.62deg); }
+    46.67% { transform: translate3d(-1104.97%, 1945.18%, 0) rotate(24.63deg) rotateX(552.39deg); }
+    48.33% { transform: translate3d(-1087.33%, 2004.98%, 0) rotate(18.44deg) rotateX(574.44deg); }
+    50% { transform: translate3d(-1065.88%, 2078.75%, 0) rotate(6.5deg) rotateX(605deg); }
+    51.67% { transform: translate3d(-1052.02%, 2164.8%, 0) rotate(-5.77deg) rotateX(640.27deg); }
+    53.33% { transform: translate3d(-1052.01%, 2255.7%, 0) rotate(-13.72deg) rotateX(674.71deg); }
+    55% { transform: translate3d(-1065.24%, 2341.75%, 0) rotate(-15.46deg) rotateX(703.11deg); }
+    56.67% { transform: translate3d(-1085.25%, 2415.52%, 0) rotate(-12.4deg) rotateX(722.43deg); }
+    58.33% { transform: translate3d(-1102.84%, 2475.32%, 0) rotate(-8.07deg) rotateX(732.91deg); }
+    60% { transform: translate3d(-1110%, 2526%, 0) rotate(-6deg) rotateX(793deg); }
+    63% { opacity: 0.88; transform: translate3d(-1118%, 2530%, 0) rotate(-6deg) rotateX(793deg); }
+    68% { opacity: 0.71; transform: translate3d(-1130%, 2534%, 0) rotate(-6deg) rotateX(793deg); }
+    75% { opacity: 0; transform: translate3d(-1142%, 2538%, 0) rotate(-6deg) rotateX(793deg); }
+    100% { opacity: 0; transform: translate3d(-1142%, 2538%, 0) rotate(-6deg) rotateX(793deg); }
+}
+@keyframes scArc {
+    0% { opacity: 0; transform: translate3d(0%, 0%, 0) rotate(12deg) rotateX(18deg); }
+    1.67% { opacity: 0.27; transform: translate3d(62.77%, 50.21%, 0) rotate(12.73deg) rotateX(52.91deg); }
+    3.33% { opacity: 0.64; transform: translate3d(133%, 109.45%, 0) rotate(16deg) rotateX(82.43deg); }
+    5% { opacity: 1; transform: translate3d(205%, 182.53%, 0) rotate(18.54deg) rotateX(103.11deg); }
+    6.67% { transform: translate3d(271.24%, 267.77%, 0) rotate(16.99deg) rotateX(114.71deg); }
+    8.33% { transform: translate3d(324.72%, 357.82%, 0) rotate(10.02deg) rotateX(120.27deg); }
+    10% { transform: translate3d(361.3%, 443.07%, 0) rotate(-0.5deg) rotateX(125deg); }
+    11.67% { transform: translate3d(381.21%, 516.15%, 0) rotate(-10.07deg) rotateX(134.44deg); }
+    13.33% { transform: translate3d(389.47%, 575.39%, 0) rotate(-13.48deg) rotateX(152.39deg); }
+    15% { transform: translate3d(394.85%, 625.6%, 0) rotate(-7.5deg) rotateX(179.62deg); }
+    16.67% { transform: translate3d(407.77%, 675.8%, 0) rotate(7.25deg) rotateX(213.49deg); }
+    18.33% { transform: translate3d(437.57%, 735.04%, 0) rotate(25.99deg) rotateX(248.99deg); }
+    20% { transform: translate3d(489.93%, 808.12%, 0) rotate(41.43deg) rotateX(280.52deg); }
+    21.67% { transform: translate3d(565.13%, 893.37%, 0) rotate(46.81deg) rotateX(303.9deg); }
+    23.33% { transform: translate3d(657.58%, 983.42%, 0) rotate(38.86deg) rotateX(317.92deg); }
+    25% { transform: translate3d(756.96%, 1068.66%, 0) rotate(19.46deg) rotateX(324.73deg); }
+    26.67% { transform: translate3d(850.45%, 1141.74%, 0) rotate(-4.86deg) rotateX(329.11deg); }
+    28.33% { transform: translate3d(925.78%, 1200.98%, 0) rotate(-25.45deg) rotateX(336.7deg); }
+    30% { transform: translate3d(974.16%, 1251.19%, 0) rotate(-35deg) rotateX(352deg); }
+    31.67% { transform: translate3d(992.37%, 1301.4%, 0) rotate(-30.57deg) rotateX(376.7deg); }
+    33.33% { transform: translate3d(983.6%, 1360.64%, 0) rotate(-14.74deg) rotateX(409.11deg); }
+    35% { transform: translate3d(956.6%, 1433.72%, 0) rotate(5.54deg) rotateX(444.73deg); }
+    36.67% { transform: translate3d(923.62%, 1518.96%, 0) rotate(21.84deg) rotateX(477.92deg); }
+    38.33% { transform: translate3d(897.42%, 1609.01%, 0) rotate(27.81deg) rotateX(503.9deg); }
+    40% { transform: translate3d(888.31%, 1694.26%, 0) rotate(21.57deg) rotateX(520.52deg); }
+    41.67% { transform: translate3d(901.83%, 1767.34%, 0) rotate(6.33deg) rotateX(528.99deg); }
+    43.33% { transform: translate3d(937.67%, 1826.58%, 0) rotate(-11.36deg) rotateX(533.49deg); }
+    45% { transform: translate3d(990.09%, 1876.79%, 0) rotate(-24.5deg) rotateX(539.62deg); }
+    46.67% { transform: translate3d(1049.71%, 1926.99%, 0) rotate(-28.63deg) rotateX(552.39deg); }
+    48.33% { transform: translate3d(1106.07%, 1986.23%, 0) rotate(-23.44deg) rotateX(574.44deg); }
+    50% { transform: translate3d(1150.34%, 2059.31%, 0) rotate(-12.5deg) rotateX(605deg); }
+    51.67% { transform: translate3d(1177.43%, 2144.56%, 0) rotate(-1.23deg) rotateX(640.27deg); }
+    53.33% { transform: translate3d(1187.03%, 2234.61%, 0) rotate(5.72deg) rotateX(674.71deg); }
+    55% { transform: translate3d(1183.19%, 2319.85%, 0) rotate(6.46deg) rotateX(703.11deg); }
+    56.67% { transform: translate3d(1172.78%, 2392.93%, 0) rotate(2.4deg) rotateX(722.43deg); }
+    58.33% { transform: translate3d(1163.13%, 2452.17%, 0) rotate(-2.93deg) rotateX(732.91deg); }
+    60% { transform: translate3d(1159.52%, 2502.38%, 0) rotate(-6deg) rotateX(793deg); }
+    63% { opacity: 0.88; transform: translate3d(1150%, 2507.14%, 0) rotate(-6deg) rotateX(793deg); }
+    68% { opacity: 0.71; transform: translate3d(1135.71%, 2511.9%, 0) rotate(-6deg) rotateX(793deg); }
+    75% { opacity: 0; transform: translate3d(1121.43%, 2516.67%, 0) rotate(-6deg) rotateX(793deg); }
+    100% { opacity: 0; transform: translate3d(1121.43%, 2516.67%, 0) rotate(-6deg) rotateX(793deg); }
+}
+/* Keep the water moving without a dozen composited surfaces on low-end devices. */
+.scBreeze[data-sc-motion="light"] > :is(.scTide2, .scTide3, .scInlet, .scWisp, .scMotes, .scHearth, .scLantern, .scVine, .scLeftBank) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .scBreeze[data-sc-motion] { display: none !important; }
+}

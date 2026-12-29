@@ -91,8 +91,14 @@ async function checkStaging(){
     assert.equal(fs.readFileSync(file, 'utf8'), 'good')
     assert.deepEqual(fs.readdirSync(path.dirname(work.temporary(asset))), ['owner'])
     await cache.guardar()
-    const entries = JSON.parse(fs.readFileSync(process.env.SC_CACHE_VALIDACION)).f
+    const saved = JSON.parse(fs.readFileSync(process.env.SC_CACHE_VALIDACION))
+    assert.equal(saved.v, 1)
+    const entries = saved.f
     assert.equal(Object.keys(entries).length, 1)
+    const [entry] = Object.values(entries)
+    assert.deepEqual(Object.keys(entry).sort(), ['a', 'h', 'm', 's', 't'])
+    assert.equal(entry.m, fs.statSync(file).mtimeMs)
+    assert.equal(entry.s, 4)
     assert(!Object.keys(entries)[0].includes('.sc-transfer-'))
     const reads = cache._stats.hasheados
     assert(await validar(file, 'sha1', hash))
@@ -103,9 +109,45 @@ async function checkStaging(){
     fs.writeFileSync(source, 'good')
     fs.writeFileSync(file, 'bad!')
     for(const f of [source, file]) fs.utimesSync(f, 1000000000, 1000000000)
+    const before = fs.lstatSync(source, { bigint: true })
+    const other = fs.lstatSync(file, { bigint: true })
+    assert.equal(before.size, other.size)
+    assert.equal(before.mtimeNs, other.mtimeNs)
+    assert.notEqual(before.ino, other.ino)
     assert(await validar(source, 'sha1', hash))
     await cache.moved(source, file)
     assert(!await validar(file, 'sha1', hash))
+
+    // Deterministically reproduce large NTFS IDs even on filesystems with small IDs.
+    // The last two IDs alias as Numbers. A 1 ns change can also round to the same ms.
+    const id = 2n ** 54n
+    assert.equal(Number(id), Number(id + 1n))
+    const lstat = fs.promises.lstat
+    let identity = id
+    let delta = 0n
+    fs.promises.lstat = async (name, options) => {
+        const st = await lstat(name, options)
+        if(name === source || name === file){
+            st.ino = name === source ? id : identity
+            if(name === file) st.mtimeNs += delta
+        }
+        return st
+    }
+    try {
+        fs.writeFileSync(file, 'good')
+        fs.utimesSync(file, 1000000000, 1000000000)
+        for(const [ino, ns, hit] of [[id, 0n, true], [id + 1n, 0n, false], [id, 1n, false]]){
+            identity = ino
+            delta = ns
+            assert(await validar(source, 'sha1', hash))
+            await cache.moved(source, file)
+            const previous = cache._stats.hasheados
+            assert(await validar(file, 'sha1', hash))
+            assert.equal(cache._stats.hasheados - previous, hit ? 0 : 1)
+        }
+    } finally {
+        fs.promises.lstat = lstat
+    }
 }
 
 async function checkCancellation(){

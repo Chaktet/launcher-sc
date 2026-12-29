@@ -429,6 +429,23 @@ function createWindow() {
     })
     remoteMain.enable(win.webContents)
 
+    // Downloads keep running in the background. Chromium may still report a
+    // visible, focused document in the tray, so notify artwork separately.
+    const launcher = win
+    const notifyForeground = active => {
+        if(!launcher.isDestroyed() && !launcher.webContents.isDestroyed()){
+            launcher.webContents.send('sc-window-active', active)
+        }
+    }
+    const checkForeground = () => {
+        if(!launcher.isDestroyed()){
+            notifyForeground(launcher.isVisible() && !launcher.isMinimized() && launcher.isFocused())
+        }
+    }
+    launcher.webContents.on('dom-ready', checkForeground)
+    for(const event of ['show', 'restore', 'focus']) launcher.on(event, checkForeground)
+    for(const event of ['blur', 'hide', 'minimize']) launcher.on(event, () => notifyForeground(false))
+
     const data = {
         bkid: Math.floor((Math.random() * fs.readdirSync(path.join(__dirname, 'app', 'assets', 'images', 'backgrounds')).length)),
         lang: (str, placeHolders) => LangLoader.queryEJS(str, placeHolders)

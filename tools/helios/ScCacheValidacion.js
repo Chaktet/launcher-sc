@@ -31,6 +31,19 @@ const CADUCIDAD_MS = 30 * 24 * 3600 * 1000
 
 // Identity evidence stays in this process and is never serialized into the cache.
 const staged = new WeakMap()
+
+// NTFS file IDs can exceed Number.MAX_SAFE_INTEGER. Keep the exact stats only
+// for ScWork.temporary files, without adding any I/O to ordinary cache hits.
+function sameFile(before, after){
+    return after?.isFile() && before.dev === after.dev && before.ino === after.ino
+        && before.size === after.size && before.mtimeNs === after.mtimeNs
+}
+
+function cacheTime(ns){
+    // Match Node's numeric Stats.mtimeMs conversion, including fractional ms.
+    return Number(ns / 1000000000n) * 1000 + Number(ns % 1000000000n) / 1000000
+}
+
 let entradas = null
 let sucio = false
 const stats = { aciertos: 0, hasheados: 0, fallidos: 0 }
@@ -92,9 +105,10 @@ async function validar(ruta, algo, hash, original){
     if(r == null || hash == null){
         return original(ruta, algo, hash)
     }
+    const temporary = /(?:^|[\\/])tmp-[0-9]+-[0-9a-f]{32}$/.test(ruta)
     let st
     try {
-        st = await fs.promises.stat(ruta)
+        st = temporary ? await fs.promises.lstat(ruta, { bigint: true }) : await fs.promises.stat(ruta)
     } catch(_e){
         return false
     }
@@ -104,7 +118,7 @@ async function validar(ruta, algo, hash, original){
     const mapa = cargar()
     const k = clave(ruta)
     const e = mapa.get(k)
-    if(!completa() && e != null
+    if(!temporary && !completa() && e != null
         && e.s === st.size && e.m === st.mtimeMs && e.a === algo && e.h === hash){
         stats.aciertos++
         // Se refresca el "último uso" como mucho una vez al día para no reescribir
@@ -118,7 +132,7 @@ async function validar(ruta, algo, hash, original){
     }
     let calculado
     try {
-        calculado = await hashFichero(ruta, algo, st.size)
+        calculado = await hashFichero(ruta, algo, temporary ? Number(st.size) : st.size)
     } catch(_e){
         return false
     }
@@ -126,16 +140,21 @@ async function validar(ruta, algo, hash, original){
     if(calculado === hash){
         // Si el fichero cambió mientras se leía, no se guarda: la próxima vez se repite.
         try {
-            const st2 = await fs.promises.stat(ruta)
+            const st2 = temporary ? await fs.promises.lstat(ruta, { bigint: true }) : await fs.promises.stat(ruta)
+            if(temporary && !sameFile(st, st2)) return false
             if(st2.size === st.size && st2.mtimeMs === st.mtimeMs){
-                const entry = { s: st.size, m: st.mtimeMs, a: algo, h: hash, t: Math.floor(Date.now() / 86400000) }
-                mapa.set(k, entry)
-                if(pathMod.basename(ruta).startsWith('tmp-') && Number.isSafeInteger(st.ino) && st.ino && st.ino === st2.ino && st.dev === st2.dev){
-                    staged.set(entry, st2)
+                const entry = {
+                    s: temporary ? Number(st.size) : st.size,
+                    m: temporary ? cacheTime(st.mtimeNs) : st.mtimeMs,
+                    a: algo, h: hash, t: Math.floor(Date.now() / 86400000)
                 }
+                mapa.set(k, entry)
+                if(temporary && st2.ino !== 0n) staged.set(entry, st2)
                 sucio = true
             }
-        } catch(_e){ /* se validará la próxima vez */ }
+        } catch(_e){
+            if(temporary) return false
+        }
         return true
     }
     stats.fallidos++
@@ -156,9 +175,8 @@ async function moved(source, destination){
     if(entradas.delete(target)) sucio = true
     const before = staged.get(entry)
     if(!before) return
-    const after = await fs.promises.lstat(destination).catch(() => null)
-    if(after?.isFile() && before.dev === after.dev && before.ino === after.ino
-        && before.size === after.size && before.mtimeMs === after.mtimeMs){
+    const after = await fs.promises.lstat(destination, { bigint: true }).catch(() => null)
+    if(sameFile(before, after)){
         entradas.set(target, entry)
     }
 }
