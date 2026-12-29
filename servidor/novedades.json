@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Gana-la-medalla-otra-vez-si-cambia-el-lider",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Gana la medalla otra vez si cambia el líder",
+      "puntos": [
+        "Qué pasaba: si ya tenías la medalla de un gimnasio y llegaba un líder nuevo, no podía darte la suya.",
+        "Cómo lo notas: ahora puedes retar al líder nuevo y ganar su medalla. Conservas la anterior y la nueva suma una más en tu total, en la clasificación y en los premios de temporada."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Presentate-a-lider-de-gimnasio",
       "fecha": "2026-12-28",
       "tipo": "servidor",
