@@ -736,7 +736,7 @@ function scMostrarOfertaPerfil(servSig){
     )
     scTipoAviso('atencion')
     setOverlayHandler(() => {
-        updateSelectedServer(servSig)
+        updateSelectedServer(servSig, true)
         toggleOverlay(false)
     })
     setDismissHandler(() => toggleOverlay(false))

@@ -12,6 +12,7 @@
     let t = 0
     let last = 0
     let frame
+    const canDraw = () => visible && !document.hidden && !document.documentElement.hasAttribute('data-sc-game-hidden')
     function animate(now) {
         if (now - last >= 1000 / 30) {
             t += Math.min(100, now - last) / 1000
@@ -26,7 +27,7 @@
         setting.disabled = paused
         setting.checked = enabled && !paused
         toggle.setAttribute('aria-pressed', String(enabled && !paused))
-        if (!visible || document.hidden) return
+        if (!canDraw()) return
         market()
         if (enabled && !paused) frame = requestAnimationFrame(animate)
     }
@@ -40,6 +41,7 @@
         sync()
     })
     document.addEventListener('visibilitychange', sync)
+    document.addEventListener('sc-game-visibility', sync)
     document.addEventListener('sc-layout', sync)
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting
@@ -125,7 +127,7 @@
     }
     const train = new Image()
     train.onload = () => {
-        if (visible) market()
+        if (canDraw()) market()
     }
     train.src = './assets/images/winter/express.png'
     function market() {

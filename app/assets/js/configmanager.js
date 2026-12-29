@@ -112,9 +112,11 @@ const DEFAULT_CONFIG = {
     },
     clientToken: null,
     selectedServer: null, // Resolved
-    // ¿El jugador ha elegido versión (PRO/LITE) alguna vez? Si no, el launcher
-    // se la pregunta en el primer arranque en vez de asignarle PRO en silencio.
+    // Keep the legacy field intact. Existing users get automatic tuning once through
+    // validateKeySet, retaining their selected instance and every per-profile setting.
     perfilElegido: false,
+    adaptive: true,
+    batterySaver: false,
     selectedAccount: null,
     authenticationDatabase: {},
     modConfigurations: [],
@@ -427,6 +429,22 @@ exports.getPerfilElegido = function(){
  */
 exports.setPerfilElegido = function(v){
     config.perfilElegido = v === true
+}
+
+exports.getAdaptive = function(){
+    return config.adaptive !== false
+}
+
+exports.setAdaptive = function(enabled){
+    config.adaptive = enabled === true
+}
+
+exports.getBatterySaver = function(){
+    return config.batterySaver === true
+}
+
+exports.setBatterySaver = function(enabled){
+    config.batterySaver = enabled === true
 }
 
 /**

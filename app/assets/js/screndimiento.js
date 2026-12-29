@@ -141,7 +141,10 @@ function perfilRecomendado(totalBytes = os.totalmem(), nucleos = procesadores(),
     if(total < 7){
         return r('superlite', 'ram')
     }
-    if(gpu.integrada){
+    if(/swiftshader|llvmpipe|software rasterizer|basic render driver/i.test(gpu.renderer || '')){
+        return r('superlite', 'gpu')
+    }
+    if(gpu.integrada || /radeon.*\b\d{3}m\b/i.test(gpu.renderer || '')){
         return r(total < 9 ? 'superlite' : 'lite', 'gpu')
     }
     if(total < 10){
@@ -149,6 +152,9 @@ function perfilRecomendado(totalBytes = os.totalmem(), nucleos = procesadores(),
     }
     if(nucleos < 6){
         return r('lite', 'cpu')
+    }
+    if(!gpu.renderer || /^(?:webgl|webkit webgl|unknown)$/i.test(gpu.renderer)){
+        return r('lite', 'unknown')
     }
     return r('pro', '')
 }
@@ -173,26 +179,14 @@ function perfilMasLigero(id, servers){
 }
 
 /**
- * The available profile closest to the recommendation: the recommended level if
- * the distribution has it, else the lightest one that is not lighter than that
- * (an older manifest with only PRO/LITE and a SUPER LITE recommendation → LITE).
+ * Share the selection policy with first launch, including incomplete manifests.
  *
  * @param {Array<{rawServer: {id: string}}>} servers distribution.servers
  * @param {string} nivel Recommended level.
  * @returns {string|null} Server id.
  */
 function perfilDisponible(servers, nivel = perfilRecomendado().nivel){
-    const objetivo = NIVELES.indexOf(nivel)
-    let mejor = null
-    let mejorNivel = -1
-    for(const s of servers || []){
-        const n = NIVELES.indexOf(nivelDePerfil(s.rawServer.id))
-        if(n <= objetivo && n > mejorNivel){
-            mejor = s.rawServer.id
-            mejorNivel = n
-        }
-    }
-    return mejor
+    return initialProfile(servers || [], null, nivel)
 }
 
 /**
@@ -351,5 +345,70 @@ function shaderPorDefecto(instancia){
     return pack
 }
 
-module.exports = { planRam, memoriaDisponible, ramAutomatica, formatoJvm, formatoGb, perfilRecomendado, aplicarCalidad, CALIDADES, shaderPorDefecto,
+// A profile is also a separate Minecraft instance. Adapt workloads in the selected
+// instance after first setup so a hardware change never hides saves, mods or controls.
+function initialProfile(servers, previous, recommendation){
+    const ids = servers.map(s => s.rawServer.id)
+    if(ids.includes(previous)){
+        return previous
+    }
+    const target = recommendation || perfilRecomendado().nivel
+    const match = ids.find(id => nivelDePerfil(id) === target)
+    if(match != null){
+        return match
+    }
+    // Prefer the next lighter available profile if the manifest omits the target.
+    const order = NIVELES.slice(NIVELES.indexOf(target) + 1)
+        .concat(NIVELES.slice(0, NIVELES.indexOf(target)).reverse())
+    for(const tier of order){
+        const id = ids.find(id => nivelDePerfil(id) === tier)
+        if(id != null){
+            return id
+        }
+    }
+    return ids[0] ?? null
+}
+
+// Legacy versions populated all profiles on startup. Protect any existing installation
+// and any non-default configuration, including choices made without launching the game.
+function inheritDisabled(source, target, server, instances){
+    if(!target || target.visited === true || !server || target.id !== server.rawServer.id){
+        return
+    }
+    target.visited = true
+    if(!source?.mods || !target.mods || source.id === target.id){
+        return
+    }
+    const dir = path.join(instances, target.id)
+    if(['options.txt', 'logs', 'saves'].some(name => fs.existsSync(path.join(dir, name)))){
+        return
+    }
+    const defaults = new Map()
+    for(const mod of server.modules){
+        const requirement = mod.getRequired()
+        if(!requirement.value){
+            defaults.set(mod.getVersionlessMavenIdentifier(), requirement.def)
+        }
+    }
+    const entries = Object.entries(target.mods)
+    if(entries.some(([key, value]) => typeof value !== 'boolean' || defaults.get(key) !== value)){
+        return
+    }
+    for(const [key, enabled] of entries){
+        if(enabled && Object.hasOwn(source.mods, key) && source.mods[key] === false){
+            target.mods[key] = false
+        }
+    }
+}
+
+function adaptiveJvm(args, total = os.totalmem(), free = memoriaDisponible(), cores = procesadores(), gpu = infoGpu()){
+    // Leave explicit player arguments intact. Bound texture uploads on shared graphics,
+    // slow CPUs and machines with little headroom, including users who already run PRO.
+    const tier = perfilRecomendado(total, cores, gpu).nivel
+    if((tier !== 'pro' || free < 5 * GB) && !args.some(x => x.startsWith('-Dsc.memoria.shared='))){
+        args.unshift('-Dsc.memoria.shared=true')
+    }
+}
+
+module.exports = { initialProfile, inheritDisabled, adaptiveJvm, planRam, memoriaDisponible, ramAutomatica, formatoJvm, formatoGb, perfilRecomendado, aplicarCalidad, CALIDADES, shaderPorDefecto,
     NIVELES, nivelDePerfil, infoGpu, perfilMasLigero, perfilDisponible, cierrePorMemoria }

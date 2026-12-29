@@ -532,6 +532,16 @@ async function dlAsync(login = true) {
     }
 }
 
+// Match ProcessBuilder's actual optional-mod decision for the same signed profile.
+function scDisabledMods(serv){
+    const id = serv.rawServer.id
+    const settings = ConfigManager.getModConfiguration(id)?.mods || {}
+    const off = serv.modules.filter(m => m.rawModule.type === 'FabricMod' && !m.getRequired().value &&
+        !ProcessBuilder.isModEnabled(settings[m.getVersionlessMavenIdentifier()], m.getRequired()))
+        .map(m => m.rawModule.id)
+    return JSON.stringify({ id, off })
+}
+
 async function scDlAsyncInterno(login = true) {
 
     // Login parameter is temporary for debug purposes. Allows testing the validation/downloads without
@@ -636,7 +646,9 @@ async function scDlAsyncInterno(login = true) {
     if(scLento){
         loggerLaunchSuite.info(`Modo conexión lenta: ${SC_PARALELAS_LENTO} descargas a la vez.`)
     }
+    const disabledMods = scDisabledMods(serv)
     fullRepairModule.spawnReceiver({
+        SC_OPTIONAL_OFF: disabledMods,
         SC_DESCARGAS_PARALELAS: String(scLento ? SC_PARALELAS_LENTO : SC_PARALELAS_NORMAL),
         SC_MODO_LENTO: scLento ? '1' : '0',
         // Caché de validación y hash en paralelo (tools/parche-helios.js).
@@ -712,8 +724,8 @@ async function scDlAsyncInterno(login = true) {
         setLaunchPercentage(0)
         scDlInicio(scBytesPendientes)
         try {
-            await ScVigila.conVigilancia(fullRepairModule.download(percent => {
-                setDownloadPercentage(percent)
+            await ScVigila.conVigilancia(fullRepairModule.download((percent, transfer) => {
+                setDownloadPercentage(percent, transfer)
             }), fullRepairModule.childProcess, SC_SILENCIO_DESCARGAR_MS)
             setDownloadPercentage(100)
             scDlFin()
@@ -830,6 +842,10 @@ async function scDlAsyncInterno(login = true) {
         // sc$asegurarPackOficial (síncrona, justo antes de pb.build) necesita la lista
         // de oficiales al día para reponer lo que vació el juego.
         await sc$officialPackNames()
+        if(ConfigManager.getSelectedServer() !== serv.rawServer.id || disabledMods !== scDisabledMods(serv)){
+            scFalloArranque(SC_ERR.VERIFICACION, Lang.queryJS('landing.sc2.changedMods'), new Error('Selection changed'))
+            return
+        }
         const authUser = ConfigManager.getSelectedAccount()
         loggerLaunchSuite.info(`Sending selected account (${authUser.displayName}) to ProcessBuilder.`)
         let pb = new ProcessBuilder(serv, versionData, modLoaderData, authUser, remote.app.getVersion())

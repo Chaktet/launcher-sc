@@ -26,11 +26,16 @@ if(profileHint != null){
             // Only suggest a profile that exists in the distribution.
             const recId = ScRendimiento.perfilDisponible(DistroAPI.distribution?.servers || [])
             const rec = ScRendimiento.nivelDePerfil(recId)
-            if(recId != null && rec !== nivel){
+            if(!ConfigManager.getAdaptive() && recId != null && rec !== nivel){
                 texto += ' · ' + Lang.queryJS({ pro: 'landing.sc2.suggestPro', lite: 'landing.sc2.suggestLite', superlite: 'landing.sc2.suggestSuperLite' }[rec])
             }
         } catch(e){
             // Sin configuración de Java aún (primer arranque): se queda el texto del perfil.
+        }
+        const button = document.getElementById('server_selection_button')
+        const title = ConfigManager.getAdaptive() ? Lang.queryJS('landing.selectedServer.automatic') : button.dataset.manual
+        if(button.dataset.manual && button.textContent !== title){
+            button.textContent = title
         }
         profileHint.textContent = texto
     }

@@ -107,6 +107,18 @@
                 </div>
                 <span id="settingsCalidadEstado" aria-live="polite"></span>
             </div>
+            <div class="settingsFieldContainer">
+                <div class="settingsFieldLeft">
+                    <label class="settingsFieldTitle" for="settingsBattery"><%- lang('settings.sc2.batteryTitle') %></label>
+                    <span class="settingsFieldDesc"><%- lang('settings.sc2.batteryDesc') %></span>
+                </div>
+                <div class="settingsFieldRight">
+                    <label class="toggleSwitch">
+                        <input type="checkbox" id="settingsBattery" cValue="BatterySaver">
+                        <span class="toggleSwitchSlider"></span>
+                    </label>
+                </div>
+            </div>
             <div id="settingsGameResolutionContainer">                <span class="settingsFieldTitle"><%- lang('settings.gameResolutionTitle') %></span>
                 <div id="settingsGameResolutionContent">
                     <input type="number" id="settingsGameWidth" min="0" cValue="GameWidth">
@@ -162,6 +174,18 @@
                     <div class="settingsSwitchServerContent">
                         <button class="settingsSwitchServerButton"><%- lang('settings.switchServerButton') %></button>
                     </div>
+                </div>
+            </div>
+            <div class="settingsFieldContainer" id="settingsAdaptiveContainer">
+                <div class="settingsFieldLeft">
+                    <label for="settingsAdaptive" class="settingsFieldTitle"><%- lang('settings.sc2.adaptiveTitle') %></label>
+                    <span class="settingsFieldDesc"><%- lang('settings.sc2.adaptiveDesc') %></span>
+                </div>
+                <div class="settingsFieldRight">
+                    <label class="toggleSwitch">
+                        <input type="checkbox" id="settingsAdaptive" cValue="Adaptive">
+                        <span class="toggleSwitchSlider"></span>
+                    </label>
                 </div>
             </div>
             <div id="settingsModsContainer">

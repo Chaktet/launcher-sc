@@ -151,18 +151,7 @@ async function showMainUI(data){
     vistaInicial.style.display = 'block'
     vistaInicial.classList.add('sc-view-in')
 
-    // Primer arranque: en vez de asignarle PRO en silencio, se le pregunta qué
-    // versión quiere. La elección queda guardada y no se vuelve a preguntar.
-    if(currentView === VIEWS.landing && !ConfigManager.getPerfilElegido()){
-        setTimeout(() => {
-            if(typeof toggleServerSelection === 'function'){
-                toggleServerSelection(true, true)
-            }
-        }, 700)
-    }
-
-    // Pregunta única de «Abrir al encender el PC» (landing.js), con margen para que no tape
-    // la carga ni el selector de perfil del primer arranque.
+    // Hardware detection runs before the landing page. No profile prompt on first play.
     if(typeof scPreguntarAbrirConWindows === 'function'){
         setTimeout(() => scPreguntarAbrirConWindows(), 8000)
     }
@@ -238,6 +227,7 @@ function syncModConfigurations(data){
         const id = serv.rawServer.id
         const mdls = serv.modules
         const cfg = ConfigManager.getModConfiguration(id)
+        const visited = cfg?.visited === true || ConfigManager.getSelectedServer() === id
 
         if(cfg != null){
 
@@ -271,10 +261,7 @@ function syncModConfigurations(data){
                 }
             }
 
-            syncedCfgs.push({
-                id,
-                mods
-            })
+            syncedCfgs.push({ id, mods, visited })
 
         } else {
 
@@ -296,10 +283,7 @@ function syncModConfigurations(data){
                 }
             }
 
-            syncedCfgs.push({
-                id,
-                mods
-            })
+            syncedCfgs.push({ id, mods, visited })
 
         }
     }

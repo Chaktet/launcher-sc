@@ -13,6 +13,8 @@
 'use strict'
 const fs = require('fs')
 const pathMod = require('path')
+const Zip = require('./ScZip')
+const Work = require('./ScWork')
 
 const INTENTOS = 3
 
@@ -26,12 +28,50 @@ function clave(ruta){
  * el mismo contenido son el mismo fichero) y bajarlos a la vez sería escribir dos veces
  * sobre la misma ruta.
  */
-function sinRepetir(assets){
+function sinRepetir(assets, server, config = process.env.SC_OPTIONAL_OFF){
     const vistos = new Map()
     for(const a of assets){
         const k = clave(a.path)
         if(!vistos.has(k)){
             vistos.set(k, a)
+        }
+    }
+    if(server && config){
+        // A missing or stale choice must fall back to checking every file.
+        let prefs
+        try {
+            prefs = JSON.parse(config)
+        } catch(_e){
+            return [...vistos.values()]
+        }
+        if(prefs?.id === server.rawServer.id && Array.isArray(prefs.off) && prefs.off.length){
+            const disabled = new Set(prefs.off)
+            const skip = new Set()
+            const required = new Set()
+            const visit = (modules, top) => {
+                for(const m of modules){
+                    const raw = m.rawModule
+                    const k = clave(m.getPath())
+                    const asset = vistos.get(k)
+                    if(top && raw.type === 'FabricMod' && raw.required?.value === false
+                        && !m.hasSubModules() && disabled.has(raw.id) && asset?.algo === 'md5'
+                        && asset.hash === raw.artifact.MD5 && asset.size === raw.artifact.size){
+                        skip.add(k)
+                    } else {
+                        required.add(k)
+                    }
+                    if(m.hasSubModules()){
+                        visit(m.subModules, false)
+                    }
+                }
+            }
+            visit(server.modules, true)
+            for(const k of skip){
+                // Repair still checks damaged installed files, including disabled mods.
+                if(!required.has(k) && !fs.lstatSync(vistos.get(k).path, { throwIfNoEntry: false })){
+                    vistos.delete(k)
+                }
+            }
         }
     }
     return [...vistos.values()]
@@ -75,10 +115,18 @@ async function reutilizar(asset, indice, validar){
                 continue
             }
             await fs.promises.mkdir(pathMod.dirname(asset.path), { recursive: true })
-            await fs.promises.copyFile(origen, asset.path, fs.constants.COPYFILE_FICLONE)
-            // Se comprueba la COPIA: el origen pudo tocarlo el jugador.
-            if(await validar(asset.path, asset.algo, asset.hash)){
-                return true
+            const tmp = Work.temporary(asset)
+            await fs.promises.copyFile(origen, tmp, fs.constants.COPYFILE_FICLONE | fs.constants.COPYFILE_EXCL)
+            try {
+                if(await validar(tmp, asset.algo, asset.hash)){
+                    await fs.promises.rename(tmp, asset.path)
+                    if(Zip.resumable(asset)){
+                        await Zip.clearPartial(asset)
+                    }
+                    return true
+                }
+            } finally {
+                await fs.promises.unlink(tmp).catch(() => {})
             }
         } catch(_e){
             // No está, no se deja leer o no cabe: se descarga, que es lo de siempre.
@@ -97,33 +145,97 @@ function urlIntento(url, intento){
 
 /**
  * @param {object[]} assets Salida de sinRepetir().
- * @param {object} o { distribution, bajar(url, ruta, progreso), validar(ruta, algo, hash), alRecibir(bytes), log }
+ * @param {object} o { distribution, bajar(url, ruta, progreso), validar(ruta, algo, hash), alRecibir(bytes, transfer), log }
  * @returns {Promise<{copiados: number, bajados: number, repetidos: number}>}
  */
-async function descargarTodo(assets, { distribution, bajar, validar, alRecibir, log }){
+async function descargarTodo(assets, { distribution, server, bajar, validar, alRecibir, log, fetch }){
     const indice = indicePorMd5(distribution)
     const res = { copiados: 0, bajados: 0, repetidos: 0 }
     let recibido = 0
+    let network = 0
+    let mixed = false
+    const report = () => alRecibir(recibido, { network, mixed })
+    const read = async (...args) => {
+        const response = await (fetch || Zip.read)(...args)
+        network += response.bytes.length
+        return response
+    }
     let siguiente = 0
     let fallo = false
 
+    const prepared = new Set()
+    const menus = assets.length >= 96 && server ? Zip.menus(server) : null
+    if(menus && menus.size){
+        const pending = assets.filter(a => menus.has(pathMod.resolve(a.path)))
+        const done = asset => {
+            prepared.add(asset)
+            recibido += asset.size
+            mixed = true
+            report()
+        }
+        // Exhaust cross-profile copies before issuing any grouped request.
+        let cursor = 0
+        const copy = async () => {
+            while(cursor < pending.length){
+                const asset = pending[cursor++]
+                if(await reutilizar(asset, indice, validar)){
+                    res.copiados++
+                    done(asset)
+                }
+            }
+        }
+        await Promise.all(Array.from({ length: Math.min(pending.length, 6) }, copy))
+        try {
+            await Zip.bootstrap(server, pending.filter(a => !prepared.has(a)), asset => {
+                res.bajados++
+                done(asset)
+            }, read)
+        } catch(_e){
+            log.warn('SC: continuing with individual downloads for the remaining menu files.')
+        }
+        assets = assets.filter(a => !prepared.has(a))
+    }
     const uno = async asset => {
         let mio = 0
-        const anotar = n => {
+        const anotar = (n, reused = false) => {
             recibido += n - mio
             mio = n
-            alRecibir(recibido)
+            if(reused) mixed = true
+            report()
         }
-        if(await reutilizar(asset, indice, validar)){
+        if(!menus?.has(pathMod.resolve(asset.path)) && await reutilizar(asset, indice, validar)){
             res.copiados++
-            anotar(asset.size)
+            anotar(asset.size, true)
+            return
+        }
+        if(await Zip.update(asset, anotar, read, distribution)){
+            res.bajados++
             return
         }
         for(let intento = 1; intento <= INTENTOS; intento++){
-            await bajar(urlIntento(asset.url, intento), asset.path, ({ transferred }) => anotar(transferred))
-            if(await validar(asset.path, asset.algo, asset.hash)){
-                res.bajados++
-                return
+            // Preserve any installed archive and resumable prefix if a full fallback fails.
+            const stage = Zip.resumable(asset)
+            const file = stage ? Work.temporary(asset) : asset.path
+            try {
+                let previous = 0
+                await bajar(urlIntento(asset.url, intento), file, ({ transferred }) => {
+                    network += transferred < previous ? transferred : transferred - previous
+                    previous = transferred
+                    anotar(transferred)
+                })
+                if(await validar(file, asset.algo, asset.hash)){
+                    if(stage){
+                        await fs.promises.mkdir(pathMod.dirname(asset.path), { recursive: true })
+                        await fs.promises.rename(file, asset.path)
+                        await Zip.clearPartial(asset)
+                    }
+                    res.bajados++
+                    return
+                }
+            } finally {
+                if(stage){
+                    await fs.promises.unlink(file).catch(() => {})
+                }
             }
             log.warn(`${asset.id}: descargado pero no coincide con el hash esperado (intento ${intento} de ${INTENTOS}).`)
             if(intento < INTENTOS){

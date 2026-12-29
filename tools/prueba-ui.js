@@ -46,6 +46,7 @@ async function test(){
     }
     const flags = new Set()
     global.document.documentElement = {
+        hasAttribute: key => flags.has(key),
         toggleAttribute(key, flag){ if(flag){ flags.add(key) } else { flags.delete(key) } },
         setAttribute(key){ flags.add(key) }, removeAttribute(key){ flags.delete(key) }
     }
@@ -63,9 +64,19 @@ async function test(){
     el.scrollWidth = 20
     let poll
     global.setInterval = fn => { poll = fn }
-    global.fetch = async () => new Response(JSON.stringify(packet))
+    let requests = 0
+    global.fetch = async () => {
+        requests++
+        return new Response(JSON.stringify(packet))
+    }
     await ui.start(temp)
     assert.equal(applied, 1)
+    flags.add('data-sc-game-hidden')
+    await poll()
+    assert.equal(requests, 1)
+    flags.delete('data-sc-game-hidden')
+    await poll()
+    assert.equal(requests, 2)
     global.fetch = async () => { throw new Error('offline') }
     await ui.start(temp)
     assert.equal(applied, 2)

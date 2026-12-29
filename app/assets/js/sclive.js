@@ -254,7 +254,7 @@ async function start(folder, preview){
         document.fonts.ready.then(schedule)
     }
     async function poll(){
-        if(busy || document.hidden){ return }
+        if(busy || document.hidden || document.documentElement.hasAttribute('data-sc-game-hidden')){ return }
         busy = true
         try {
             const packet = preview ? await fs.readJson(preview) : JSON.parse((await read('current.json', 32768)).toString())
@@ -268,6 +268,7 @@ async function start(folder, preview){
     }
     setInterval(poll, preview ? 5000 : 60000)
     document.addEventListener('visibilitychange', poll)
+    document.addEventListener('sc-game-visibility', poll)
     await poll()
 }
 module.exports = { hint: exports.hint, bytes, verify, validate, start, css, apply, assets }

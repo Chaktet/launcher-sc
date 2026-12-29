@@ -437,6 +437,11 @@ function createWindow() {
 
     win.loadURL(pathToFileURL(path.join(__dirname, 'app', 'app.ejs')).toString())
 
+    win.on('restore', () => {
+        if(win && !win.isDestroyed()){
+            scFondoDeJuego(win, false)
+        }
+    })
     /*win.once('ready-to-show', () => {
         win.show()
     })*/
@@ -550,17 +555,28 @@ function createMenu() {
 let scTray = null
 let scOcultaPorJuego = false
 
+function scFondoDeJuego(ventana, oculta){
+    if(scOcultaPorJuego === oculta){
+        return
+    }
+    scOcultaPorJuego = oculta
+    // Electron may keep document.hidden false and Node timers running. Suspend UI
+    // work explicitly without suspending process, download or notification handling.
+    ventana.webContents.setBackgroundThrottling(oculta)
+    ventana.webContents.send('sc-game-hidden', oculta)
+}
+
 function scMostrarVentana(ventana = win){
     if(ventana == null || ventana.isDestroyed()){
         return
     }
+    scFondoDeJuego(ventana, false)
     ventana.setSkipTaskbar(false)
     ventana.show()
     if(ventana.isMinimized()){
         ventana.restore()
     }
     ventana.focus()
-    scOcultaPorJuego = false
 }
 
 function scCrearBandeja(){
@@ -589,13 +605,13 @@ ipcMain.on('sc-ventana-juego', (_event, accion) => {
         return
     }
     if(accion === 'ocultar'){
+        scFondoDeJuego(win, true)
         if(scTray != null){
             win.setSkipTaskbar(true)
             win.hide()
         } else {
             win.minimize()
         }
-        scOcultaPorJuego = true
     } else if(accion === 'restaurar' && scOcultaPorJuego){
         scMostrarVentana()
     } else if(accion === 'cerrar-por-juego'){

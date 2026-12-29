@@ -161,6 +161,12 @@ class ProcessBuilder {
         const uberModArr = modObj.fMods.concat(modObj.lMods)
         let args = this.constructJVMArguments(uberModArr, tempNativePath)
         require('./scjava').pinMacFreeType(args, tempNativePath)
+        if(ConfigManager.getAdaptive()){
+            require('./screndimiento').adaptiveJvm(args)
+        }
+        if(ConfigManager.getBatterySaver() && !args.some(arg => arg.startsWith('-Dsc.memoria.battery='))){
+            args.unshift('-Dsc.memoria.battery=true')
+        }
 
         if(mcVersionAtLeast('1.13', this.server.rawServer.minecraftVersion)){
             //args = args.concat(this.constructModArguments(modObj.fMods))

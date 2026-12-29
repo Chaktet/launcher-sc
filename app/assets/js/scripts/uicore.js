@@ -15,6 +15,11 @@ const Lang                           = require('./assets/js/langloader')
 const loggerUICore             = LoggerUtil.getLogger('UICore')
 const loggerAutoUpdater        = LoggerUtil.getLogger('AutoUpdater')
 
+ipcRenderer.on('sc-game-hidden', (_event, hidden) => {
+    document.documentElement.toggleAttribute('data-sc-game-hidden', hidden === true)
+    document.dispatchEvent(new Event('sc-game-visibility'))
+})
+
 // Log deprecation and process warnings.
 process.traceProcessWarnings = true
 process.traceDeprecation = true

@@ -131,23 +131,32 @@ function scDlFin(){
     document.getElementById('sc2DlSpeed').textContent = ''
 }
 
-function scDlProgreso(percent){
+function scDlProgreso(percent, transfer){
     if(scDl.total == null){
         return
     }
     const ahora = Date.now()
     const hechos = scDl.total * Math.max(0, Math.min(100, percent)) / 100
     document.getElementById('sc2DlBytes').textContent = scFormatoBytes(hechos) + ' / ' + scFormatoBytes(scDl.total)
+    // Preparing bytes can include disk copies, cached prefixes or decompressed
+    // entries. Only wire bytes contribute to the transfer rate.
+    const wire = Number.isSafeInteger(transfer?.network) ? transfer.network : hechos
+    const mixed = transfer?.mixed === true
+    const speed = document.getElementById('sc2DlSpeed')
+    if(mixed){
+        speed.textContent = wire >= 524288 ? Lang.queryJS('landing.sc2.downloaded', { size: scFormatoBytes(wire) })
+            : Lang.queryJS('landing.sc2.reusing')
+    }
     const dt = (ahora - scDl.ultT) / 1000
     if(dt < 1){
         return
     }
-    const muestra = Math.max(0, hechos - scDl.ultBytes) / dt
+    const muestra = Math.max(0, wire - scDl.ultBytes) / dt
     scDl.vel = scDl.vel == null ? muestra : scDl.vel * 0.7 + muestra * 0.3
     scDl.ultT = ahora
-    scDl.ultBytes = hechos
+    scDl.ultBytes = wire
     // The first seconds are mostly connection setup: wait for a stable figure.
-    if(ahora - scDl.t0 < 3000 || !(scDl.vel > 0)){
+    if(mixed || ahora - scDl.t0 < 3000 || !(scDl.vel > 0)){
         return
     }
     const restante = (scDl.total - hechos) / scDl.vel
@@ -160,10 +169,10 @@ function scDlProgreso(percent){
  *
  * @param {number} percent Percentage (0-100)
  */
-function setDownloadPercentage(percent){
+function setDownloadPercentage(percent, transfer){
     remote.getCurrentWindow().setProgressBar(percent/100)
     setLaunchPercentage(percent)
-    scDlProgreso(percent)
+    scDlProgreso(percent, transfer)
 }
 
 /**
@@ -450,15 +459,27 @@ function scMarcarCambiarSkin(authUser){
 updateSelectedAccount(ConfigManager.getSelectedAccount())
 
 // Bind selected server
-function updateSelectedServer(serv){
+function updateSelectedServer(serv, manual = false){
     if(getCurrentView() === VIEWS.settings){
         fullSettingsSave()
+    }
+    if(manual){
+        if(serv){
+            const from = ConfigManager.getModConfiguration(ConfigManager.getSelectedServer())
+            const target = ConfigManager.getModConfiguration(serv.rawServer.id)
+            ScRendimiento.inheritDisabled(from, target, serv, ConfigManager.getInstanceDirectory())
+        }
+        ConfigManager.setAdaptive(false)
+        ConfigManager.setPerfilElegido(true)
+        document.getElementById('settingsAdaptive').checked = false
     }
     ConfigManager.setSelectedServer(serv != null ? serv.rawServer.id : null)
     ConfigManager.save()
     const fullName = serv?.rawServer.name || Lang.queryJS('landing.selectedServer.noSelection')
     const tier = fullName.match(/·\s*(SUPER LITE|LITE|PRO)\b/)
-    server_selection_button.textContent = tier ? Lang.queryJS('landing.selectedServer.profile') + ' ' + tier[1] : fullName
+    server_selection_button.dataset.manual = tier ? Lang.queryJS('landing.selectedServer.profile') + ' ' + tier[1] : fullName
+    server_selection_button.textContent = ConfigManager.getAdaptive() && serv
+        ? Lang.queryJS('landing.selectedServer.automatic') : server_selection_button.dataset.manual
     server_selection_button.title = fullName
     if(getCurrentView() === VIEWS.settings){
         animateSettingsTabRefresh()
@@ -469,7 +490,10 @@ function updateSelectedServer(serv){
 server_selection_button.textContent = Lang.queryJS('landing.selectedServer.loading')
 server_selection_button.onclick = async e => {
     e.currentTarget.blur()
-    await toggleServerSelection(true)
+    await prepareSettings()
+    switchView(getCurrentView(), VIEWS.settings, 500, 500, () => {
+        settingsNavItemListener(document.querySelector('[rSc="settingsTabMods"]'), false)
+    })
 }
 document.getElementById('sc2ProfileChange').onclick = e => {
     e.currentTarget.blur()

@@ -122,35 +122,9 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
     }
 }
 
-// Cuando es la primera vez, el selector se muestra con otro texto y al cerrarlo
-// se anota la elección para no volver a preguntar.
-let scEligiendoPorPrimeraVez = false
-
-async function toggleServerSelection(toggleState, primeraVez = false){
-    scEligiendoPorPrimeraVez = primeraVez
+async function toggleServerSelection(toggleState){
     await prepareServerSelectionList()
-    const cabecera = document.getElementById('serverSelectHeader')
-    if(cabecera != null){
-        // Las cabeceras viven en [ejs.overlay], no en [js.overlay]: con queryJS el
-        // selector del primer arranque enseñaba "undefined".
-        cabecera.innerHTML = primeraVez
-            ? Lang.queryEJS('overlay.serverSelectHeaderPrimera')
-            : Lang.queryEJS('overlay.serverSelectHeader')
-    }
-    const pista = document.getElementById('serverSelectPista')
-    if(pista != null){
-        pista.style.display = primeraVez ? 'block' : 'none'
-    }
     toggleOverlay(toggleState, true, 'serverSelectContent')
-}
-
-/** Anota que el jugador ya ha pasado por la pantalla de elección. */
-function scMarcarPerfilElegido(){
-    if(scEligiendoPorPrimeraVez){
-        scEligiendoPorPrimeraVez = false
-        ConfigManager.setPerfilElegido(true)
-        ConfigManager.save()
-    }
 }
 
 /**
@@ -216,30 +190,17 @@ function setDismissHandler(handler){
 
 document.getElementById('serverSelectConfirm').addEventListener('click', async () => {
     const listings = document.getElementsByClassName('serverListing')
-    scMarcarPerfilElegido()
-    for(let i=0; i<listings.length; i++){
-        if(listings[i].hasAttribute('selected')){
-            const serv = (await DistroAPI.getDistribution()).getServerById(listings[i].getAttribute('servid'))
-            updateSelectedServer(serv)
-            refreshServerStatus(true)
-            toggleOverlay(false)
-            return
-        }
+    const choice = Array.from(listings).find(item => item.hasAttribute('selected'))
+    if(!choice){
+        return
     }
-    // Si no hay ninguna marcada (p.ej. la config apunta a una versión que ya no
-    // existe) se elige la primera. Antes usaba 'i' fuera del bucle -> ReferenceError
-    // y el jugador se quedaba sin poder elegir versión.
-    if(listings.length > 0){
-        try {
-            const serv = (await DistroAPI.getDistribution()).getServerById(listings[0].getAttribute('servid'))
-            updateSelectedServer(serv)
-            refreshServerStatus(true)
-        } catch(err) {
-            console.error('No se pudo seleccionar la versión.', err)
-        } finally {
-            toggleOverlay(false)
-        }
+    const id = choice.getAttribute('servid')
+    const serv = (await DistroAPI.getDistribution()).getServerById(id)
+    if(serv && choice.isConnected && choice.hasAttribute('selected') && getCurrentView() === VIEWS.settings){
+        updateSelectedServer(serv, true)
+        refreshServerStatus(true)
     }
+    toggleOverlay(false)
 })
 
 document.getElementById('accountSelectConfirm').addEventListener('click', async () => {
@@ -272,8 +233,6 @@ document.getElementById('accountSelectConfirm').addEventListener('click', async 
 
 // Bind server select cancel button.
 document.getElementById('serverSelectCancel').addEventListener('click', () => {
-    // Aunque cierre sin tocar nada, ya se le ha preguntado: no insistimos.
-    scMarcarPerfilElegido()
     toggleOverlay(false)
 })
 
@@ -328,11 +287,7 @@ async function populateServerListings(){
     // With an older manifest the recommended level may not exist: the closest available one is marked instead.
     const recId = ScRendimiento.perfilDisponible(servers)
     const esRecomendado = serv => serv.rawServer.id === recId
-    let giaSel = ConfigManager.getSelectedServer()
-    // First choice: start on the profile that suits the PC.
-    if(scEligiendoPorPrimeraVez){
-        giaSel = (servers.find(esRecomendado) || servers[0]).rawServer.id
-    }
+    const giaSel = ConfigManager.getSelectedServer()
     let htmlString = ''
     for(const serv of servers){
         // The signed profile name includes its hardware tier in parentheses.

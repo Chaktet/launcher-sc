@@ -151,7 +151,7 @@ const CACHE_REQ = 'require(\'../../common/util/ScCacheValidacion\')'
 
 // El módulo de caché se copia SIEMPRE que haya cambiado, para que una versión nueva de
 // tools/helios/ScCacheValidacion.js llegue aunque los demás parches ya estén puestos.
-for(const [nombre, carpeta] of [['ScCacheValidacion.js', path.join('common', 'util')], ['ScDescarga.js', 'dl']]){
+for(const [nombre, carpeta] of [['ScCacheValidacion.js', path.join('common', 'util')], ['ScDescarga.js', 'dl'], ['ScZip.js', 'dl'], ['ScWork.js', 'dl']]){
     const origen = path.join(__dirname, 'helios', nombre)
     const destino = path.join(DIST, carpeta, nombre)
     const src = fs.readFileSync(origen, 'utf8')
@@ -407,6 +407,40 @@ parchear(path.join('dl', 'receivers', 'FullRepairReceiver.js'), MARCA_DESCARGA, 
         + '        await ' + CACHE_REQ + '.guardar();\n',
         'receivedEach[asset.id]', 'FullRepairReceiver.download')
 }, 'descarga sin espera inicial, con reutilización y comprobación')
+
+// Optional files and archive fast paths are bound to the active server in the
+// validated distribution. This patch also upgrades previously patched installs.
+const OPTIONAL_MARK = '/* sc-optional-v1 */'
+parchear(path.join('dl', 'receivers', 'FullRepairReceiver.js'), OPTIONAL_MARK, s => {
+    s = reemplazarLiteral(s,
+        '        this.assets = require(\'../ScDescarga\').sinRepetir(assets);\n',
+        '        ' + OPTIONAL_MARK + '\n'
+        + '        this.scServer = server;\n'
+        + '        this.assets = require(\'../ScDescarga\').sinRepetir(assets, server);\n',
+        'FullRepairReceiver.js')
+    return reemplazarLiteral(s,
+        '            distribution: this.scDistribution,\n',
+        '            distribution: this.scDistribution, server: this.scServer,\n',
+        'FullRepairReceiver.js')
+}, 'aplazar mods opcionales y resolver archivos del pack')
+
+// Measure wire bytes independently from local preparation. Retire work left by a
+// killed worker while validating, even if the download queue is already empty.
+const TRANSFER_MARK = '/* sc-transfer-v1 */'
+parchear(path.join('dl', 'receivers', 'FullRepairReceiver.js'), TRANSFER_MARK, s => {
+    const receiver = 'FullRepairReceiver.js'
+    const assigned = "        this.assets = require('../ScDescarga').sinRepetir(assets, server);"
+    s = reemplazarLiteral(s, assigned, assigned + '\n        ' + TRANSFER_MARK
+        + " await require('../ScWork').prepare(this.assets, message.commonDirectory, message.instanceDirectory, message.serverId);", receiver)
+    s = reemplazarLiteral(s, 'alRecibir: received => {', 'alRecibir: (received, transfer) => {', receiver)
+    return reemplazarLiteral(s, "process.send({ response: 'downloadProgress', percent: currentPercent });",
+        "process.send({ response: 'downloadProgress', percent: currentPercent, transfer });", receiver)
+}, 'recuperar parciales y separar bytes de red')
+parchear(path.join('dl', 'AssetGaurdTransmitter.js'), TRANSFER_MARK, s => reemplazarLiteral(s,
+    "log.debug('Received download progress ' + message.percent);\n                        onProgress(message.percent);",
+    "log.debug('Received download progress ' + message.percent);\n                        " + TRANSFER_MARK
+        + ' onProgress(message.percent, message.transfer);',
+    'AssetGaurdTransmitter.js'), 'informar de bytes de red durante la preparación')
 
 // --- 10. El aviso de error llega siempre (1.18.0) -------------------------------------
 const MARCA_AVISO = '/* sc-aviso-error */'
