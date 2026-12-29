@@ -2,20 +2,6 @@
   "version": 1,
   "entradas": [
     {
-      "id": "2026-12-28-servidor-El-lobby-te-avisa-cuando-vuelve-tu-region-y-tiene-juegos",
-      "fecha": "2026-12-28",
-      "tipo": "servidor",
-      "clase": "nuevo",
-      "titulo": "El lobby te avisa cuando vuelve tu región y tiene juegos",
-      "puntos": [
-        "Qué es: si Kanto o Kalos se reinicia, en el lobby ves arriba cuánto falta para que vuelva. Al abrir, te avisa y sale un botón en el chat para entrar.",
-        "Cómo se usa: para jugar mientras esperas, escribe /jugar o haz clic en el personaje de los minijuegos, a la derecha según apareces. Sales cuando quieras.",
-        "Hay tres juegos de menos de un minuto: acertar qué Pokémon es, recoger estrellas por la plaza y aguantar en un suelo de nieve que se rompe. Este último necesita dos jugadores.",
-        "Los puntos cuentan para la lista de los mejores de la semana, que está encima del personaje de los minijuegos.",
-        "¿No puedes entrar a una región? Haz clic en el personaje del cartel «¿No puedes entrar?», a la izquierda. Te dice qué te falta y puedes avisar al staff."
-      ]
-    },
-    {
       "id": "2026-12-28-servidor-Habla-con-Kanto-y-Kalos-desde-el-lobby",
       "fecha": "2026-12-28",
       "tipo": "servidor",
