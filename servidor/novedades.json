@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-La-ruleta-ya-distingue-las-formas-regionales",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "La ruleta ya distingue las formas regionales",
+      "puntos": [
+        "Raichu y Raichu de Alola salían dibujados iguales en la lista de premios de la ruleta (/ruleta) y parecían el mismo premio dos veces. Ya se ve cada uno con su aspecto.",
+        "Las skins de formas de Alola, Galar o Hisui llevan ahora la región en el nombre, por ejemplo «Carrera Salvaje (Alola)»."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-Descubre-que-Pokemon-te-faltan-en-cada-region",
       "fecha": "2026-12-29",
       "tipo": "modpack",
