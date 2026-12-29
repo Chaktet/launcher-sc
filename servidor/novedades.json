@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Una-bienvenida-con-Ash-y-el-Profesor-Oak",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Una bienvenida con Ash y el Profesor Oak",
+      "puntos": [
+        "Qué es: una escena de menos de un minuto dentro del juego, con voz y subtítulos. Ash te enseña el spawn: el Centro Pokémon, los gimnasios, la herrería y la zona de pesca.",
+        "Si aún no tienes Pokémon inicial, lo eliges con el Profesor Oak durante la escena.",
+        "Cómo se usa: sale sola una vez, la primera que pases por el spawn, aunque lleves tiempo jugando. Para volver a verla, escribe /bienvenida en el spawn.",
+        "Para saltarla, mantén pulsado Shift.",
+        "Ojo: necesitas nuestro launcher. Si lo tienes abierto, ciérralo y vuelve a abrirlo para que se actualice."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-La-ruleta-ya-distingue-las-formas-regionales",
       "fecha": "2026-12-29",
       "tipo": "modpack",
