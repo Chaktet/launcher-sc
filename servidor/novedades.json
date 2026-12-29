@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Ya-puedes-jugar-desde-el-movil",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ya puedes jugar desde el móvil",
+      "puntos": [
+        "Qué es: el servidor se abre a Minecraft Bedrock, el de móvil, tableta y Windows. Juegas en Kanto y Kalos con la gente de siempre.",
+        "Cómo se usa: en Minecraft entra en Jugar, Servidores, Añadir servidor. Dirección: play.servidorcobblemon.es. Puerto: 19132.",
+        "Al entrar creas una contraseña y eliges región. Si ya juegas en el ordenador, elige «Usar mi cuenta de Java» y tendrás tus Pokémon.",
+        "Para ver tu equipo, los viajes, las tiendas y los minijuegos, toca la PokéNav en la última casilla de la barra de abajo.",
+        "Ojo: la primera vez descarga unos 100 MB y puede tardar varios minutos. No cierres el juego aunque la barra parezca parada."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Una-bienvenida-con-Ash-y-el-Profesor-Oak",
       "fecha": "2026-12-29",
       "tipo": "servidor",
