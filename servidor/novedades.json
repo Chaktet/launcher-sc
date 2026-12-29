@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Que-te-falta-para-completar-el-contrato-semanal",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Qué te falta para completar el contrato semanal",
+      "puntos": [
+        "El contrato distingue las victorias contra Pokémon salvajes de las que ganas contra entrenadores o jugadores.",
+        "Cómo se usa: Escribe /contrato. Si recibes la lista por chat y solo queda una tarea, verás cuánto te falta para terminarla."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Habla-con-Kanto-y-Kalos-desde-el-lobby",
       "fecha": "2026-12-28",
       "tipo": "servidor",
