@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-Encuentra-cada-opcion-del-PokeNav-con-menos-vueltas",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Encuentra cada opción del PokéNav con menos vueltas",
+      "puntos": [
+        "Cómo se usa: en Pesca, Minería, Safari y Raids tienes tres accesos a mano. Pulsa el botón amarillo de abajo para buscar otra opción o volver a la vista completa.",
+        "En Mejorar Pokémon, elige tu Pokémon y pulsa «Todos los ajustes» para buscar lo que quieras cambiar. Puedes revisar el coste antes de confirmar.",
+        "En el PC, pulsa «Todas las cajas» y escribe el nombre de un Pokémon. Toca un resultado para ir a su caja.",
+        "En el GTS, busca por especie o filtra por precio. Pulsa «Más del mercado» para ver objetos, subastas y más filtros."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Consulta-cuanto-cuesta-tu-proxima-mazmorra",
       "fecha": "2026-12-29",
       "tipo": "servidor",
