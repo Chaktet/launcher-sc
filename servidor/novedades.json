@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Presentate-a-lider-de-gimnasio",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Preséntate a líder de gimnasio",
+      "puntos": [
+        "Qué es: una prueba de 10 preguntas sobre combates competitivos para quien quiera ser líder de gimnasio. Necesitas 15 medallas ganadas en esta temporada.",
+        "Cómo se usa: en el PokéNav entra en Jugar, Gimnasios y Resumen, y pulsa «Prueba de líder». También puedes escribir /gimnasios centro.",
+        "Cada pregunta tiene 4 respuestas y un minuto para elegir una. Apruebas con 8 aciertos. Si no llegas, puedes repetirla a los 7 días.",
+        "Si apruebas, recibes el rol Prueba Lideres en Discord y quedas pendiente de aprobación: un profesor o director te escribirá.",
+        "Ojo: vincula antes tu Discord con /vinculardiscord. Sin eso no puedes empezar la prueba."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Royale-ya-puedes-salir-si-te-quedas-atascado",
       "fecha": "2026-12-28",
       "tipo": "servidor",
