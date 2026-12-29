@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-Retoma-tu-partida-en-Para-ti",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Retoma tu partida en «Para ti»",
+      "puntos": [
+        "Qué es: Una página de PokéNav que te propone qué hacer según tu progreso y tus favoritos.",
+        "Cómo se usa: Abre PokéNav y pulsa «Hoy» en Inicio. Elige «Personalizar» para centrarte en la historia, el contrato u otro objetivo.",
+        "Los avisos de grupo vienen apagados. Puedes activarlos en «Personalizar»."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-2.36.0",
       "fecha": "2026-12-29",
       "tipo": "modpack",
