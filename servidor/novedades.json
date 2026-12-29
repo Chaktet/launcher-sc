@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-modpack-INFO-COMBATE-ya-no-se-equivoca-de-Pokemon",
+      "fecha": "2026-12-28",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "«INFO COMBATE» ya no se equivoca de Pokémon",
+      "puntos": [
+        "El cuadro «INFO COMBATE», que sale en los combates, enseña ahora si un Pokémon está envenenado, quemado, paralizado, dormido o congelado, sea tuyo o del rival. Antes no lo ponía.",
+        "Un Pokémon tuyo ya no sale como debilitado porque haya caído otro de la misma especie.",
+        "Las subidas y bajadas de ataque, defensa o velocidad se apuntan al Pokémon correcto, también cuando tú y tu rival usan la misma especie.",
+        "Si revives a un Pokémon en mitad del combate, su icono deja de verse apagado.",
+        "Lo recibes al abrir el juego desde el launcher, en PC y en móvil."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Busca-grupo-antes-de-entrar-en-una-mazmorra",
       "fecha": "2026-12-28",
       "tipo": "servidor",
