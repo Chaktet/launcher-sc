@@ -4,6 +4,7 @@
     const text = key => Lang.queryJS('scHelp.' + key)
     const label = key => Lang.queryEJS('settings.' + key)
     const help = byId('scHelpDialog')
+    const album = byId('scAlbum')
     const tools = byId('sc2Tools')
     const helpBody = byId('scHelpBody')
     const search = document.createElement('dialog')
@@ -38,6 +39,10 @@
             if(event.clientX < rect.left || event.clientX > rect.right ||
                 event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
         })
+        isolateKeys(dialog)
+    }
+
+    function isolateKeys(dialog){
         // Do not dispatch launcher's news shortcuts or confirmation keys through a modal.
         dialog.addEventListener('keydown', event => {
             event.stopPropagation()
@@ -48,11 +53,12 @@
         })
     }
 
-    // An asynchronous launcher alert or required update takes precedence over either dialog.
+    // An asynchronous launcher alert or required update takes precedence over all three dialogs.
     const alerts = new MutationObserver(() => {
         if(blocked()){
             help.close()
             search.close()
+            album.close()
         }
     })
     function open(dialog, target){
@@ -60,12 +66,14 @@
         alerts.observe(byId('main'), { attributes: true, attributeFilter: ['overlay'] })
         alerts.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['visible'] })
         dialog.addEventListener('close', () => {
-            if(!help.open && !search.open) alerts.disconnect()
+            if(!help.open && !search.open && !album.open) alerts.disconnect()
         }, { once: true })
         dialog.showModal()
         target.focus()
     }
 
+    isolateKeys(album)
+    album.addEventListener('sc-open', () => open(album, album.querySelector('[aria-pressed="true"]') || byId('scClose')))
     setup(help, text('title'), 'scHelpTitle')
     helpBody.append(element('p', text('intro')))
     const java = element('button', text('java'))

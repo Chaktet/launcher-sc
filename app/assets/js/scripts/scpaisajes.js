@@ -71,7 +71,7 @@
             choices.append(button)
         }
         choose(catalog.find(item => item.id === document.body.dataset.scFondo) || catalog[0])
-        album.showModal()
+        album.dispatchEvent(new Event('sc-open'))
     })
     document.getElementById('scClose').addEventListener('click', () => album.close())
     album.addEventListener('close', () => { request++ })

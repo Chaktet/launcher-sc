@@ -230,7 +230,7 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
 #scPreviewBox { position: relative; width: min(100%, 56.86vh); aspect-ratio: 1672/941; margin: 10px auto; }
 #scPreviewBox > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .scPortPreview .scPartner { z-index: 1; pointer-events: none; }
-#scChoices { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#scChoices { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
 #scTools, #scAlbum button, #scLandscapes, .scFavorite {
     padding: 7px 18px;
     min-height: 38px;

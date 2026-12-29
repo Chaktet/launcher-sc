@@ -208,6 +208,13 @@ body[data-sc-fondo="puerto-2026-12"] #scScenery .scPartner, .scPortPreview .scPa
         border: 1px solid #6ba2d8 !important;
         box-shadow: none !important;
     }
+    /* A CSS skin can still be loading when the head is unhidden. Keep its
+       silhouette underneath until the real pixels cover it, even offline. */
+    .scPort #avatarContainer::before {
+        display: block !important;
+        background: #deefff !important;
+    }
+    .scPort #avatarCabeza { z-index: 1; }
     .scPort #user_content::after, .scPort #sc2ProfileChange::after, .scPort .scBrief:not(.sc2EventAviso)::after {
         content: '' !important;
         position: static !important;
@@ -684,7 +691,7 @@ body:has(#sc2TabJugar[aria-current]) #scAvisoUpd:not([data-clave='vincularSkin']
     background: linear-gradient(#d91d3f, #a40c2b);
 }
 #scProgressDialog h2 { font-size: 1.18em; margin: 0; }
-#scProgressDialog form button { color: white; width: 44px; height: 44px; font-size: 32px; border-radius: 10px; }
+#scProgressDialog form button { display: grid; place-items: center; box-sizing: border-box; padding: 0; line-height: 1; color: white; width: 44px; height: 44px; font-size: 32px; border-radius: 10px; }
 #scProgressDialog form button:hover { background: #880d28; }
 #scProgressSteps { display: grid; gap: .35em; padding: 0 1em; }
 #scProgressSteps li { display: flex; justify-content: space-between; gap: .5em; background: #112c4e; padding: .47em .7em; border-radius: 8px; }
@@ -745,6 +752,10 @@ body:has(#sc2TabJugar[aria-current]) #scAvisoUpd:not([data-clave='vincularSkin']
 
 /* Keep all nine settings categories and the three utility buttons visible on
    short windows. Tab order follows the visual order across each row. */
+@media (min-height: 676px) and (max-height: 720px) {
+    #settingsContainer #settingsNavItemsContent { gap: 3px !important; }
+    #settingsNavItemsContent #settingsNavContentBottom { padding-top: 5px !important; }
+}
 @media (max-height: 675px) {
     #settingsContainer #settingsNavItemsContent {
         display: grid !important;
