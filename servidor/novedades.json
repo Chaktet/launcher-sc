@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-28-servidor-Habla-con-Kanto-y-Kalos-desde-el-lobby",
+      "fecha": "2026-12-28",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Habla con Kanto y Kalos desde el lobby",
+      "puntos": [
+        "Qué es: el chat del lobby ahora está unido al de Kanto y Kalos. Lo que escribas allí lo leen en las dos regiones, con [Lobby] delante de tu nombre.",
+        "Cómo se usa: entra al lobby, inicia sesión y escribe en el chat. También funciona si juegas sin nuestro launcher.",
+        "¿No consigues entrar a una región? Escribe /ayuda y lo que te pasa. Ese mensaje lo lee solo el staff.",
+        "Con /msg y el nombre de un jugador le escribes en privado aunque esté en una región. Para contestarle, usa /r."
+      ]
+    },
+    {
       "id": "2026-12-28-servidor-Gana-la-medalla-otra-vez-si-cambia-el-lider",
       "fecha": "2026-12-28",
       "tipo": "servidor",
