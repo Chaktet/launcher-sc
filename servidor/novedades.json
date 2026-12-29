@@ -580,6 +580,19 @@
       ]
     },
     {
+      "id": "2026-12-26-servidor-Safari-menos-avisos-y-sin-rugidos",
+      "fecha": "2026-12-26",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Safari: menos avisos y sin rugidos",
+      "puntos": [
+        "Cómo lo notas: si estás fuera del Safari, sus avisos normales llegan como una línea de chat sin sonido, uno por hora como mucho. Antes cada jefe sonaba con un rugido y un título en pantalla.",
+        "La alerta de Pokémon legendario se mantiene con su título, ahora con una campana suave. El jefe dorado te avisa siempre, sin sonido.",
+        "Cómo quitarlos: pulsa «No avisar más» en cualquier aviso o escribe /safari avisos off. Para volver a tenerlos, /safari avisos on.",
+        "Si estás en un combate o en un minijuego, no te llega ninguno."
+      ]
+    },
+    {
       "id": "2026-12-26-servidor-Ya-puedes-comprar-y-vender-mascotas",
       "fecha": "2026-12-26",
       "tipo": "servidor",
