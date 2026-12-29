@@ -315,7 +315,10 @@
                 </div>
             </div>
             <div class="settingsFileSelContainer">
-                <div class="settingsFileSelTitle"><%- lang('settings.javaExecutableTitle') %></div>
+                <div class="settingsFileSelTitle" id="scJavaHeader">
+                    <span><%- lang('settings.javaExecutableTitle') %></span>
+                    <button class="settingsFileSelButton" type="button" id="scJavaAgain"><%- lang('settings.javaDownloadAgain') %></button>
+                </div>
                 <div class="settingsFileSelContent">
                     <div id="settingsJavaExecDetails"><!-- Invalid Selection --></div>
                     <div class="settingsFileSelActions">

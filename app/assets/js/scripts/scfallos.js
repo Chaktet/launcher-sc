@@ -105,7 +105,8 @@ function scSondaJava(exe){
             if(nodeFs.statSync(exe).size === 0){
                 return resolve('vacio')
             }
-            require('child_process').execFile(exe, ['-version'], { timeout: 15000, windowsHide: true, env: ScJava.entornoSinOpcionesJava().env }, err => {
+            const probe = process.platform === 'win32' ? exe.replace(/javaw\.exe$/i, 'java.exe') : exe
+            require('child_process').execFile(probe, ['-version'], { timeout: 15000, windowsHide: true, env: ScJava.entornoSinOpcionesJava().env }, err => {
                 if(err == null){
                     return resolve('ok')
                 }
@@ -121,41 +122,6 @@ function scSondaJava(exe){
             resolve(typeof (e && e.code) === 'string' && /^[A-Z][A-Z0-9_]{1,30}$/.test(e.code) ? e.code : 'error')
         }
     })
-}
-
-/**
- * Deja Java listo para bajarse de cero en el siguiente intento.
- *
- * Si el Java roto es uno del sistema (JAVA_HOME, Archivos de programa) no se toca: se veta
- * para que no se vuelva a elegir. Antes solo se borraba el nuestro y el siguiente JUGAR
- * cogía otra vez el del sistema roto: «Reparar Java» no hacía nada (informe del 28-10).
- */
-async function scRepararJava(){
-    // Con un juego abierto el runtime está en uso: el borrado quedaría a medias.
-    if(await ScJuegoAbierto.juegoPrevioAbiertoAsync() != null){
-        loggerLanding.warn('No se repara Java: hay un juego abierto de una sesión anterior.')
-        return false
-    }
-    scInvalidarCacheValidacion('reparar Java')
-    try {
-        const nodePath = require('path')
-        const dataDir = ConfigManager.getDataDirectory()
-        const serv = ConfigManager.getSelectedServer()
-        const exe = ConfigManager.getJavaExecutable(serv)
-        if(exe != null && !ScJava.esPropio(exe, dataDir)){
-            ScJava.vetar(ConfigManager.getLauncherDirectory(), exe)
-        }
-        const runtime = nodePath.join(dataDir, 'runtime')
-        // El runtime es de todos los perfiles: ninguno debe dar luego un SC-19 por este borrado.
-        ScBorrados.olvidarBajo(runtime)
-        const quitado = ScJava.quitarRuntime(dataDir)
-        ConfigManager.setJavaExecutable(serv, null)
-        ConfigManager.save()
-        return quitado
-    } catch(e){
-        loggerLanding.error('No se pudo reparar la instalación de Java', e)
-        return false
-    }
 }
 
 /**
@@ -177,25 +143,23 @@ async function scJavaRoto(motivo, err){
         u: repetido ? 'repetido' : 'primero'
     }
 
+    if(motivo === 'jvmcfg'){
+        scFalloArranque(SC_ERR.JAVA_ROTO, Lang.queryJS('landing.launch.javaCfgMissing'), err, false,
+            { pista, repararJava: true })
+        return
+    }
     if(!repetido){
         // Informe y aviso anónimo como siempre, pero sin diálogo: se arregla solo.
         scFalloArranque(SC_ERR.JAVA_ROTO, Lang.queryJS('landing.launch.errJavaRoto'), err, false, { pista })
         toggleOverlay(false)
         ScJava.anotarReparacion(dirLauncher)
-        if(await scRepararJava()){
-            loggerLanding.warn(`[SC-10] Java roto (${motivo}, ${pista.f}): reparado solo, se relanza.`)
-            if(typeof scMostrarAviso === 'function'){
-                scMostrarAviso({
-                    clave: 'java-reparado',
-                    kicker: Lang.queryJS('landing.launch.javaAutoKicker'),
-                    titulo: Lang.queryJS('landing.launch.javaAutoTitulo'),
-                    texto: Lang.queryJS('landing.launch.javaAutoTexto')
-                })
-            }
-            document.getElementById('launch_button').click()
-            return
+        if(pista.f === 'sistema'){
+            ScJava.vetar(dirLauncher, exe)
         }
-        // No se dejó quitar ni apartar: se cae al aviso con el antivirus de abajo.
+        if(await scRecuperarJava(true)){
+            document.getElementById('launch_button').click()
+        }
+        return
     } else {
         scFalloArranque(SC_ERR.JAVA_ROTO, Lang.queryJS('landing.launch.errJavaRotoRepetido'), err, false, { pista })
         // El aviso le sugiere el .msi de Adoptium: durante un día vale un Java del sistema,
@@ -204,11 +168,10 @@ async function scJavaRoto(motivo, err){
     }
 
     scOfrecerArreglarAntivirus({
-        // La carpeta runtime entera: al reinstalar Java se borra y se recrea.
         carpeta: require('path').join(dataDir, 'runtime'),
         intro: Lang.queryJS('landing.launch.errJavaRotoRepetido') + '<br><br>' + Lang.queryJS('landing.launch.errJavaRotoManual'),
         codigo: SC_ERR.JAVA_ROTO,
-        reparar: scRepararJava
+        repararJava: true
     })
 }
 
@@ -394,6 +357,10 @@ async function scOfrecerArreglarAntivirus(opts){
             Lang.queryJS('landing.launch.okay')
         )
         setOverlayHandler(async () => {
+            // Un bloqueo de la descarga provisional no debe borrar los demás Java.
+            if(opts.repararJava){
+                return scRecuperarJava(false)
+            }
             setOverlayContent(
                 Lang.queryJS('landing.launch.failureTitle'),
                 Lang.queryJS('landing.launch.avReparando'),

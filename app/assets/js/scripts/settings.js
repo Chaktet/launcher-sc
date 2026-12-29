@@ -43,6 +43,10 @@ bindSettingsSelect()
 
 function bindFileSelectors(){
     for(let ele of document.getElementsByClassName('settingsFileSelButton')){
+        if(ele.id === 'scJavaAgain'){
+            ele.onclick = () => scConfirmarDescargaJava()
+            continue
+        }
         
         ele.onclick = async e => {
             const isJavaExecSel = ele.id === 'settingsJavaExecSel'
@@ -1490,11 +1494,15 @@ async function populateJavaExecDetails(execPath){
 
     const details = await validateSelectedJvm(ensureJavaDirIsRoot(execPath), server.effectiveJavaOptions.supported)
 
-    if(details != null) {
-        settingsJavaExecDetails.innerHTML = Lang.queryJS('settings.java.selectedJava', { version: details.semverStr, vendor: details.vendor })
-    } else {
-        settingsJavaExecDetails.innerHTML = Lang.queryJS('settings.java.invalidSelection')
+    if(settingsJavaExecVal.value === execPath){
+        scMostrarJavaElegido(details)
     }
+}
+
+function scMostrarJavaElegido(details){
+    settingsJavaExecDetails.textContent = details != null
+        ? Lang.queryJS('settings.java.selectedJava', { version: details.semverStr, vendor: details.vendor })
+        : Lang.queryJS('settings.java.invalidSelection')
 }
 
 function populateJavaReqDesc(server) {

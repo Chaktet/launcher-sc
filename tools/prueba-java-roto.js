@@ -68,6 +68,18 @@ for(const [txt, esperado] of casos){
 ok(ScJava.esFalloDeMemoriaAlArrancar('Error occurred during initialization of VM\nCould not reserve enough space for 4194304KB object heap'), 'reserva de heap = memoria')
 ok(!ScJava.esFalloDeMemoriaAlArrancar('tzdb.dat'), 'tzdb no es memoria')
 
+for(const message of [
+    'Error: could not open jdk-21.0.12.1+1-jre|lib|jvm.cfg',
+    'Error: could not open C:\\Users\\A B\\runtime\\jdk-21\\lib\\jvm.cfg',
+    'Could not open "/opt/JDK 21/lib/jvm.cfg"',
+    "Error: could not open 'jvm.cfg'"
+]){
+    ok(ScJava.motivoJavaRoto(message) === 'jvmcfg', 'Recognize JVM configuration errors including unquoted paths')
+}
+for(const message of ['could not open x\njdk/lib/jvm.cfg', 'could not open /mod/jvm.cfg.bak', 'could not open fakejvm.cfg', 'Could not open world.dat']){
+    ok(ScJava.motivoJavaRoto(message) == null, 'Do not misclassify a mod or another file')
+}
+
 // --- Variables de Java del sistema (ZIP de soporte del 28-10: _JAVA_OPTIONS=-Xmx512M) ---
 const ent = ScJava.entornoSinOpcionesJava({ Path: 'p', _JAVA_OPTIONS: '-Xmx512M', java_tool_options: 'a', JDK_JAVA_OPTIONS: 'b', OTRA: 'c' })
 ok(ent.quitadas.length === 3 && ent.env.Path === 'p' && ent.env.OTRA === 'c' && !('_JAVA_OPTIONS' in ent.env),
@@ -110,7 +122,117 @@ const guard = rutas => ({
     javaExecFromRoot: exeDe
 })
 
+// Ejecuta en memoria los dos diálogos reales. No se toca el portapapeles,
+// el navegador, la seguridad de Windows ni una instalación real de Java.
+async function testBlockedJava(external){
+    const vm = require('vm')
+    const data = path.join(base, 'blocked')
+    const folder = path.join(data, 'runtime', process.arch)
+    const versionName = 'jdk-21.0.12.1+1-jre'
+    const original = crearJava(path.join(folder, versionName))
+    const other = crearJava(path.join(folder, 'jdk-21-older'))
+    const marker = path.join(original, 'preserved')
+    fs.writeFileSync(marker, 'old')
+    let active = external, broken = true, attempts = 0, action, message, fail, launches = 0
+    const button = { style: { setProperty(){}, removeProperty(){} }, setAttribute(){}, removeAttribute(){} }
+    const page = vm.createContext({
+        require: name => name === 'electron' ? { clipboard: { writeText(){} } } : require(name),
+        process: { platform: 'win32', arch: process.arch }, setTimeout, clearTimeout, setInterval, clearInterval,
+        ConfigManager: {
+            getDataDirectory: () => data, getLauncherDirectory: () => data, getSelectedServer: () => 'test',
+            getJavaExecutable: () => active, setJavaExecutable: (_id, exe) => { active = exe }, save(){}
+        },
+        DistroAPI: { getDistribution: async () => ({ getServerById: () => ({ effectiveJavaOptions: { suggestedMajor: 21 } }) }) },
+        ScJava, JavaGuardSc: { javaExecFromRoot: exeDe },
+        scComprobandoJugar: false, scComprobandoReparar: false, proc: null,
+        scOcupado: () => false, scAvisarJuegoPrevioAbierto: async () => false, scHayEspacioPara: () => true,
+        remote: { getCurrentWindow: () => ({ setProgressBar(){} }) },
+        document: { getElementById: () => button }, Lang: { queryJS: key => key }, settingsJavaExecVal: {},
+        loggerLanding: { info(){}, warn(){}, error(){} }, scMostrarJavaElegido(){},
+        scFalloArranque: code => { fail = code }, scAntivirusId: () => '', sc$escapeHtml: text => text,
+        setOverlayContent: (_t, _d, c) => { message = c }, setOverlayHandler: fn => { action = fn },
+        setDismissHandler(){}, toggleOverlay(){}, toggleLaunchArea(){}, setLaunchDetails(){}, setLaunchPercentage(){},
+        setDownloadPercentage(){}, scDlInicio(){}, scDlFin(){}, dlAsync: async () => { launches++ },
+        downloadFile: async (_u, _p, progress) => { attempts++; progress({ transferred: 20 }) },
+        validateLocalFile: async () => true, validateSelectedJvm: async () => ({}), ensureJavaDirIsRoot: p => p,
+        extractJdk: async file => exeDe(crearJava(path.join(path.dirname(file), versionName), broken ? ['lib/tzdb.dat'] : []))
+    })
+    for(const script of ['scfallos.js', 'scdescargajava.js']){
+        vm.runInContext(fs.readFileSync(path.join(__dirname, '../app/assets/js/scripts', script), 'utf8'), page, { filename: script })
+    }
+    page.scDetectarAntivirus = async () => null
+    page.scAbrirSeguridadWindows = () => {}
+    page.scJavaDesdeCdn = async (_major, work) => ({ path: path.join(work, 'runtime', process.arch, 'java.zip'), size: 20 })
+    await page.scRecuperarJava(false)
+    ok(fail === 'SC-14' && attempts === 1 && active === external, 'A blocked extraction does not replace the external selection')
+    ok(message === 'landing.launch.avAbrirDefender', 'The blocked runtime has an assistance action')
+    await action()
+    ok(message === 'landing.launch.avYaPuesta', 'The help path reaches manual recovery')
+    // La nueva descarga también puede fallar. Se mantienen ambas carpetas incluso después de la ayuda.
+    await action()
+    ok(fs.existsSync(marker) && fs.existsSync(exeDe(other)) && active === external, 'Retry failure preserves old Java, sibling and external selection')
+    ok(!ScJava.estaVetado(data, external) && attempts === 2 && launches === 0, 'Retry never blacklists an unrelated JRE or starts the game')
+    broken = false
+    await action()
+    await action()
+    ok(attempts === 3 && launches === 0 && active === exeDe(original) && !fs.existsSync(marker), 'Retry installs and selects only the validated replacement')
+    ok(!ScJava.estaVetado(data, external) && fs.existsSync(external) && fs.existsSync(exeDe(other)), 'Other Java installations survive recovery')
+    ok(!button.disabled && !page.scComprobandoReparar, 'Manual download releases both controls')
+}
+
 ;(async () => {
+    await testBlockedJava(exeDe(sistemaBueno))
+    const { strict: assert } = require('assert')
+    const isolated = path.join(base, 'java replacement')
+    const managed = path.join(isolated, 'runtime', process.arch)
+    const name = 'jdk-21.0.12.1+1-jre'
+    const current = crearJava(path.join(managed, name), ['lib/jvm.cfg'])
+    const sibling = crearJava(path.join(managed, 'unrelated'))
+    const check = path.join(current, 'lib', 'jvm.cfg')
+    const previous = path.join(current, 'previous')
+    fs.writeFileSync(previous, 'old')
+    const elsewhere = path.join(sistemaBueno, 'lib', 'jvm.cfg')
+    let probes = 0
+    const fake = guard(() => [current])
+    fake.validateSelectedJvm = async () => { probes++; return null }
+    fake.resolveJvmSettings = async roots => {
+        probes += roots.filter(p => p === current).length
+        return {}
+    }
+    ok(ScJava.needsRepair(exeDe(current), isolated, fake), 'Reparar archivos detects missing jvm.cfg')
+    ok(!ScJava.needsRepair(null, path.join(base, 'clean'), fake), 'Do not force Java on an unused profile')
+    ok(!ScJava.needsRepair(exeDe(sibling), isolated, fake), 'No transfer for a healthy runtime')
+    await ScJava.validateSelectedJvm(current, '>=21 <22', fake)
+    await ScJava.elegir(isolated, dirLauncher, '>=21 <22', fake, true)
+    ok(probes === 0, 'A rejected Java is never run by a settings or discovery probe')
+    const make = async tmp => exeDe(crearJava(path.join(tmp, 'runtime', process.arch, name)))
+    await assert.rejects(ScJava.installRuntime(isolated, fake, async () => { throw new Error('offline') }), /offline/)
+    await assert.rejects(ScJava.installRuntime(isolated, fake, async () => exeDe(sistemaBueno)), /Invalid Java archive root/)
+    await assert.rejects(ScJava.installRuntime(isolated, fake, async tmp => {
+        const exe = await make(tmp)
+        fs.truncateSync(path.join(path.dirname(exe), '..', 'lib', 'jvm.cfg'), 0)
+        return exe
+    }), /Incomplete Java installation/)
+    ok(await ScJava.installRuntime(isolated, fake, async () => null) === null, 'Cancelling leaves the installation alone')
+    ok(fs.readFileSync(previous, 'utf8') === 'old' && !fs.existsSync(check), 'An interrupted or damaged download leaves the old copy in place')
+    fs.mkdirSync(check)
+    ok(ScJava.faltanEsenciales(exeDe(current)).includes('lib/jvm.cfg'), 'A directory is not a readable JVM configuration')
+    const rename = fs.renameSync
+    try {
+        fs.renameSync = (source, dest) => {
+            if(dest === current && path.basename(source) === name) throw new Error('locked')
+            return rename(source, dest)
+        }
+        await assert.rejects(ScJava.installRuntime(isolated, fake, make), /locked/)
+    } finally {
+        fs.renameSync = rename
+    }
+    ok(fs.readFileSync(previous, 'utf8') === 'old', 'Failed install rolls the previous copy back')
+    const updated = await ScJava.installRuntime(isolated, fake, make)
+    ok(updated === exeDe(current) && !ScJava.faltanEsenciales(updated).length && !fs.existsSync(previous), 'A valid runtime replaces only that version')
+    ok(fs.readFileSync(elsewhere, 'utf8') === 'x' && fs.existsSync(exeDe(sibling)), 'External Java and other managed versions survive')
+    ok(!fs.readdirSync(path.join(isolated, 'runtime')).some(item => item.startsWith('.sc-java-')), 'No temporary folders left after failure, rollback or success')
+
     const settings = Object.fromEntries(['amd64', 'x86_64', 'x64', 'arm64', 'aarch64', 'x86', 'unknown']
         .map(cpu => [cpu, { 'os.arch': cpu }]))
     for(const os of ['darwin', 'linux']){
@@ -178,9 +300,12 @@ const guard = rutas => ({
     ok(ScJava.reparacionReciente(dirLauncher) === true, 'tras reparar: la siguiente es repetida')
     ok(ScJava.reparacionReciente(dirLauncher, Date.now() + 3 * 3600 * 1000) === false, 'pasadas 3 h ya no cuenta como repetida')
 
-    // quitarRuntime
-    crearJava(path.join(dataDir, 'runtime', process.arch, 'jdk-21'))
-    ok(ScJava.quitarRuntime(dataDir) === true && !fs.existsSync(path.join(dataDir, 'runtime')), 'quitarRuntime borra runtime')
+    const damaged = path.join(base, 'profile without a selection')
+    const incomplete = crearJava(path.join(damaged, 'runtime', process.arch, 'jdk-21'), ['bin/java', 'bin/javaw.exe'])
+    ok(ScJava.needsRepair(null, damaged, fake), 'A managed version with a missing executable is repairable without a selected path')
+    ok(fs.existsSync(incomplete), 'The inventory never modifies runtimes')
+    crearJava(path.join(damaged, 'runtime', process.arch, 'jdk-21-healthy'))
+    ok(!ScJava.needsRepair(null, damaged, fake), 'A healthy shared copy avoids another download')
     fs.mkdirSync(path.join(dataDir, 'runtime-roto-123'), { recursive: true })
     ScJava.limpiarApartados(dataDir)
     ok(!fs.existsSync(path.join(dataDir, 'runtime-roto-123')), 'limpiarApartados borra runtime-roto-*')

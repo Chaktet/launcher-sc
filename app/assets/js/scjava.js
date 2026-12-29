@@ -151,7 +151,21 @@ function faltanEsenciales(exe, plataforma = process.platform){
             'lib/modules', 'lib/tzdb.dat', 'lib/jvm.cfg']
     return lista.filter(rel => {
         try {
-            return !(fs.statSync(path.join(home, ...rel.split('/'))).size > 0)
+            const file = path.join(home, ...rel.split('/'))
+            const stat = fs.statSync(file)
+            if(!stat.isFile() || !stat.size){
+                return true
+            }
+            // En Windows un fichero bloqueado puede tener tamaño, pero javaw no puede leerlo.
+            if(rel === 'lib/jvm.cfg'){
+                const fd = fs.openSync(file, 'r')
+                try {
+                    return fs.readSync(fd, Buffer.alloc(1), 0, 1, 0) !== 1
+                } finally {
+                    fs.closeSync(fd)
+                }
+            }
+            return false
         } catch(_e){
             return true
         }
@@ -173,7 +187,7 @@ function motivoJavaRoto(txt){
     if(/tzdb\.dat|Unable to load TZDB time-zone rules/.test(t)){
         return 'tzdb'
     }
-    if(/could not open [`'"][^\n]*jvm\.cfg/i.test(t)){
+    if(/\bcould not open[ \t]+(?:[^\r\n]*[\\/|]|[`'"]?)jvm\.cfg(?=[`'"\s]|$)/i.test(t)){
         return 'jvmcfg'
     }
     // Solo los mensajes del lanzador de Java al no encontrar la JVM: «jvm.dll» a secas sale
@@ -249,28 +263,6 @@ function reparacionReciente(dirLauncher, ahora = Date.now()){
     return leerEstado(dirLauncher).reparaciones.some(t => ahora - t < VENTANA_REPETIDO)
 }
 
-/**
- * Quita NUESTRO runtime para que se baje de cero. Si no se deja borrar (un java.exe colgado,
- * el antivirus escaneándolo: EBUSY/EPERM) se aparta con otro nombre, que se limpia en el
- * siguiente arranque del launcher: así la descarga nueva nunca se mezcla con lo roto.
- *
- * @returns {boolean} true si <datos>/runtime ya no existe.
- */
-function quitarRuntime(dataDir){
-    const runtime = path.join(dataDir, 'runtime')
-    try {
-        fs.rmSync(runtime, { recursive: true, force: true })
-    } catch(e){
-        logger.warn('No se pudo borrar runtime; se aparta con otro nombre.', e)
-        try {
-            fs.renameSync(runtime, path.join(dataDir, `runtime-roto-${Date.now()}`))
-        } catch(e2){
-            logger.error('Tampoco se pudo apartar runtime.', e2)
-        }
-    }
-    return !fs.existsSync(runtime)
-}
-
 /** Borra las carpetas runtime-roto-* que quedaron de una reparación anterior. */
 function limpiarApartados(dataDir){
     try {
@@ -296,7 +288,89 @@ function compatibleSettings(settings, platform = process.platform, arch = proces
         .map(([root, jvm]) => [root, { ...jvm, 'os.arch': aliases[0] }]))
 }
 
+// La copia que funciona se conserva hasta validar la descarga nueva. Solo sustituimos
+// la carpeta de esa versión en runtime, nunca el Java del sistema ni otros perfiles.
+async function installRuntime(dataDir, guard, prepare){
+    const data = path.resolve(dataDir)
+    const runtime = path.join(data, 'runtime')
+    await fs.promises.mkdir(runtime, { recursive: true })
+    if(fs.lstatSync(runtime).isSymbolicLink()){
+        throw new Error('Invalid Java runtime directory')
+    }
+    const work = await fs.promises.mkdtemp(path.join(runtime, '.sc-java-'))
+    let preserve = false
+    try {
+        const exe = await prepare(work)
+        if(!exe){
+            return null
+        }
+        const source = path.join(work, 'runtime', process.arch)
+        const name = path.relative(source, exe).split(path.sep)[0]
+        if(!/^[a-z0-9][a-z0-9._+-]*$/i.test(name)){
+            throw new Error('Invalid Java archive root')
+        }
+        const extracted = path.join(source, name)
+        const managed = path.join(runtime, process.arch)
+        const dest = path.join(managed, name)
+        if(normalizar(guard.javaExecFromRoot(extracted)) !== normalizar(exe) || faltanEsenciales(exe).length){
+            throw new Error('Incomplete Java installation')
+        }
+        for(const folder of [runtime, managed, extracted, dest]){
+            if(!fs.existsSync(folder)){
+                continue
+            }
+            const entry = fs.lstatSync(folder)
+            if(!entry.isDirectory() || entry.isSymbolicLink()){
+                throw new Error('Invalid Java installation directory')
+            }
+        }
+        await fs.promises.mkdir(managed, { recursive: true })
+        const backup = path.join(work, 'previous')
+        const replace = fs.existsSync(dest)
+        if(replace){
+            fs.renameSync(dest, backup)
+            preserve = true
+        }
+        try {
+            fs.renameSync(extracted, dest)
+        } catch(err){
+            if(replace){
+                fs.renameSync(backup, dest)
+                preserve = false
+            }
+            throw err
+        }
+        preserve = false
+        return guard.javaExecFromRoot(dest)
+    } finally {
+        if(!preserve){
+            await fs.promises.rm(work, { recursive: true, force: true }).catch(e => logger.warn('Java staging cleanup', e))
+        }
+    }
+}
+
+function needsRepair(exe, dataDir, guard){
+    if(exe){
+        return faltanEsenciales(exe).length > 0
+    }
+    // En otro perfil puede faltar la ruta guardada y también javaw.exe. Se inventarían
+    // las carpetas instaladas, no solo los ejecutables que JavaGuard podría lanzar.
+    const dir = path.join(dataDir, 'runtime', process.arch)
+    if(!fs.existsSync(dir)){
+        return false
+    }
+    const local = fs.readdirSync(dir, { withFileTypes: true })
+        .filter(entry => entry.isDirectory())
+        .map(entry => path.join(dir, entry.name))
+        .filter(root => /^(jdk|jre)[-\d]/i.test(path.basename(root)) || fs.existsSync(path.join(root, 'release'))
+            || fs.existsSync(guard.javaExecFromRoot(root)))
+    return local.length > 0 && local.every(root => faltanEsenciales(guard.javaExecFromRoot(root)).length > 0)
+}
+
 async function validateSelectedJvm(root, range, guard = require('helios-core/java')){
+    if(!root || faltanEsenciales(guard.javaExecFromRoot(root)).length){
+        return null
+    }
     if(process.platform === 'win32'){
         return guard.validateSelectedJvm(root, range)
     }
@@ -363,7 +437,15 @@ function rutasPropias(dataDir, javaGuard){
 
 /** Las que arrancan, están enteras y no están vetadas; la mejor primero. */
 async function aptosDe(rutas, dirLauncher, rango, javaGuard){
-    const ajustes = await javaGuard.resolveJvmSettings(rutas)
+    // JavaGuard ejecuta cada candidato. Descartamos el Java roto antes de la sonda.
+    const complete = rutas.filter(root => {
+        const exe = javaGuard.javaExecFromRoot(root)
+        return !estaVetado(dirLauncher, exe) && faltanEsenciales(exe).length === 0
+    })
+    if(!complete.length){
+        return []
+    }
+    const ajustes = await javaGuard.resolveJvmSettings(complete)
     const aptos = javaGuard.filterApplicableJavaPaths(compatibleSettings(ajustes), rango)
         .filter(d => {
             const exe = javaGuard.javaExecFromRoot(d.path)
@@ -438,6 +520,8 @@ module.exports = {
     pinMacFreeType,
     compatibleSettings,
     validateSelectedJvm,
+    installRuntime,
+    needsRepair,
     entornoSinOpcionesJava,
     esPropio,
     faltanEsenciales,
@@ -449,7 +533,6 @@ module.exports = {
     reparacionReciente,
     marcarPropioBloqueado,
     propioBloqueadoReciente,
-    quitarRuntime,
     limpiarApartados,
     elegir,
     MAC_VIEJO,

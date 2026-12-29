@@ -204,7 +204,8 @@ document.getElementById('launch_button').addEventListener('click', async e => {
     }
     // La comprobación del juego abierto es asíncrona (consulta a Windows en segundo
     // plano): sin esta guarda, un doble clic en ese rato lanzaba dos arranques.
-    if(scComprobandoJugar){
+    if(scComprobandoJugar || (typeof scComprobandoReparar !== 'undefined' && scComprobandoReparar)
+        || (typeof scInstalandoJava !== 'undefined' && scInstalandoJava)){
         return
     }
     // 1.16.0: con una actualización del launcher pendiente no se juega (scpuerta.js).
@@ -257,7 +258,7 @@ document.getElementById('launch_button').addEventListener('click', async e => {
                 if(ScJava.esPropio(jExe, ConfigManager.getDataDirectory())){
                     // Solo para contar cuántos lo necesitan; al jugador no le sale error.
                     scEnviarAvisoError(SC_ERR.JAVA_ROTO, null, { x: 'previo', f: 'propio' })
-                    await scRepararJava()
+                    // El escaneo omite el Java incompleto. Se conserva hasta que haya una copia válida.
                 } else {
                     ConfigManager.setJavaExecutable(ConfigManager.getSelectedServer(), null)
                     ConfigManager.save()

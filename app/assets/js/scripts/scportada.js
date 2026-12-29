@@ -109,6 +109,20 @@ document.getElementById('sc2Repair').addEventListener('click', async e => {
         if(await scAvisarJuegoPrevioAbierto()){
             return
         }
+        const id = ConfigManager.getSelectedServer()
+        if(ScJava.needsRepair(ConfigManager.getJavaExecutable(id), ConfigManager.getDataDirectory(), JavaGuardSc)){
+            toggleLaunchArea(true)
+            setLaunchDetails(Lang.queryJS('landing.launch.javaReplacing'))
+            setLaunchPercentage(0)
+            const server = (await DistroAPI.getDistribution()).getServerById(id)
+            if(!await downloadJava(server.effectiveJavaOptions, false)){
+                toggleLaunchArea(false)
+                return
+            }
+        }
+    } catch(err){
+        scFalloArranque(SC_ERR.JAVA, Lang.queryJS('landing.launch.errJava'), err, false, { repararJava: true })
+        return
     } finally {
         scComprobandoReparar = false
     }

@@ -1781,6 +1781,44 @@ body::before {
 }
 .settingsMemoryStatusTitle { font-size: 14px !important; color: var(--pk-ink) !important; }
 .settingsMemoryStatusValue { font-size: 24px !important; font-weight: 700 !important; color: var(--pk-ink) !important; }
+#scJavaHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 6px;
+}
+#scJavaAgain {
+    min-width: 242px;
+    min-height: 44px;
+}
+#overlayContent:has(#scJavaCopy) #overlayDismiss { min-width: 110px !important; }
+#scJavaCopy {
+    padding: 6px 10px;
+    margin-left: 8px;
+    border: 0;
+    background: none;
+    color: var(--pk-blue-deep);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+#overlayActionContainer #overlayAcknowledge[aria-busy="true"] {
+    flex: 1;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--pk-ink) !important;
+    background: linear-gradient(90deg, var(--pk-blue-deep) var(--sc-java-pct, 0%), var(--pk-tab) 0)
+        left bottom / 100% 8px no-repeat !important;
+    padding: 0 0 12px !important;
+    border: none !important;
+    box-shadow: none !important;
+    clip-path: none;
+}
 #settingsJavaExecDetails { font-size: 14px !important; color: var(--pk-muted) !important; }
 #settingsDataDirTitle { font-size: 18px !important; font-weight: 700 !important; color: var(--pk-ink) !important; }
 #settingsContainer .settingsFileSelDesc, #settingsJVMOptsDesc { font-size: 14px !important; line-height: 21px !important; color: var(--pk-muted) !important; }

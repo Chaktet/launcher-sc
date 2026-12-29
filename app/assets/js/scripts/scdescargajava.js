@@ -54,7 +54,7 @@ async function asyncSystemScan(effectiveJavaOptions, launchAfter = true){
                 return
             }
             toggleLaunchArea(false)
-            scFalloArranque(SC_ERR.JAVA, Lang.queryJS('landing.launch.errJava'), err)
+            scFalloArranque(SC_ERR.JAVA, Lang.queryJS('landing.launch.errJava'), err, false, { repararJava: true })
         }
     } else {
         // Java installation found, use this to launch the game.
@@ -112,9 +112,112 @@ async function scJavaDesdeCdn(major, dataDir){
         path: require('path').join(dataDir, 'runtime', process.arch, info.name)
     }
 }
-async function downloadJava(effectiveJavaOptions, launchAfter = true) {
+// Los fallos de javaw pueden salir en una ventana nativa que no deja texto en el
+// registro. El mismo botón está siempre disponible en Ajustes > Java.
+function scConfirmarDescargaJava(){
+    setOverlayContent(
+        Lang.queryJS('landing.launch.repararJava'),
+        Lang.queryJS('landing.launch.javaReplaceInfo'),
+        Lang.queryJS('landing.launch.javaDownload'),
+        Lang.queryJS('landing.sc2.reinstallNo')
+    )
+    setOverlayHandler(() => scRecuperarJava(false))
+    setDismissHandler(() => toggleOverlay(false))
+    toggleOverlay(true, true)
+}
 
+async function scRecuperarJava(relaunch){
+    if(scComprobandoReparar || scComprobandoJugar || scInstalandoJava){
+        return
+    }
+    if(scOcupado()){
+        scAvisoReinstalar(Lang.queryJS('landing.sc2.busy'))
+        return
+    }
+    scComprobandoReparar = true
+    const action = document.getElementById('overlayAcknowledge')
+    try {
+        setOverlayHandler(() => {})
+        setDismissHandler(() => {})
+        action.disabled = true
+        action.setAttribute('aria-busy', 'true')
+        if(await scAvisarJuegoPrevioAbierto()){
+            return
+        }
+        const title = Lang.queryJS('landing.launch.repararJava')
+        setOverlayContent(title, Lang.queryJS(relaunch ? 'landing.launch.javaAutoTexto' : 'landing.launch.javaReplacing'), '0 %')
+        action.style.setProperty('--sc-java-pct', '0%')
+        toggleOverlay(true)
+        toggleLaunchArea(true)
+        setLaunchPercentage(0)
+        const server = (await DistroAPI.getDistribution()).getServerById(ConfigManager.getSelectedServer())
+        const ok = await downloadJava(server.effectiveJavaOptions, false, percent => {
+            action.style.setProperty('--sc-java-pct', percent + '%')
+            action.textContent = percent < 100 ? percent + ' %' : Lang.queryJS('landing.launch.javaChecking')
+        })
+        if(ok && relaunch){
+            toggleOverlay(false)
+            return true
+        }
+        if(ok){
+            setOverlayContent(title, Lang.queryJS('landing.launch.javaReady'), Lang.queryJS('landing.launch.okay'))
+            setOverlayHandler(() => toggleOverlay(false))
+            setDismissHandler(null)
+            toggleOverlay(true)
+        }
+    } catch(err){
+        scFalloArranque(SC_ERR.JAVA, Lang.queryJS('landing.launch.errJava'), err, false, { repararJava: true })
+    } finally {
+        action.style.removeProperty('--sc-java-pct')
+        action.removeAttribute('aria-busy')
+        action.disabled = false
+        remote.getCurrentWindow().setProgressBar(-1)
+        toggleLaunchArea(false)
+        scComprobandoReparar = false
+    }
+}
+
+let scInstalandoJava = false
+
+async function downloadJava(effectiveJavaOptions, launchAfter = true, progress = null){
+    if(scInstalandoJava){
+        return false
+    }
+    scInstalandoJava = true
     const dataDir = ConfigManager.getDataDirectory()
+    const server = ConfigManager.getSelectedServer()
+    try {
+        let verified
+        const exe = await ScJava.installRuntime(dataDir, JavaGuardSc, async work => {
+            verified = await scExtraerJava(effectiveJavaOptions, work, progress)
+            if(!verified || await scAvisarJuegoPrevioAbierto()){
+                return null
+            }
+            if(server !== ConfigManager.getSelectedServer() || dataDir !== ConfigManager.getDataDirectory() || proc != null){
+                throw new Error('The active installation changed during Java repair')
+            }
+            return verified.exe
+        })
+        if(!exe){
+            return false
+        }
+        ConfigManager.setJavaExecutable(server, exe)
+        ConfigManager.save()
+        settingsJavaExecVal.value = exe
+        scMostrarJavaElegido(verified.details)
+        setLaunchDetails(Lang.queryJS('landing.downloadJava.javaInstalled'))
+    } finally {
+        scInstalandoJava = false
+    }
+    // El ejecutable ya está verificado. Un segundo escaneo podía elegir otro Java
+    // y una desaparición entre comprobaciones iniciaba descargas sin límite.
+    if(launchAfter){
+        await dlAsync()
+    }
+    return true
+}
+
+async function scExtraerJava(effectiveJavaOptions, dataDir, progress){
     // macOS 10.15: el Java más nuevo pide macOS 11; siempre el Temurin 21.0.9 (scjava.js).
     const adoptium = () => ScJava.MAC_VIEJO
         ? ScJava.javaMacViejo(dataDir)
@@ -141,7 +244,11 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
         try {
             await downloadFile(a.url, a.path, ({ transferred }) => {
                 received = transferred
-                setDownloadPercentage(Math.trunc((transferred/a.size)*100))
+                const percent = Math.min(100, Math.trunc((transferred/a.size)*100))
+                setDownloadPercentage(percent)
+                if(progress){
+                    progress(percent)
+                }
             })
         } finally {
             scDlFin()
@@ -168,6 +275,9 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
     }
     loggerLanding.info(`Java descargado desde ${desdeCdn ? 'nuestro servidor' : 'Adoptium'}: ${asset.id}`)
     setDownloadPercentage(100)
+    if(progress){
+        progress(100)
+    }
 
     if(received != asset.size) {
         loggerLanding.warn(`Java Download: Expected ${asset.size} bytes but received ${received}`)
@@ -214,36 +324,28 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
         remote.getCurrentWindow().setProgressBar(-1)
     }
 
-    // ⚠ Comprobar que el Java recién instalado ARRANCA de verdad, antes de volver
-    // a escanear. discoverBestJvmInstallation no mira los ficheros: EJECUTA cada
-    // candidato y descarta en silencio el que no responde, devolviendo null igual
-    // que si no hubiera Java. Resultado: se ofrecía otra vez "Instalar Java", el
-    // jugador aceptaba, se instalaba bien, y vuelta a empezar — un bucle sin
-    // ningún mensaje ni código de error. Pasa cuando el antivirus pone en
-    // cuarentena el java.exe recién extraído, que es lo habitual.
-    const validado = await validateSelectedJvm(ensureJavaDirIsRoot(newJavaExec), effectiveJavaOptions.supported)
-    // java -version arranca aunque falte tzdb.dat: sin mirar los ficheros, un Java recién
-    // mordido por el antivirus pasaba y el juego moría luego con SC-10 (1.17.11).
-    const faltanTrasExtraer = ScJava.faltanEsenciales(newJavaExec)
-    if(validado == null || faltanTrasExtraer.length > 0){
-        // Por qué no arranca, para el aviso (1.17.9): el SC-14 llegaba sin nada y no se
-        // sabía si era el antivirus, Windows o el procesador.
-        // En paralelo con la detección del antivirus, que el diálogo de abajo usa igual
-        // (queda en scAvCache): así el aviso dice también qué antivirus había.
-        let [sonda] = await Promise.all([scSondaJava(newJavaExec), scDetectarAntivirus().catch(() => null)])
-        if(validado != null){
-            sonda = 'faltan-' + require('path').basename(faltanTrasExtraer[0])
-        }
+    // javaw puede abrir su propio error antes de que el launcher pueda ayudar.
+    const missing = ScJava.faltanEsenciales(newJavaExec)
+    if(missing.includes('lib/jvm.cfg')){
+        scFalloArranque(SC_ERR.JAVA_BLOQUEADO, Lang.queryJS('landing.launch.javaCfgMissing'),
+            new Error('Missing lib/jvm.cfg after extraction'), false, { repararJava: true, pista: { x: 'faltan-jvm.cfg' } })
+        return null
+    }
+    const validado = missing.length ? null
+        : await validateSelectedJvm(ensureJavaDirIsRoot(newJavaExec), effectiveJavaOptions.supported)
+    if(validado == null){
+        const sonda = missing.length ? 'faltan-' + require('path').basename(missing[0]) : await scSondaJava(newJavaExec)
+        const runtime = require('path').join(ConfigManager.getDataDirectory(), 'runtime')
         // Desde ahora y durante un día vale un Java del sistema: así el .msi de Adoptium que
         // se le sugiere funciona en el siguiente JUGAR en vez de volver a bajar el nuestro.
         ScJava.marcarPropioBloqueado(ConfigManager.getLauncherDirectory())
-        loggerLanding.error(`Java instalado en ${newJavaExec} pero no se puede ejecutar (${sonda}).`)
+        loggerLanding.error(`Java descargado para ${runtime} pero no se puede ejecutar (${sonda}).`)
         toggleLaunchArea(false)
         // Primero el diálogo básico, que además guarda el informe de soporte...
         scFalloArranque(
             SC_ERR.JAVA_BLOQUEADO,
-            Lang.queryJS('landing.launch.errJavaBloqueado').replace('{ruta}', sc$escapeHtml(newJavaExec)),
-            new Error(`JVM extraído pero no validable: ${newJavaExec} (${sonda})`),
+            Lang.queryJS('landing.launch.errJavaBloqueado').replace('{ruta}', sc$escapeHtml(runtime)),
+            new Error(`JVM extraído pero no validable: ${runtime} (${sonda})`),
             false,
             { pista: { x: sonda, q: scAntivirusId(scAvCache) } }
         )
@@ -251,27 +353,13 @@ async function downloadJava(effectiveJavaOptions, launchAfter = true) {
         // por uno que ofrece hacerlo por él. Sin await: si la detección tarda,
         // el jugador ya tiene delante el aviso útil.
         scOfrecerArreglarAntivirus({
-            // Se excluye la carpeta 'runtime' entera, no el .exe: al reinstalar
-            // Java se borra y se recrea, y una exclusión sobre un fichero que ya
-            // no existe no sirve de nada.
-            carpeta: require('path').join(ConfigManager.getDataDirectory(), 'runtime'),
+            carpeta: runtime,
             intro: Lang.queryJS('landing.launch.avIntro'),
             codigo: SC_ERR.JAVA_BLOQUEADO,
-            reparar: scRepararJava
+            repararJava: true
         })
         return
     }
 
-    // Extraction completed successfully.
-    ConfigManager.setJavaExecutable(ConfigManager.getSelectedServer(), newJavaExec)
-    ConfigManager.save()
-
-    setLaunchDetails(Lang.queryJS('landing.downloadJava.javaInstalled'))
-
-    // TODO Callback hell
-    // Refactor the launch functions
-    // Con await: sin él, un fallo del escaneo era un rechazo que nadie recogía y la
-    // barra de progreso se quedaba puesta. Así lo recoge el catch de quien llamó.
-    await asyncSystemScan(effectiveJavaOptions, launchAfter)
-
+    return { exe: newJavaExec, details: validado }
 }

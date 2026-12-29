@@ -660,7 +660,18 @@ function scFalloArranque(codigo, explicacion, err, reintentable = false, opcione
     // dejaban al jugador en un callejón sin salida: helios-core NO reintenta los
     // errores de estado HTTP (solo los de "el servidor no responde"), así que un
     // 503 de un segundo bastaba para tumbar el arranque sin salida posible.
-    if(reintentable){
+    if(opciones.repararJava){
+        setOverlayContent(Lang.queryJS('landing.launch.repararJava'), desc,
+            Lang.queryJS('landing.launch.javaDownload'), Lang.queryJS('landing.launch.okay'))
+        const copy = document.createElement('button')
+        copy.id = 'scJavaCopy'
+        copy.type = 'button'
+        copy.textContent = Lang.queryJS('landing.launch.copiarInforme')
+        copy.onclick = copiar
+        document.getElementById('overlayDesc').appendChild(copy)
+        setOverlayHandler(() => scRecuperarJava(false))
+        setDismissHandler(() => toggleOverlay(false))
+    } else if(reintentable){
         setOverlayContent(
             Lang.queryJS('landing.launch.failureTitle'),
             desc,
