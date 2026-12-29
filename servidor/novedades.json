@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Reta-a-la-Elite-4-y-se-el-campeon",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Reta a la Elite 4 y sé el campeón",
+      "puntos": [
+        "Qué es: cuatro rivales elegidos por los profesores para quien tenga 18 medallas en la temporada. Hay un equipo de combates individuales y otro de dobles.",
+        "Cómo se usa: en el PokéNav entra en Jugar, Gimnasios, Resumen y «Elite 4». Ahí ves quién está abierto: pulsa «Retar» en su fila y quedas en su cola. Cuando te llame, pulsa [IR] en el chat.",
+        "Puedes retarles en el orden que quieras. Si pierdes con uno, podrás volver a retarle a las 24 horas. Tus victorias valen toda la temporada.",
+        "Gana a los cuatro y serás el campeón: 5.000.000 de Pokédólares, el rol de campeón en el juego y en Discord, y un Pokémon con una skin de campeón. Eliges uno entre 19, como Charizard o Greninja.",
+        "Ojo: si ya hay campeón, sale el primero en esa misma lista y también tendrás que vencerle. Cuando abra, pulsa «Retar» en su fila. Si en 7 días no combate contigo, el título es tuyo."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Consulta-tus-apuestas-y-pausa-el-casino",
       "fecha": "2026-12-29",
       "tipo": "servidor",
