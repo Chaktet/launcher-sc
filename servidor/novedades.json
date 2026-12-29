@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-Elige-tu-ruta-de-entrenador-en-PokeNav",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Elige tu ruta de entrenador en PokéNav",
+      "puntos": [
+        "Qué es: Tienes siete rutas para elegir qué hacer hoy. En «Aventura», por ejemplo, puedes retomar la historia o preparar una mazmorra.",
+        "Cómo se usa: Abre «Hoy», entra en «Para ti» y pulsa «Rutas». Elige una y toca «Fijar ruta» para encontrarla al volver.",
+        "Pulsa «Recuerdos» para ver tus logros. Puedes cambiar de ruta en cualquier momento."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-Busca-pareja-para-una-mazmorra-o-un-encargo",
       "fecha": "2026-12-29",
       "tipo": "modpack",
