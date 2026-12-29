@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-Mira-que-ventas-cuentan-para-los-precios-del-GTS",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Mira qué ventas cuentan para los precios del GTS",
+      "puntos": [
+        "Ahora la ficha llama mediana al precio central de las ventas comparables. Las últimas ventas aparecen con su fecha.",
+        "Cómo se usa: Abre /gts, entra en «Precios» y elige un Pokémon o un objeto que ya se haya vendido. Pulsa «Muestra» para ver cuántas ventas se excluyen por repetición o por un precio atípico.",
+        "La muestra abarca 30 días aunque elijas otro período en el gráfico."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-Encuentra-cada-opcion-del-PokeNav-con-menos-vueltas",
       "fecha": "2026-12-29",
       "tipo": "modpack",
