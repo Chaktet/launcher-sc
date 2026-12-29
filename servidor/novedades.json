@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-Busca-pareja-para-una-mazmorra-o-un-encargo",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Busca pareja para una mazmorra o un encargo",
+      "puntos": [
+        "Qué es: Puedes buscar a alguien de tu región para completar un reto de mazmorra, raid, expedición u oficios. Los dos veréis el nombre y el progreso del otro.",
+        "Cómo se usa: En PokéNav, abre «Hoy», «Para ti» y «Rutas». En «Social», pulsa «Amigos» y luego «En pareja». Elige el reto y con quién quieres jugar. Pulsa «Buscar».",
+        "Empiezas con «Solo mi grupo». También puedes elegir amigos, tu clan o cualquiera de tu región. La búsqueda dura tres minutos.",
+        "Para colaborar en un oficio, entra en «Rutas», «Oficios» y «Encargos». Abre «Ver dúo» y pulsa «En pareja»."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-Mira-cuantos-faltan-para-el-proximo-minijuego",
       "fecha": "2026-12-29",
       "tipo": "modpack",
