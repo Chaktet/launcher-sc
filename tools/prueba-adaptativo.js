@@ -225,6 +225,31 @@ async function packs(){
     assert(await Zip.delta(file, () => {}, fetch))
     assert(calls.reduce((n,a) => n + a[1], 0) < MB)
     assert.equal(md5(fs.readFileSync(file.path)), file.hash)
+    // Signed mod versions use different sibling folders. Verify the output
+    // digest, preserve old versions, and ignore lookalikes and unrelated ZIPs.
+    const root = path.join('fabricmod', 'sc_menus_cliente')
+    const jar = asset(path.join(root, '2.35.0', 'sc_menus_cliente-2.35.0.jar'), next)
+    jar.url = location + '/fabricmods/required/sc-menus-cliente-2.35.0.jar?v=123'
+    assert.equal(await Zip.delta(jar, () => {}, fetch), false)
+    const prior = path.join(tmp, root, '2.34.0', 'sc_menus_cliente-2.34.0.jar')
+    fs.mkdirSync(path.dirname(prior), { recursive: true })
+    fs.writeFileSync(prior, old)
+    const before = md5(old)
+    const skip = { ...jar, url: jar.url.replace('required', 'other') }
+    assert.equal(await Zip.delta(skip, () => {}, fetch), false)
+    await assert.rejects(Zip.delta({ ...jar, hash: 'f'.repeat(32) }, () => {}, fetch))
+    assert(!fs.existsSync(jar.path))
+    const chunks = []
+    assert(await Zip.update(jar, () => {}, range(next, chunks)))
+    assert(chunks.reduce((n,c) => n + c[1], 0) < MB)
+    assert.equal(md5(fs.readFileSync(prior)), before)
+    assert.equal(md5(fs.readFileSync(jar.path)), jar.hash)
+    const ui = asset(path.join('instance', 'resourcepacks', 'Cobblemon Interface.zip'), next)
+    assert.equal(await Zip.delta(ui, () => {}, fetch), false)
+    fs.mkdirSync(path.dirname(ui.path), { recursive: true })
+    fs.writeFileSync(ui.path, old)
+    assert(await Zip.delta(ui, () => {}, fetch))
+    assert.equal(md5(fs.readFileSync(ui.path)), ui.hash)
     const corrupt = Buffer.from(next)
     corrupt.writeUInt32LE(0, next.length - 22)
     await assert.rejects(Zip.delta(file, () => {}, range(corrupt, [])))

@@ -292,10 +292,51 @@ function spans(previous, next){
     return plan
 }
 
+// SC Menus changes version folders on each release. A prior jar is only a
+// read-only source of matching records. Never use ZIP names to locate a mod.
+const VERSION = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/
+function isMenuJar(asset){
+    const version = path.basename(path.dirname(asset.path))
+    return VERSION.test(version)
+        && path.basename(asset.path) === 'sc_menus_cliente-' + version + '.jar'
+        && path.basename(path.dirname(path.dirname(asset.path))) === 'sc_menus_cliente'
+        && asset.url.split('?')[0].endsWith('/fabricmods/required/sc-menus-cliente-' + version + '.jar')
+}
+
+async function priorMenu(file){
+    const root = path.dirname(path.dirname(file))
+    const folder = fs.lstatSync(root, { throwIfNoEntry: false })
+    if(!folder?.isDirectory()){
+        return null
+    }
+    const versions = []
+    const children = await fs.promises.opendir(root)
+    let count = 0
+    for await (const item of children){
+        if(++count > 2048){
+            return null
+        }
+        if(item.isDirectory() && VERSION.test(item.name)){
+            versions.push(item.name)
+        }
+    }
+    // Some versions have already been cleaned up. Try the newest installed
+    // candidates without scanning another mod, following links or removing old files.
+    versions.sort((a,b) => b.localeCompare(a, 'en', { numeric: true }))
+    for(const version of versions.slice(0, 32)){
+        const candidate = path.join(root, version, 'sc_menus_cliente-' + version + '.jar')
+        const info = fs.lstatSync(candidate, { throwIfNoEntry: false })
+        if(info?.isFile() && info.size >= 8 * MB && info.size < 2048 * MB){
+            return candidate
+        }
+    }
+    return null
+}
+
 function canUpdate(asset){
-    return asset.algo === 'md5' && /^[a-f0-9]{32}$/i.test(asset.hash) && asset.size >= 8 * MB
-        && path.basename(asset.path) === 'SC-Pack.zip'
-        && /^https:\/\/(?:descargas|directo)\.servidorcobblemon\.es\/launcher\/servers\//.test(asset.url)
+    return resumable(asset) && asset.size >= 8 * MB && (path.basename(asset.path) === 'SC-Pack.zip'
+        || (path.basename(path.dirname(asset.path)) === 'resourcepacks' && asset.path.endsWith('.zip'))
+        || isMenuJar(asset))
 }
 
 async function delta(asset, progress, fetch = read, distribution){
@@ -309,7 +350,15 @@ async function delta(asset, progress, fetch = read, distribution){
     try {
         let base = asset.path
         let before = fs.lstatSync(base, { throwIfNoEntry: false })
-        if(!before){
+        if(!before && isMenuJar(asset)){
+            const prior = await priorMenu(asset.path)
+            if(!prior){
+                return false
+            }
+            base = prior
+            before = fs.lstatSync(base, { throwIfNoEntry: false })
+        }
+        if(!before && path.basename(asset.path) === 'SC-Pack.zip'){
             // Only the same named pack in another signed profile can seed a new instance.
             find: for(const server of distribution?.servers || []){
                 for(const mod of server.modules){
@@ -326,7 +375,7 @@ async function delta(asset, progress, fetch = read, distribution){
                 }
             }
         }
-        if(!before?.isFile() || before.size < 8 * MB){
+        if(!before?.isFile() || before.size < 8 * MB || before.size >= 2048 * MB){
             return false
         }
         source = await fs.promises.open(base, 'r')
