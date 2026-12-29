@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Menos-cierres-al-entrar-desde-movil-iPhone-y-consola",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Menos cierres al entrar desde móvil, iPhone y consola",
+      "puntos": [
+        "Arreglado: a mucha gente se le cerraba Minecraft al cargar el servidor desde iPhone, Xbox o móvil. Ahora usa bastante menos memoria y casi todos entran a la primera.",
+        "La primera descarga también es más rápida.",
+        "Si se te cerraba, cierra Minecraft del todo, ábrelo y vuelve a entrar por donde siempre.",
+        "Al escribir /tpa o /tpaccept desde móvil o consola, el juego pone una @ delante del nombre de tu amigo. Antes no lo encontraba; ahora sí.",
+        "Ojo: con 4 GB de memoria o menos todavía se puede cerrar. Si te pasa, dinos en Discord qué aparato usas."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Ya-puedes-jugar-desde-Xbox",
       "fecha": "2026-12-29",
       "tipo": "servidor",
