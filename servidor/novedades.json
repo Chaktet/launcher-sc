@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-modpack-Mira-cuantos-faltan-para-el-proximo-minijuego",
+      "fecha": "2026-12-29",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Mira cuántos faltan para el próximo minijuego",
+      "puntos": [
+        "Qué es: Cuando hay una convocatoria abierta, puedes ver cuántos jugadores están listos en toda la red y cuánto falta para empezar.",
+        "Cómo se usa: Abre «Hoy», «Para ti» y «Rutas» en PokéNav. Elige «Social» y pulsa «Juegos».",
+        "Pulsa «Juego» para abrir el minijuego anunciado. Tú decides si te apuntas."
+      ]
+    },
+    {
       "id": "2026-12-29-modpack-Ahorra-para-un-Pokemon-o-un-objeto-del-GTS",
       "fecha": "2026-12-29",
       "tipo": "modpack",
