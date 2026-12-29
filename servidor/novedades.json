@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Ya-puedes-jugar-desde-Xbox",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ya puedes jugar desde Xbox",
+      "puntos": [
+        "Qué es: las consolas Xbox ya pueden entrar a Kanto y Kalos, el mismo servidor donde juegan los de ordenador y móvil.",
+        "Cómo se usa: inicia sesión en Minecraft con tu cuenta de Microsoft. Ve a Jugar → Amigos → Agregar amigo y busca SCOBBLEMON. En un par de minutos te acepta sola.",
+        "Después vuelve a Amigos: ahí aparece el servidor y entras desde ahí. Si no sale, cierra Minecraft del todo y ábrelo otra vez.",
+        "La primera vez descarga unos 60 MB y puede tardar varios minutos. No cierres el juego aunque parezca parado.",
+        "En consola, los Pokémon con skin se ven como los de su especie, sin la skin. Tampoco salen los muebles ni los adornos en 3D.",
+        "Ojo: en PlayStation y Switch los pasos son los mismos, pero todavía nadie nos ha confirmado que funcione. Si lo pruebas, cuéntanoslo en Discord."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Ya-puedes-jugar-desde-el-movil",
       "fecha": "2026-12-29",
       "tipo": "servidor",
