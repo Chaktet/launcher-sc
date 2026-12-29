@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Consulta-tus-apuestas-y-pausa-el-casino",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Consulta tus apuestas y pausa el casino",
+      "puntos": [
+        "Qué es: Un resumen privado de los Pokédólares que has gastado y recibido en los dos casinos. Puedes consultar los últimos siete días, uno por uno.",
+        "Cómo se usa: Escribe /casino resumen y pulsa «Movimientos» para ver el detalle. Con /casino pausa eliges el plazo y confirmas si quieres dejar de apostar.",
+        "Ojo: La pausa se aplica en Kanto y Kalos. No puedes acortarla una vez confirmada. Los premios pendientes se siguen entregando."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-El-desafio-relampago-de-pesca-dice-que-peces-cuentan",
       "fecha": "2026-12-29",
       "tipo": "servidor",
