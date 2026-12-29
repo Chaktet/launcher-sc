@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Consulta-cuanto-cuesta-tu-proxima-mazmorra",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Consulta cuánto cuesta tu próxima mazmorra",
+      "puntos": [
+        "Antes de entrar, verás cuánta energía necesitas para esa partida.",
+        "Cómo se usa: Abre /dungeons y mira la pestaña «Jugar». En «Pasaporte», pulsa «Últimas partidas» para ver cómo terminó cada intento.",
+        "Si se corta tu conexión y pasan diez minutos sin que vuelvas, verás «Desconexión». Si decides salir, verás «Abandono»."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Reta-a-la-Elite-4-y-se-el-campeon",
       "fecha": "2026-12-29",
       "tipo": "servidor",
