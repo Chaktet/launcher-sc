@@ -45,6 +45,13 @@ Infra del ecosistema: `E:\cobblemon-web\infra\INFRA-MAP.md` (del 22/05/2026, ver
 
 ## Reglas duras
 
+- **Windows web downloads stay frozen at 1.17.24** (Felix, 2026-12-30). Keep both permanent
+  filenames immutable. A signature, an update release or a bandwidth saving does not authorize a
+  replacement. Never suggest rotating them to save a download. See [distribution](docs/DISTRIBUCION.md).
+- **Test the actual signed Windows installer** (2026-12-30). Before promotion, exercise a clean install
+  and upgrades from the frozen installer and previous release with stale Start and Desktop links.
+  Verify process path, version and data. After promotion, use the public updater and reopen from Start.
+  Check the update offer clears. Test low-memory windowed Java startup alongside fullscreen.
 - **Fondos del launcher: solo se publica un fondo que Felix haya validado** (Felix, 18-10-2026). El catálogo
   `launcher/fondos/fondos.json` de OVH-A tiene hoy solo **Valle Cobblemon** (`valle-2026-10`). Los fondos de
   `diseno-v*` (las rondas anteriores rechazadas) NO se publican. Para probar el selector con varios fondos, usa un
@@ -77,8 +84,7 @@ Infra del ecosistema: `E:\cobblemon-web\infra\INFRA-MAP.md` (del 22/05/2026, ver
   sitios; están listados en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 - **`options.txt` va sin hash en la distribución**: cambiarlo solo afecta a instalaciones nuevas. A
   los jugadores existentes hay que llegar con un parche desde el launcher.
-- **Prueba con dos clientes**, uno limpio y uno ya existente. Los fallos de actualización solo
-  aparecen en el segundo.
+- Test a fresh client and an existing installation for every change affecting installation or updates.
 - **El vhost de descargas es el *default server* de Apache en OVH-A**, no tiene el `ServerName` real.
   Añadir otro vhost antes que `packs.conf` rompe las descargas sin tocar nada del launcher.
 

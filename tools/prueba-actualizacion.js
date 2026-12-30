@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict')
+const { createHash } = require('node:crypto')
 const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
@@ -44,4 +45,58 @@ for(const link of ['$newStartMenuLink', '$newDesktopLink']){
     assert.ok(install.includes('!insertmacro scRefreshLink "' + link + '"'))
 }
 assert.ok(installer.includes('${FileExists} "${link}"'))
-console.log('Update marker and restart checks passed')
+
+// A signature verifies who built a file. The fixed Windows download must also
+// keep the exact original bytes across updater releases.
+const frozen = {
+    bytes: 93732760,
+    sha256: 'fcf96ab1b4fd9f2b587238410a1d994b6006dc2c94f8b5d898348761afba05b6'
+}
+const aliases = ['SC-Launcher-setup.exe', 'SC-Launcher-setup-1.0.0.exe']
+
+async function verifyResponse(response, expected){
+    assert.equal(response.status, 200, 'expected the complete installer')
+    assert.equal(response.headers.get('content-length'), String(expected.bytes), 'unexpected installer length')
+    const hash = createHash('sha256')
+    let bytes = 0
+    for await(const chunk of response.body){
+        bytes += chunk.byteLength
+        assert.ok(bytes <= expected.bytes, 'oversized response')
+        hash.update(chunk)
+    }
+    assert.equal(bytes, expected.bytes, 'truncated response')
+    assert.equal(hash.digest('hex'), expected.sha256, 'unexpected installer hash')
+}
+
+async function verifyFrozenDownloads(){
+    const fixture = { bytes: 3, sha256: createHash('sha256').update('abc').digest('hex') }
+    const reply = (value, status = 200, size = '3') => ({
+        status, headers: new Map([['content-length', size]]),
+        body: [Buffer.from(value.slice(0, 1)), Buffer.from(value.slice(1))]
+    })
+    await verifyResponse(reply('abc'), fixture)
+    await assert.rejects(verifyResponse(reply('abd'), fixture), /unexpected installer hash/)
+    await assert.rejects(verifyResponse(reply('ab'), fixture), /truncated response/)
+    await assert.rejects(verifyResponse(reply('abcd'), fixture), /oversized response/)
+    for(const status of [206, 302, 404]){
+        await assert.rejects(verifyResponse(reply('abc', status), fixture), /complete installer/)
+    }
+    await assert.rejects(verifyResponse(reply('', 200, '109846360'), frozen), /installer length/)
+    if(!process.argv.includes('--public')) return
+    for(const name of aliases){
+        const response = await fetch('https://descargas.servidorcobblemon.es/' + name, {
+            redirect: 'error',
+            headers: { 'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache' },
+            signal: AbortSignal.timeout(180000)
+        })
+        await verifyResponse(response, frozen)
+        console.log(name, 'matches signed 1.17.24', frozen.bytes, frozen.sha256)
+    }
+}
+
+verifyFrozenDownloads().then(() => {
+    console.log('Update marker, restart and frozen installer checks passed')
+}).catch(error => {
+    console.error(error)
+    process.exitCode = 1
+})

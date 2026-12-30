@@ -1,6 +1,22 @@
 # Plan · App de Android propia («SC Launcher Móvil»)
 
-> Estado: **aprobado por Felix (26-10-2026), en construcción.** Revisado por Codex el 26-10 (sección «Revisión de
+> **Android 0.1.33** · Players can press **Jugar** on a new install. The launcher chooses
+> the initial set of mods from the available device information. Existing installations keep
+> their settings, worlds and controls. In **Ajustes**, clear **Ajuste automático** to see
+> **Prioridad**. The settings search also finds **Animar entrada y paisaje**.
+> **Extras** offers voice, emotes, minimap and world map, touch shortcuts and all game languages.
+> An extra starts off if the selected pack does not include it. The default language selection
+> includes Spanish, English and the system and game preferences.
+>
+> The emulator covers installation, profile changes, interruption, recovery and game startup.
+> Phase 6 still needs physical phones to assess battery use, heat, touch comfort, a voice call
+> and in-game performance. See [the optimization plan](PLAN-OPTIMIZACION-2026-12.md) for the
+> download measurements and [the Android release](https://github.com/Chaktet/sc-launcher-movil/releases/tag/v0.1.33)
+> for the installers and source.
+
+**Original rollout, October 2026**
+
+> Estado en octubre: **aprobado por Felix (26-10-2026), en construcción.** Revisado por Codex el 26-10 (sección «Revisión de
 > Codex»). Repo: `Chaktet/sc-launcher-movil` (fork público de FCL), clon en `E:/PROYECTOS-MC/sc-launcher-movil`; su
 > `historial.md` lleva el día a día. Fase en curso: **6** (27-10-2026: fases 0-5 hechas y comprobadas en el emulador
 > del CI; versión 0.1.4 publicada el 27-10 en `descargas.servidorcobblemon.es/movil/app/` y GitHub Releases, con perfiles «Móvil» y «Móvil PRO»).
