@@ -28,7 +28,7 @@ The test installs the candidate cleanly and tries every version registered in `$
 Before every release, include the currently published build as an upgrade baseline.
 When it differs from these fixtures, add its independently verified installer length
 to `$expectedBytes` and its SHA-256 to `$checks` on the temporary test branch. The test derives its upgrade cases from those fixtures before adding the candidate. The permanent Windows download must also
-be tested. The [1.22.1 installer run](https://github.com/Chaktet/launcher-sc/actions/runs/52682918617)
+be tested. The [1.22.1 installer run](https://github.com/Chaktet/launcher-sc/actions/runs/52684438484)
 contains the four explicit results for that release.
 
 ## Public updater verification

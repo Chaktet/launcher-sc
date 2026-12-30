@@ -112,7 +112,7 @@ The balanced installation requested 1,026.5 MB instead of 1,150.4 MB. With the c
 previous installation available, the two updates requested 208.6 MB and 210.9 MB,
 respectively. A subsequent check requested no additional files. The Android packs used
 676.1 MB for the smallest set, 811.6 MB for the intermediate set and 1,038.3 MB for the
-largest one. The corresponding measured updates were 99.0 MB, 132.3 MB and 182.5 MB.
+largest one. The corresponding measured updates were 108.2 MB, 132.3 MB and 182.5 MB.
 All figures use decimal MB. Downloads for other versions or missing files can be larger.
 
 Spark is optional in all three desktop sets. Automatic selection skips the diagnostic tool
