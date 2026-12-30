@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-launcher-0.1.34",
+      "fecha": "2026-12-30",
+      "tipo": "launcher",
+      "version": "0.1.34",
+      "titulo": "Más memoria libre al abrir el juego en Android",
+      "puntos": [
+        "Mientras juegas, el móvil libera la pantalla de inicio del launcher. Al volver, recuperas tu cuenta y tus ajustes.",
+        "El launcher solo carga el fondo de los ajustes avanzados cuando los abres. Puedes seguir usando tu propia imagen."
+      ]
+    },
+    {
       "id": "2026-12-30-modpack-Los-iconos-y-los-modelos-del-juego-ocupan-menos-RAM",
       "fecha": "2026-12-30",
       "tipo": "modpack",
