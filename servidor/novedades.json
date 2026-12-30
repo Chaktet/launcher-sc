@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-launcher-1.22.2",
+      "fecha": "2026-12-30",
+      "tipo": "launcher",
+      "version": "1.22.2",
+      "titulo": "El launcher ocupa menos RAM en tu PC",
+      "puntos": [
+        "Al abrir el launcher y comprobar los archivos del juego, queda más memoria libre para otras aplicaciones.",
+        "Si usas el ajuste automático en un equipo con poca memoria, basta con pulsar Jugar. Conservas tus gráficos y tus mods.",
+        "Si elegiste un límite de RAM o personalizaste las opciones de Java, se respetan tus ajustes."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Bedrock-ya-entran-mas-moviles-con-poca-memoria",
       "fecha": "2026-12-30",
       "tipo": "servidor",
