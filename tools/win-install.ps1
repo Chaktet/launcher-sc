@@ -31,6 +31,20 @@ $checks = @{
     '1.22.0'  = '69b78eac3b444c41ceefbead6b68e093309f2d0b64c4655f166d3179766f24e3'
     '1.17.24' = 'fcf96ab1b4fd9f2b587238410a1d994b6006dc2c94f8b5d898348761afba05b6'
 }
+# Snapshot the registered baselines before inserting the candidate. Adding a
+# release to both maps must automatically add its upgrade case.
+$baselines = @($checks.Keys | Sort-Object { [version]$_ })
+if (!$checks.ContainsKey('1.17.24') -or $baselines.Count -ne $expectedBytes.Count) {
+    throw 'Incomplete installer baselines'
+}
+foreach ($version in $baselines) {
+    if ($version -cnotmatch '^\d{1,5}\.\d{1,5}\.\d{1,5}$' -or
+        $checks[$version] -cnotmatch '^[a-f0-9]{64}$' -or
+        [long]$expectedBytes[$version] -le 0 -or [long]$expectedBytes[$version] -gt 256MB) {
+        throw 'Invalid baseline version, hash or length'
+    }
+}
+Write-Host "BASELINES $($baselines -join ',')"
 if ($checks.ContainsKey($Candidate)) { throw 'Candidate must differ from every baseline' }
 $checks[$Candidate] = $spec.sha256
 $expectedBytes[$Candidate] = [long]$spec.installerBytes
@@ -164,7 +178,7 @@ $markers = @('SC Launcher\preserve.txt','.helioslauncher\instances\fixture\saves
     Set-Content -LiteralPath $dest -Value 'retained'
     $dest
 }
-foreach ($base in '1.21.6','1.22.0','1.17.24') {
+foreach ($base in $baselines) {
     Install-Version $base '/S'
     Test-Version $installed $base
     $staleFolder = Join-Path $work "stale-$base"
