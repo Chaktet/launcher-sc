@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Ya-puedes-jugar-desde-el-movil",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Ya puedes jugar desde el móvil",
+      "puntos": [
+        "Qué es: el servidor se abre a Minecraft Bedrock, el de móvil, tableta y Windows. Juegas en Kanto y Kalos con la gente de siempre.",
+        "Cómo se usa: en Minecraft entra en Jugar, Servidores, Añadir servidor. Dirección: play.servidorcobblemon.es. Puerto: 19132.",
+        "La primera vez toca «Jugar ya» y elige región; no hace falta contraseña. Si ya juegas en el ordenador, elige «Usar mi cuenta de Java» y tendrás tus Pokémon.",
+        "Para ver tu equipo, los viajes, las tiendas y los minijuegos, toca la PokéNav en la última casilla de la barra de abajo.",
+        "Ojo: la primera vez descarga unos 100 MB y puede tardar varios minutos. No cierres el juego aunque la barra parezca parada."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Movil-y-consola-ya-no-hace-falta-contrasena",
       "fecha": "2026-12-29",
       "tipo": "servidor",
@@ -52,20 +66,6 @@
         "La primera vez descarga unos 60 MB y puede tardar varios minutos. No cierres el juego aunque parezca parado.",
         "En consola, los Pokémon con skin se ven como los de su especie, sin la skin. Tampoco salen los muebles ni los adornos en 3D.",
         "Ojo: en PlayStation y Switch los pasos son los mismos, pero todavía nadie nos ha confirmado que funcione. Si lo pruebas, cuéntanoslo en Discord."
-      ]
-    },
-    {
-      "id": "2026-12-29-servidor-Ya-puedes-jugar-desde-el-movil",
-      "fecha": "2026-12-29",
-      "tipo": "servidor",
-      "clase": "nuevo",
-      "titulo": "Ya puedes jugar desde el móvil",
-      "puntos": [
-        "Qué es: el servidor se abre a Minecraft Bedrock, el de móvil, tableta y Windows. Juegas en Kanto y Kalos con la gente de siempre.",
-        "Cómo se usa: en Minecraft entra en Jugar, Servidores, Añadir servidor. Dirección: play.servidorcobblemon.es. Puerto: 19132.",
-        "Al entrar creas una contraseña y eliges región. Si ya juegas en el ordenador, elige «Usar mi cuenta de Java» y tendrás tus Pokémon.",
-        "Para ver tu equipo, los viajes, las tiendas y los minijuegos, toca la PokéNav en la última casilla de la barra de abajo.",
-        "Ojo: la primera vez descarga unos 100 MB y puede tardar varios minutos. No cierres el juego aunque la barra parezca parada."
       ]
     },
     {
