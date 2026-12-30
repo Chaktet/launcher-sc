@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Bedrock-ya-puedes-guardar-cosas-en-la-mochila",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock: ya puedes guardar cosas en la mochila",
+      "puntos": [
+        "En el móvil y la consola, la mochila se abría pero no te dejaba meter nada. Ahora se abre como un cofre normal.",
+        "Cómo se usa: escribe /vault en el chat, elige un baúl y mueve tus objetos como en cualquier cofre."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Bedrock-elige-tu-inicial-escribiendo-su-nombre",
       "fecha": "2026-12-30",
       "tipo": "servidor",
