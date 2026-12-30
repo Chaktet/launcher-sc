@@ -7,22 +7,50 @@
   ${endIf}
 !macroend
 
-; A retained Start menu link may still launch a different copy. Always
-; restart the installed binary, even when a shortcut cannot be written.
+; Update the target of an existing launcher shortcut in place. A user may
+; have added arguments or replaced a similarly named shortcut themselves.
 !macro scRefreshLink link
   ${if} ${FileExists} "${link}"
-    CreateShortCut "${link}" "$appExe" "" "$appExe" 0 "" "" "${APP_DESCRIPTION}"
-    ${ifNot} ${Errors}
-      WinShell::SetLnkAUMI "${link}" "${APP_ID}"
+    System::Store "s"
+    !insertmacro ComHlpr_CreateInProcInstance ${CLSID_ShellLink} ${IID_IShellLink} r0 ""
+    ${if} $0 P<> 0
+      ${IUnknown::QueryInterface} $0 '("${IID_IPersistFile}",.r1)'
+      ${if} $1 P<> 0
+        ${IPersistFile::Load} $1 '("${link}",0).r2'
+        ${if} $2 = 0
+          ; Read the raw path without resolving the target or searching for it.
+          ${IShellLink::GetPath} $0 '(.r3,${NSIS_MAX_STRLEN},0,4).r2'
+          ${if} $2 = 0
+          ${andIf} $3 != "$appExe"
+            ${GetFileName} "$3" $4
+            ${if} $4 == "${APP_EXECUTABLE_FILENAME}"
+              ${IShellLink::SetPath} $0 '("$appExe").r2'
+              ${if} $2 = 0
+                ${IShellLink::SetWorkingDirectory} $0 '("$INSTDIR")'
+                ${IShellLink::GetIconLocation} $0 '(.r4,${NSIS_MAX_STRLEN},.r5)'
+                ${if} $4 == $3
+                  ${IShellLink::SetIconLocation} $0 '("$appExe",$5)'
+                ${endIf}
+                ${IPersistFile::Save} $1 '("${link}",1)'
+              ${endIf}
+            ${endIf}
+          ${endIf}
+        ${endIf}
+        ${IUnknown::Release} $1 ""
+      ${endIf}
+      ${IUnknown::Release} $0 ""
     ${endIf}
+    System::Store "l"
     ClearErrors
   ${endIf}
 !macroend
 
+; Never restart a retained copy via the Start menu, even if link repair failed.
 !macro customInstall
   StrCpy $launchLink "$appExe"
+  !include "Win\COM.nsh"
+  !include "FileFunc.nsh"
   ${if} $keepShortcuts == "true"
-    ; Only repair existing official shortcuts. Respect removed shortcuts.
     !insertmacro scRefreshLink "$newStartMenuLink"
     ${ifNot} ${isNoDesktopShortcut}
       !insertmacro scRefreshLink "$newDesktopLink"
