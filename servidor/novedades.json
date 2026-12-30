@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Community-Day-ahora-los-miercoles-y-los-domingos",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Community Day: ahora los miércoles y los domingos",
+      "puntos": [
+        "Hasta ahora solo había Community Day los domingos. Desde hoy, 30 de diciembre, también hay los miércoles, en Kanto y en Kalos.",
+        "Cada evento dura 6 horas. Escribe /community para ver cuánto falta para el siguiente.",
+        "Cómo entrar: durante el evento escribe /community warp, elige una zona y captura al Pokémon del día. Cada evento trae uno distinto.",
+        "Con los puntos que ganas capturando compras premios en /community shop. Los que tienen un máximo por evento se pueden volver a comprar cada miércoles y cada domingo."
+      ]
+    },
+    {
       "id": "2026-12-30-pack-SC-3.3.144",
       "fecha": "2026-12-30",
       "tipo": "pack",
