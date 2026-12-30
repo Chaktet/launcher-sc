@@ -73,7 +73,15 @@ function Test-CurrentSession($offset, $updated) {
     Write-Host "PASS $target process path, stable pid beyond countdown, updated=$flag, no repeated offer, marker absent"
     $p = Get-Process -Id $primary[0].ProcessId
     if ($p.Path -ne $exe) { throw 'Unexpected process path' }
-    if (!$p.CloseMainWindow() -or !$p.WaitForExit(15000)) { throw 'Application failed to close' }
+    # The second launch uses a hidden shell link. CloseMainWindow requires a visible
+    # top-level window. Only clean up the verified test PID after the final assertions.
+    if (!$updated -and $p.MainWindowHandle -eq 0) {
+        Write-Host 'CLEANUP hidden Start menu process without a visible window'
+        Stop-Process -InputObject $p -Force
+    } elseif (!$p.CloseMainWindow()) {
+        throw 'Application refused to close'
+    }
+    if (!$p.WaitForExit(15000)) { throw 'Application close timeout' }
 }
 $stable = Invoke-RestMethod -Uri 'https://api.github.com/repos/Chaktet/launcher-sc/releases/latest' -TimeoutSec 25
 if ($stable.tag_name -ne "v$target") { throw "Unexpected GitHub latest: $($stable.tag_name)" }
