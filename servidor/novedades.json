@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Encuentra-a-tus-amigos-por-su-apodo",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Encuentra a tus amigos por su apodo",
+      "puntos": [
+        "Los comandos ya entienden los apodos. Escribe /tpa y las primeras letras del apodo que ves en el chat, y te sale el nombre de esa persona para elegirlo.",
+        "Antes solo valía el nombre de la cuenta, y quien usaba apodo no aparecía si estaba en la otra región.",
+        "Funciona también en /msg, /pay y otros comandos que piden un jugador. En /pay elige siempre el nombre de la lista antes de enviar dinero."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Los-torneos-esperan-a-los-apuntados-que-faltan",
       "fecha": "2026-12-30",
       "tipo": "servidor",
