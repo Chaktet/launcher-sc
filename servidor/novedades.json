@@ -134,6 +134,21 @@
       ]
     },
     {
+      "id": "2026-12-29-pack-SC-3.3.143",
+      "fecha": "2026-12-29",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.143",
+      "titulo": "Nueva ruleta: Fin de Año, con más de 200 skins",
+      "puntos": [
+        "Qué es: una ruleta con más de 200 skins nuevas para tus Pokémon. Estará hasta el 29 de marzo.",
+        "Cómo se usa: escribe /ruleta y elige Fin de Año. Cada tirada te da un Pokémon con una de sus skins.",
+        "Entre las míticas están las de Zacian, Zamazenta, Lugia, Kyogre, Groudon, Kyurem y Urshifu.",
+        "La Caja Temporada también cambia: ahora trae 21 Pokémon con skins de superhéroes y villanos, como Giratina, Darkrai o Dragapult.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para ver las skins."
+      ]
+    },
+    {
       "id": "2026-12-29-launcher-1.22.0",
       "fecha": "2026-12-29",
       "tipo": "launcher",
