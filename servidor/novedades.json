@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-launcher-0.1.33",
+      "fecha": "2026-12-30",
+      "tipo": "launcher",
+      "version": "0.1.33",
+      "titulo": "Juega con el ajuste automático y elige tus extras en Android",
+      "puntos": [
+        "Pulsa Jugar. El launcher ajusta el rendimiento a tu móvil y respeta tus elecciones si ya jugabas.",
+        "Para elegir una prioridad, abre Ajustes y desmarca «Ajuste automático». Allí puedes buscar opciones por nombre y desmarcar «Animar entrada y paisaje» para dejar el puerto quieto.",
+        "En Ajustes → Extras puedes añadir voz, emotes, minimapa y mapa del mundo. Los que faltan solo se descargan si los activas.",
+        "En Extras, marca «Botones en el control original» para añadirlos a los controles predeterminados. Para hablar, permite el acceso al micrófono.",
+        "El juego descarga español, inglés y los idiomas que usas en el móvil y en Minecraft. Si quieres cambiar a otro, activa «Todos los idiomas del juego» en Extras antes de pulsar Jugar.",
+        "Si el móvil se calienta o el juego va lento, el modo automático ajusta los gráficos en la siguiente partida sin quitarte los extras."
+      ]
+    },
+    {
       "id": "2026-12-29-launcher-1.22.0",
       "fecha": "2026-12-29",
       "tipo": "launcher",
