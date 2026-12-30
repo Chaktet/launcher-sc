@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Los-torneos-esperan-a-los-apuntados-que-faltan",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Los torneos esperan a los apuntados que faltan",
+      "puntos": [
+        "Qué es: a la hora del torneo, el sorteo espera hasta 5 minutos a los apuntados que todavía no están listos. Si ya están todos, empieza sin esperar.",
+        "Cómo entrar: apúntate en /torneos. Desde 20 minutos antes, ve a la región del torneo, abre /torneos y márcate como listo. Los apuntados entran en esa región sin hacer cola.",
+        "Si ganas un torneo con reto al organizador, la ventana para aceptarlo sale hasta que contestes. Tienes 3 minutos, y te dice qué ganas y qué puedes perder.",
+        "Si cierras esa ventana sin querer, escribe /torneos reto y se abre otra vez."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Viajar-vuelve-a-mostrar-las-regiones",
       "fecha": "2026-12-30",
       "tipo": "servidor",
