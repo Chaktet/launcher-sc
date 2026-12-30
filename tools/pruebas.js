@@ -22,7 +22,7 @@ const env = process.env
 if(!mal && process.platform === 'win32' && env.GITHUB_ACTIONS === 'true' &&
     env.RUNNER_ENVIRONMENT === 'github-hosted' && env.GITHUB_REPOSITORY === 'Chaktet/launcher-sc' &&
     env.GITHUB_EVENT_NAME === 'push' && env.GITHUB_REF === 'refs/heads/test/win-1221-install'){
-    const check = spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-File', path.join(__dirname, 'win-install.ps1')], {stdio: 'inherit', timeout: 900000})
+    const check = spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-File', path.join(__dirname, 'win-install.ps1'), '-RunInstallerTest', '-Candidate', '1.22.1'], {stdio: 'inherit', timeout: 900000})
     if(check.status !== 0) mal++
 }
 console.log(mal === 0 ? 'PRUEBAS OK' : `${mal} FICHEROS DE PRUEBA FALLAN`)
