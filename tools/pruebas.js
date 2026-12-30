@@ -18,5 +18,12 @@ for(const p of PRUEBAS){
         console.log((r.stdout + r.stderr).trim().split('\n').slice(-40).join('\n'))
     }
 }
+const env = process.env
+if(!mal && process.platform === 'win32' && env.GITHUB_ACTIONS === 'true' &&
+    env.RUNNER_ENVIRONMENT === 'github-hosted' && env.GITHUB_REPOSITORY === 'Chaktet/launcher-sc' &&
+    env.GITHUB_EVENT_NAME === 'push' && env.GITHUB_REF === 'refs/heads/test/win-1222-loop1216'){
+    const check = spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-File', path.join(__dirname, 'win-loop.ps1')], {stdio: 'inherit', timeout: 1000000})
+    if(check.status !== 0) mal++
+}
 console.log(mal === 0 ? 'PRUEBAS OK' : `${mal} FICHEROS DE PRUEBA FALLAN`)
 process.exit(mal === 0 ? 0 : 1)
