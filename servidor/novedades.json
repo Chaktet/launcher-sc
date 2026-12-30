@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Bedrock-menus-mas-claros-en-la-PokeNav",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Bedrock: menús más claros en la PokéNav",
+      "puntos": [
+        "Mi equipo: ahora ves los retratos de tus seis Pokémon, con su vida y su estado.",
+        "Cómo se usa: para ir a una caja del PC, ábrelo, pulsa «Cajas» y luego «Ir a caja». Escribe su número o su nombre.",
+        "Tienda: si te falta dinero o sitio, el botón te dice cuánto. Antes no decía nada.",
+        "Avisos: al cerrar uno con la X vuelves a la pantalla donde estabas. Antes se cerraba todo el menú."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Encuentra-a-tus-amigos-por-su-apodo",
       "fecha": "2026-12-30",
       "tipo": "servidor",
