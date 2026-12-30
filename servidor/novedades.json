@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Kanto-y-Kalos-tienen-ahora-mas-sitio",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Kanto y Kalos tienen ahora más sitio",
+      "puntos": [
+        "Qué cambia: Kanto y Kalos tienen ahora dos servidores cada uno, así que caben más jugadores a la vez en cada región.",
+        "Cómo se usa: elige Kanto o Kalos como siempre y el juego te pone en uno de los dos. Tu equipo, tu dinero y tus baúles son los mismos en ambos.",
+        "Si un amigo está en tu región y no lo ves, puede estar en el otro servidor. Escribe /tpa y su nombre: cuando acepte, viajas hasta él.",
+        "Tu casa está en uno de los dos. Al escribir /home o abrir /casas, el juego te lleva allí; tarda unos segundos."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-La-bienvenida-ya-no-te-saca-del-servidor",
       "fecha": "2026-12-30",
       "tipo": "servidor",
