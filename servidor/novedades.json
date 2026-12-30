@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Ya-se-entrega-el-gorro-de-los-100-regalos",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ya se entrega el gorro de los 100 regalos",
+      "puntos": [
+        "Al encontrar los 100 regalos de Navidad ahora sí recibes el gorro Cazador de Navidad 2026. Antes no llegaba.",
+        "Si ya los habías encontrado, el gorro te llega solo al entrar al juego.",
+        "Si no lo ves en tu armario, cierra el juego y el launcher y vuelve a abrirlos."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Ya-puedes-jugar-desde-el-movil",
       "fecha": "2026-12-29",
       "tipo": "servidor",
