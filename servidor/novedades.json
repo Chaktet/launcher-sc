@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-modpack-Los-rotulos-de-la-Torre-de-Batalla-ya-se-ven-completos",
+      "fecha": "2026-12-30",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "Los rótulos de la Torre de Batalla ya se ven completos",
+      "puntos": [
+        "Al elegir tu recompensa, «Tu equipo», «Servicios» y «Compañero» tienen el texto centrado y un marco azul sin la punta que parecía cortada.",
+        "Si juegas en solitario, pulsa «Curar», «Espiar» o «Saltar piso» a la derecha de «Servicios». Cada botón indica cuánto cuesta."
+      ]
+    },
+    {
       "id": "2026-12-30-pack-SC-3.3.149",
       "fecha": "2026-12-30",
       "tipo": "pack",
