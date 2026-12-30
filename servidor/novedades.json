@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Viajar-vuelve-a-mostrar-las-regiones",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Viajar vuelve a mostrar las regiones",
+      "puntos": [
+        "Viajar: el cuadro «Regiones» salía vacío. Ahora ves Kanto, Kalos y Lobby, y cuánta gente hay en Kanto y en Kalos.",
+        "Para cambiar de región, escribe /rtp y pulsa «Ir» en la que quieras. El juego te lleva en unos segundos."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Kanto-y-Kalos-tienen-ahora-mas-sitio",
       "fecha": "2026-12-30",
       "tipo": "servidor",
