@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Bedrock-ya-salen-los-crafteos-en-la-mesa",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock: ya salen los crafteos en la mesa",
+      "puntos": [
+        "Crafteos: en el móvil y la consola casi no salían recetas al abrir la mesa de trabajo. Ahora salen todas las que se hacen en ella: toca una y se colocan los materiales que tengas.",
+        "Si ya estabas jugando y no las ves, sal y vuelve a entrar.",
+        "Monturas: tu Pokémon ya mueve el cuerpo al andar, volar o nadar contigo encima. Antes se quedaba quieto en la misma postura."
+      ]
+    },
+    {
       "id": "2026-12-30-launcher-1.22.2",
       "fecha": "2026-12-30",
       "tipo": "launcher",
