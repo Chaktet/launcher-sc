@@ -714,7 +714,11 @@ function defaultJavaConfig17(ram) {
     }
 }
 
-function javaOptions17(compact = false) {
+function javaOptions17(autoHeap = null) {
+    const compact = autoHeap !== null
+    // On a 2 GiB heap, shrinking as far as the larger heaps causes repeated
+    // collection cycles and long frames. Keep room for short-lived objects.
+    const smallest = autoHeap === '2G'
     return [
         '-XX:+UnlockExperimentalVMOptions',
         '-XX:+UseG1GC',
@@ -723,8 +727,8 @@ function javaOptions17(compact = false) {
         '-XX:MaxGCPauseMillis=50',
         '-XX:G1HeapRegionSize=' + (compact ? '2M' : '32M'),
         ...(compact ? [
-            '-XX:MinHeapFreeRatio=20',
-            '-XX:MaxHeapFreeRatio=35',
+            '-XX:MinHeapFreeRatio=' + (smallest ? 40 : 20),
+            '-XX:MaxHeapFreeRatio=' + (smallest ? 50 : 35),
             '-XX:+UseStringDeduplication',
             // Keep the native allocator on the other platforms unchanged.
             ...(process.platform === 'win32' ? ['-Dorg.lwjgl.system.allocator=system'] : [])
@@ -909,8 +913,11 @@ exports.getLaunchJVMOptions = function(serverid, javaMajor, manifestArgs = []){
     const saved = exports.getJVMOptions(serverid)
     if(javaMajor !== 21 || !exports.getAdaptive() || !exports.getRamAuto(serverid)
         || require('./screndimiento').nivelDePerfil(serverid) === 'pro'
-        || exports.getMinRAM(serverid) !== '1G'
-        || !/^(?:[234]G|2560M|3584M)$/.test(exports.getMaxRAM(serverid))){
+        || exports.getMinRAM(serverid) !== '1G'){
+        return saved
+    }
+    const maximum = exports.getMaxRAM(serverid)
+    if(!/^(?:[234]G|2560M|3584M)$/.test(maximum)){
         return saved
     }
     const hasAllocator = value => typeof value === 'string' && /^-Dorg\.lwjgl\.system\.allocator(?:=|$)/.test(value)
@@ -921,7 +928,7 @@ exports.getLaunchJVMOptions = function(serverid, javaMajor, manifestArgs = []){
     if(!Array.isArray(saved) || saved.length !== defaults.length || defaults.some((v, i) => v !== saved[i])){
         return saved
     }
-    return javaOptions17(true)
+    return javaOptions17(maximum)
 }
 
 /**

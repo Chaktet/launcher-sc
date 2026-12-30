@@ -116,7 +116,9 @@ for(const platform of ['win32', 'darwin', 'linux']){
             assert.deepEqual([...options], [
                 '-XX:+UnlockExperimentalVMOptions', '-XX:+UseG1GC', '-XX:G1NewSizePercent=10',
                 '-XX:G1ReservePercent=10', '-XX:MaxGCPauseMillis=50', '-XX:G1HeapRegionSize=2M',
-                '-XX:MinHeapFreeRatio=20', '-XX:MaxHeapFreeRatio=35', '-XX:+UseStringDeduplication',
+                maximum === '2G' ? '-XX:MinHeapFreeRatio=40' : '-XX:MinHeapFreeRatio=20',
+                maximum === '2G' ? '-XX:MaxHeapFreeRatio=50' : '-XX:MaxHeapFreeRatio=35',
+                '-XX:+UseStringDeduplication',
                 ...(platform === 'win32' ? ['-Dorg.lwjgl.system.allocator=system'] : []),
                 stock.at(-1)
             ])
