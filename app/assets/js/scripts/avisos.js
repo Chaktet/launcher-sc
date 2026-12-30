@@ -30,6 +30,7 @@ function scAvisoCaja(){
     }
     caja = document.createElement('div')
     caja.id = 'scAvisoUpd'
+    caja.inert = document.getElementById('main').inert
     caja.setAttribute('role', 'status')
     caja.hidden = true
     const textos = document.createElement('div')

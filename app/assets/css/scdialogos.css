@@ -6,6 +6,7 @@
     --dialog-gap: clamp(12px, 2.3vh, 20px);
     --dialog-text: clamp(16px, 1.54vw, 20px);
     position: absolute !important;
+    z-index: 1200 !important;
     inset: var(--sc2-bar, 30px) 0 0 !important;
     width: auto !important;
     height: auto !important;

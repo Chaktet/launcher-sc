@@ -35,6 +35,7 @@ const SC_PUERTA_DESCARGA_MAC = process.platform === 'darwin' && parseInt(require
 const SC_PUERTA_CUENTA = 10
 
 let scPuertaEstado = 'oculta'
+let scPuertaFirma = false
 let scPuertaVersion = ''
 let scPuertaSinActualizar = false // el jugador eligió "Jugar sin actualizar" tras un fallo
 let scPuertaReloj = null          // intervalo de la cuenta atrás en 'lista'
@@ -222,6 +223,8 @@ function scPuertaPulsaBoton(){
         scPuertaNota(scPuertaTxt('notaMac', 'Abre el archivo descargado, arrastra SC Launcher a Aplicaciones y elige «Reemplazar». Luego cierra este launcher y abre el nuevo.'))
     } else if(scPuertaEstado === 'lista'){
         scPuertaInstalar()
+    } else if(scPuertaFirma){
+        shell.openExternal(SC_PUERTA_DESCARGA)
     } else if(scPuertaEstado === 'error'){
         scPuertaPinta('disponible', { reintento: true })
         ipcRenderer.send('autoUpdateAction', 'skipVersion', '')
@@ -327,6 +330,7 @@ function scPuertaPinta(estado, extra = {}){
         scPuertaVersion = String(extra.version)
     }
     scPuertaEstado = estado
+    scPuertaFirma = estado === 'error' && !!extra.firma
     n.setAttribute('estado', estado)
     if(estado !== 'lista'){
         scPuertaParaCuenta()
@@ -398,10 +402,11 @@ function scPuertaPinta(estado, extra = {}){
             ? scPuertaTxt('tituloFirma', 'Windows no puede comprobar la actualización')
             : scPuertaTxt('tituloError', 'No se pudo descargar la actualización')
         desc = extra.firma
-            ? scPuertaTxt('descFirma', 'Reintentar no lo va a arreglar. Descarga el launcher desde la web e instálalo encima del que tienes: tus cuentas, mods y mundos se quedan.')
+            ? scPuertaTxt('descFirma', 'Descarga el instalador desde la página oficial. Al abrirlo, comprueba que Windows reconoce al editor. Si no lo reconoce, cierra el instalador y contacta con soporte.')
             : scPuertaTxt('descError', 'Puede ser la conexión o el antivirus. Vuelve a intentarlo o descarga el launcher nuevo desde la web.')
-        boton = scPuertaTxt('botonError', 'Reintentar')
-        web = scPuertaTxt('enlaceWeb', 'Descargar el launcher desde la web')
+        const descarga = scPuertaTxt('enlaceWeb', 'Descargar el launcher desde la web')
+        boton = scPuertaFirma ? descarga : scPuertaTxt('botonError', 'Reintentar')
+        web = scPuertaFirma ? '' : descarga
         saltar = scPuertaTxt('saltar', 'Jugar sin actualizar')
         q('#scPuertaPct').textContent = ''
         barra = false

@@ -131,13 +131,13 @@
     & #settingsNavItemsContent { gap:clamp(2px,.48vh,8px) !important; }
     & .settingsNavItem {
         justify-content:flex-start !important; font-size:var(--body) !important;
-        min-height:clamp(32px,6vh,59px) !important;
+        min-height:clamp(34px,6vh,59px) !important;
         padding:4px 12px !important; background:none !important; border-color:transparent !important;
     }
     & .settingsNavItem:hover { background:#1a4672 !important; }
     & .settingsNavItem[selected] { background:#164d83 !important; color:var(--gold) !important; border-color:#4e82b4 !important; box-shadow:inset 4px 0 var(--gold) !important; }
     & #settingsNavContentBottom { display:grid !important; gap:6px !important; margin-top:auto !important; border-top:1px solid #335879 !important; padding-top:8px !important; }
-    & #settingsNavContentBottom button { font-size:var(--sub) !important; padding:5px 2px !important; min-height:clamp(32px,5.6vh,49px) !important; }
+    & #settingsNavContentBottom button { font-size:var(--sub) !important; padding:5px 2px !important; min-height:clamp(34px,5.6vh,49px) !important; }
     & #settingsContainerRight { grid-area:2/3 !important; overflow:hidden !important; }
     & .settingsTab {
         position:relative !important; inset:auto !important;
@@ -233,6 +233,7 @@
     & .settingsModStatus { width:8px !important; height:8px !important; border-radius:50% !important; background:#7897b6 !important; flex:none !important; }
     & .settingsBaseMod[enabled] > .settingsModContent .settingsModStatus { background:#66e0ab !important; }
     & .settingsSubModContainer { margin-left:17px !important; }
+    & .settingsFileSuffix { white-space:nowrap !important; }
     & .settingsShaderRow { cursor:pointer !important; }
     & .settingsShaderRow:hover { background:#195180 !important; }
     & .settingsShaderRadio { width:20px !important; height:20px !important; border-radius:50% !important; border:2px solid #89bcf1 !important; }
@@ -277,6 +278,14 @@
     /* A shared layout rule must never reveal an inactive control or tab. */
     &:is(#settingsContainer) :is([hidden],[style*="display: none"]) { display:none !important; }
 
+    @media (max-height:610px) {
+        padding-bottom:14px !important;
+        & #settingsContainerLeft { padding-block:7px !important; --body:clamp(16px,1.52vw,19px); --sub:clamp(14px,1.32vw,17px); }
+        & .settingsNavItem { padding-block:2px !important; }
+        & #settingsNavContentBottom button { padding-block:3px !important; }
+        & #settingsNavItemsContent { gap:2px !important; }
+        & #settingsNavContentBottom { gap:4px !important; padding-top:6px !important; }
+    }
     @media (max-width:1000px) {
         & #scAjustesDesc { display:none !important; }
         & .settingsAuthAccountDetails { gap:6px !important; }

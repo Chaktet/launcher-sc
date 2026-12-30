@@ -506,10 +506,27 @@ function updateSelectedServer(serv, manual = false){
 server_selection_button.textContent = Lang.queryJS('landing.selectedServer.loading')
 document.getElementById('sc2ProfileChange').onclick = async e => {
     e.currentTarget.blur()
-    await prepareSettings()
-    switchView(getCurrentView(), VIEWS.settings, 500, 500, () => {
-        settingsNavItemListener(document.querySelector('[rSc="settingsTabMods"]'), false)
-    })
+    await scAbrirAjustesMods()
+}
+
+async function scAbrirAjustesMods(){
+    const view = getCurrentView()
+    const activate = () => settingsNavItemListener(document.querySelector('[rSc="settingsTabMods"]'), false)
+    const focus = () => {
+        const adaptive = document.getElementById('settingsAdaptive')
+        adaptive.closest('.settingsFieldContainer').scrollIntoView({ block: 'nearest' })
+        adaptive.focus({ preventScroll: true })
+    }
+    if(view === VIEWS.settings){
+        if(refreshingSettings) return
+        activate()
+        requestAnimationFrame(focus)
+    } else if(view === VIEWS.landing){
+        await prepareSettings()
+        if(view === getCurrentView() && !document.getElementById('main').inert){
+            switchView(view, VIEWS.settings, 500, 500, activate, focus)
+        }
+    }
 }
 
 // true mientras el ping al servidor siga fallando (para avisar una sola vez).

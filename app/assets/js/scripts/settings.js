@@ -1868,6 +1868,13 @@ function sc$shaderDisplayName(f){
     return f.replace(/\.zip$/i, '').replace(/[_-]+/g, ' ').replace(/\s{2,}/g, ' ').trim()
 }
 
+// Keep the archive extension with the last character, even for long filenames.
+function sc$packFileLabel(name){
+    const suffix = /.\.zip$/iu.exec(name)
+    if(!suffix) return sc$escapeHtml(name)
+    return sc$escapeHtml(name.slice(0, suffix.index)) + '<span class="settingsFileSuffix">' + sc$escapeHtml(suffix[0]) + '</span>'
+}
+
 function sc$shaderRow(packName, selected){
     const label = packName == null ? Lang.queryJS('settings.shadersNone') : sc$shaderDisplayName(packName)
     const sub = packName == null ? Lang.queryJS('settings.shadersNoneDesc') : packName
@@ -1875,7 +1882,7 @@ function sc$shaderRow(packName, selected){
         <div class="settingsShaderRadio"></div>
         <div class="settingsShaderMeta">
             <div class="settingsShaderName">${sc$escapeHtml(label)}</div>
-            <div class="settingsShaderFile">${sc$escapeHtml(sub)}</div>
+            <div class="settingsShaderFile">${sc$packFileLabel(sub)}</div>
         </div>
         ${selected ? `<div class="settingsShaderActive">${Lang.queryJS('settings.shadersActive')}</div>` : ''}
     </div>`
@@ -2435,7 +2442,7 @@ async function populateResourcepacksTab(){
             </label>
             <div class="settingsRpMeta">
                 <div class="settingsRpName">${sc$escapeHtml(sc$shaderDisplayName(p))}${esOficial ? `<span class="settingsRpBadge">${Lang.queryJS('settings.rpOfficial')}</span>` : ''}</div>
-                <div class="settingsRpFile">${sc$escapeHtml(p)}</div>
+                <div class="settingsRpFile">${sc$packFileLabel(p)}</div>
             </div>
             ${esOficial ? '' : `<button class="settingsRpDelete" packname="${sc$escapeHtml(p)}">${Lang.queryJS('settings.rpDelete')}</button>`}
         </div>`

@@ -21,7 +21,6 @@ const SC_NOTICIA_ANCHA = 1.7 // relación ancho/alto desde la que una imagen es 
 
 let scNoticiaRonda = 0       // cambia con cada artículo: lo que cargue tarde del anterior se ignora
 let scNoticiaOrigen = null   // botón que abrió el visor, para devolverle el foco
-let scNoticiaInertes = []    // nodos marcados inert al abrir el visor
 
 function scNoticiaTxt(clave, datos){
     return Lang.queryJS('landing.noticias.' + clave, datos)
@@ -81,7 +80,7 @@ function scNoticiaVisor(){
  */
 function scNoticiaTeclas(e){
     const v = document.getElementById('scNoticiaVisor')
-    if(v == null || v.hidden){
+    if(v == null || v.hidden || v.inert){
         return
     }
     if(e.key === 'Escape'){
@@ -108,12 +107,8 @@ function scNoticiaAbrirVisor(img, origen, titulo){
     document.getElementById('scNoticiaVisorTitulo').textContent = titulo
     document.getElementById('scNoticiaVisorArticulo').textContent =
         typeof newsArticleTitle !== 'undefined' && newsArticleTitle ? newsArticleTitle.textContent : ''
-    // El resto de la ventana, inerte: ni clic ni tabulación detrás del visor.
-    // Menos la barra de la ventana (#frameBar): cerrar y minimizar tienen que seguir
-    // funcionando con el visor abierto (revisión de Codex).
-    scNoticiaInertes = Array.from(document.body.children).filter(n => n !== v && n.id !== 'frameBar' && !n.inert)
-    scNoticiaInertes.forEach(n => { n.inert = true })
     v.hidden = false
+    scSyncDialogLayers()
     document.getElementById('scNoticiaCerrar').focus({ preventScroll: true })
 }
 
@@ -123,13 +118,9 @@ function scNoticiaCerrarVisor(){
         return
     }
     v.hidden = true
-    scNoticiaInertes.forEach(n => { n.inert = false })
-    scNoticiaInertes = []
     // La copia grande se suelta; la miniatura sigue donde estaba.
     document.getElementById('scNoticiaImagen').removeAttribute('src')
-    if(scNoticiaOrigen != null && scNoticiaOrigen.isConnected){
-        scNoticiaOrigen.focus({ preventScroll: true })
-    }
+    scRestoreDialogFocus(scNoticiaOrigen)
     scNoticiaOrigen = null
 }
 

@@ -616,7 +616,7 @@ function scDialogoModIlegible(rutaMod, txt){
  * @param {string} salida Salida de error acumulada del juego.
  */
 /**
- * Ofrece pasar al perfil más ligero (PRO → LITE → SUPER LITE) cuando el juego se quedó sin memoria.
+ * Suggest reviewing the memory priority without changing the saved selection.
  * Sin `seguro`, primero mira el latest.log de la instancia: así se detecta también el cierre a mitad
  * de partida y el caso en que Minecraft quita el pack porque no le cabe (sigue sin pack y Cobblemon
  * se cae al ver el primer Pokémon, 16-10), que no llegan como error de arranque.
@@ -640,15 +640,16 @@ function scOfrecerPerfilMasLigero(seguro = false, jugado = null, desde = 0){
     if(servSig == null){
         return false
     }
-    // No pisar otro diálogo (selector de perfil, cuentas...): se ofrece cuando se cierre.
+    // Wait for the active editor or sign-in to finish before offering navigation.
     const mostrar = (intentos = 0) => {
-        if(isOverlayVisible()){
+        if(document.getElementById('main').inert || document.querySelector('dialog:modal, #scPuerta[visible]') ||
+            ![VIEWS.landing, VIEWS.settings].includes(getCurrentView())){
             if(intentos < 90){
                 setTimeout(() => mostrar(intentos + 1), 2000)
             }
             return
         }
-        scMostrarOfertaPerfil(servSig)
+        scMostrarOfertaPerfil()
     }
     mostrar()
     return true
@@ -663,7 +664,7 @@ function scPreguntarAbrirConWindows(intentos = 0){
     if(process.platform !== 'win32' || ConfigManager.getAbrirConWindowsPreguntado()){
         return
     }
-    if(isOverlayVisible() || getCurrentView() !== VIEWS.landing){
+    if(document.getElementById('main').inert || document.querySelector('dialog:modal, #scPuerta[visible]') || getCurrentView() !== VIEWS.landing){
         if(intentos < 90){
             setTimeout(() => scPreguntarAbrirConWindows(intentos + 1), 2000)
         }
@@ -688,20 +689,17 @@ function scPreguntarAbrirConWindows(intentos = 0){
     toggleOverlay(true, true)
 }
 
-function scMostrarOfertaPerfil(servSig){
-    const goal = sc$escapeHtml(scPriority(servSig))
-    const detail = sc$escapeHtml(scPriority(servSig, true))
-    const tarjeta = goal ? `<br><br><b>${goal}</b><br>${detail}<br><br>` : '<br><br>'
+function scMostrarOfertaPerfil(){
     setOverlayContent(
         Lang.queryJS('landing.sc2.memTitulo'),
-        Lang.queryJS('landing.sc2.memTexto') + tarjeta + Lang.queryJS('landing.sc2.memPregunta'),
+        Lang.queryJS('landing.sc2.memTexto') + '<br><br>' + Lang.queryJS('landing.sc2.memPregunta'),
         Lang.queryJS('landing.sc2.memCambiar'),
         Lang.queryJS('landing.sc2.memNo')
     )
     scTipoAviso('atencion')
     setOverlayHandler(() => {
-        updateSelectedServer(servSig, true)
         toggleOverlay(false)
+        scAbrirAjustesMods()
     })
     setDismissHandler(() => toggleOverlay(false))
     toggleOverlay(true, true)

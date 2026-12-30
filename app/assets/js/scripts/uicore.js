@@ -162,7 +162,11 @@ if(!isDev){
                 }
                 // Sin esto, si la descarga fallaba el botón se quedaba bloqueado
                 // en "Descargando X%" para siempre.
-                scInsigniaAlDia()
+                // A failed check cannot establish that the current version is up to date.
+                scInsigniaVersion('error', Lang.queryJS('uicore.autoUpdate.checkForUpdatesButton'), () => {
+                    scInsigniaVersion('buscando', Lang.queryJS('uicore.autoUpdate.insigniaBuscando'))
+                    scBuscarActualizacionAMano()
+                })
                 settingsUpdateButtonStatus(Lang.queryJS('uicore.autoUpdate.checkForUpdatesButton'), false, () => {
                     scBuscarActualizacionAMano()
                     settingsUpdateButtonStatus(Lang.queryJS('uicore.autoUpdate.checkingForUpdateButton'), true)
@@ -191,7 +195,7 @@ function changeAllowPrerelease(val){
  * Insignia de versión junto al logo. Muestra si estás al día y, cuando hay
  * actualización, permite instalarla ahí mismo sin entrar en Ajustes.
  *
- * @param {'aldia'|'buscando'|'descargando'|'lista'} estado
+ * @param {'aldia'|'buscando'|'descargando'|'lista'|'error'} estado
  * @param {string} texto Texto visible.
  * @param {Function} alPulsar Acción al hacer clic, o null.
  */

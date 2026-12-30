@@ -314,6 +314,7 @@ body #scNoticiaCerrar, #scAvisoUpd:not([data-clave='vincularSkin']) :is(.scAviso
     line-height: 1.5;
 }
 #newsArticleContentScrollable #newsArticleContentWrapper { margin: 0; padding: 0; }
+#newsArticleContentScrollable :is(ul, ol) { padding-left: max(1.6em, 24px); }
 #newsArticleContentScrollable a { color: #9ed7ff; }
 #newsArticleContentScrollable figcaption { font-size: .84em; color: var(--cloud); }
 #newsArticleContentScrollable .scNoticiaAmpliar { background: #061834eb; border-radius: 6px; color: white; }

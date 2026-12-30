@@ -229,7 +229,7 @@ const scSkin = {
     metodo: 'upload', modelo: 'clasico',
     fichero: null, ficheroError: null, arrastrando: false,
     nick: '', copia: '', copiaRes: null, copiaImg: null, busqueda: 0, temporizador: null,
-    aplicarError: null, bloqueadoHasta: 0,
+    aplicarError: null, bloqueadoHasta: 0, esperaError: null,
     // espera / resultado
     ocupado: null, estado: null, quitada: false   // ocupado = uuid de la cuenta con un cambio en marcha
 }
@@ -246,13 +246,13 @@ function scSkin$raiz(){
         r.addEventListener('input', scSkin$escribir)
         r.addEventListener('change', scSkin$cambio)
         const panel = r.querySelector('#scSkinPanel')
-        panel.addEventListener('dragover', e => { if(scSkin.vista === 'edit' && scSkin.metodo === 'upload'){ e.preventDefault(); if(!scSkin.arrastrando){ scSkin.arrastrando = true; scSkin$pintar() } } })
+        panel.addEventListener('dragover', e => { if(scSkin.vista === 'edit' && !scSkin$recuperacion() && scSkin.metodo === 'upload'){ e.preventDefault(); if(!scSkin.arrastrando){ scSkin.arrastrando = true; scSkin$pintar() } } })
         panel.addEventListener('dragleave', e => { if(e.target.id === 'scSkinDrop' && scSkin.arrastrando){ scSkin.arrastrando = false; scSkin$pintar() } })
         panel.addEventListener('drop', e => {
             e.preventDefault()
             scSkin.arrastrando = false
             const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]
-            if(f && scSkin.vista === 'edit'){ scSkin$leerFichero(f) } else { scSkin$pintar() }
+            if(f && scSkin.vista === 'edit' && !scSkin$recuperacion()){ scSkin$leerFichero(f) } else { scSkin$pintar() }
         })
     }
     return r
@@ -323,29 +323,48 @@ const SC_SKIN_ERR_APLICAR = { minute: 'warning', day: 'warning', service: 'warni
 function scSkin$hayCandidata(){
     return scSkin.metodo === 'upload' ? scSkin.fichero != null : scSkin.copia === 'ready'
 }
+function scSkin$recuperacion(){
+    return scSkin.aplicarError === 'ms' || scSkin.aplicarError === 'session'
+}
+
+function scSkin$enEspera(){
+    return Date.now() < scSkin.bloqueadoHasta || ['minute', 'day', 'service'].includes(scSkin.aplicarError)
+}
+
+// A missing session has only one recovery path. Keep the draft intact,
+// but do not offer operations that require the expired session.
+function scSkin$htmlRecuperar(){
+    const ms = scSkin.aplicarError === 'ms'
+    const accion = ms ? scSkin$btn('apply.account', 'cuenta', true) : scSkin$btn('apply.relink', 'revincular', true)
+    return `${scSkin$cabecera(ms ? 'editor.subtitlePremium' : 'editor.subtitle', { name: scSkin.cuenta.displayName })}
+<div class="panel-body notice-content">${scSkin$aviso('apply.' + scSkin.aplicarError)}</div>
+<footer class="panel-foot"><span></span>${accion}</footer>`
+}
+
 function scSkin$htmlEditar(){
+    if(scSkin$recuperacion()){ return scSkin$htmlRecuperar() }
     const copia = scSkin.metodo === 'copy'
     const hay = scSkin$hayCandidata()
-    const e = scSkin.aplicarError
-    const bloqueado = Date.now() < scSkin.bloqueadoHasta
+    const e = scSkin.aplicarError || (scSkin$enEspera() ? scSkin.esperaError : null)
+    const bloqueado = scSkin$enEspera() || e === 'format'
     const textoErr = e === 'format' ? 'upload.formatError' : e === 'copy' ? 'copy.error' : 'apply.' + e
     const premium = scSkin.cuenta.type === 'microsoft'
-    const accion = e === 'session' ? ['apply.relink', 'revincular'] : ((e === 'server' || e === 'ms') ? ['apply.retry', 'aplicar'] : ['apply.action', 'aplicar'])
+    const accion = e === 'server' ? 'apply.retry' : 'apply.action'
     const pie = premium ? '<span class="small">' + scSkin$h('account.premium') + '</span>' : `<button type="button" class="text-btn" data-accion="desvincular">${scSkin$h('unlink.action')}</button>`
     return `${scSkin$cabecera(premium ? 'editor.subtitlePremium' : 'editor.subtitle', { name: scSkin.cuenta.displayName })}<div class="panel-body"><div class="skin-layout">${scSkin$vistaPrevia(hay ? 'nueva' : 'actual', hay ? 'editor.preview' : 'editor.current', hay ? 'editor.unsaved' : (premium ? 'account.premium' : 'editor.linked'))}<div class="editor">
 <div class="method-tabs" role="tablist" aria-label="${scSkin$h('title')}"><button type="button" class="tab" role="tab" id="scSkinTabSubir" aria-controls="scSkinMetodo" aria-selected="${!copia}" tabindex="${copia ? -1 : 0}" data-accion="tabSubir">${scSkin$h('upload.tab')}</button><button type="button" class="tab" role="tab" id="scSkinTabCopiar" aria-controls="scSkinMetodo" aria-selected="${copia}" tabindex="${copia ? 0 : -1}" data-accion="tabCopiar">${scSkin$h('copy.tab')}</button></div>
 <div id="scSkinMetodo" role="tabpanel" aria-labelledby="${copia ? 'scSkinTabCopiar' : 'scSkinTabSubir'}">${copia ? scSkin$htmlCopiar() : scSkin$htmlSubir()}</div>
 ${e ? scSkin$aviso(textoErr, SC_SKIN_ERR_APLICAR[e]) : ''}
-</div></div></div><footer class="panel-foot">${pie}<div class="foot-actions"><button type="button" class="text-btn" data-accion="quitar"${scSkin.actualUrl ? '' : ' disabled'}>${scSkin$h('remove.action')}</button>${scSkin$btn(accion[0], accion[1], true, e === 'session' ? false : (!hay || bloqueado))}</div></footer>`
+</div></div></div><footer class="panel-foot">${pie}<div class="foot-actions"><button type="button" class="text-btn" data-accion="quitar"${scSkin.actualUrl && !scSkin$enEspera() ? '' : ' disabled'}>${scSkin$h('remove.action')}</button>${scSkin$btn(accion, 'aplicar', true, !hay || bloqueado)}</div></footer>`
 }
 function scSkin$htmlEstado(){
     const ocupado = scSkin.ocupado === scSkin.cuenta.uuid
     const quitada = scSkin.quitada
-    const titulo = ocupado ? 'apply.busy' : quitada ? 'remove.success' : 'apply.successTitle'
+    const titulo = ocupado ? (quitada ? 'remove.busy' : 'apply.busy') : quitada ? 'remove.success' : 'apply.successTitle'
     const texto = ocupado ? 'apply.wait' : quitada ? 'remove.successBody' : 'apply.success'
-    const prev = scSkin$vistaPrevia(ocupado ? (quitada ? 'steve' : 'nueva') : 'actual', ocupado ? 'editor.preview' : 'editor.current', ocupado ? 'editor.unsaved' : 'apply.updated')
+    const prev = scSkin$vistaPrevia(ocupado ? (quitada ? 'steve' : 'nueva') : 'actual', ocupado ? 'editor.preview' : 'editor.current', ocupado ? (quitada ? 'account.fallback' : 'editor.unsaved') : 'apply.updated')
     const extra = ocupado
-        ? `<div class="progress-track" role="progressbar" aria-label="${scSkin$h('apply.busy')}"><span></span></div><p class="helper">${scSkin$h('apply.waitHelp')}</p><p class="helper">${scSkin$h('apply.busyClose')}</p>`
+        ? `<div class="progress-track" role="progressbar" aria-label="${scSkin$h(titulo)}"><span></span></div><p class="helper">${scSkin$h(quitada ? 'remove.waitHelp' : 'apply.waitHelp')}</p><p class="helper">${scSkin$h('apply.busyClose')}</p>`
         : quitada ? '' : `<p class="helper">${scSkin$h('apply.successOffline')}</p>`
     const premium = scSkin.cuenta.type === 'microsoft'
     return `${scSkin$cabecera(premium ? 'editor.subtitlePremium' : 'editor.subtitle', { name: scSkin.cuenta.displayName })}<div class="panel-body"><div class="skin-layout">${prev}<div class="status-hero" role="status"><div class="status-icon" aria-hidden="true">${ocupado ? '<span class="spinner"></span>' : '✓'}</div><h3>${scSkin$h(titulo)}</h3><p>${scSkin$h(texto)}</p>${extra}</div></div></div><footer class="panel-foot"><span class="small">${scSkin$h(premium ? 'account.premium' : 'editor.linked')}</span>${scSkin$btn(ocupado ? 'close' : 'done', ocupado ? 'cerrar' : 'hecho', !ocupado)}</footer>`
@@ -356,7 +375,7 @@ function scSkin$htmlConfirmar(){
 <div class="panel-body notice-content"><p>${scSkin$h(quitar ? 'remove.body' : 'unlink.body')}</p>${quitar ? '' : `<p class="small">${scSkin$h('unlink.other')}</p>`}
 <div class="notice-profile">${scSkin$cara(quitar ? 'steve' : 'actual')}<span><b>${scSkin$esc(scSkin.cuenta.displayName)}</b><small>${scSkin$h(quitar ? 'account.fallback' : 'account.offline')}</small></span></div>
 ${scSkin.aplicarError ? scSkin$aviso('apply.' + scSkin.aplicarError, SC_SKIN_ERR_APLICAR[scSkin.aplicarError]) : ''}</div>
-<footer class="panel-foot">${scSkin$btn('cancel', 'cancelarConfirmar')} ${scSkin$btn(quitar ? 'remove.confirm' : 'unlink.confirm', quitar ? 'confirmarQuitar' : 'confirmarDesvincular', true)}</footer>`
+<footer class="panel-foot">${scSkin$btn('cancel', 'cancelarConfirmar')} ${scSkin$btn(quitar ? 'remove.confirm' : 'unlink.confirm', quitar ? 'confirmarQuitar' : 'confirmarDesvincular', true, quitar && scSkin$enEspera())}</footer>`
 }
 function scSkin$htmlPremium(){
     return `<header class="panel-head"><div><h2 id="scSkinTitulo">${scSkin$h('title')}</h2><small>${scSkin$esc(scSkin.cuenta.displayName)} · ${scSkin$h('account.premium')}</small></div>${scSkin$btn('close', 'cerrar', false, false, 'close')}</header>
@@ -374,7 +393,7 @@ function scSkin$pintar(foco){
     const idActivo = activo && panel.contains(activo) ? activo.id : null
     const cursor = idActivo && activo.selectionStart != null ? activo.selectionStart : null
     const v = scSkin.vista
-    panel.className = (v === 'premium' || v.startsWith('confirm')) ? 'compacto' + (v.startsWith('confirm') ? ' atencion' : '') : ''
+    panel.className = (v === 'premium' || v.startsWith('confirm') || (v === 'edit' && scSkin$recuperacion())) ? 'compacto' + (v.startsWith('confirm') ? ' atencion' : '') : ''
     panel.innerHTML = v === 'link' ? scSkin$htmlVincular() : v === 'edit' ? scSkin$htmlEditar() : v === 'status' ? scSkin$htmlEstado()
         : v === 'premium' ? scSkin$htmlPremium() : scSkin$htmlConfirmar()
     panel.querySelectorAll('canvas[data-skin]').forEach(c => {
@@ -390,7 +409,7 @@ function scSkin$pintar(foco){
         const el = document.getElementById(idActivo)
         el.focus({ preventScroll: true })
         if(cursor != null && el.setSelectionRange){ try { el.setSelectionRange(cursor, cursor) } catch(e){ /* radio */ } }
-    } else if(foco){
+    } else if(foco || idActivo === ''){ // The focused button was rebuilt (e.g. when a cooldown expires).
         const destino = v === 'link' ? panel.querySelector('#scSkinCodigo:not(:disabled)') : v.startsWith('confirm') ? panel.querySelector('[data-accion="cancelarConfirmar"]') : null
         ;(destino || panel.querySelector('[data-accion="cerrar"]') || panel.querySelector('button:not(:disabled)'))?.focus({ preventScroll: true })
     }
@@ -409,15 +428,16 @@ async function scSkinAbrir(){
     if(otraCuenta){
         // Otra cuenta empieza limpia aunque la anterior tenga un cambio en marcha: nada de A se ve bajo B.
         scSkin.busqueda++
-        Object.assign(scSkin, { codigo: '', linkBusy: false, linkError: null, fichero: null, ficheroError: null, nick: '', copia: '', copiaRes: null, copiaImg: null, aplicarError: null, metodo: 'upload', modelo: 'clasico', actualUrl: null, actualImg: null, actualFino: false, bloqueadoHasta: 0 })
+        Object.assign(scSkin, { codigo: '', linkBusy: false, linkError: null, fichero: null, ficheroError: null, nick: '', copia: '', copiaRes: null, copiaImg: null, aplicarError: null, metodo: 'upload', modelo: 'clasico', actualUrl: null, actualImg: null, actualFino: false, bloqueadoHasta: 0, esperaError: null })
     }
     const premium = cuenta.type === 'microsoft'
+    // The same Microsoft account may have signed in again since last opening.
+    if(premium && scSkin.aplicarError === 'ms'){ scSkin.aplicarError = null }
     // Premium: se cambia directo en Mojang con la sesión de la cuenta, sin vincular nada.
     scSkin.vista = scSkin.ocupado === cuenta.uuid ? 'status' : (premium || scSkin$token(cuenta)) ? 'edit' : 'link'
     document.getElementById('scSkinScrim').hidden = false
     document.getElementById('scSkinPanel').hidden = false
-    const main = document.getElementById('main')
-    if(main){ main.inert = true }
+    scSyncDialogLayers()
     scSkin$pintar(true)
     // Skin actual: la premium de Mojang o la del servidor.
     const url = premium ? await scSkinPremium(cuenta.uuid) : await scSkinServidor(cuenta.displayName)
@@ -451,13 +471,37 @@ function scSkinCerrar(){
     const panel = document.getElementById('scSkinPanel')
     panel.hidden = true
     panel.innerHTML = ''
-    const main = document.getElementById('main')
-    if(main){ main.inert = false }
-    const o = scSkin.origen
-    ;(o && o.isConnected ? o : document.getElementById('avatarOverlay'))?.focus({ preventScroll: true })
+    scRestoreDialogFocus(scSkin.origen)
+    scSkin.origen = null
 }
 
 // --- Acciones -------------------------------------------------------------------------------------------------
+async function scSkin$irCuenta(button){
+    const view = getCurrentView()
+    if(isOverlayVisible() || (view !== VIEWS.landing && view !== VIEWS.settings)){ return }
+    const tab = document.getElementById('settingsNavAccount')
+    const activate = () => settingsNavItemListener(tab, false)
+    const focus = () => { if(!isOverlayVisible()){ tab.focus({ preventScroll: true }) } }
+    if(view === VIEWS.settings){
+        scSkinCerrar()
+        activate()
+        focus()
+        return
+    }
+    button.disabled = true
+    try {
+        await prepareSettings()
+    } catch {
+        if(button.isConnected){ document.querySelector('#scSkinPanel .feedback').textContent = Lang.queryJS('scHelp.failed') }
+        return
+    } finally {
+        button.disabled = false
+    }
+    if(!button.isConnected || view !== getCurrentView() || isOverlayVisible()){ return }
+    scSkinCerrar()
+    switchView(view, VIEWS.settings, 250, 250, activate, focus)
+}
+
 function scSkin$clic(e){
     if(e.target.id === 'scSkinScrim'){ return scSkinCerrar() }
     const b = e.target.closest('[data-accion]')
@@ -475,8 +519,9 @@ function scSkin$clic(e){
     }
     if(a === 'buscarNick'){ return scSkin$buscarNick() }
     if(a === 'aplicar'){ return scSkin$aplicar(false) }
+    if(a === 'cuenta'){ return scSkin$irCuenta(b) }
     if(a === 'revincular'){ scSkin.vista = 'link'; scSkin.aplicarError = null; scSkin.codigo = ''; scSkin.linkError = null; return scSkin$pintar(true) }
-    if(a === 'quitar'){ scSkin.vista = 'confirm-remove'; scSkin.aplicarError = null; return scSkin$pintar(true) }
+    if(a === 'quitar' && !scSkin$enEspera()){ scSkin.vista = 'confirm-remove'; scSkin.aplicarError = null; return scSkin$pintar(true) }
     if(a === 'desvincular'){ scSkin.vista = 'confirm-unlink'; scSkin.aplicarError = null; return scSkin$pintar(true) }
     if(a === 'cancelarConfirmar'){ scSkin.vista = 'edit'; scSkin.aplicarError = null; return scSkin$pintar(true) }
     if(a === 'confirmarQuitar'){ return scSkin$aplicar(true) }
@@ -674,7 +719,8 @@ async function scSkin$aplicarPremium(quitar){
 
 /** Aplica la skin elegida (o la quita). Sigue aunque se cierre el panel; el éxito llega solo con la respuesta del servidor. */
 async function scSkin$aplicar(quitar){
-    if(scSkin.ocupado){ return }
+    if(scSkin.vista !== (quitar ? 'confirm-remove' : 'edit')){ return }
+    if(scSkin.ocupado || scSkin$recuperacion() || scSkin$enEspera() || (!quitar && scSkin.aplicarError === 'format')){ return }
     const cuenta = scSkin.cuenta
     const premium = cuenta.type === 'microsoft'
     const token = premium ? null : scSkin$token(cuenta)
@@ -721,15 +767,34 @@ async function scSkin$aplicar(quitar){
         const sel = ConfigManager.getSelectedAccount()
         if(sel && sel.uuid === cuenta.uuid && typeof updateSelectedAccount === 'function'){ updateSelectedAccount(sel) }
     } else {
-        const err = scSkin$errorDe(r)
+        const reason = scSkin$errorDe(r)
+        const err = quitar && reason === 'format' ? 'server' : reason
         if(err === 'session' && scSkin$token(cuenta) === token){ scSkin$borrarToken(cuenta) }
         if(!scSkin$esActual(cuenta)){ return }
-        if((err === 'minute' || err === 'day') && r.espera){
-            scSkin.bloqueadoHasta = Date.now() + r.espera * 1000
-            setTimeout(() => { if(scSkin.abierto && scSkin$esActual(cuenta) && scSkin.vista === 'edit'){ scSkin.aplicarError = null; scSkin$pintar() } }, r.espera * 1000 + 200)
+        if(['minute', 'day', 'service'].includes(err)){
+            // Prefer the service's Retry-After. Some responses only carry a reason.
+            const seconds = Number(r.espera)
+            const now = Date.now()
+            const fallback = err === 'day' ? new Date(now).setHours(24, 0, 0, 0) - now : 60000
+            const delay = seconds > 0 && seconds <= 2147483 ? seconds * 1000 : fallback
+            const until = now + delay
+            scSkin.bloqueadoHasta = until
+            scSkin.esperaError = err
+            setTimeout(() => {
+                if(!scSkin$esActual(cuenta) || scSkin.bloqueadoHasta !== until){ return }
+                scSkin.bloqueadoHasta = 0
+                scSkin.esperaError = null
+                if(scSkin.aplicarError === err){ scSkin.aplicarError = null }
+                if(scSkin.abierto && ['edit', 'confirm-remove'].includes(scSkin.vista)){ scSkin$pintar() }
+            }, delay + 100)
+        }
+        if(err === 'format'){
+            // A rejected candidate must not reappear after switching tabs.
+            if(scSkin.metodo === 'upload'){ scSkin.fichero = null }
+            else { scSkin.copia = ''; scSkin.copiaRes = null; scSkin.copiaImg = null }
         }
         scSkin.aplicarError = err
-        scSkin.vista = quitar && err !== 'session' ? 'confirm-remove' : 'edit'
+        scSkin.vista = quitar && !scSkin$recuperacion() ? 'confirm-remove' : 'edit'
     }
     if(scSkin.abierto && scSkin$esActual(cuenta)){ scSkin$pintar(true) }
 }

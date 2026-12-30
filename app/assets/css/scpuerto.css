@@ -504,6 +504,7 @@ body[data-sc-fondo="puerto-2026-12"] #scScenery .scPartner, .scPortPreview .scPa
         border: 1px solid #cce7ff86 !important;
     }
     .scPort #sc_version_badge::before { border-radius: 50% !important; }
+    .scPort #sc_version_badge[estado="error"]::before { background: #ffcf4f !important; }
     .scPort :is(#sc2EventosView, #sc2GaleriaView, #newsContainer) {
         inset: max(13cqh, 78px) 2vw max(11.5cqh, 64px) calc(var(--rail) + 2vw) !important;
         box-sizing: border-box !important;

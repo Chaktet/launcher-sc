@@ -16,8 +16,39 @@ function isOverlayVisible(){
 let overlayHandlerContent
 let overlayDismissable
 let overlayTrigger
-let overlayWasInert
 let overlayHeldKey
+
+// An asynchronous alert can interrupt either editor. Derive input ownership
+// from the panels that are still open; closing order must not matter.
+function scSyncDialogLayers(){
+    const main = document.getElementById('main')
+    const skin = document.getElementById('scSkin')
+    const viewer = document.getElementById('scNoticiaVisor')
+    const alertOpen = isOverlayVisible()
+    const skinOpen = !!skin && !document.getElementById('scSkinPanel').hidden
+    const viewerOpen = !!viewer && !viewer.hidden
+    const blocked = alertOpen || skinOpen || viewerOpen
+    main.inert = blocked
+    const notice = document.getElementById('scAvisoUpd')
+    if(notice) notice.inert = blocked
+    if(skin) skin.inert = alertOpen
+    if(viewer) viewer.inert = alertOpen || skinOpen
+    document.getElementById('overlayContainer').inert = !alertOpen
+}
+
+function scRestoreDialogFocus(trigger){
+    scSyncDialogLayers()
+    if(trigger?.isConnected && !trigger.closest('[inert], [hidden]') && trigger.getClientRects().length){
+        trigger.focus({ preventScroll: true })
+    }
+    const active = document.activeElement
+    if(active && active !== document.body && !active.closest('[inert], [hidden]')) return
+    const fallback = (overlayHandlerContent && document.getElementById(overlayHandlerContent)) || document.querySelector(
+        '#scSkin:not([inert]) #scSkinPanel:not([hidden]) button:enabled, ' +
+        '#scNoticiaVisor:not([inert], [hidden]) #scNoticiaCerrar')
+    const action = getCurrentView() === VIEWS.settings ? 'settingsNavDone' : 'launch_button'
+    ;(fallback || document.getElementById(action))?.focus({ preventScroll: true })
+}
 
 // A held key must not activate the next dialog or the restored trigger.
 document.addEventListener('keyup', e => {
@@ -113,11 +144,9 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
         }
         if(!isOverlayVisible()){
             overlayTrigger = document.activeElement
-            overlayWasInert = main.inert
         }
         main.setAttribute('overlay', true)
-        main.inert = true
-        overlayContainer.inert = false
+        scSyncDialogLayers()
         $('#' + content).parent().children().hide()
         $('#' + content).show()
         if(dismissable){
@@ -134,11 +163,9 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
             if(isOverlayVisible()) overlayContainer.setAttribute('visible', '')
         }))
     } else {
-        overlayContainer.inert = true
         if(isOverlayVisible()){
             main.removeAttribute('overlay')
-            main.inert = overlayWasInert
-            overlayTrigger?.focus({ preventScroll: true })
+            scRestoreDialogFocus(overlayTrigger)
             overlayTrigger = null
         }
         if(getCurrentView() === VIEWS.settings){

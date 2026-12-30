@@ -1,4 +1,5 @@
 /* Puerta de actualización (scpuerta.js, 1.16.0): aviso central que bloquea JUGAR. */
+body:has(> #scPuerta[visible]) #sc_version_badge { visibility: hidden !important; }
 #scPuerta {
     position: absolute;
     z-index: 400; /* debajo de #overlayContainer (500): los diálogos salen encima */
