@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-pack-SC-3.3.149",
+      "fecha": "2026-12-30",
+      "tipo": "pack",
+      "clase": "cambio",
+      "version": "SC-3.3.149",
+      "titulo": "Descargas más ligeras en PC y móvil",
+      "puntos": [
+        "Quitamos imágenes de menús que habían dejado de usarse. Las demás ocupan menos y se ven igual.",
+        "Cómo lo notas: en una instalación nueva descargas unos 120 MB menos en PC. En Android te ahorras entre 43 y 92 MB, según el conjunto de mods que use tu móvil.",
+        "Si ya juegas, pulsa Jugar como siempre. El launcher actualizado aprovecha los archivos que ya tienes. El tamaño de la descarga depende de tu versión y de los extras que elijas."
+      ]
+    },
+    {
       "id": "2026-12-30-modpack-Busca-en-las-ayudas-y-menus-del-PokeNav",
       "fecha": "2026-12-30",
       "tipo": "modpack",
