@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Bedrock-ya-puedes-vender-todo-en-la-mineria",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock: ya puedes vender todo en la minería",
+      "puntos": [
+        "Minería: en el móvil y la consola, el botón «Vender todo» no hacía nada. Ahora te enseña cuánto vas a ganar, y al confirmar cobras.",
+        "Se vende lo que has picado tú con tu pico de minería."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Bedrock-menus-mas-claros-en-la-PokeNav",
       "fecha": "2026-12-30",
       "tipo": "servidor",
