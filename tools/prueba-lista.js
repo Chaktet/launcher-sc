@@ -74,6 +74,43 @@ prueba('lista: se acepta la firmada y no se vuelve a bajar si no cambia', async 
     assert.strictEqual(s.pedidas.length, 1)
     assert.match(s.pedidas[0], /lista\.json\?revision=/)
 })
+prueba('avisos: solo se reutiliza la lista cargada con los dos punteros válidos e idénticos', async s => {
+    const { api, carpeta } = nuevaApi(s, 'avisos')
+    const first = publicar({ servers: [{ id: 'one' }] }, 1000)
+    s.poner(first)
+    const loaded = (await api.pullRemote()).data
+    api.distribution = { rawDistribution: loaded }
+    s.pedidas.length = 0
+    assert.strictEqual((await api.scListaParaAvisos()).data, loaded)
+    assert.strictEqual(s.pedidas.length, 1)
+    assert.match(s.pedidas[0], /lista\.json\?revision=/)
+
+    api.distribution.rawDistribution = JSON.parse(JSON.stringify(loaded))
+    assert.notStrictEqual((await api.scListaParaAvisos()).data, api.distribution.rawDistribution)
+    api.distribution.rawDistribution = loaded
+    s.poner({ p: { ...first.p, fecha: 2000 }, bin: first.bin })
+    assert.strictEqual((await api.scListaParaAvisos()).data, null)
+    s.poner(first)
+    fs.writeFileSync(path.join(carpeta, 'lista-firmada.json'), '{}')
+    assert.notStrictEqual((await api.scListaParaAvisos()).data, loaded)
+
+    // A real launch must still re-read and repair a damaged local list.
+    fs.writeFileSync(path.join(carpeta, 'lista-firmada.bin'), 'bad data')
+    loaded.servers[0].id = 'temporary UI edit'
+    s.pedidas.length = 0
+    const fresh = (await api.pullRemote(loaded)).data
+    assert.deepStrictEqual(fresh, { servers: [{ id: 'one' }] })
+    assert(s.pedidas.some(url => url.endsWith('.bin')))
+    assert.deepStrictEqual(fs.readFileSync(path.join(carpeta, 'lista-firmada.bin')), first.bin)
+    api.distribution.rawDistribution = await api.pullLocal()
+    assert.strictEqual((await api.scListaParaAvisos()).data, api.distribution.rawDistribution)
+    s.poner(publicar({ servers: [{ id: 'two' }] }, 2000))
+    assert.deepStrictEqual((await api.scListaParaAvisos()).data, { servers: [{ id: 'two' }] })
+    assert.deepStrictEqual(api.distribution.rawDistribution, fresh)
+    s.poner(first)
+    assert.deepStrictEqual((await api.scListaParaAvisos()).data, { servers: [{ id: 'two' }] })
+})
+
 prueba('lista: firma de otra clave, puntero manipulado o contenido cambiado = rechazada', async s => {
     const { api } = nuevaApi(s, 'b')
     s.poner(publicar({ servers: ['malo'] }, 2000, ajeno.privateKey))

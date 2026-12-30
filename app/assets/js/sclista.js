@@ -87,6 +87,14 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
     const rutaPuntero = path.join(carpeta, 'lista-firmada.json')
     const rutaLista = path.join(carpeta, 'lista-firmada.bin')
     let primera = true
+    // El aviso de cada diez minutos solo necesita saber si algo cambió. Se asocia
+    // la firma a la lista recién comprobada sin retener las listas anteriores.
+    const accepted = new WeakMap()
+    function readVerified(bytes, pointer){
+        const data = exports.abrirLista(bytes, pointer)
+        if(data && typeof data === 'object') accepted.set(data, pointer.firma)
+        return data
+    }
 
     /** La última lista buena, o null si no hay o alguien la ha tocado. */
     async function guardada(){
@@ -99,7 +107,7 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
     }
     async function abrirGuardada(p){
         try {
-            return exports.abrirLista(await fs.readFile(rutaLista), p)
+            return readVerified(await fs.readFile(rutaLista), p)
         } catch(_e){
             return null
         }
@@ -110,22 +118,25 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
     // buscaba al fallar una descarga: con Cloudflare bloqueado, una instalación nueva no pasaba de
     // la pantalla de carga. Y sin el relevo, los reintentos de la bloqueada gastaban el plazo de
     // quien llama (30 s al abrir, 15 s en JUGAR) antes de que la buena pudiera contestar.
-    api.pullRemote = async function(){
+    // Jugar, reparar y descargar Java siempre vuelven a comprobar el archivo.
+    api.pullRemote = () => requestList()
+    api.scListaParaAvisos = () => requestList(api.distribution?.rawDistribution)
+    async function requestList(loaded){
         // «inicio» separa las aperturas del launcher de las revisiones de cada 10 min en
         // las estadísticas (tools/sc-stats.py), que antes las sumaban todas.
         const motivo = primera ? 'inicio' : 'revision'
         primera = false
-        const enUso = this.remoteUrl
+        const enUso = api.remoteUrl
         const punteros = pedirPunteros([enUso, ...rutas.filter(r => r !== enUso)], motivo)
         let res = { data: null, responseStatus: RestResponseStatus.ERROR, error: new Error('Ninguna ruta da la lista firmada') }
         // Por orden de respuesta. La segunda solo se usa si con la primera no se llega a la lista.
         for await (const { url, puntero } of punteros){
-            res = await traer(url, puntero)
+            res = await traer(url, puntero, loaded)
             if(res.data != null){
                 // Si mientras tanto la cambió otro (scrutas.js), manda lo suyo.
-                if(url !== enUso && this.remoteUrl === enUso){
+                if(url !== enUso && api.remoteUrl === enUso){
                     log.warn(`La lista no llega por ${new URL(enUso).host}: se sigue por ${new URL(url).host}.`)
-                    this.remoteUrl = url
+                    api.remoteUrl = url
                 }
                 break
             }
@@ -173,9 +184,14 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
     }
 
     /** La lista de ese puntero: la guardada si es la misma, o bajada de esa ruta. */
-    async function traer(url, puntero){
+    async function traer(url, puntero, loaded){
         try {
             const previa = await guardada()
+            // Solo lectura para avisos. Los dos punteros se han verificado y
+            // corresponden a la lista que ya aparece en pantalla.
+            if(loaded && previa?.firma === puntero.firma && accepted.get(loaded) === puntero.firma){
+                return { data: loaded, responseStatus: RestResponseStatus.SUCCESS }
+            }
             if(previa != null && (previa.sha256 === puntero.sha256 || puntero.fecha < previa.fecha)){
                 // Una lista antigua bien firmada tampoco vale: devolvería a todos a versiones
                 // viejas. Volver atrás a propósito es firmar de nuevo, con fecha nueva.
@@ -195,7 +211,7 @@ exports.instalar = function(api, { carpeta, log, rutas = [], got = require('got'
             }
             const comprimida = await got.get(new URL(`listas/${puntero.sha256}.bin`, url).href,
                 { responseType: 'buffer', timeout: { ...TIEMPOS, socket: 20000 }, retry: 1 }).then(r => r.body)
-            const data = exports.abrirLista(comprimida, puntero)
+            const data = readVerified(comprimida, puntero)
             try {
                 // Primero la lista: si se corta aquí, el puntero viejo no casa y se vuelve a bajar.
                 await escribirAtomico(rutaLista, comprimida)

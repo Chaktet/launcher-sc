@@ -129,7 +129,7 @@ async function scDistroRemota(){
         t = setTimeout(() => resolve(null), SC_AVISO_MODPACK_PLAZO)
     })
     try {
-        return await Promise.race([DistroAPI.pullRemote().then(r => r.data).catch(() => null), limite])
+        return await Promise.race([DistroAPI.scListaParaAvisos().then(r => r.data).catch(() => null), limite])
     } finally {
         clearTimeout(t)
     }
@@ -168,6 +168,11 @@ async function scRevisarModpackRemoto(){
         // The selection or the loaded distribution may have changed while waiting.
         const actual = DistroAPI.distribution?.getServerById(ConfigManager.getSelectedServer())
         if(remoto == null || actual == null || actual.rawServer.id !== remoto.id){
+            return
+        }
+        if(actual.rawServer === remoto){
+            scModpackAvisado = null
+            scCerrarAviso('modpack')
             return
         }
         const antes = scFoto(actual)

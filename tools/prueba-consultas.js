@@ -30,6 +30,39 @@ playing = false
 run(ticks)
 assert.deepEqual(calls, [3, 3])
 
+async function checkModpackNotices(){
+    const local = { rawServer: { id: 'test', version: '1' } }
+    let remote = local.rawServer
+    const shown = [], closed = [], snapshots = []
+    const context = {
+        clearTimeout, setTimeout, SC_AVISO_MODPACK_PLAZO: 1000,
+        scModpackGeneracion: 1, scModpackRevisando: false, scModpackAvisado: null,
+        document: { getElementById: () => null },
+        DistroAPI: {
+            isDevMode: () => false, distribution: { getServerById: () => local },
+            scListaParaAvisos: async () => ({ data: { servers: [remote] } })
+        },
+        ConfigManager: { getSelectedServer: () => 'test' },
+        scFoto: s => { snapshots.push(s.rawServer.version); return { mods: { version: s.rawServer.version } } },
+        scDiferencias: () => ({ cambios: [1], resumen: 'test' }),
+        scCerrarAviso: key => closed.push(key), scMostrarAviso: note => shown.push(note.clave),
+        scJugandoAhora: () => false, Lang: { queryJS: () => '' }
+    }
+    vm.runInNewContext(src.slice(src.indexOf('async function scDistroRemota'), src.indexOf('function scModpackAlDia')), context)
+    await context.scRevisarModpackRemoto()
+    assert.deepEqual(snapshots, [])
+    remote = { id: 'test', version: '2' }
+    await context.scRevisarModpackRemoto()
+    assert.deepEqual(snapshots, ['1', '2'])
+    assert.deepEqual(shown, ['modpack'])
+    remote = local.rawServer
+    await context.scRevisarModpackRemoto()
+    assert.deepEqual(closed, ['modpack', 'modpack'])
+    assert.equal(context.scModpackAvisado, null)
+    assert.equal(context.scModpackRevisando, false)
+}
+checkModpackNotices().catch(error => { console.error(error); process.exitCode = 1 })
+
 // Low graphics only applies when the player explicitly selects the preset.
 const perf = require('../app/assets/js/screndimiento')
 const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'sc-low-'))

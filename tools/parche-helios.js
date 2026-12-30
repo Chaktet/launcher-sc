@@ -119,6 +119,18 @@ function parchear(relativo, marca, transformar, descripcion){
     console.log('[parche-helios] aplicado: ' + descripcion)
 }
 
+// path.join deja cadenas de trozos enlazados en V8. Con más de 18 000 rutas, el
+// índice mantiene esos trozos vivos hasta cerrar el launcher. Al quitar un prefijo
+// de un carácter se obtiene la misma ruta compacta, sin volver a codificar Unicode.
+const MARCA_RUTAS = '/* sc-rutas-compactas */'
+parchear(path.join('common', 'distribution', 'DistributionFactory.js'), MARCA_RUTAS, s => {
+    return reemplazarLiteral(s,
+        'this.localPath = this.resolveLocalPath(commonDir, instanceDir);',
+        MARCA_RUTAS + ' const resolved = this.resolveLocalPath(commonDir, instanceDir);\n'
+        + "        this.localPath = typeof resolved === 'string' ? (' ' + resolved).slice(1) : resolved;",
+        'DistributionFactory.js')
+}, 'Rutas compactas de la lista')
+
 // --- 1. Modo conexión lenta --------------------------------------------------------
 
 const MARCA_LENTO = '/* sc-modo-lento */'
