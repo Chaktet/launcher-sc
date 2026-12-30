@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Ya-se-ve-la-skin-alien-de-Minior",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Ya se ve la skin alien de Minior",
+      "puntos": [
+        "Si tienes un Minior con la skin alien de la ruleta, antes se veía como un Minior normal. Ahora sí se ve la skin.",
+        "No tienes que hacer nada con el Pokémon. Cierra el juego y el launcher, vuelve a abrirlos y sácalo de la Poké Ball."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Community-Day-ahora-los-miercoles-y-los-domingos",
       "fecha": "2026-12-30",
       "tipo": "servidor",
