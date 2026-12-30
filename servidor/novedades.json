@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Bedrock-elige-tu-inicial-escribiendo-su-nombre",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock: elige tu inicial escribiendo su nombre",
+      "puntos": [
+        "Si al elegir tu primer Pokémon la ventana te sale vacía, ya no te quedas sin él.",
+        "Cómo se hace: abre el chat, escribe /inicial y el nombre del Pokémon. Por ejemplo: /inicial charmander.",
+        "Si te equivocas de nombre, el chat te enseña la lista de los que puedes elegir."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Bedrock-ya-puedes-vender-todo-en-la-mineria",
       "fecha": "2026-12-30",
       "tipo": "servidor",
