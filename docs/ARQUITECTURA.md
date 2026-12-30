@@ -125,6 +125,16 @@ Chromium frena los temporizadores cuando la ventana queda tapada (hasta una vez 
 las transiciones entre pantallas dependen del final de una animación, el launcher se quedaba a
 medias y sin responder en cuanto el jugador se iba a otra aplicación.
 
+### Renderer memory at startup and before play
+
+When the opening shield closes and when the distribution refresh completes,
+`scSoltarMemoriaTemporal()` requests an idle callback to release unused Chromium
+memory with `webFrame.clearCache()`. Requests that overlap share one callback.
+The UI never waits for it. This leaves the disk cache, signed distribution,
+sessions and active page intact. Do not repeat it on every focus change or tab
+switch. On Windows, a successful handoff to the game watcher still closes the
+launcher entirely. Other launches can hide the window until the game exits.
+
 ### `switchView()` es idempotente ([uibinder.js](../app/assets/js/scripts/uibinder.js))
 
 Los seis contenedores son hermanos con `height:100%`. Si dos quedan visibles a la vez **se apilan** y

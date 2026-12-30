@@ -223,6 +223,9 @@ function onDistroRefresh(data){
     initNews()
     syncModConfigurations(data)
     ensureJavaSettings(data)
+    // La lista nueva ya sustituyó a la anterior. El siguiente paso puede
+    // solapar el verificador de archivos y el launcher en un equipo justo.
+    scSoltarMemoriaTemporal()
     // Si el juego vació la lista de paquetes porque uno le dio un error, se
     // repone aquí: al abrir el launcher y antes de cada partida, que es cuando
     // options.txt está quieto. Ver sc$repararPacksBorradosPorElJuego.

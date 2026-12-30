@@ -12,7 +12,41 @@ for(const styles of [{ play: { color: 'url(x)' } }, { login: {} }, { tabs: { gap
     assert.throws(() => ui.validate({ ...data, styles }))
 }
 const temp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'sc-ui-'))
+function testIdleRelease(){
+    const scripts = path.join(__dirname, '../app/assets/js/scripts')
+    const core = fs.readFileSync(path.join(scripts, 'uicore.js'), 'utf8')
+    const code = core.match(/let scLimpiezaPendiente = false[\s\S]*?\n\}/)[0]
+    const pending = []
+    let released = 0
+    let warnings = 0
+    const window = {}
+    const webFrame = { clearCache(){ released++ } }
+    const release = vm.runInNewContext(code + '\nscSoltarMemoriaTemporal', {
+        window, webFrame, loggerUICore: { warn(){ warnings++ } }
+    })
+    release() // No idle callback support.
+    window.requestIdleCallback = () => { throw new Error('cannot schedule') }
+    release()
+    window.requestIdleCallback = fn => pending.push(fn)
+    release()
+    release()
+    assert.equal(pending.length, 1)
+    assert.equal(released, 0)
+    pending.shift()()
+    assert.equal(released, 1)
+    const clear = webFrame.clearCache
+    webFrame.clearCache = () => { throw new Error('unavailable') }
+    release()
+    pending.shift()()
+    assert.equal(warnings, 2)
+    webFrame.clearCache = clear
+    release()
+    pending.shift()()
+    assert.equal(released, 2)
+}
+
 async function test(){
+    testIdleRelease()
     const file = path.join(temp, 'SC-Pack.zip')
     const options = path.join(temp, 'options.txt')
     const artifact = { size: 4, MD5: crypto.createHash('md5').update('good').digest('hex') }

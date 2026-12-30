@@ -12,8 +12,10 @@
     }
 
     function hide(){
+        if(shield.hidden) return
         shield.hidden = true
         document.removeEventListener('visibilitychange', onVisibility)
+        scSoltarMemoriaTemporal()
     }
 
     function onVisibility(){

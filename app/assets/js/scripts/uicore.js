@@ -15,6 +15,33 @@ const Lang                           = require('./assets/js/langloader')
 const loggerUICore             = LoggerUtil.getLogger('UICore')
 const loggerAutoUpdater        = LoggerUtil.getLogger('AutoUpdater')
 
+// La entrada y el refresco de la lista dejan recursos temporales en Chromium.
+// Pedir la limpieza una vez al quedar libre la interfaz, sin borrar la caché
+// de disco, las sesiones ni los recursos que siguen en pantalla.
+let scLimpiezaPendiente = false
+function scSoltarMemoriaTemporal(){
+    if(scLimpiezaPendiente || typeof window.requestIdleCallback !== 'function'){
+        return
+    }
+    function noDisponible(err){
+        scLimpiezaPendiente = false
+        loggerUICore.warn('No se pudo liberar la memoria temporal de la interfaz.', err)
+    }
+    try {
+        scLimpiezaPendiente = true
+        window.requestIdleCallback(() => {
+            scLimpiezaPendiente = false
+            try {
+                webFrame.clearCache()
+            } catch(err) {
+                noDisponible(err)
+            }
+        })
+    } catch(err) {
+        noDisponible(err)
+    }
+}
+
 ipcRenderer.on('sc-game-hidden', (_event, hidden) => {
     document.documentElement.toggleAttribute('data-sc-game-hidden', hidden === true)
     document.dispatchEvent(new Event('sc-game-visibility'))
