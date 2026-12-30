@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Bedrock-ya-entran-mas-moviles-con-poca-memoria",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock: ya entran más móviles con poca memoria",
+      "puntos": [
+        "En algunos iPhone, como el 11 y el 13, y en Android de 4 GB o menos, Minecraft se cerraba al entrar. Ahora descargan una versión más ligera de los Pokémon y pueden jugar.",
+        "Si te pasaba, vuelve a entrar. La primera vez descarga otra vez los archivos: espera unos minutos sin cerrar el juego.",
+        "Ojo: si el juego se te cierra mientras juegas, cierra las demás aplicaciones y vuelve a entrar."
+      ]
+    },
+    {
       "id": "2026-12-30-launcher-0.1.34",
       "fecha": "2026-12-30",
       "tipo": "launcher",
