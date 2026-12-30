@@ -25,8 +25,7 @@ let newsActive = false
  * @param {boolean} up True to slide up, otherwise false. 
  */
 function slide_(up){
-    // The news view opens over the body while the header and footer stay, so the
-    // section tabs keep working; CSS does the fade (see rediseno.css).
+    // The dock keeps the section rail and account controls available.
     const landingContainer = document.getElementById('landingContainer')
     const newsContainer = document.getElementById('newsContainer')
     landingContainer.classList.toggle('sc2NewsOpen', up)
@@ -260,21 +259,14 @@ async function initNews(){
  * open the news UI.
  */
 document.addEventListener('keydown', (e) => {
-    if(newsActive){
+    if(e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || getCurrentView() !== VIEWS.landing ||
+        isOverlayVisible() || document.querySelector('dialog[open], #scSkinPanel:not([hidden]), #scPuerta[visible]')) return
+    if(newsActive && document.getElementById('sc2NewsTabNoticias').getAttribute('aria-selected') === 'true'){
         if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
             document.getElementById(e.key === 'ArrowRight' ? 'newsNavigateRight' : 'newsNavigateLeft').click()
         }
-        // Interferes with scrolling an article using the down arrow.
-        // Not sure of a straight forward solution at this point.
-        // if(e.key === 'ArrowDown'){
-        //     document.getElementById('newsButton').click()
-        // }
-    } else {
-        if(getCurrentView() === VIEWS.landing){
-            if(e.key === 'ArrowUp'){
-                document.getElementById('newsButton').click()
-            }
-        }
+    } else if(e.key === 'ArrowUp' && document.getElementById('sc2TabJugar').hasAttribute('aria-current')){
+        document.getElementById('newsButton').click()
     }
 })
 

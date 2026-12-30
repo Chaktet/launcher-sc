@@ -217,6 +217,9 @@ function saveSettingsValues(){
                 if(v.classList.contains('rangeSlider')){
                     // Special Conditions
                     if(cVal === 'MinRAM' || cVal === 'MaxRAM'){
+                        // Disabled sliders show a live estimate. The launch path recalculates
+                        // it for the current device. Saving another setting must not persist it.
+                        if(document.getElementById('settingsRamAuto').checked) return
                         let val = Number(v.getAttribute('value'))
                         if(val%1 > 0){
                             val = val*1024 + 'M'
@@ -331,9 +334,11 @@ function scAplicarAbrirConWindows(){
 
 function settingsSaveDisabled(v){
     settingsNavDone.disabled = v
+    settingsPriority.disabled = v || settingsPriorityContainer.hidden
 }
 
 function fullSettingsSave() {
+    if(refreshingSettings) return
     saveSettingsValues()
     saveModConfiguration()
     ConfigManager.save()
@@ -866,6 +871,7 @@ async function resolveModsForUI(){
     const distro = await DistroAPI.getDistribution()
     const servConf = ConfigManager.getModConfiguration(serv)
 
+    prepareSettingsPriority(distro.servers)
     const modStr = parseModulesForUI(distro.getServerById(serv).modules, false, servConf.mods)
 
     document.getElementById('settingsReqModsContent').innerHTML = modStr.reqMods
@@ -1218,65 +1224,56 @@ function bindShaderpackButton() {
     }
 }
 
-// Server status bar functions.
+// The native selector reflects the active instance. Only an explicit change
+// may switch instances; opening settings or toggling automatic mode must not.
+const settingsAdaptive = document.getElementById('settingsAdaptive')
+const settingsPriority = document.getElementById('settingsPriority')
+const settingsPriorityContainer = document.getElementById('settingsPriorityContainer')
+let priorityServers = []
+let refreshingSettings = false
 
-/**
- * Load the currently selected server information onto the mods tab.
- */
-async function loadSelectedServerOnModsTab(){
-    const serv = (await DistroAPI.getDistribution()).getServerById(ConfigManager.getSelectedServer())
-
-    for(const el of document.getElementsByClassName('settingsSelServContent')) {
-        el.innerHTML = `
-            <img class="serverListingImg" src="${serv.rawServer.icon}"/>
-            <div class="serverListingDetails">
-                <span class="serverListingName">${serv.rawServer.name}</span>
-                <span class="serverListingDescription">${serv.rawServer.description}</span>
-                <div class="serverListingInfo">
-                    <div class="serverListingVersion">${serv.rawServer.minecraftVersion}</div>
-                    <div class="serverListingRevision">${serv.rawServer.version}</div>
-                    ${serv.rawServer.mainServer ? `<div class="serverListingStarWrapper">
-                        <svg id="Layer_1" viewBox="0 0 107.45 104.74" width="20px" height="20px">
-                            <defs>
-                                <style>.cls-1{fill:#fff;}.cls-2{fill:none;stroke:#fff;stroke-miterlimit:10;}</style>
-                            </defs>
-                            <path class="cls-1" d="M100.93,65.54C89,62,68.18,55.65,63.54,52.13c2.7-5.23,18.8-19.2,28-27.55C81.36,31.74,63.74,43.87,58.09,45.3c-2.41-5.37-3.61-26.52-4.37-39-.77,12.46-2,33.64-4.36,39-5.7-1.46-23.3-13.57-33.49-20.72,9.26,8.37,25.39,22.36,28,27.55C39.21,55.68,18.47,62,6.52,65.55c12.32-2,33.63-6.06,39.34-4.9-.16,5.87-8.41,26.16-13.11,37.69,6.1-10.89,16.52-30.16,21-33.9,4.5,3.79,14.93,23.09,21,34C70,86.84,61.73,66.48,61.59,60.65,67.36,59.49,88.64,63.52,100.93,65.54Z"/>
-                            <circle class="cls-2" cx="53.73" cy="53.9" r="38"/>
-                        </svg>
-                        <span class="serverListingStarTooltip">${Lang.queryJS('settings.serverListing.mainServer')}</span>
-                    </div>` : ''}
-                </div>
-            </div>
-        `
-    }
+function syncSettingsPriority(){
+    const id = ConfigManager.getSelectedServer()
+    const current = priorityServers.find(server => server.rawServer.id === id)
+    settingsPriorityContainer.hidden = settingsAdaptive.checked || !current
+    settingsPriority.disabled = settingsPriorityContainer.hidden || settingsNavDone.disabled
+    settingsPriority.value = id
+    document.getElementById('settingsPriorityDesc').textContent = current ? scPriority(current, true) : ''
 }
 
-// Bind functionality to the server switch button.
-Array.from(document.getElementsByClassName('settingsSwitchServerButton')).forEach(el => {
-    el.addEventListener('click', async e => {
-        e.target.blur()
-        await toggleServerSelection(true)
-    })
+function prepareSettingsPriority(servers){
+    const rank = server => ScRendimiento.NIVELES.indexOf(ScRendimiento.nivelDePerfil(server.rawServer.id))
+    priorityServers = servers.filter(server => scPriority(server)).sort((a, b) => rank(b) - rank(a))
+    document.getElementById('settingsPriorityLabel').textContent = Lang.queryJS('settings.sc2.priority')
+    settingsPriority.replaceChildren(...priorityServers.map(server => new Option(scPriority(server), server.rawServer.id)))
+}
+
+settingsAdaptive.addEventListener('change', syncSettingsPriority)
+settingsPriority.addEventListener('change', () => {
+    const server = priorityServers.find(item => item.rawServer.id === settingsPriority.value)
+    if(!server || settingsAdaptive.checked || settingsPriority.disabled || server.rawServer.id === ConfigManager.getSelectedServer()){
+        syncSettingsPriority()
+        return
+    }
+    updateSelectedServer(server, true)
 })
 
-/**
- * Save mod configuration for the current selected server.
- */
-function saveAllModConfigurations(){
-    saveModConfiguration()
-    ConfigManager.save()
-    saveDropinModConfiguration()
-}
-
-/**
- * Function to refresh the current tab whenever the selected
- * server is changed.
- */
-function animateSettingsTabRefresh(){
-    $(`#${selectedSettingsTab}`).fadeOut(500, async () => {
+// Reload before another edit or save can write the previous instance's
+// values to the new one. Keep keyboard focus on the initiating control.
+async function animateSettingsTabRefresh(){
+    const container = document.getElementById('settingsContainer')
+    const restoreFocus = document.activeElement === settingsPriority
+    refreshingSettings = true
+    container.inert = true
+    settingsSaveDisabled(true)
+    try {
         await prepareSettings()
-        $(`#${selectedSettingsTab}`).fadeIn(500)
-    })
+    } finally {
+        refreshingSettings = false
+        container.inert = false
+        settingsSaveDisabled(settingsState.invalid.size > 0)
+        if(restoreFocus) settingsPriority.focus({ preventScroll: true })
+    }
 }
 
 /**
@@ -1288,7 +1285,6 @@ async function prepareModsTab(first){
     bindDropinModsRemoveButton()
     bindDropinModFileSystemButton()
     bindModsToggleSwitch()
-    await loadSelectedServerOnModsTab()
 }
 
 /**
@@ -2758,6 +2754,7 @@ async function prepareSettings(first = false) {
     populateShadersTab()
     await populateResourcepacksTab()
     await initSettingsValues()
+    if(!first) syncSettingsPriority()
     prepareAccountsTab()
     await prepareJavaTab()
     prepareAboutTab()

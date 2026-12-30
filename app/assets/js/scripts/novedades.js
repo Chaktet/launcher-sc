@@ -173,7 +173,7 @@ async function scRevisarModpack(){
         if(antes != null && antes.mods != null){
             const { cambios, resumen } = scDiferencias(antes, ahora)
             if(cambios.length > 0){
-                scGuardarJson('scModpackCambios:' + sel, { fecha: Date.now(), version: ahora.version, cambios, resumen, perfil: serv.rawServer.name })
+                scGuardarJson('scModpackCambios:' + sel, { fecha: Date.now(), version: ahora.version, cambios, resumen })
                 loggerLanding.info(`Modpack ${sel}: ${cambios.length} cambios registrados.`)
             }
         }
@@ -240,8 +240,7 @@ function scPintarModpack(){
     const reg = scLeerJson('scModpackCambios:' + sel)
     const lista = document.getElementById('sc2ModpackLista')
     lista.replaceChildren()
-    const perfil = reg?.perfil || DistroAPI.distribution?.getServerById(sel)?.rawServer?.name || ''
-    document.getElementById('sc2ModpackTitulo').textContent = Lang.queryJS('landing.sc2.modpackTitle', { perfil })
+    document.getElementById('sc2ModpackTitulo').textContent = Lang.queryJS('landing.sc2.modpackTitle')
     if(reg == null){
         document.getElementById('sc2ModpackFecha').textContent = ''
         const p = document.createElement('p')

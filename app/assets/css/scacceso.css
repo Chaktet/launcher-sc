@@ -1,0 +1,297 @@
+/* Access and updater are separate from the home view. Keep jQuery's inline
+   display state intact. The layer isolates the previous themes' !important rules. */
+@layer access {
+.scAccess {
+    inset: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    grid-template-columns: 100% !important;
+    grid-template-rows: 100% !important;
+    background: #081b33 !important;
+    overflow: hidden;
+    container-type: size;
+    --copy: clamp(16px,min(1.6vw,2.85vh),22px);
+}
+.scAccess::before, .scAccess::after { content: none !important; }
+.scAccessScene, .scAccessScene::after, .scAccessArt {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.scAccessScene { overflow: hidden; }
+.scAccessArt { background: var(--sc-fondo) center var(--sc-encuadre,54%) / cover no-repeat; }
+.scAccessCompanion { display: none; }
+body[data-sc-fondo="puerto-2026-12"] .scAccessArt {
+    inset: 50% 0 auto auto;
+    width: min(max(100cqw,177.68cqh),191cqh);
+    aspect-ratio: 1672/941;
+    transform: translateY(-50%);
+    background-size: 100% 100%;
+}
+body[data-sc-fondo="puerto-2026-12"] .scAccessCompanion {
+    display: block;
+    position: absolute;
+    left: 57.47%;
+    top: 50.1%;
+    width: 13.45%;
+    aspect-ratio: 1;
+}
+@container (max-aspect-ratio: 3/2) {
+    body[data-sc-fondo="puerto-2026-12"] .scAccessArt { right: min(0px,calc(32cqw - 66cqh)); }
+}
+@container (min-aspect-ratio: 191/100) {
+    body[data-sc-fondo="puerto-2026-12"] .scAccessArt { mask-image: linear-gradient(90deg,transparent,#000 22%); }
+}
+.scAccessCompanion img { width: 100%; height: 100%; position: relative; }
+.scAccessCompanion::before {
+    content: "";
+    position: absolute;
+    inset: auto 6% 3% 10%;
+    height: 8.5%;
+    background: radial-gradient(ellipse, #391724ed 7%, #44191cbd 38%, transparent 74%);
+    transform: rotate(-4deg);
+}
+.scAccessScene::after {
+    content: "";
+    background: linear-gradient(90deg,#06152efc 0%,#071933f5 23%,#081b33e8 40%,#081b3399 50%,transparent 62%),
+                linear-gradient(0deg,#06172885,transparent 28%);
+}
+.scAccess .scAccessBody {
+    position: relative !important;
+    inset: auto !important;
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    align-self: center;
+    margin: 0 0 0 6.6vw !important;
+    padding: 14px 6px !important;
+    width: min(41vw,580px) !important;
+    height: auto !important;
+    max-height: 100% !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    color: #fffaf0 !important;
+    clip-path: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    overflow: hidden auto !important;
+    scrollbar-width: thin;
+}
+.scAccessBody > *, .scAccessBody form > * { flex-shrink: 0; }
+.scAccessBrand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: clamp(19px,4cqh,52px) !important;
+}
+.scAccessBrand img { width: clamp(58px,10.4cqh,96px); aspect-ratio: 1; }
+.scAccessBrand span, .scAccessBrand b {
+    display: block;
+    color: #ffcf4f !important;
+    text-transform: uppercase;
+    font: 700 clamp(11px,1.16vw,16px)/1.25 var(--pk-font-pixel) !important;
+}
+.scAccessBrand b {
+    color: #fffaf0 !important;
+    font-size: clamp(17px,1.88vw,27px) !important;
+    letter-spacing: -.04em;
+    text-shadow: 0 3px #245381;
+}
+.scAccess :is(.scEntradaEtiqueta,#loginSubheader) {
+    margin: 0 !important;
+    font: 700 clamp(13px,1.33vw,18px)/1.2 var(--pk-font-pixel) !important;
+    letter-spacing: .03em !important;
+    text-transform: uppercase !important;
+    color: #ffcf4f !important;
+}
+.scAccess :is(#welcomeHeader,h2,#scLoginTitulo) {
+    font: 700 clamp(23px,2.64vw,38px)/1.18 var(--pk-font-pixel) !important;
+    color: #fffaf0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: -.055em !important;
+    text-shadow: 0 3px #25528a, 0 5px #071730 !important;
+    margin: .32em 0 .52em !important;
+}
+.scAccess :is(#welcomeDescription,.scEntradaLead,.sc-login-help) {
+    font: 500 var(--copy)/1.34 var(--pk-font-body) !important;
+    color: #edf6ff !important;
+    margin: 0 0 1.1em !important;
+}
+.scAccess :is(#welcomeDescCTA,.scEntradaNota,#loginDisclaimer,.loginDisclaimerText) {
+    font: 500 clamp(14px,1.4vw,18px)/1.28 var(--pk-font-body) !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: .9em 0 0 !important;
+    color: #cfe3f7 !important;
+}
+.scAccess #welcomeDescCTA { order: 5; }
+.scAccess .loginDisclaimerText { margin: 0 !important; }
+.scAccess .loginOptionActions { gap: clamp(12px,2.3cqh,20px) !important; }
+.scAccess button, #scPuerta #scPuertaBoton {
+    box-sizing: border-box !important;
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: clamp(48px,8.6vh,72px) !important;
+    margin: 0 !important;
+    padding: 8px 14px !important;
+    font: 750 clamp(17px,1.78vw,25px)/1.2 var(--pk-font-body) !important;
+    letter-spacing: 0 !important;
+    color: #fffaf0 !important;
+    background: linear-gradient(#27aafa,#0878ea 51%,#0957ca 52%,#0644af) !important;
+    border: 2px solid #90dbff !important;
+    border-radius: 12px !important;
+    clip-path: none !important;
+    box-shadow: inset 0 3px #ffffff55,inset 0 -4px #00227780,0 3px #03112d !important;
+    text-shadow: 0 2px #073675 !important;
+    cursor: pointer !important;
+    filter: none !important;
+}
+.scAccess button::before, .scAccess button::after, #scPuerta button::before, #scPuerta button::after { content: none !important; }
+.scAccess :is(#loginOptionMojang,#waitingCancelButton) {
+    background: linear-gradient(#15375b,#0b213e) !important;
+    border-color: #618bb0 !important;
+    box-shadow: inset 0 2px #ffffff1a,0 3px #03112d !important;
+}
+.scAccess .loginOptionButton { justify-content: flex-start !important; padding-inline: 1em !important; }
+.scAccess .loginOptionButton svg { width: 1.25em; height: 1.25em; }
+.scAccess #loginOptionMicrosoft path { fill: currentColor !important; }
+.scAccess button:disabled { opacity: .7 !important; cursor: default !important; }
+.scAccess #loginButton[loading] { opacity: 1 !important; }
+.scAccess #loginButton .circle-loader { width: 16px !important; height: 16px !important; margin-left: 4px; }
+.scAccess .circle-loader.load-complete { border: none; transition: none; }
+.scAccess .load-complete .checkmark::after {
+    left: 1px;
+    top: 8px;
+    width: 6px;
+    height: 12px;
+    border-color: #fffaf0;
+    border-width: 3px 3px 0 0;
+    animation: none;
+}
+.scAccess button:enabled:hover, #scPuerta #scPuertaBoton:hover { border-color: #ffcf4f !important; }
+.scAccess :is(#loginCancelButton,#loginOptionCancelButton) {
+    min-height: 40px !important;
+    width: auto !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    font-size: 16px !important;
+    color: #dfeeff !important;
+}
+.scAccess :is(#loginCancelContainer,#loginOptionCancelContainer) { margin: .4em 0 0 !important; }
+.scAccess :is(#loginCancelButton,#loginOptionCancelButton):hover { color: #ffcf4f !important; }
+.scAccess :is(#scLoginEtiqueta,#loginRememberText) {
+    color: #e7f3ff !important;
+    font: 650 clamp(15px,1.4vw,20px)/1.35 var(--pk-font-body) !important;
+    margin: 0 0 5px !important;
+}
+.scAccess #loginUsername {
+    background: #071930 !important;
+    border: 2px solid #6793b8 !important;
+    border-radius: 10px !important;
+    color: #fffaf0 !important;
+    height: 46px !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+}
+.scAccess #loginUsername::placeholder { color: #bed9ef !important; }
+.scAccess #loginEmailError { color: #ffadac !important; line-height: 18px !important; margin-top: 4px !important; }
+.scAccess #loginEmailError:not([style*="opacity: 1"]) { visibility: hidden; }
+.scAccess #loginOptionCancelContainer { position: static !important; }
+.scAccess #loginOptions { margin: 0 0 10px !important; }
+.scAccess .loginCheckmark {
+    background: #23456a !important;
+    border-radius: 16px !important;
+    clip-path: none !important;
+    box-shadow: inset 0 0 0 1px #87b4d5 !important;
+}
+.scAccess input:checked ~ .loginCheckmark { background: #0876da !important; }
+.scAccess .loginCheckmark::before { border-radius: 50%; box-shadow: none !important; }
+.scAccess :is(button,#loginUsername):focus-visible, .scAccess input:focus-visible ~ .loginCheckmark, #scPuerta button:focus-visible {
+    outline: 3px solid #ffcf4f !important;
+    outline-offset: 2px !important;
+}
+.scAccess .scAccessEllipsis { font: 800 .75em/1 var(--pk-font-body) !important; letter-spacing: .04em; }
+.scAccessProgress {
+    height: 5px;
+    margin-bottom: 26px !important;
+    border-radius: 4px;
+    background: linear-gradient(90deg,#237dea,#74f2ff 50%,#237dea);
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.scAccess,#scPuerta) *, #scPuerta { transition: none !important; animation: none !important; }
+}
+:root:is([data-sc-still],[data-pause-scene]) :is(.scAccess,#scPuerta) * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-sc-still],[data-pause-scene]) .scAccessProgress { animation: access-wait 1.4s ease-in-out infinite alternate; }
+}
+@keyframes access-wait { to { opacity: .45; } }
+@media (max-height: 620px) {
+    .scAccessBrand { margin-bottom: 14px !important; }
+    #loginContent .scAccessBrand { margin-bottom: 7px !important; }
+    #loginContent #scLoginTitulo { font-size: clamp(22px,2.6vw,28px) !important; }
+    #loginContent .scAccessBrand img { width: 43px; }
+    #loginContent #scLoginTitulo { margin: 5px 0 2px !important; }
+    #loginContent .loginDisclaimerText { font-size: 13px !important; }
+    #loginContent #loginCancelContainer { margin: 0 !important; }
+    .scAccess :is(.sc-login-help,#loginDisclaimer) { margin: 5px 0 8px !important; }
+}
+}
+
+@layer access {
+/* Auth / startup dialogs own the screen until dismissed. */
+body:has(#main[overlay]) #scPuerta,
+#scPuerta:not([visible]) { visibility: hidden !important; pointer-events: none !important; }
+#scPuerta {
+    background: #031022cc !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+}
+#scPuerta #scPuertaCaja {
+    width: min(610px,92vw) !important;
+    max-height: 100% !important;
+    padding: clamp(20px,3.2vh,32px) !important;
+    border-radius: 14px !important;
+    border: 1px solid #47759a !important;
+    background: linear-gradient(135deg,#102e50,#081b33) !important;
+    color: #fffaf0 !important;
+    box-shadow: 0 12px 28px #020b1d80 !important;
+    clip-path: none !important;
+    filter: none !important;
+    overflow-y: auto;
+}
+#scPuertaCaja > * { flex-shrink: 0; }
+#scPuerta #scPuertaIcono {
+    background: #16467a !important;
+    color: #ffcf4f !important;
+    border: 1px solid #47759a !important;
+    border-radius: 10px !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+}
+#scPuerta:is([estado="error"],[estado="fallo"]) #scPuertaIcono { background: #832633 !important; color: #fffaf0 !important; }
+#scPuerta #scPuertaTitulo { color: #fffaf0 !important; font: 750 25px/1.18 var(--pk-font-body) !important; }
+#scPuerta #scPuertaSub, #scPuerta #scPuertaPct { color: #ffcf4f !important; font-size: 16px !important; }
+#scPuerta :is(#scPuertaDesc,#scPuertaDesc b,#scPuertaNota) { color: #dceeff !important; }
+#scPuerta :is(#scPuertaWeb,#scPuertaSaltar) { color: #b1dfff !important; min-height: 40px !important; }
+#scPuerta #scPuertaBarra, #scPuerta #scPuertaRelleno {
+    background: #041429 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+}
+#scPuerta #scPuertaRelleno { background: linear-gradient(90deg,#0987ed,#5dd9ff) !important; }
+#scPuerta #scPuertaPie { border-color: #47759a !important; }
+#scPuerta #scPuertaBoton[style*="none"] { display: none !important; }
+#scPuerta :is(a,button):focus-visible { outline: 3px solid #ffcf4f !important; outline-offset: 2px !important; }
+}
+

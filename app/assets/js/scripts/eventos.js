@@ -68,10 +68,15 @@ function scRegionesEnVivo(){
 }
 
 /** Partes de la fecha en la zona del jugador (la hora solo sirve para cálculos: nunca se enseña). */
+// Calendar rows share the local time formatter. Reset it when the player returns
+// in case the operating system picked up a different time zone.
+let scLocalClock
+let scShortMonth
 function scPartes(ms){
     const p = {}
-    for(const x of new Intl.DateTimeFormat('es-ES', { timeZone: SC_ZONA, year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', weekday: 'long', hourCycle: 'h23' }).formatToParts(new Date(ms))){
+    scLocalClock ??= new Intl.DateTimeFormat('es-ES', { timeZone: SC_ZONA, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', weekday: 'long', hourCycle: 'h23' })
+    for(const x of scLocalClock.formatToParts(new Date(ms))){
         p[x.type] = x.value
     }
     return { y: Number(p.year), m: Number(p.month), d: Number(p.day), hora: `${p.hour}:${p.minute}`, diaSemana: p.weekday,
@@ -100,7 +105,8 @@ function scNombreDia(ms){
     if(p.clave === vecino(-1)){
         return Lang.queryJS('landing.sc2.yesterday')
     }
-    const mes = new Intl.DateTimeFormat('es-ES', { timeZone: SC_ZONA, month: 'short' }).format(new Date(ms)).replace('.', '')
+    scShortMonth ??= new Intl.DateTimeFormat('es-ES', { timeZone: SC_ZONA, month: 'short' })
+    const mes = scShortMonth.format(new Date(ms)).replace('.', '')
     return `${scMayus(p.diaSemana)} ${p.d} ${mes}${p.y !== h.y ? ' ' + p.y : ''}`
 }
 
@@ -289,10 +295,9 @@ function scEventosPasados(){
 }
 
 /** Past and upcoming together, for the month grid. */
-function scEventosCalendario(){
-    const proximos = scEventosValidos() || []
-    const ids = new Set(proximos.map(e => String(e.id)))
-    return (scEventosPasados() || []).filter(e => !ids.has(String(e.id))).reverse().concat(proximos)
+function scEventosCalendario(proximos = scEventosValidos(), pasados = scEventosPasados()){
+    const ids = new Set((proximos || []).map(e => String(e.id)))
+    return (pasados || []).filter(e => !ids.has(String(e.id))).reverse().concat(proximos || [])
 }
 
 /** Texts written by staff can carry Minecraft colour codes. */
@@ -354,6 +359,7 @@ function scTarjetaEvento(e, conFecha){
         favorite.type = 'button'
         favorite.className = 'scFavorite'
         const key = JSON.stringify([e.id ?? e.nombre, e.inicio, e.region])
+        favorite.dataset.eventKey = key
         const read = () => {
             try {
                 const saved = JSON.parse(localStorage.getItem('scEventStars') || '[]')
@@ -390,7 +396,7 @@ function scPintarCalendario(){
 
     const proximos = scEventosValidos()
     const pasados = scEventosPasados()
-    const porDia = scPorDia(scEventosCalendario())
+    const porDia = scPorDia(scEventosCalendario(proximos, pasados))
     const hoy = scPartes(scAhora())
     // Until the player picks a day or a month, follow the data: today if it has something, else the next event.
     if(!scCalElegido || scCalMes == null){
@@ -430,51 +436,11 @@ function scPintarCalendario(){
         return
     }
 
-    const grid = scElem('sc2CalGrid')
-    grid.replaceChildren()
-    for(const n of ['L', 'M', 'X', 'J', 'V', 'S', 'D']){
-        const c = document.createElement('span')
-        c.className = 'sc2CalSemana'
-        c.textContent = n
-        grid.append(c)
-    }
-    const primerDia = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7 // Monday = 0
-    const diasMes = new Date(Date.UTC(y, m, 0)).getUTCDate()
-    grid.style.setProperty('--weeks', Math.ceil((primerDia + diasMes) / 7))
-    for(let i = 0; i < primerDia; i++){
-        grid.append(document.createElement('span'))
-    }
-    for(let d = 1; d <= diasMes; d++){
-        const clave = scClave(y, m, d)
-        const b = document.createElement('button')
-        b.type = 'button'
-        b.className = 'sc2CalDiaBtn'
-        b.textContent = String(d)
-        const eventos = porDia.get(clave)
-        if(eventos){
-            b.classList.add('sc2CalConEvento')
-            if(eventos.every(e => e.pasado)){
-                b.classList.add('sc2CalSoloPasados')
-            }
-            b.setAttribute('aria-label', `${d}: ${eventos.length} evento(s)`)
-        }
-        if(clave === hoy.clave){
-            b.setAttribute('aria-current', 'date')
-            b.classList.add('sc2CalHoy')
-        }
-        if(clave === scCalDia){
-            b.setAttribute('aria-selected', 'true')
-        }
-        b.addEventListener('click', () => {
-            scCalDia = clave
-            scCalElegido = true
-            scPintarCalendario()
-        })
-        grid.append(b)
-    }
+    scRenderMonth(y, m, hoy.clave, porDia)
 
     // Selected day's list (or the general state).
     const scroll = scElem('sc2CalDia').scrollTop
+    const restore = caja.contains(document.activeElement) ? document.activeElement.dataset.eventKey : null
     caja.replaceChildren()
     delete caja.dataset.firma
     const delDia = porDia.get(scCalDia) || []
@@ -492,8 +458,79 @@ function scPintarCalendario(){
     } else if(delDia.length === 0){
         msg(scCalDia >= hoy.clave && proximos.length === 0 ? 'landing.sc2.calNone' : 'landing.sc2.calEmptyDay')
     }
+    if(restore){
+        const target = Array.from(caja.querySelectorAll('.scFavorite')).find(button => button.dataset.eventKey === restore)
+        target?.focus({ preventScroll: true })
+    }
     scElem('sc2CalDia').scrollTop = scroll
 }
+
+// Keep the 28–31 date controls mounted while countdowns or the chosen day change.
+// This avoids dropping keyboard focus on every refresh.
+function scRenderMonth(y, m, today, byDay){
+    const grid = scElem('sc2CalGrid')
+    const month = y + '-' + m
+    if(grid.dataset.month !== month){
+        const nodes = []
+        for(const name of ['L', 'M', 'X', 'J', 'V', 'S', 'D']){
+            const day = document.createElement('span')
+            day.className = 'sc2CalSemana'
+            day.textContent = name
+            nodes.push(day)
+        }
+        const offset = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7
+        const days = new Date(Date.UTC(y, m, 0)).getUTCDate()
+        grid.style.setProperty('--weeks', Math.ceil((offset + days) / 7))
+        for(let i = 0; i < offset; i++) nodes.push(document.createElement('span'))
+        for(let d = 1; d <= days; d++){
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.className = 'sc2CalDiaBtn'
+            button.dataset.date = scClave(y, m, d)
+            button.textContent = String(d)
+            nodes.push(button)
+        }
+        grid.replaceChildren(...nodes)
+        grid.dataset.month = month
+    }
+    for(const button of grid.querySelectorAll('button')){
+        const key = button.dataset.date
+        const events = byDay.get(key)
+        const selected = key === scCalDia
+        button.classList.toggle('sc2CalConEvento', !!events)
+        button.classList.toggle('sc2CalSoloPasados', !!events && events.every(e => e.pasado))
+        button.classList.toggle('sc2CalHoy', key === today)
+        if(events) button.setAttribute('aria-label', button.textContent + ' · ' + Lang.queryJS('landing.sc2.calendarCount', { n: events.length }))
+        else button.removeAttribute('aria-label')
+        if(key === today) button.setAttribute('aria-current', 'date')
+        else button.removeAttribute('aria-current')
+        if(selected) button.setAttribute('aria-selected', 'true')
+        else button.removeAttribute('aria-selected')
+        button.tabIndex = selected ? 0 : -1
+    }
+}
+
+scElem('sc2CalGrid').addEventListener('click', event => {
+    const key = event.target.dataset.date
+    if(!key) return
+    scCalDia = key
+    scCalElegido = true
+    scPintarCalendario()
+    scElem('sc2CalDia').scrollTop = 0
+})
+scElem('sc2CalGrid').addEventListener('keydown', event => {
+    const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key]
+    if(!offset || !event.target.dataset.date || event.altKey || event.ctrlKey || event.metaKey) return
+    event.preventDefault()
+    const [year, month, day] = event.target.dataset.date.split('-').map(Number)
+    const next = new Date(Date.UTC(year, month - 1, day + offset))
+    scCalMes = { y: next.getUTCFullYear(), m: next.getUTCMonth() + 1 }
+    scCalDia = scClave(scCalMes.y, scCalMes.m, next.getUTCDate())
+    scCalElegido = true
+    scPintarCalendario()
+    scElem('sc2CalDia').scrollTop = 0
+    event.currentTarget.querySelector('button[aria-selected="true"]')?.focus()
+})
 
 function scAbrirEventos(){
     if(typeof newsActive !== 'undefined' && newsActive){
@@ -783,6 +820,8 @@ function scProgramarEstado(){
 }
 
 window.addEventListener('focus', () => {
+    scLocalClock = null
+    scShortMonth = null
     if(performance.now() - scUltimaPeticion > 15000){
         scPedirEstado()
     }

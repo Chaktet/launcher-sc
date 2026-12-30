@@ -120,8 +120,8 @@
     </dialog>
 
     <!-- Events view: month calendar + the selected day's events. -->
-    <div id="sc2EventosView" aria-hidden="true">
-        <div id="sc2EventosFrame" class="sc2Frame">
+    <div id="sc2EventosView" class="scDockView" aria-hidden="true">
+        <div id="sc2EventosFrame" class="scDock">
             <div id="sc2CalHeader">
                 <button id="sc2CalPrev" type="button" aria-label="<%- lang('landing.sc2.calPrev') %>"></button>
                 <span id="sc2CalMes"></span>
@@ -146,13 +146,13 @@
     </div>
 
     <!-- Gallery view: the player's own screenshots of the selected profile. -->
-    <div id="sc2GaleriaView" aria-hidden="true">
-        <div id="sc2GaleriaFrame" class="sc2Frame">
+    <div id="sc2GaleriaView" class="scDockView" aria-hidden="true">
+        <div id="sc2GaleriaFrame" class="scDock">
             <div id="sc2GaleriaHeader">
                 <span id="sc2GaleriaTitulo"><%- lang('landing.sc2.galleryTitle') %></span>
                 <span id="sc2GaleriaCuenta"></span>
                 <button type="button" id="scLandscapes"><%= lang('landing.sc2.viewLandscapes') %></button>
-                <button id="sc2GaleriaCarpeta" class="sc2Btn sc2BtnSecondary" type="button"><%- lang('landing.sc2.galleryFolder') %></button>
+                <button id="sc2GaleriaCarpeta" type="button"><%- lang('landing.sc2.galleryFolder') %></button>
             </div>
             <div id="sc2GaleriaGrid"></div>
             <dialog id="scAlbum" aria-labelledby="scAlbumTitle">
@@ -170,8 +170,8 @@
     </div>
 
     <!-- News view: opens over the body, the header stays. -->
-    <div id="newsContainer" aria-hidden="true">
-        <div id="sc2NewsFrame" class="sc2Frame sc2VerServidor">
+    <div id="newsContainer" class="scDockView" aria-hidden="true">
+        <div id="sc2NewsFrame" class="scDock sc2VerServidor">
             <div id="sc2NewsSwitch" role="tablist">
                 <button class="sc2NewsSwitchBtn" id="sc2NewsTabServidor" type="button" role="tab" aria-selected="true"><%- lang('landing.sc2.newsTabServer') %><span id="sc2NovServPunto" hidden></span></button>
                 <button class="sc2NewsSwitchBtn" id="sc2NewsTabNoticias" type="button" role="tab" aria-selected="false"><%- lang('landing.sc2.newsTabNews') %></button>
@@ -219,7 +219,7 @@
                 </div>
                 <div id="newsErrorFailed" style="display: none;">
                     <span id="nEFailedSpan" class="newsErrorContent"><%- lang('landing.newsErrorFailedSpan') %></span>
-                    <button id="newsErrorRetry" class="sc2Btn sc2BtnSecondary" type="button"><%- lang('landing.newsErrorRetryButton') %></button>
+                    <button id="newsErrorRetry" type="button"><%- lang('landing.newsErrorRetryButton') %></button>
                 </div>
                 <div id="newsErrorNone" style="display: none;">
                     <span id="nENoneSpan" class="newsErrorContent"><%- lang('landing.newsErrorNoneSpan') %></span>

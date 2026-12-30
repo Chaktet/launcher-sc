@@ -3,27 +3,6 @@
 
 /*******************************************************************************
  *                                                                             *
- * Fonts                                                                       *
- *                                                                             *
- ******************************************************************************/
-
-@font-face {
-    font-family: 'Avenir Book';
-    src: url('../fonts/Avenir-Book.ttf');
-}
-
-@font-face {
-    font-family: 'Avenir Medium';
-    src: url('../fonts/Avenir-Medium.ttf');
-}
-
-@font-face {
-    font-family: 'Ringbearer';
-    src: url('../fonts/Ringbearer.ttf');
-}
-
-/*******************************************************************************
- *                                                                             *
  * Element Styles                                                              *
  *                                                                             *
  ******************************************************************************/
@@ -42,14 +21,9 @@ p {
 
 /* Set default font and color. */
 body, button {
-    font-family: 'Avenir Book';
+    font-family: 'Source Sans 3';
     color: white;
 }
-
-/*body {
-    background: url('./../images/backgrounds/0.jpg') no-repeat center center fixed;
-    background-size: cover;
-}*/
 
 /*******************************************************************************
  *                                                                             *
@@ -253,7 +227,7 @@ body, button {
 }
 
 #welcomeHeader {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
     margin-bottom: 25px;
 }
 
@@ -414,7 +388,7 @@ body, button {
 
 /* Header on login view. */
 #loginSubheader {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 
 /* Container to organize login field elements. */
@@ -429,7 +403,7 @@ body, button {
 
 /* Span which displays errors related to login field content. */
 .loginErrorSpan {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
     font-weight: bold;
     color: #ff1b0c;
     width: 100%;
@@ -446,15 +420,15 @@ body, button {
     10%, 90% {
         transform: translate3d(-1px, 0, 0);
     }
-    
+
     20%, 80% {
         transform: translate3d(2px, 0, 0);
     }
-  
+
     30%, 50%, 70% {
         transform: translate3d(-4px, 0, 0);
     }
-  
+
     40%, 60% {
         transform: translate3d(4px, 0, 0);
     }
@@ -462,7 +436,7 @@ body, button {
 
 /* Login text input styles. */
 .loginField {
-    font-family: 'Avenir Book';
+    font-family: 'Source Sans 3';
     border-width: 1.5px 0px 0px 0px;
     border-style: solid;
     margin-bottom: 20px;
@@ -544,7 +518,6 @@ body, button {
     display: initial;
 }
 
-
 .circle-loader {
     margin-left: 20px;
     border: 2px solid rgba(255, 255, 255, 0.5);
@@ -616,8 +589,6 @@ body, button {
         opacity: 1;
     }
 }
-
-
 
 /*.spinningCircle {
     margin-left: 20px;
@@ -728,19 +699,6 @@ body, button {
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
-
-/*
-#login_filter {
-    height: calc(100% - 22px);
-    width: 100%;
-    z-index: 9000;
-    position: absolute;
-    filter: blur(8px) contrast(0.9) brightness(1.0);
-    background: url('./../images/backgrounds/0.jpg') no-repeat center center fixed;
-    transform: scale(1.2);
-    background-size: cover;
-}
-*/
 
 /*******************************************************************************
  *                                                                             *
@@ -864,7 +822,6 @@ body, button {
     pointer-events: none;
 }
 
-
 /*******************************************************************************
  *                                                                             *
  * Settings View (sttings.ejs)                                                 *
@@ -971,48 +928,12 @@ body, button {
 }
 
 /* Selected server content container */
-.settingsSelServContainer {
-    background: rgba(0, 0, 0, 0.25);
-    width: 75%;
-    border-radius: 3px;
-    display: flex;
-    justify-content: space-between;
-    margin: 15px 0px;
-}
 
 /* Div which will be populated with the selected server's information. */
-.settingsSelServContent {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 5px 0px;
-}
 
 /* Wrapper container for the switch server button. */
-.settingsSwitchServerContainer {
-    display: flex;
-    align-items: center;
-    padding: 15px;
-}
 
 /* Button to switch server configurations on the mods tab. */
-.settingsSwitchServerButton {
-    font-family: 'Avenir Medium';
-}
-.settingsSwitchServerButton:hover,
-.settingsSwitchServerButton:focus {
-    box-shadow: 0px 0px 20px rgb(255, 255, 255);
-    background: rgba(255, 255, 255, 0.25);
-}
-.settingsSwitchServerButton:active {
-    box-shadow: 0px 0px 20px rgb(187, 187, 187);
-    background: rgba(187, 187, 187, 0.25);
-    border: 1px solid rgb(187, 187, 187);
-    color: rgb(187, 187, 187);
-}
-.settingsSelServContainer:hover .settingsSwitchServerButton {
-    opacity: 1;
-}
 
 /* Remove spin button from number inputs. */
 #settingsContainer input[type=number]::-webkit-inner-spin-button {
@@ -1022,7 +943,7 @@ body, button {
 /* Default styles for text/number inputs. */
 #settingsContainer input[type=number],
 #settingsContainer input[type=text] {
-    font-family: 'Avenir Book';
+    font-family: 'Source Sans 3';
     transition: 0.25s ease;
 }
 #settingsContainer input[type=number]:focus,
@@ -1049,7 +970,7 @@ body, button {
     flex-direction: column;
 }
 .settingsFieldTitle {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 
 /* Toggle Switch */
@@ -1164,7 +1085,7 @@ input:checked + .toggleSwitchSlider {
     width: 89%;
 }
 .settingsFileSelDesc strong {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 
 /* * *
@@ -1246,7 +1167,7 @@ input:checked + .toggleSwitchSlider {
     font-size: 12px;
     color: grey;
     font-weight: bold;
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 .settingsAuthAccountDetailValue {
     -webkit-user-select: initial;
@@ -1262,7 +1183,7 @@ input:checked + .toggleSwitchSlider {
     border: none;
     white-space: nowrap;
     background: none;
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
     outline: none;
     transition: 0.25s ease;
 }
@@ -1281,7 +1202,7 @@ input:checked + .toggleSwitchSlider {
 
 /* Account logout button shared styles. */
 .settingsAuthAccountLogOut {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 .settingsAuthAccountLogOut:hover,
 .settingsAuthAccountLogOut:focus {
@@ -1730,7 +1651,7 @@ input:checked + .toggleSwitchSlider {
 
 /* Release type text. */
 #settingsAboutCurrentVersionTitle {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 
 /* Current version text. */
@@ -1795,7 +1716,7 @@ input:checked + .toggleSwitchSlider {
     background-color: rgba(255, 255, 255, 0.25);
     color: white;
     border-radius: 3px;
-    font-family: 'Avenir Book';
+    font-family: 'Source Sans 3';
 }
 .settingsChangelogText li+li {
     margin-top: .25em;
@@ -1881,7 +1802,7 @@ input:checked + .toggleSwitchSlider {
 
 /* Release type text. */
 #settingsUpdateVersionTitle {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 
 /* Current version text. */
@@ -1907,20 +1828,9 @@ input:checked + .toggleSwitchSlider {
 
 /* Main content container. */
 
-
 /* Upper content container. */
 
-
-
-
-
 /* Lower content container. */
-
-
-
-
-
-
 
 /*******************************************************************************
  *                                                                             *
@@ -1930,59 +1840,33 @@ input:checked + .toggleSwitchSlider {
 
 /* Main container. */
 
-
 /* News content container. */
-
 
 /* Drop shadow displayed when content is scrolled out of view. */
 
-
-
 /* News article status container (left). */
-
 
 /* News status content. */
 
-
 /* News title wrapper. */
-
 
 /* News article title styles. */
 
-
-
-
 /* News meta container. */
-
 
 /* Date and author wrappers. */
 
-
 /* Date and author shared styles. */
-
 
 /* Date styles. */
 
-
 /* Author styles. */
-
 
 /* News article comments styles. */
 
-
-
-
 /* Article content container (right). */
 
-
 /* Article content styles. */
-
-
-
-
-
-
-
 
 .bbCodeSpoilerButton {
     background: none;
@@ -2009,43 +1893,23 @@ input:checked + .toggleSwitchSlider {
     border-bottom: 1px solid white;
 }
 
-
 #newsArticleContentWrapper {
     width: 80%;
 }
 
-
-
 /* Div to add spacing at the end of a news article. */
-
 
 /* News navigation container. */
 
-
 /* Navigation status span. */
-
 
 /* Left and right navigation button styles. */
 
-
-
-
-
-
-
-
 /* News error (message) container. */
-
-
 
 /* News error content (message). */
 
-
-
 /* News error retry button styles. */
-
-
-
 
 /*******************************************************************************
  *                                                                             *
@@ -2059,19 +1923,11 @@ input:checked + .toggleSwitchSlider {
 
 /* Logo image. */
 
-
 /* Logo container styles. */
-
 
 /* Logo container styles w/ update. */
 
-
-
-
 /* Update available tooltip styles. */
-
-
-
 
 /* Update available animation. */
 @keyframes glow-grow {
@@ -2094,53 +1950,31 @@ input:checked + .toggleSwitchSlider {
 
 /*  Wrapper container for top, right content. */
 
-
 /* Right hand user content container. */
-
 
 /* User profile avatar container. */
 
-
 /* Avatar edit overlay. */
-
-
-
 
 /* User profile name text. */
 
-
 /* Social media icon content container. */
-
 
 /* Social Media Icon division containers. */
 
-
 /* Container object which wraps an icon to ensure fluid transitions. */
-
 
 /* Divider bar between the external and internal icons. */
 
-
 /* Social media icon shared styles. */
-
-
 
 /* Social media URL shared styles. */
 
-
 /* Internal media button shared styles. */
-
-
-
 
 /* Settings icon colors. */
 
-
-
 /* Settings tooltip styles. */
-
-
-
 
 /* X icon colors. */
 
@@ -2150,8 +1984,6 @@ input:checked + .toggleSwitchSlider {
 
 /* Discord icon colors. */
 
-
-
 /*******************************************************************************
  *                                                                             *
  * Landing View (Bottom Styles)                                                *
@@ -2160,9 +1992,7 @@ input:checked + .toggleSwitchSlider {
 
 /* Style for a general label on the bottom of the landing view. */
 
-
 /* Divider used on the bottom of the landing view. */
-
 
 /* * *
 * Landing View (Bottom Styles) | Left Content
@@ -2170,32 +2000,21 @@ input:checked + .toggleSwitchSlider {
 
 /* Maintains maximum width on the status bar. */
 
-
 /* Span which displays the player count of the selected server. */
-
 
 /* Wrapper container for the mojang status bar. */
 
-
 /* Icon which displays the status of the mojang services. */
-
 
 /* Tooltip which displays more details about the mojang statuses. */
 
-
-
-
 /* Tooltip title for the mojang statuses. */
-
 
 /* Wrapper container for the non essential services title. */
 
-
 /* White bar which surrounds the non essential service title. */
 
-
 /* Non essential service title text. */
-
 
 /* Wrapper container for mojang service information. */
 
@@ -2209,22 +2028,11 @@ input:checked + .toggleSwitchSlider {
 
 /* Button which opens the news view. */
 
-
-
-
-
-
-
-
-
 /* Icon which indicates there is new news. */
-
 
 /* Arrow image which floats above the news button. */
 
-
 /* Span which contains the news button text. */
-
 
 /* * *
 * Landing View (Bottom Styles) | Right Content
@@ -2232,37 +2040,21 @@ input:checked + .toggleSwitchSlider {
 
 /* Main launch content container. */
 
-
 /* The launch button. */
-
-
-
-
 
 /* Launch details main container, hidden until launch processing begins. */
 
- 
 /* Left side of launch details container, displays percentage and a divider. */
-
 
 /* Span which displays percentage complete. */
 
-
 /* Right side of launch details container, displays progress bar and details. */
-
 
 /* Button which opens the server selection view. */
 
-
-
-
 /* Progress bar styles. */
 
-
-
-
 /* Span which displays information about the status of the launch process. */
-
 
 /*******************************************************************************
  *                                                                             *
@@ -2332,7 +2124,7 @@ input:checked + .toggleSwitchSlider {
 
 /* Overlay acknowledge button styles. */
 #overlayAcknowledge {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 #overlayAcknowledge:hover,
 #overlayAcknowledge:focus {
@@ -2359,19 +2151,16 @@ input:checked + .toggleSwitchSlider {
 * * */
 
 /* Server selection content container. */
-#serverSelectContent,
 #accountSelectContent {
     display: flex;
 }
 
 /* Server selection header. */
-#serverSelectHeader,
 #accountSelectHeader {
     margin-bottom: 25px;
 }
 
 /* Wrapper div for the list of available servers. */
-#serverSelectList,
 #accountSelectList {
     flex-direction: column;
     align-items: center;
@@ -2379,37 +2168,18 @@ input:checked + .toggleSwitchSlider {
 }
 
 /* Scrollable div which lists the available servers. */
-#serverSelectListScrollable::-webkit-scrollbar,
 #accountSelectListScrollable::-webkit-scrollbar {
     width: 2px;
 }
-#serverSelectListScrollable::-webkit-scrollbar-track,
 #accountSelectListScrollable::-webkit-scrollbar-track {
     display: none;
 }
-#serverSelectListScrollable::-webkit-scrollbar-thumb,
 #accountSelectListScrollable::-webkit-scrollbar-thumb {
     border-radius: 10px;
     box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.50);
 }
 
 /* Content container for a server listing. */
-.serverListing {
-    display: flex;
-    justify-content: flex-start;
-    opacity: 0.6;
-    cursor: pointer;
-    position: relative;
-}
-.serverListing[selected] {
-    cursor: default;
-    opacity: 1.0;
-}
-.serverListing:hover,
-.serverListing:focus {
-    outline: none;
-    opacity: 1.0;
-}
 
 .accountListing {
     color: white;
@@ -2444,15 +2214,12 @@ input:checked + .toggleSwitchSlider {
 }
 
 /* Add spacing between server listings. */
-#serverSelectListScrollable > .serverListing:not(:first-child):not(:last-child),
 #accountSelectListScrollable > .accountListing:not(:first-child):not(:last-child) {
     margin: 5px 0px;
 }
-#serverSelectListScrollable > .serverListing:first-child,
 #accountSelectListScrollable > .accountListing:first-child {
     margin-bottom: 5px;
 }
-#serverSelectListScrollable > .serverListing:last-child,
 #accountSelectListScrollable > .accountListing:last-child {
     margin-top: 5px;
 }
@@ -2460,117 +2227,44 @@ input:checked + .toggleSwitchSlider {
 /* Server listing image. */
 
 /* Content container for the server listing's details. */
-.serverListingDetails {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-}
 
 /* The name of the server listing. */
-.serverListingName {
-    font-weight: bold;
-}
 
 /* Description for the server listing. */
-.serverListingDescription {
-    text-align: left;
-}
 
 /* Content container for the server listing's information. */
-.serverListingInfo {
-    width: 100%;
-    display: flex;
-    justify-content: flex-start;
-}
 
 /* The minecraft version of the server listing. */
-.serverListingVersion {
-    font-size: 10px;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    line-height: 12px;
-    height: 12px;
-}
 
 /* The revision version of the server's manifest. */
-.serverListingRevision {
-    color: #969696;
-    font-size: 10px;
-    line-height: 12px;
-    padding: 0px 5px;
-}
 
 /* Star which indicates the default (main) server. */
-.serverListingStarWrapper {
-    align-items: center;
-    cursor: pointer;
-    height: 12px;
-    position: relative;
-}
+
 /* Tooltip which displays when hovering over the star. */
-.serverListingStarTooltip {
-    visibility: hidden;
-    opacity: 0;
-    width: 65px;
-    background-color: rgba(0, 0, 0, 0.40);
-    text-align: center;
-    border-radius: 4px;
-    position: absolute;
-    z-index: 1;
-    left: 130%;
-    font-size: 10px;
-    transition: visibility 0s linear 0.25s, opacity 0.25s ease;
-}
-.serverListingStarTooltip::after {
-    content: " ";
-    position: absolute;
-    top: 50%;
-    right: 100%; /* To the left of the tooltip */
-    margin-top: -5px;
-    border-width: 5px;
-    border-style: solid;
-    border-color: transparent rgba(0, 0, 0, 0.40) transparent transparent;
-}
-.serverListingStarWrapper:hover .serverListingStarTooltip {
-    visibility: visible;
-    opacity: 1;
-    transition-delay:0s;
-}
 
 /* Content container which contains the server select actions. */
 
 /* Server selection confirm button styles. */
-#serverSelectConfirm,
 #accountSelectConfirm {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
-#serverSelectConfirm:hover,
-#serverSelectConfirm:focus,
 #accountSelectConfirm:hover,
 #accountSelectConfirm:focus {
     box-shadow: 0px 0px 10px 0px #fff;
     outline: none;
 }
-#serverSelectConfirm:active,
 #accountSelectConfirm:active {
     border-color: rgba(255, 255, 255, 0.75);
 }
 
 /* Server selection cancel button styles. */
-#serverSelectCancel,
 #accountSelectCancel {
     padding-top: 2.5px;
 }
-#serverSelectCancel:hover,
-#serverSelectCancel:focus,
 #accountSelectCancel:hover,
 #accountSelectCancel:focus {
     color: rgba(255, 255, 255, 0.75);
 }
-#serverSelectCancel:active,
 #accountSelectCancel:active {
     color: rgba(165, 165, 165, 0.75);
 }
@@ -2638,15 +2332,9 @@ input:checked + .toggleSwitchSlider {
  * SC Launcher: ajustes propios (JUGAR centrado y grande, sin seccion news)    *
  ******************************************************************************/
 
-
-
-
-
-
 /*******************************************************************************
  * SC Launcher: tema Cobblemon (azul Lugia #4fa9de · naranja SC #e8862a)       *
  ******************************************************************************/
-
 
 #loginButton:not(:disabled):hover,
 #loginButton:not(:disabled):focus {
@@ -2660,8 +2348,6 @@ input:checked + .toggleSwitchSlider {
 .loginOptionButton:focus {
     text-shadow: 0px 0px 18px #4fa9de;
 }
-
-
 
 /*******************************************************************************
  * SC Launcher · Capa de diseño moderna (v2)                                   *
@@ -2716,28 +2402,13 @@ button:focus-visible {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-
-
-
-
 /* ---- Sello superior: limpio, con anillo de cristal ---- */
-
-
 
 /* ---- Dock central de juego (cristal) ---- */
 
-
-
-
-
-
-
 /* ---- Chips de estado (jugadores / Mojang) ---- */
 
-
 /* ---- Cuenta + rail social ---- */
-
-
 
 /* ---- Login: tarjeta de cristal ---- */
 #loginContainer #loginContent {
@@ -2795,104 +2466,15 @@ img { -webkit-user-drag: none; }
 
 /* ---- Selector de perfil visible + pista PRO/LITE ---- */
 
-
-
-
-
-
-
-
-
 /* ---- Chip de estado: divisor y contador arreglados ---- */
-
-
-
-
 
 /* ---- FIX: la caja de jugadores tenia ancho fijo 75px y se solapaba ---- */
 
-
-
 /* ---- Selector de versiones: tarjetas claras ---- */
-.serverListing {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid var(--sc-line) !important;
-    border-radius: 16px !important;
-    padding: 18px 22px !important;
-    margin-bottom: 14px;
-    transition: transform 0.22s var(--sc-ease), border-color 0.22s var(--sc-ease), box-shadow 0.22s var(--sc-ease);
-}
-.serverListing:hover {
-    border-color: rgba(79, 169, 222, 0.5) !important;
-}
-.serverListing[selected] {
-    border-color: var(--sc-accent) !important;
-    background: rgba(79, 169, 222, 0.12) !important;
-    box-shadow: 0 14px 30px -16px var(--sc-accent-soft);
-}
-.serverListingImg { border-radius: 12px; }
-.serverListingName {
-    font-family: 'Avenir Medium';
-    font-size: 17px;
-    letter-spacing: 0.5px;
-}
-.serverListingDescription {
-    color: var(--sc-ink-dim);
-}
-.serverListingVersion {
-    background: rgba(79, 169, 222, 0.18) !important;
-    color: #bfe2f8 !important;
-    border-radius: 999px;
-    padding: 2px 10px !important;
-}
-.serverListingRevision, .serverListingStarWrapper { display: none !important; }
-#serverSelectConfirm {
-    font-family: 'Avenir Medium';
-    letter-spacing: 1px;
-}
-#serverSelectConfirm:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -12px var(--sc-accent); }
-#serverSelectCancel:hover { color: var(--sc-ink) !important; }
 
 /* ---- FIX selector: medidas fluidas, sin recortes ni saltos ---- */
-.serverListing {
-    min-height: 0 !important;
-    height: auto !important;
-    align-items: center !important;
-    text-align: left;
-    transform: none !important;
-}
-.serverListing:hover {
-    transform: none !important;
-    box-shadow: 0 10px 24px -14px var(--sc-accent-soft);
-}
-.serverListingDetails {
-    height: auto !important;
-    flex: 1;
-    gap: 6px;
-}
-.serverListingImg {
-    height: 56px !important;
-    width: 56px !important;
-    flex-shrink: 0;
-    margin: 0 16px 0 0 !important;
-    border: 1px solid var(--sc-line) !important;
-}
-.serverListingName {
-    text-align: left;
-    line-height: 1.3;
-}
-.serverListingDescription {
-    font-size: 12.5px !important;
-    line-height: 1.5 !important;
-    font-weight: normal !important;
-}
-.serverListingInfo { margin-top: 4px; }
-#serverSelectListScrollable {
-    padding-right: 6px;
-}
 
 /* ---- Rendimiento overlays: paneles sin backdrop-filter (el fondo ya se oscurece) ---- */
-#serverSelectContent,
 #overlayContent {
     backdrop-filter: none !important;
 }
@@ -2947,7 +2529,7 @@ img { -webkit-user-drag: none; }
     letter-spacing: 0.5px;
 }
 #loginButton {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
     letter-spacing: 3px;
 }
 #loginButton:not(:disabled):hover {
@@ -2969,14 +2551,14 @@ img { -webkit-user-drag: none; }
     text-shadow: none !important;
 }
 #settingsNavDone {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 #settingsNavDone:hover {
     transform: translateY(-1px);
     box-shadow: 0 14px 28px -10px var(--sc-accent);
 }
 .settingsTabHeaderText {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 .settingsAuthAccount {
     background: rgba(255, 255, 255, 0.05) !important;
@@ -3007,11 +2589,7 @@ img { -webkit-user-drag: none; }
 
 /* ---- Responsive general: ventanas pequenas ---- */
 @media (max-height: 660px) {
-    
-    
-    
-    
-    
+
     #loginContainer #loginContent { padding: 28px 40px; }
     .sc-login-help { margin-bottom: 18px; }
     .settingsTabHeaderText { font-size: 22px; }
@@ -3019,18 +2597,9 @@ img { -webkit-user-drag: none; }
 }
 
 /* ---- FIX definitivo selector: tarjetas al 100% del CONTENEDOR, nunca de la ventana ---- */
-#serverSelectContent {
-    box-sizing: border-box !important;
-}
-#serverSelectListScrollable {
-    box-sizing: border-box !important;
-}
-.serverListing {
-    width: 100% !important;
-    box-sizing: border-box !important;
-}
+
 @media (max-width: 980px) {
-    .serverListing { width: 100% !important; }
+
 }
 
 /* ---- Ajustes: aire lateral ---- */
@@ -3046,25 +2615,10 @@ img { -webkit-user-drag: none; }
 
 /* ---- Selector de version: sin scroll (2 tarjetas caben siempre) ---- */
 @media (max-height: 620px) {
-    #serverSelectListScrollable {
-        max-height: 58vh !important;
-        overflow-y: auto !important;
-    }
-    .serverListing { padding: 12px 16px !important; }
-    .serverListingDescription { font-size: 11.5px !important; }
+
 }
 
 /* ---- Chip de cuenta: avatar cara + nombre + subtitulo clicable ---- */
-
-
-
-
-
-
-
-
-
-
 
 /* ---- FIX tarjetas de cuenta: nada se sale del borde ---- */
 .settingsAuthAccount {
@@ -3107,40 +2661,16 @@ img { -webkit-user-drag: none; }
 
 /* ---- FIX chip de cuenta: nombre y subtitulo sin solaparse ---- */
 
-
-
-
 /* ---- FIX DEFINITIVO chip de cuenta (medido en vivo): la columna derecha
    del landing era de ancho fijo (15%) y el chip la desbordaba creando
    scroll horizontal. Ahora la columna se adapta a su contenido. ---- */
 
-
-
-
 body { overflow-x: hidden; }
 
 /* ---- Selector: sin barra de scroll visible nunca + compactado en ventanas bajas ---- */
-#serverSelectListScrollable {
-    scrollbar-width: none !important;
-}
-#serverSelectListScrollable::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-}
+
 @media (max-height: 700px) {
-    #serverSelectContent { padding: 20px 28px !important; }
-    .serverListing {
-        padding: 10px 16px !important;
-        margin-bottom: 10px !important;
-    }
-    .serverListingImg {
-        height: 42px !important;
-        width: 42px !important;
-        margin-right: 12px !important;
-    }
-    .serverListingName { font-size: 15px !important; }
-    .serverListingDescription { font-size: 11.5px !important; line-height: 1.4 !important; }
-    .serverListingVersion { font-size: 9px !important; }
+
 }
 
 /* ---- FIX: la animacion de entrada pisaba el centrado del dock (translateX)
@@ -3149,7 +2679,6 @@ body { overflow-x: hidden; }
     from { opacity: 0; transform: translateX(-50%) translateY(14px); }
     to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
-
 
 /* ---- Overlay: apertura instantanea compuesta en GPU (sin fundido jQuery) ---- */
 #overlayContainer {
@@ -3160,7 +2689,6 @@ body { overflow-x: hidden; }
 #overlayContainer[visible] { opacity: 1; }
 #overlayContainer:not([visible]) { pointer-events: none; }
 #overlayContainer[visible] #overlayContent,
-#overlayContainer[visible] #serverSelectContent,
 #overlayContainer[visible] #accountSelectContent {
     animation: sc-pop-in 0.22s var(--sc-ease) backwards;
 }
@@ -3171,17 +2699,11 @@ body { overflow-x: hidden; }
 
 /* ---- Indicador de actualizacion: halo azul elegante + aviso siempre visible ---- */
 
-
-
-
 @keyframes sc-halo {
     0%   { transform: scale(1);    opacity: 0.85; }
     100% { transform: scale(1.65); opacity: 0; }
 }
 /* pildora visible sin necesidad de hover */
-
-
-
 
 /* ---- Pestana Actualizaciones: mas grande y mas clara ---- */
 #settingsUpdateStatusContainer {
@@ -3400,7 +2922,6 @@ body { overflow-x: hidden; }
 .settingsTab::-webkit-scrollbar-thumb:hover { background: var(--sc-accent); }
 
 /* ---- Selector de version/cuenta: se ajusta al contenido en cualquier pantalla ---- */
-#serverSelectContent,
 #accountSelectContent {
     justify-content: flex-start !important;
 }
@@ -3429,9 +2950,6 @@ input:checked + .toggleSwitchSlider:before { transform: translateX(20px) !import
 input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
 
 /* ---- Barra de progreso de lanzamiento: rail + acento ---- */
-
-
-
 
 /* ---- Hairlines unificadas al sistema del tema ---- */
 .settingsFieldContainer,
@@ -3501,8 +3019,7 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
 
 /* ---- Acciones visibles sin necesidad de pasar el raton ---- */
 .settingsAuthAccountSelect,
-.settingsAuthAccountLogOut,
-.settingsSwitchServerButton { opacity: 1 !important; }
+.settingsAuthAccountLogOut{ opacity: 1 !important; }
 .settingsAuthAccountSelect:not([selected]):hover,
 .settingsAuthAccountSelect:not([selected]):focus {
     color: var(--sc-accent) !important;
@@ -3632,10 +3149,6 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
 }
 
 /* ---- Pista de la primera eleccion de version ---- */
-#serverSelectPista {
-    border-radius: 14px;
-    max-width: 560px;
-}
 
 /* ============================================================================
    DOCK DE JUGAR — rediseno
@@ -3645,34 +3158,16 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    Sin animaciones en bucle: solo hover/active, para no penalizar equipos flojos.
    ========================================================================= */
 
-
-
-
 /* ---- Accion principal ---- */
-
-
-
-
-
 
 /* Barrido de brillo al pasar el raton: comunica que es pulsable.
    Se apaga con prefers-reduced-motion. */
 
-
 /* ---- Selector de version (accion secundaria) ---- */
-
-
-
-
 
 /* ---- Pista de perfil ---- */
 
-
-
-
-
 /* ---- Ventanas bajas: el dock se compacta ---- */
-
 
 /* ============================================================================
    INSIGNIA DE VERSION (junto al logo)
@@ -3680,30 +3175,15 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    destacada y se instala desde ahi, sin pasar por Ajustes.
    ========================================================================= */
 
-
-
-
-
-
 /* Punto de estado a la izquierda del texto */
 
-
-
 /* Estado destacado: hay actualizacion lista para instalar */
-
-
-
-
-
 
 /* ---- FIX: la insignia de version se estiraba a toda la columna ----
    #upper > #left es un flex de fila con align-items:stretch por defecto y
    height:100%, asi que el boton crecia hasta ocupar toda la altura. Ahora la
    columna se ajusta a su contenido y la insignia se coloca al lado del logo,
    centrada con el, sin estirarse. */
-
-
-
 
 /* ============================================================================
    LEGIBILIDAD DEL DOCK
@@ -3712,63 +3192,34 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    sube el contraste del texto.
    ========================================================================= */
 
-
-
-
-
-
-
 /* ============================================================================
    RAIL LATERAL: iconos grandes con etiqueta
    Antes eran glifos de 12px sin texto que ademas CRECIAN a 20px en hover y
    empujaban la maquetacion. Ahora son filas con icono fijo + nombre.
    ========================================================================= */
 
-
-
-
-
 /* Fila comun: icono + etiqueta */
-
-
-
-
 
 /* Icono: tamano FIJO, no crece en hover (antes descolocaba la maquetacion) */
 
-
 /* El icono de la tienda es de trazo, no de relleno */
-
-
-
 
 /* El tooltip de ajustes sobra: ahora hay etiqueta permanente */
 
-
 /* ---- Tienda: la accion comercial, con el naranja de la marca ---- */
-
-
-
 
 /* ---- Marcas: cada una toma su color al pasar por encima ---- */
 
-
-
-
 /* ---- Ventanas bajas: se compacta sin perder la etiqueta ---- */
-
 
 /* ---- FIX del rail: el contenedor venia con medidas del diseno de iconos ----
    #mediaContent tenia width:70px y height:calc(100% - 95px), y .mediaContainer
    height:27px. Con pastillas de icono + texto (mas anchas y mas altas) el
    contenido se salia de su caja. Ahora el rail se adapta a su contenido. */
 
-
 /* La columna derecha debe dar cabida al rail con etiquetas */
 
-
 /* El chip de cuenta se mantiene alineado a la derecha, no estirado */
-
 
 /* ============================================================================
    FIX RESPONSIVE DE LA FILA SUPERIOR
@@ -3779,23 +3230,13 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    ajustan a su contenido, con lo que encaja en cualquier resolucion.
    ========================================================================= */
 
-
-
-
-
-
 /* Las pastillas suman su relleno DENTRO del 100%, no fuera: sin esto se
    desbordaban por la derecha y cada bloque quedaba de un ancho distinto. */
 
-
-
-
 /* El chip de cuenta comparte ancho con el rail y no lo desborda */
-
 
 /* Ventanas estrechas: el rail se queda solo con los iconos, sin etiquetas,
    en vez de robarle sitio al centro de la pantalla. */
-
 
 /* ============================================================================
    AJUSTES FINALES DEL LANDING
@@ -3808,30 +3249,17 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
 
 /* ---- 1. Aire entre el boton y la pastilla de version ---- */
 
-
-
-
 /* ---- 2. El dock nunca invade las columnas laterales ---- */
-
 
 /* ---- 3. Ventanas bajas: el rail se queda en iconos y todo se compacta ----
    A partir de aqui manda la ALTURA: con poca altura el dock sube y se cruza
    con el rail, asi que ahi las etiquetas sobran. */
 
-
 /* ---- 4. Ventanas estrechas: mismo criterio por ANCHURA ---- */
-
-
 
 /* ---- FIX: el resplandor de JUGAR caia sobre la pastilla de version ----
    No bastaba con separar mas: la sombra azul del boton se proyecta hacia abajo
    y "manchaba" el selector. Se recoge la sombra y se amplia el hueco. */
-
-
-
-
-
-
 
 /* ---- FIX: el aviso de actualizacion se salia de la pantalla ----
    La pildora bajo el sello estaba centrada con translateX(-50%) sobre un logo
@@ -3839,12 +3267,7 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    repetia lo que ya dice la insignia de version, que es clicable y tiene
    estados. Se elimina la pildora y se queda solo la insignia. */
 
-
 /* La insignia nunca desborda: se recorta con puntos suspensivos */
-
-
-
-
 
 /* ---- Estado de Mojang: compacto y legible ----
    Salia sin fondo (el texto flotaba sobre el artwork), enorme, y listaba
@@ -3857,7 +3280,7 @@ input:disabled + .toggleSwitchSlider { opacity: 0.45; cursor: not-allowed; }
    botón que pulsar.
    --------------------------------------------------------------------------- */
 #waitingCancelButton {
-    font-family: 'Avenir Book', sans-serif;
+    font-family: 'Source Sans 3', sans-serif;
     letter-spacing: 0.4px;
 }
 

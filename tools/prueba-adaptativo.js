@@ -88,6 +88,28 @@ function profiles(){
     assert.equal(merge({ adaptive: true }, { adaptive: false }).adaptive, false)
 }
 
+function memorySettings(){
+    const src = fs.readFileSync(path.join(__dirname, '../app/assets/js/scripts/settings.js'), 'utf8')
+    const saved = { MinRAM: '2G', MaxRAM: '4608M' }
+    const toggle = { checked: true }
+    const sliders = Object.entries({ MinRAM: '1', MaxRAM: '3.5' }).map(([name, value]) => ({
+        tagName: 'DIV', classList: { contains: key => key === 'rangeSlider' },
+        hasAttribute: a => a === 'serverDependent',
+        getAttribute: a => a === 'cValue' ? name : value
+    }))
+    const save = vm.runInNewContext('(' + src.match(/function saveSettingsValues\(\)[\s\S]*?\n\}/)[0] + ')', {
+        document: { getElementById: id => id === 'settingsRamAuto' ? toggle : { querySelectorAll: () => sliders } },
+        ConfigManager: { getSelectedServer: () => 'current',
+            setMinRAM: (id, v) => { assert.equal(id, 'current'); saved.MinRAM = v },
+            setMaxRAM: (id, v) => { assert.equal(id, 'current'); saved.MaxRAM = v } }
+    })
+    save()
+    assert.deepEqual(saved, { MinRAM: '2G', MaxRAM: '4608M' })
+    toggle.checked = false
+    save()
+    assert.deepEqual(saved, { MinRAM: '1G', MaxRAM: '3584M' })
+}
+
 function optional(){
     const jar = asset('off.jar', Buffer.from('optional'))
     const mod = { getPath: () => jar.path, hasSubModules: () => false, rawModule: { id: 'sc:off:1', type: 'FabricMod',
@@ -334,6 +356,7 @@ async function menus(){
 async function test(){
     try {
         profiles()
+        memorySettings()
         progressDisplay()
         optional()
         await recovery()

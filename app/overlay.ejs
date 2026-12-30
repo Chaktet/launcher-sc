@@ -1,20 +1,5 @@
 <div id="overlayContainer" style="display: none;">
-    <div id="serverSelectContent" style="display: none;">
-        <span id="serverSelectHeader"><%- lang('overlay.serverSelectHeader') %></span>
-        <div id="serverSelectPista" style="display: none;"><%- lang('overlay.serverSelectPista') %></div>
-        <div id="serverSelectList">
-            <div id="serverSelectListScrollable">
-                <!-- Server listings populated here. -->
-            </div>
-        </div>
-        <div id="serverSelectActions">
-            <button id="serverSelectConfirm" class="overlayKeybindEnter" type="submit"><%- lang('overlay.serverSelectConfirm') %></button>
-            <div id="serverSelectCancelWrapper">
-                <button id="serverSelectCancel" class="overlayKeybindEsc"><%- lang('overlay.serverSelectCancel') %></button>
-            </div>
-        </div>
-    </div>
-    <div id="accountSelectContent" style="display: none;">
+    <div id="accountSelectContent" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="accountSelectHeader" style="display: none;">
         <span id="accountSelectHeader"><%- lang('overlay.accountSelectHeader') %></span>
         <div id="accountSelectList">
             <div id="accountSelectListScrollable">
@@ -28,23 +13,23 @@
             </div>
         </div>
     </div>
-    <div id="overlayContent" tipo="info" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+    <div id="overlayContent" tabindex="-1" tipo="info" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
         <!-- Rediseño v5: cabecera con icono y tipo (info, atención o error), cuerpo con scroll
              propio y acciones fuera del scroll. El tipo lo pone scTipoAviso(), nunca el texto. -->
         <div id="scAvisoCabecera">
             <div id="scAvisoIcono" aria-hidden="true"></div>
             <div id="scAvisoTitulos">
-                <span id="overlayTitle">Lorem Ipsum:<br>Finis Illud</span>
+                <span id="overlayTitle"></span>
                 <span class="scAvisoTipo" data-tipo="info"><%- lang('overlay.sc2.tipoInfo') %></span>
                 <span class="scAvisoTipo" data-tipo="atencion"><%- lang('overlay.sc2.tipoAtencion') %></span>
                 <span class="scAvisoTipo" data-tipo="error"><%- lang('overlay.sc2.tipoError') %></span>
             </div>
         </div>
-        <span id="overlayDesc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud..</span>
+        <span id="overlayDesc"></span>
         <div id="overlayActionContainer">
-            <button id="overlayAcknowledge" class="overlayKeybindEnter">Conare Iterum</button>
+            <button id="overlayAcknowledge" class="overlayKeybindEnter"></button>
             <div id="overlayDismissWrapper">
-                <button id="overlayDismiss" style="display: none;" class="overlayKeybindEsc">Dismiss</button>
+                <button id="overlayDismiss" style="display: none;" class="overlayKeybindEsc"></button>
             </div>
         </div>
     </div>

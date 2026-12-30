@@ -26,7 +26,7 @@
 #scPuerta[estado="error"] #scPuertaIcono, #scPuerta[estado="fallo"] #scPuertaIcono { box-shadow: 0 0 24px rgba(217, 83, 79, 0.35); }
 #scPuerta[estado="lista"] #scPuertaIcono { box-shadow: 0 0 24px rgba(63, 179, 107, 0.35); }
 #scPuertaTitulo {
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 #scPuertaRelleno {
     width: 0%;
@@ -35,7 +35,7 @@
 #scPuertaPct:empty, #scPuertaNota:empty { display: none; }
 #scPuertaBoton {
     margin-top: 4px;
-    font-family: 'Avenir Medium';
+    font-family: 'Source Sans 3';
 }
 #scPuerta[estado="lista"] #scPuertaBoton { background: #3fb36b; }
 #scPuertaBoton:hover { filter: brightness(1.1); }

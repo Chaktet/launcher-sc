@@ -1,12 +1,8 @@
-<div id="welcomeContainer" style="display: none;">
+<div id="welcomeContainer" class="scAccess" style="display: none;">
     <%- include('scentrada') %>
-    <!--<div class="cloudDiv">
-        <div class="cloudTop"></div>
-        <div class="cloudBottom"></div>
-    </div>-->
-    <div id="welcomeContent">
-        <img id="welcomeImageSeal" src="assets/images/SealCircle.png"/>
-        <span id="welcomeHeader"><%- lang('welcome.welcomeHeader') %></span>
+    <div id="welcomeContent" class="scAccessBody">
+        <div class="scAccessBrand"><img src="./assets/images/LoadingSeal.png" alt=""><span><%- lang('landing.sc2.brandKicker') %><b><%- lang('landing.sc2.brandName') %></b></span></div>
+        <span id="welcomeHeader" role="heading" aria-level="1"><%- lang('welcome.welcomeHeader') %></span>
         <span id="welcomeDescription"><%- lang('welcome.welcomeDescription') %></span>
         <br>
         <span id="welcomeDescCTA"><%- lang('welcome.welcomeDescCTA') %></span>

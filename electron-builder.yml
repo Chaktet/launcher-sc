@@ -42,17 +42,13 @@ files:
   - '!node_modules/**/*.map'
   - '!node_modules/luxon/build/{amd,cjs-browser,global}/**'
   - '!node_modules/luxon/src/**'
-  # Unused legacy controls. Keep the @2x artwork still referenced by the
-  # stylesheets, all generated profile paths, landscapes and asset licenses.
+  # Only the two selectable WebP landscapes are still used from ui/.
+  # Bundle the current typefaces, including all asset licenses.
   - '!app/assets/images/LoadingText.png'
   - '!app/assets/images/icons/{arrow,discord,instagram,link,lock,microsoft,mojang,news,profile,settings,sevenstar{,_circle,_circle_extended,_circle_hole,_circle_hole_extended,_extended},x,youtube}.svg'
-  - '!app/assets/images/ui/{button-{primary,secondary},jugar}-{disabled,hover,loading,normal,pressed}.png'
-  - '!app/assets/images/ui/{footer,iconbutton-{account,calendar,chevron},window-{close,minimize}}-{disabled,hover,normal,pressed}.png'
-  - '!app/assets/images/ui/{focus-ring,frame-{event,panel},progress-{fill,frame},tab-{disabled,hover,normal,pressed,selected}}.png'
-  - '!app/assets/images/ui/icon-{account,calendar,chevron,clock,discord,news,repair,settings,shop,spinner,web,zip}.png'
-  - '!app/assets/images/ui/{button-{primary,secondary}-loading,dropzone-normal,footer-{disabled,normal},frame-dialog,input-normal,jugar-{loading,normal},profile-lite-normal}@2x.png'
-  - '!app/assets/images/ui/{icon-{account,calendar,chevron,clock,news,settings,spinner},iconbutton-account-hover,iconbutton-{account,calendar,chevron}-{disabled,normal,pressed}}@2x.png'
-  - '!app/assets/images/ui/{progress-{fill,frame},slider-knob-normal,tab-disabled,toggle-off-normal,window-{close,minimize}-disabled}@2x.png'
+  - '!app/assets/images/backgrounds/0.jpg'
+  - '!app/assets/images/ui/*.png'
+  - '!app/assets/fonts/{Avenir-*.ttf,ringbearer.ttf,Inter.woff2}'
 
 # Linux: script de arranque que quita el sandbox solo donde el sistema lo bloquea.
 afterPack: 'build/afterpack.js'

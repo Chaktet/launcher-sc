@@ -2,15 +2,12 @@
  * Enganches finales de la portada: pista del perfil, pestañas, reparar y ZIP de soporte. Va la última.
  * Salió de landing.js en la 1.18.0. Todos los ficheros de scripts/ comparten ámbito global; el orden está en landing.ejs.
  */
-// Pista de perfiles PRO/LITE: abre el mismo selector de servidor.
+// The performance shortcut opens Mods in Settings.
 const profileHint = document.getElementById('profile_hint')
 if(profileHint != null){
-    // Memoria que usará el juego y, si el PC pide el otro perfil, la recomendación.
     const refreshProfileHint = () => {
         const sel = ConfigManager.getSelectedServer() || ''
-        let suggestion = ''
-        const nivel = ScRendimiento.nivelDePerfil(sel)
-        let texto = Lang.queryJS({ pro: 'landing.sc2.profilePro', lite: 'landing.sc2.profileLite', superlite: 'landing.sc2.profileSuperLite' }[nivel])
+        let texto = ''
         try {
             // Already loaded by the time the profile is shown (DistroAPI caches it).
             const serv = DistroAPI.distribution?.getServerById(sel)
@@ -24,14 +21,8 @@ if(profileHint != null){
                     texto = Lang.queryJS('landing.sc2.ramManual', { gb: ScRendimiento.formatoGb(gb) })
                 }
             }
-            // Only suggest a profile that exists in the distribution.
-            const recId = ConfigManager.getAdaptive() ? null : ScRendimiento.perfilDisponible(DistroAPI.distribution?.servers || [])
-            const rec = ScRendimiento.nivelDePerfil(recId)
-            if(!ConfigManager.getAdaptive() && recId != null && rec !== nivel){
-                suggestion = Lang.queryJS({ pro: 'landing.sc2.suggestPro', lite: 'landing.sc2.suggestLite', superlite: 'landing.sc2.suggestSuperLite' }[rec])
-            }
-        } catch(e){
-            // Sin configuración de Java aún (primer arranque): se queda el texto del perfil.
+        } catch {
+            // Memory limits are unavailable until the distribution has loaded.
         }
         const button = document.getElementById('server_selection_button')
         const title = ConfigManager.getAdaptive() ? Lang.queryJS('landing.selectedServer.automatic') : button.dataset.manual
@@ -40,7 +31,10 @@ if(profileHint != null){
         }
         profileHint.textContent = texto
         const change = document.getElementById('sc2ProfileChange')
-        change.title = [button.title, texto, suggestion].filter(Boolean).join(' · ')
+        const priority = ConfigManager.getAdaptive() ? '' : scPriority(DistroAPI.distribution?.getServerById(sel))
+        const hint = priority || button.textContent
+        if(button.title !== hint) button.title = hint
+        change.title = [hint, texto].filter(Boolean).join(' · ')
         change.setAttribute('aria-description', change.title)
     }
     window.scRefrescarPistaPerfil = refreshProfileHint

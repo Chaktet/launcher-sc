@@ -1,0 +1,287 @@
+/* Settings shares the port palette, with its own cascade above the legacy theme.
+   Preserve the inline display, opacity and thumb positions controlled by settings.js. */
+@layer scSettings {
+#settingsContainer {
+    --rail: clamp(92px, min(9.3vw,15.6vh),142px);
+    --gutter: clamp(12px,1.7vw,32px);
+    --pad: clamp(14px,1.6vw,30px);
+    --line: #47759a;
+    --white: #fffaf0;
+    --muted: #cfe3f7;
+    --gold: #ffcf4f;
+    --sub: clamp(14px,1.32vw,19px);
+    --body: clamp(16px,1.52vw,22px);
+    --button: clamp(38px,5.9vh,54px);
+    position: absolute !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 var(--gutter) var(--gutter) 0 !important;
+    box-sizing: border-box !important;
+    grid-template-columns: var(--rail) clamp(180px,18.5vw,285px) minmax(0,1fr) !important;
+    grid-template-rows: clamp(65px,11vh,104px) minmax(0,1fr) !important;
+    gap: 0 var(--gutter) !important;
+    background: linear-gradient(105deg,#031125f5,#04162dbd),var(--sc-fondo) center/cover !important;
+    color: var(--white) !important;
+    font: 550 var(--body)/1.3 var(--pk-font-body) !important;
+    overflow: hidden !important;
+    scrollbar-color: #6098ca #091e38;
+    scrollbar-width: thin;
+
+    &::before, &::after, & :where(*:not(svg *))::before, & :where(*:not(svg *))::after { content: none !important; }
+    & :where(*:not(svg,svg *,.settingsTab,.rangeSliderBar,.rangeSliderTrack,.scPartner,.scPartner img,.scFondoImagen,.scFondoMiniatura,.scFondoAlternativa,.scFondoSr)) {
+        all: revert !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+        font: inherit !important;
+        color: inherit !important;
+        overflow-wrap: anywhere !important;
+        -webkit-text-fill-color: currentColor !important;
+    }
+    & :is(#settingsNavHeader,.settingsNavDivider,.settingsNavSpacer,.settingsFileSelIcon) { display:none !important; }
+    & :is(button,.settingsAboutButton,summary) {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        padding: 7px 14px !important;
+        min-height: var(--button) !important;
+        background: #173e66 !important;
+        border: 1px solid #5183b3 !important;
+        border-radius: 10px !important;
+        color: var(--white) !important;
+        font: 650 var(--sub)/1.18 var(--pk-font-body) !important;
+        text-align: center !important;
+        text-decoration: none !important;
+    }
+    & :is(button,.settingsAboutButton,summary):hover { background: #195c9c !important; border-color: #83caff !important; }
+    & :is(button,.settingsAboutButton,summary):active { background:#0b2e54 !important; }
+    & :is(button,input):disabled { cursor: not-allowed !important; color: #b3c8df !important; background:#112945 !important; border-color:#375778 !important; }
+    & :is(:focus-visible,[data-sc-target]:focus), & .toggleSwitch:focus-within {
+        outline: 3px solid var(--gold) !important; outline-offset: 2px !important;
+    }
+    & a { color: #a4d7ff !important; cursor:pointer !important; }
+    & :is(p,h3) { margin:0 !important; }
+    & :is(.settingsTabHeaderDesc,.settingsFieldDesc,.settingsFileSelDesc,.settingsModVersion,.settingsShaderFile,.settingsRpFile,.settingsAuthAccountDetailTitle,#settingsMemoryDesc,#settingsJVMOptsDesc,#settingsRpHint,#settingsShadersHint,#settingsUpdateAutoHint,#scFondoAyuda,.scFondoFecha,#scSupport p,.settingsChangelogText) {
+        display: block !important;
+        color: var(--muted) !important;
+        font-size: var(--sub) !important;
+        line-height: 1.35 !important;
+        margin-top: 4px !important;
+    }
+
+    /* Main rail and the permanent search/save strip */
+    & .scSettingsRail {
+        grid-area: 1/1/3/2 !important;
+        margin-bottom: calc(-1 * var(--gutter)) !important;
+        display:flex !important;
+        flex-direction:column !important;
+        justify-content:space-between !important;
+        padding: 1.6vh 6px 2vh !important;
+        background: linear-gradient(90deg,#ff616e56,#ff1f3600 18%,#8a071313 83%,#71001d57),linear-gradient(#e4213d,#c00c2d 40%,#980b29) !important;
+        border-right:3px solid #620a21 !important;
+        box-shadow:inset -2px 0 #ff638056,1px 0 #ff869e55 !important;
+    }
+    & #scAjustesMarca img { width:100% !important; height:min(12.8vh,8.8vw) !important; object-fit:contain !important; }
+    & #scAjustesNav { display:grid !important; gap: .65vh !important; }
+    & .scSettingsRail button {
+        width:100% !important;
+        height:min(10.7vh,8.3vw) !important;
+        padding:0 !important;
+        gap: .35vh !important;
+        font-size:clamp(14px,min(1.39vw,2.28vh),22px) !important;
+        flex-direction:column !important;
+        text-shadow:0 1px #540821 !important;
+        background:transparent !important;
+        border:1px solid transparent !important;
+        position: relative !important;
+    }
+    & .scSettingsRail button img { width:min(3.65vw,5.85vh) !important; height:min(3.65vw,5.85vh) !important; object-fit:contain !important; }
+    & .scSettingsRail button:hover { background:#620e2a88 !important; }
+    & .scSettingsRail button[aria-current] { background:linear-gradient(#173c67,#092446) !important; border-color:#6690c6 !important; }
+    & .scSettingsRail button[aria-current]::before {
+        content:'' !important; position:absolute !important; left:0 !important; top:30% !important; height:40% !important;
+        width:4px !important; background:var(--gold) !important; border-radius:3px !important;
+    }
+    & #scAjustesCabecera { grid-area:1/2/2/4 !important; display:flex !important; gap:var(--gutter) !important; align-items:center !important; }
+    & #scAjustesTitulo { margin:0 !important; font:700 clamp(23px,2.35vw,39px)/1.1 var(--pk-font-pixel) !important; }
+    & #scAjustesDesc { color:var(--muted) !important; font-size:var(--sub) !important; }
+    & #scFindSettings { margin-left:auto !important; gap:12px !important; background:#112f52 !important; font-size:var(--body) !important; flex:none !important; }
+    & #scFindSettings::before { content:'' !important; width:10px !important; height:10px !important; border:2px solid currentColor !important; border-radius:50% !important; box-shadow:5px 5px 0 -5px currentColor,7px 7px 0 -5px currentColor !important; }
+    & #scFindSettings kbd { padding:2px 6px !important; background:#081b33 !important; border:1px solid #6288ac !important; border-radius:5px !important; font-size:14px !important; }
+    & #scFindSettings:hover { background:#1d538a !important; }
+    & #settingsNavDone { min-width:clamp(100px,11vw,184px) !important; font-size:var(--body) !important; }
+    & :is(#settingsNavDone,#settingsRpImport,#settingsShadersImport,#settingsUpdateActionButton):enabled {
+        background:linear-gradient(#198bf0,#0950bc) !important; border-color:#86cbff !important;
+    }
+    & :is(#settingsNavDone,#settingsRpImport,#settingsShadersImport,#settingsUpdateActionButton):enabled:hover { background:#0974df !important; }
+
+    /* Section index and independent scrolling content */
+    & :is(#settingsContainerLeft,#settingsContainerRight) {
+        background:linear-gradient(145deg,#102e50f7,#081b33f5) !important;
+        border:1px solid var(--line) !important;
+        border-radius:14px !important;
+        min-height:0 !important;
+        scrollbar-width:thin !important;
+        scrollbar-color:#6098ca #091e38 !important;
+    }
+    & #settingsContainerLeft { grid-area:2/2 !important; overflow:auto !important; padding:clamp(7px,1vw,16px) !important; }
+    & :is(#settingsNavContainer,#settingsNavItemsContainer,#settingsNavItemsContent) { min-height:100% !important; display:flex !important; flex-direction:column !important; flex:1 !important; }
+    & #settingsNavItemsContent { gap:clamp(2px,.48vh,8px) !important; }
+    & .settingsNavItem {
+        justify-content:flex-start !important; font-size:var(--body) !important;
+        min-height:clamp(32px,6vh,59px) !important;
+        padding:4px 12px !important; background:none !important; border-color:transparent !important;
+    }
+    & .settingsNavItem:hover { background:#1a4672 !important; }
+    & .settingsNavItem[selected] { background:#164d83 !important; color:var(--gold) !important; border-color:#4e82b4 !important; box-shadow:inset 4px 0 var(--gold) !important; }
+    & #settingsNavContentBottom { display:grid !important; gap:6px !important; margin-top:auto !important; border-top:1px solid #335879 !important; padding-top:8px !important; }
+    & #settingsNavContentBottom button { font-size:var(--sub) !important; padding:5px 2px !important; min-height:clamp(32px,5.6vh,49px) !important; }
+    & #settingsContainerRight { grid-area:2/3 !important; overflow:hidden !important; }
+    & .settingsTab {
+        position:relative !important; inset:auto !important;
+        width:100% !important; height:100% !important; max-height:none !important; min-width:0 !important;
+        overflow:auto !important; padding:var(--pad) !important; box-sizing:border-box !important;
+        margin:0 !important; background:none !important; border:none !important; box-shadow:none !important;
+        color:var(--white) !important; font:550 var(--body)/1.3 var(--pk-font-body) !important;
+        scrollbar-width:thin !important; scrollbar-color:#6596c2 #0e2844 !important;
+        scroll-padding:12px !important;
+    }
+    & .settingsTab:not([style*="display: none"]) { display:block !important; }
+    & .settingsTabHeader { padding-bottom:14px !important; margin-bottom:12px !important; border-bottom:1px solid var(--line) !important; }
+    & .settingsTabHeaderText { display:block !important; font:700 clamp(19px,1.88vw,32px)/1.25 var(--pk-font-pixel) !important; color:var(--gold) !important; }
+    & .settingsTab > :not(:first-child) { margin-top:12px !important; }
+    & :is(.settingsFieldTitle,.settingsFileSelTitle,#settingsMemoryTitle,#settingsJVMOptsTitle,.settingsModsHeader,#settingsRpListTitle,#settingsShadersListTitle,.settingsAuthAccountTypeHeaderLeft,.settingsShaderName,.settingsRpName,.settingsModName,#scFondoTitulo,.settingsChangelogTitle,#settingsAboutHistoryLabel,#settingsAboutTitle,#settingsUpdateTitle) {
+        font-weight:700 !important; font-size:1.06em !important;
+    }
+    & :is(.settingsFieldContainer,.settingsAuthAccountTypeContainer,#settingsGameResolutionContainer,#settingsCalidadContainer,.settingsFileSelContainer,#settingsJVMOptsContainer,#settingsMemoryContainer,#settingsAboutCurrentContainer,.settingsChangelogContainer,#settingsUpdateStatusContainer,#settingsAboutHistoryCont,#settingsAboutStats,.scFondoBloque) {
+        padding:clamp(12px,1.22vw,22px) !important; border:1px solid #315a80 !important; border-radius:12px !important; background:#112f50 !important;
+    }
+    & :is(.settingsFieldContainer,.settingsAuthAccountTypeHeader,#settingsGameResolutionContainer,#settingsRpListHeader,#settingsShadersListHeader,.scFondoCabecera,#settingsAboutCurrentContent,#settingsUpdateStatusContent) {
+        display:flex !important; align-items:center !important; justify-content:space-between !important; gap:14px !important;
+    }
+    & :is(.settingsFieldRight,.settingsAuthAccountTypeHeaderRight,#settingsGameResolutionContent,#settingsRpActions,#settingsShadersImport) { flex:none !important; }
+    & :is(.toggleSwitch,.settingsShaderRadio) {
+        display:block !important; position:relative !important; width:48px !important; height:28px !important; flex:none !important;
+    }
+    & .toggleSwitch input { position:absolute !important; inset:0 !important; margin:0 !important; width:100% !important; height:100% !important; opacity:0 !important; cursor:pointer !important; z-index:1 !important; }
+    & .toggleSwitchSlider { width:48px !important; height:28px !important; display:block !important; border:1px solid #6891b9 !important; border-radius:18px !important; background:#081b33 !important; padding:3px !important; }
+    & .toggleSwitchSlider::before { all:initial !important; content:'' !important; display:block !important; width:20px !important; height:20px !important; border-radius:50% !important; background:#f6fbff !important; }
+    & input:checked + .toggleSwitchSlider { background:#126dd5 !important; border-color:#86c9ff !important; }
+    & input:checked + .toggleSwitchSlider::before { transform:translateX(20px) !important; }
+    & :is(.toggleSwitch[reqmod],.toggleSwitch:has(input:disabled)) { opacity:.65 !important; pointer-events:none !important; }
+    & input:not([type=checkbox]) { font:550 var(--sub)/1.2 var(--pk-font-body) !important; color:white !important; background:#061b33 !important; border:1px solid #5481a9 !important; border-radius:8px !important; padding:9px 10px !important; min-height:38px !important; }
+    & input:is(:invalid,[error],[invalid]) { border-color:#ff8b94 !important; }
+    /* Accounts and game options */
+    & :is(.settingsAuthAccountTypeHeaderLeft,.settingsAuthAccount,.settingsAuthAccountActions,#settingsGameResolutionContent,.settingsFileSelActions,#settingsAboutButtons,#settingsAboutCurrentHeadline,#settingsAboutCurrentVersion,#settingsUpdateVersion,#settingsRpActions,.settingsMemoryActionContainer) {
+        display:flex !important; align-items:center !important; gap:10px !important;
+    }
+    & .settingsAuthAccount { padding-top:14px !important; margin-top:14px !important; border-top:1px solid #335879 !important; gap:18px !important; }
+    & .settingsAuthAccountLeft { flex:none !important; }
+    & .settingsAuthAccountImage { width:62px !important; height:102px !important; display:block !important; position:relative !important; object-fit:contain !important; image-rendering:pixelated !important; }
+    /* Chromium renders a replaced image's pseudo-elements only if the image failed. */
+    & .settingsAuthAccountImage::before {
+        content:'' !important; position:absolute !important; inset:0 !important;
+        background:#112f50 center/contain no-repeat url('../images/pokenav/bd_ball.png') !important;
+    }
+    & .settingsAuthAccountRight { flex:1 !important; }
+    & .settingsAuthAccountDetails { display:flex !important; gap:12px 24px !important; flex-wrap:wrap !important; }
+    & .settingsAuthAccountDetailValue { font-size:var(--sub) !important; user-select:text !important; font-weight:700 !important; }
+    & .settingsAuthAccountActions { margin-top:12px !important; flex-wrap:wrap !important; }
+    & .settingsAuthAccountSelect[selected] { color:#9cf9d0 !important; background:#0a403e !important; border-color:#368b78 !important; }
+    & :is(.settingsAuthAccountLogOut,.settingsRpDelete,.settingsDropinRemoveButton) { color:#ffdbe3 !important; background:#692638 !important; border-color:#b9566c !important; }
+    & :is(.settingsAuthAccountLogOut,.settingsRpDelete,.settingsDropinRemoveButton):hover { background:#932c46 !important; }
+    & #settingsCalidadBotones { display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:9px !important; margin-top:14px !important; }
+    & .settingsCalidad { flex-direction:column !important; gap:4px !important; min-height:62px !important; padding:8px !important; }
+    & .settingsCalidad span { font-weight:750 !important; font-size:var(--body) !important; }
+    & .settingsCalidad small { color:var(--muted) !important; }
+    & :is(.settingsCalidad[selected],.settingsShaderRow[selected],.scFondoTarjeta[aria-checked=true]) { background:#144e83 !important; border-color:var(--gold) !important; color:var(--gold) !important; }
+    & #settingsCalidadEstado:not(:empty) { display:block !important; margin-top:10px !important; color:var(--gold) !important; }
+    & #settingsGameResolutionContent input { width:6.4em !important; }
+
+    /* Manual priority, mods, shaders and resource packs */
+    & #settingsPriorityContainer:not([hidden]) {
+        display:grid !important; grid-template-columns:minmax(max-content, 1fr) minmax(16em, auto) !important; gap:6px 12px !important;
+    }
+    & #settingsPriorityDesc { grid-column:1 / -1 !important; }
+    & #settingsPriority {
+        color-scheme:dark !important; color:#fffaf0 !important; background:#153e69 !important;
+        border:1px solid #70a8dc !important; border-radius:9px !important; cursor:pointer !important;
+        min-height:var(--button) !important; padding:6px 12px !important; font-weight:700 !important;
+    }
+    & #settingsPriority:hover { background:#195389 !important; }
+    & #settingsPriority:focus-visible { outline:2px solid var(--gold) !important; outline-offset:2px !important; }
+    & #settingsPriority:disabled { opacity:.68 !important; cursor:default !important; }
+    & :is(.settingsModMainWrapper,.settingsModDetails,.settingsModContent,.settingsShaderRow,.settingsRpRow) {
+        display:flex !important; gap:12px !important; align-items:center !important;
+    }
+    & :is(.settingsShaderActive,.settingsRpBadge) { font-size:var(--sub) !important; color:#93d5ff !important; }
+    & :is(.settingsModsHeader,#settingsRpListHeader,#settingsShadersListHeader) { margin-bottom:8px !important; }
+    & .settingsRpBadge { margin-left:7px !important; color:var(--gold) !important; }
+    & #settingsDropinFileSystemButton { display:flex !important; flex-direction:column !important; gap:5px !important; width:100% !important; margin:10px 0 !important; padding:14px !important; border-style:dashed !important; }
+    & #settingsDropinRefreshNote { color:var(--muted) !important; }
+    & .settingsModsHeader { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:10px !important; }
+    & :is(.settingsModContent,.settingsRpRow,.settingsShaderRow,.settingsRpEmpty,#settingsShadersNotice,#settingsRpGameNotice) {
+        background:#112f50 !important; border:1px solid #335a80 !important; border-radius:10px !important;
+        padding:10px 14px !important; margin-bottom:6px !important;
+    }
+    & :is(#settingsShadersNotice,#settingsRpGameNotice) { color:var(--gold) !important; margin-bottom:12px !important; }
+    & :is(.settingsModMainWrapper,.settingsShaderMeta,.settingsRpMeta,.settingsModDetails) { flex:1 !important; }
+    & .settingsModDetails { justify-content:space-between !important; }
+    & .settingsModVersion { margin:0 !important; max-width:48% !important; text-align:right !important; }
+    & .settingsModStatus { width:8px !important; height:8px !important; border-radius:50% !important; background:#7897b6 !important; flex:none !important; }
+    & .settingsBaseMod[enabled] > .settingsModContent .settingsModStatus { background:#66e0ab !important; }
+    & .settingsSubModContainer { margin-left:17px !important; }
+    & .settingsShaderRow { cursor:pointer !important; }
+    & .settingsShaderRow:hover { background:#195180 !important; }
+    & .settingsShaderRadio { width:20px !important; height:20px !important; border-radius:50% !important; border:2px solid #89bcf1 !important; }
+    & .settingsShaderRow[selected] .settingsShaderRadio { background:var(--gold) !important; box-shadow:inset 0 0 0 3px #144e83 !important; border-color:var(--gold) !important; }
+
+    /* Java, file selectors and launcher preferences */
+    & .settingsFileSelVal, & #settingsJVMOptsVal { flex:1 !important; width:100% !important; }
+    & :is(.settingsFileSelActions,#settingsJVMOptsContent,#settingsJavaExecDetails,#settingsMemoryContent,#settingsRamAutoContainer,#settingsAboutButtons,#settingsUpdateActionContainer) { margin-top:12px !important; }
+    & .settingsFileSelButton { flex:none !important; }
+    & #scJavaAgain { margin:8px 0 8px 12px !important; }
+    & #settingsMemoryContent { display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; gap:18px !important; }
+    & .settingsMemoryActionContainer { min-height:36px !important; gap:20px !important; padding:0 8px !important; }
+    & .settingsMemoryStatusContainer { margin-bottom:14px !important; }
+    & .settingsMemoryStatusValue { display:block !important; color:var(--gold) !important; font-weight:700 !important; }
+    & .rangeSlider { position:relative !important; flex:1 !important; height:9px !important; background:#06192f !important; border-radius:10px !important; }
+    & .rangeSliderBar { max-width:none !important; position:absolute !important; left:0 !important; top:0 !important; height:100% !important; border:none !important; border-radius:10px !important; background:#46aaff !important; }
+    & .rangeSliderBar[style*="background"] { background:#ffcf4f !important; }
+    & .rangeSliderBar[style*="232, 96, 96"] { background:#ff8492 !important; }
+    & .rangeSliderTrack { margin:0 !important; box-shadow:none !important; clip-path:none !important; position:absolute !important; top:50% !important; transform:translate(-50%,-50%) !important; width:21px !important; height:21px !important; background:#e9f7ff !important; border:2px solid #339afa !important; border-radius:50% !important; cursor:ew-resize !important; }
+    & .rangeSlider[disabled] { opacity:.58 !important; pointer-events:none !important; }
+    & .scPreference { display:flex !important; align-items:center !important; gap:10px !important; margin:12px 0 !important; cursor:pointer !important; }
+    & #scMotionSetting { width:21px !important; height:21px !important; accent-color:#1678ed !important; }
+    & #scFondoCantidad { white-space:nowrap !important; color:var(--muted) !important; font-size:var(--sub) !important; }
+    & .scFondoLista { display:grid !important; grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr)) !important; gap:12px !important; }
+    & .scFondoTarjeta { display:block !important; padding:6px !important; text-align:left !important; }
+    & .scFondoMiniatura { display:block !important; position:relative !important; overflow:hidden !important; width:100% !important; aspect-ratio:1672/941 !important; border-radius:7px !important; background:#061326 !important; }
+    & .scFondoImagen { object-fit:cover !important; width:100% !important; height:100% !important; }
+    & .scFondoDatos { display:block !important; padding:8px !important; }
+    & :is(.scFondoNuevo,.scFondoVelo) { position:absolute !important; inset:5px auto auto 5px !important; padding:5px !important; background:#102a48 !important; border-radius:6px !important; }
+    & .scFondoEstado { display:block !important; margin-top:6px !important; color:#cfe3f7 !important; }
+    & .scFondoEnUso { color:var(--gold) !important; }
+    & #scSupport { margin-top:14px !important; }
+    & #scSupport strong { font-weight:700 !important; }
+    & :is(#settingsAboutLogo) { cursor:pointer !important; width:64px !important; height:64px !important; }
+    & :is(#settingsAboutButtons,#settingsAboutCurrentContent,#settingsUpdateStatusContent) { flex-wrap:wrap !important; }
+    & :is(#settingsAboutCurrentVersionCheck,#settingsUpdateVersionCheck) { font-size:24px !important; color:#74eec1 !important; }
+    & :is(#settingsAboutCurrentVersionTitle,#settingsUpdateVersionTitle,.settingsChangelogLabel,#settingsAboutStatsTitle) { color:var(--gold) !important; font-weight:700 !important; }
+    & :is(.settingsChangelogActions,.sc-relnote,#settingsAboutStatsGrid) { margin-top:10px !important; }
+    & .settingsChangelogText :is(ul,ol,p), & .sc-relnote-body :is(ul,ol,p) { margin:8px 0 !important; }
+    & #settingsAboutStatsGrid { display:grid !important; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)) !important; gap:10px !important; }
+
+    /* A shared layout rule must never reveal an inactive control or tab. */
+    &:is(#settingsContainer) :is([hidden],[style*="display: none"]) { display:none !important; }
+
+    @media (max-width:1000px) {
+        & #scAjustesDesc { display:none !important; }
+        & .settingsAuthAccountDetails { gap:6px !important; }
+        & .settingsAuthAccountTypeHeader { flex-wrap:wrap !important; }
+    }
+}
+}
+

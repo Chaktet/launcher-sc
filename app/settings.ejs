@@ -1,16 +1,6 @@
 <div id="settingsContainer" style="display: none;">
-    <!-- Rediseño v5: cabecera fija del panel de ajustes, con la marca a la derecha. -->
-    <div id="scAjustesCabecera">
-        <div>
-            <h1 id="scAjustesTitulo"><%- lang('settings.navHeaderText') %></h1>
-            <p id="scAjustesDesc"><%- lang('settings.sc2.headerDesc') %></p>
-        </div>
-        <div id="scAjustesMarca">
-            <img src="./assets/images/SealCircle.png" alt="">
-            <span><small><%- lang('landing.sc2.brandKicker') %></small><b><%- lang('landing.sc2.brandName') %></b></span>
-        </div>
-        <button id="scFindSettings" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><%- lang('landing.sc2.findSettings') %><kbd>Ctrl+K</kbd></button>
-        <!-- data-sc-ir links to the corresponding launcher section. -->
+    <aside class="scSettingsRail">
+        <div id="scAjustesMarca"><img src="./assets/images/LoadingSeal.png" alt="SC"></div>
         <nav id="scAjustesNav" aria-label="<%- lang('landing.sc2.navLabel') %>">
             <button class="sc2Tab" type="button" data-sc-ir="sc2TabJugar"><img alt="" src="./assets/images/pokenav/bd_ball.png"><%- lang('landing.sc2.tabJugar') %></button>
             <button class="sc2Tab" type="button" data-sc-ir="sc2TabEventos"><img alt="" src="./assets/images/pokenav/eventos.png"><%- lang('landing.sc2.tabEventos') %></button>
@@ -18,8 +8,15 @@
             <button class="sc2Tab" type="button" data-sc-ir="sc2TabGaleria"><img alt="" src="./assets/images/pokenav/camara.png"><%- lang('landing.sc2.tabGaleria') %></button>
             <button class="sc2Tab" type="button" aria-current="page"><img alt="" src="./assets/images/pokenav/ajustes.png"><%- lang('landing.sc2.tabAjustes') %></button>
         </nav>
-    </div>
-    <div id="settingsContainerLeft">
+        <button id="scTools" type="button" aria-haspopup="dialog"><img alt="" src="./assets/images/pokenav/t7_llave_inglesa.png"><%- lang('landing.sc2.help') %></button>
+    </aside>
+    <header id="scAjustesCabecera">
+        <h1 id="scAjustesTitulo"><%- lang('settings.navHeaderText') %></h1>
+        <p id="scAjustesDesc"><%- lang('settings.sc2.headerDesc') %></p>
+        <button id="scFindSettings" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><%- lang('landing.sc2.findSettings') %><kbd>Ctrl+K</kbd></button>
+        <button id="settingsNavDone" type="button"><%- lang('settings.navDone') %></button>
+    </header>
+    <nav id="settingsContainerLeft" aria-labelledby="scAjustesTitulo">
         <div id="settingsNavContainer">
             <div id="settingsNavHeader">
                 <span id="settingsNavHeaderText"><%- lang('settings.navHeaderText') %></span>
@@ -40,12 +37,12 @@
                         <button id="settingsNavViewLogs"><%- lang('settings.navViewLogs') %></button>
                         <button id="settingsNavViewLauncherLogs"><%- lang('settings.navViewLauncherLogs') %></button>
                         <div class="settingsNavDivider"></div>
-                        <button id="settingsNavDone"><%- lang('settings.navDone') %></button>
+
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </nav>
     <div id="settingsContainerRight">
         <div id="settingsTabAccount" class="settingsTab">
             <div class="settingsTabHeader">
@@ -167,16 +164,6 @@
                 <span class="settingsTabHeaderText"><%- lang('settings.tabModsHeaderText') %></span>
                 <span class="settingsTabHeaderDesc"><%- lang('settings.tabModsHeaderDesc') %></span>
             </div>
-            <div class="settingsSelServContainer">
-                <div class="settingsSelServContent">
-
-                </div>
-                <div class="settingsSwitchServerContainer">
-                    <div class="settingsSwitchServerContent">
-                        <button class="settingsSwitchServerButton"><%- lang('settings.switchServerButton') %></button>
-                    </div>
-                </div>
-            </div>
             <div class="settingsFieldContainer" id="settingsAdaptiveContainer">
                 <div class="settingsFieldLeft">
                     <label for="settingsAdaptive" class="settingsFieldTitle"><%- lang('settings.sc2.adaptiveTitle') %></label>
@@ -188,6 +175,11 @@
                         <span class="toggleSwitchSlider"></span>
                     </label>
                 </div>
+            </div>
+            <div id="settingsPriorityContainer" class="settingsFieldContainer" hidden>
+                <label for="settingsPriority" class="settingsFieldTitle" id="settingsPriorityLabel"></label>
+                <select id="settingsPriority" aria-describedby="settingsPriorityDesc"></select>
+                <span class="settingsFieldDesc" id="settingsPriorityDesc" aria-live="polite"></span>
             </div>
             <div id="settingsModsContainer">
                 <!-- Primero los que se pueden tocar: debajo de 57 obligatorios no los encontraba nadie. -->
@@ -253,16 +245,6 @@
             <div class="settingsTabHeader">
                 <span class="settingsTabHeaderText"><%- lang('settings.tabJavaHeaderText') %></span>
                 <span class="settingsTabHeaderDesc"><%- lang('settings.tabJavaHeaderDesc') %></span>
-            </div>
-            <div class="settingsSelServContainer">
-                <div class="settingsSelServContent">
-
-                </div>
-                <div class="settingsSwitchServerContainer">
-                    <div class="settingsSwitchServerContent">
-                        <button class="settingsSwitchServerButton"><%- lang('settings.switchServerButton') %></button>
-                    </div>
-                </div>
             </div>
             <div id="settingsMemoryContainer">
                 <div id="settingsMemoryTitle"><%- lang('settings.memoryTitle') %></div>
@@ -384,7 +366,7 @@
                 <div id="scSupport">
                     <strong><%= lang('landing.sc2.supportTools') %></strong>
                     <p><%= lang('landing.sc2.supportHint') %></p>
-                    <button id="scTools" type="button"><%= lang('landing.sc2.goTools') %></button>
+
                 </div>
                 <p class="scFondoSr" id="scFondoAnuncio" role="status" aria-live="polite" aria-atomic="true"></p>
             </section>
@@ -464,7 +446,7 @@
             <div id="settingsAboutCurrentContainer">
                 <div id="settingsAboutCurrentContent">
                     <div id="settingsAboutCurrentHeadline">
-                        <img id="settingsAboutLogo" src="./assets/images/SealCircle.png">
+                        <img id="settingsAboutLogo" alt="SC" src="./assets/images/LoadingSeal.png">
                         <span id="settingsAboutTitle"><%- lang('settings.aboutTitle', { appName: lang('app.title') }) %></span>
                     </div>
                     <div id="settingsAboutCurrentVersion">

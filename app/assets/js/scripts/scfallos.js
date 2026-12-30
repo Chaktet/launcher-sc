@@ -689,12 +689,9 @@ function scPreguntarAbrirConWindows(intentos = 0){
 }
 
 function scMostrarOfertaPerfil(servSig){
-    // Rediseño v5: el perfil propuesto va en su propia tarjeta entre la explicación y la pregunta.
-    const tarjeta = `<span class="scAvisoPerfil">
-        <img src="${sc$escapeHtml(servSig.rawServer.icon || './assets/images/SealCircle.png')}" alt="">
-        <span><small>${Lang.queryJS('landing.sc2.memRecomendado')}</small>
-        <b>${sc$escapeHtml(servSig.rawServer.name)}</b>
-        <em>${sc$escapeHtml(servSig.rawServer.description || '')}</em></span></span>`
+    const goal = sc$escapeHtml(scPriority(servSig))
+    const detail = sc$escapeHtml(scPriority(servSig, true))
+    const tarjeta = goal ? `<br><br><b>${goal}</b><br>${detail}<br><br>` : '<br><br>'
     setOverlayContent(
         Lang.queryJS('landing.sc2.memTitulo'),
         Lang.queryJS('landing.sc2.memTexto') + tarjeta + Lang.queryJS('landing.sc2.memPregunta'),

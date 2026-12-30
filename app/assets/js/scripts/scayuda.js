@@ -19,7 +19,7 @@
     }
 
     function blocked(){
-        return isOverlayVisible() || document.querySelector('#scPuerta[visible], #scSkinPanel:not([hidden])') ||
+        return isOverlayVisible() || document.querySelector('#scPuerta[visible], #scSkinPanel:not([hidden]), #scNoticiaVisor:not([hidden])') ||
             byId('loadingContainer')?.getClientRects().length
     }
 

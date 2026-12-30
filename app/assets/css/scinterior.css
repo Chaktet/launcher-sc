@@ -1,0 +1,447 @@
+/* The rail and the scenery stay mounted while each section is open. */
+.scPort .scDockView[aria-hidden="true"] { display: none !important; }
+.scPort .scDockView {
+    --rim: #47759a;
+    --cloud: #cfe3f7;
+    --gutter: clamp(12px, 2cqh, 24px);
+    --control: clamp(40px, 6.2cqh, 62px);
+    --panel: linear-gradient(120deg, #102f50f7, #081b33fa 78%);
+    --tile: #102e4f;
+    position: absolute;
+    z-index: 2;
+    color: #fffaf0;
+    background: var(--panel);
+    font: 500 var(--base)/1.35 var(--body);
+    padding: var(--gutter);
+    border: 1px solid var(--rim);
+    border-radius: var(--corner);
+    box-shadow: 0 6px 24px #010b2f70, inset 0 1px 0 #8dc9f52b;
+}
+.scDock, .scDock :is(#sc2CalDia, #scMonth) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: var(--gutter);
+    min-height: 0;
+    min-width: 0;
+}
+.scDock [hidden] { display: none !important; }
+.scDock :is(button, a) { font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.scDock button { box-sizing: border-box; border: 0; background: none; }
+.scDock button:disabled { opacity: .55; cursor: default; }
+.scDock :focus-visible { outline: 3px solid var(--yellow) !important; outline-offset: -3px; }
+
+.scDock :is(#sc2CalHeader, #sc2NewsSwitch, #sc2GaleriaHeader, #newsStatusContainer) {
+    display: flex;
+    align-items: center;
+    gap: .55em;
+    padding: 0 0 var(--gutter);
+    border-bottom: 1px solid #43678b;
+}
+.scDock :is(#sc2CalMes, #sc2GaleriaTitulo, #sc2LauncherTitulo, #sc2ModpackTitulo, #scAlbumTitle) {
+    font: 700 clamp(15px, 1.54vw, 28px)/1.23 var(--title);
+    color: var(--yellow);
+    letter-spacing: normal;
+}
+.scDock button:where(#sc2CalPrev, #sc2CalNext, #newsNavigateLeft, #newsNavigateRight, .sc2NewsSwitchBtn, .sc2NovFiltro, .sc2NovVerMas, .scFavorite,
+          #scLandscapes, #sc2GaleriaCarpeta, #newsErrorRetry, #scApply, #scClose, #scChoices button),
+body #scNoticiaCerrar, #scAvisoUpd:not([data-clave='vincularSkin']) :is(.scAvisoAccion, .scAvisoCerrar) {
+    appearance: none;
+    min-height: var(--control, 44px);
+    min-width: var(--control, 44px);
+    border-radius: 9px;
+    font-weight: 700;
+    background: linear-gradient(#1b426a, #0d2643);
+    box-shadow: inset 0 0 0 1px #5381a7, inset 0 2px #90d1ff30, 0 2px 0 #020e22;
+    color: #f2f8ff;
+    padding: .36em .95em;
+    cursor: pointer;
+}
+.scDock :is(.sc2NewsSwitchBtn, .sc2NovFiltro)[aria-selected="true"], .scDock #scChoices button[aria-pressed="true"],
+.scDock :is(#scLandscapes, #scApply, #newsErrorRetry), #scAvisoUpd:not([data-clave='vincularSkin']) .scAvisoAccion {
+    background: linear-gradient(#196ddb, #114da6);
+    box-shadow: inset 0 0 0 1px #91d4ff, inset 0 3px #54bcff, 0 2px #021128;
+    color: white;
+}
+.scDock :is(.sc2NewsSwitchBtn, .sc2NovFiltro)[aria-selected="true"] {
+    box-shadow: inset 0 0 0 1px #91d4ff, inset 0 -4px var(--yellow), 0 2px #021128;
+}
+.scDock button:enabled:hover, body #scNoticiaCerrar:hover, #scAvisoUpd:not([data-clave='vincularSkin']) button:hover {
+    filter: brightness(1.2);
+}
+.scDock :is(#sc2CalPrev, #sc2CalNext, #newsNavigateLeft, #newsNavigateRight) {
+    display: grid;
+    place-items: center;
+    padding: 0;
+}
+.scDock :is(#sc2CalPrev, #sc2CalNext, #newsNavigateLeft, #newsNavigateRight)::before, .sc2NovFlecha::after {
+    display: block;
+    content: '';
+    width: .47em;
+    height: .47em;
+    border-top: .16em solid;
+    border-right: .16em solid;
+    transform: rotate(45deg);
+    margin-right: .15em;
+}
+.scDock :is(#sc2CalPrev, #newsNavigateLeft)::before { transform: rotate(-135deg); margin: 0 0 0 .15em; }
+.scDock :is(#sc2CalDia, #sc2GaleriaGrid, #sc2NovServPanel, #sc2ModpackPanel, #newsArticleContainer, #scChoices) {
+    overflow: auto;
+    min-height: 0;
+    scrollbar-color: #6895c1 #081933;
+    scrollbar-width: thin;
+    padding-right: .4em;
+    overscroll-behavior: contain;
+}
+#sc2CalSwitch { margin-left: auto; display: flex; gap: .5em; }
+#sc2CalMes { text-align: center; min-width: 13.4em; }
+#sc2CalBody {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 43% minmax(0, 1fr);
+    gap: calc(1.35 * var(--gutter));
+}
+.scDock #scMonth { gap: .65em; }
+#sc2CalGrid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: 1.35em repeat(var(--weeks), minmax(0, 1fr));
+    gap: clamp(4px, .78cqh, 10px);
+}
+.sc2CalSemana { text-align: center; font-weight: 700; color: #b5d9fc; }
+.scDock .sc2CalDiaBtn {
+    background: #19395a;
+    color: #f2f9ff;
+    border: 1px solid #385c7f;
+    border-radius: 8px;
+    font-size: 1.14em;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    padding: 0;
+}
+.scDock .sc2CalDiaBtn.sc2CalConEvento { background: #1a4964; color: white; }
+.scDock .sc2CalDiaBtn.sc2CalSoloPasados { background: #183859; }
+.scDock .sc2CalDiaBtn.sc2CalHoy { box-shadow: inset 0 0 0 2px var(--yellow); color: var(--yellow); }
+.scDock .sc2CalDiaBtn[aria-selected="true"] { background: #1358b5; border-color: #89d4ff; color: white; }
+.scDock .sc2CalDiaBtn[aria-selected="true"]:not(.sc2CalHoy) { box-shadow: inset 0 0 0 2px #89d4ff; }
+.scDock .sc2CalDiaBtn:hover { border-color: #c4e5ff; }
+.sc2CalConEvento::after, #scLegend span::before {
+    content: '';
+    display: inline-block;
+    border-radius: 100%;
+    width: .49em;
+    height: .49em;
+    background: #6cf3ad;
+}
+.sc2CalConEvento::after { position: absolute; bottom: 10%; right: 8%; width: .34em; height: .34em; }
+.sc2CalSoloPasados::after, #scLegend span:last-child::before { background: #b0c8e2; border-radius: 1px; }
+#scLegend { display: flex; justify-content: center; gap: 2em; font-size: .9em; color: var(--cloud); }
+#scLegend span::before { margin-right: .45em; }
+#sc2CalDiaTitulo {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    font-weight: 750;
+    color: #fffaf0;
+    font-size: 1.25em;
+}
+#sc2CalDiaTitulo::before, #sc2GaleriaTitulo::before {
+    content: '';
+    display: block;
+    background: url('../images/pokenav/eventos.png') center / contain no-repeat;
+    width: 1.5em;
+    aspect-ratio: 1;
+}
+#sc2CalLista { display: grid; gap: .8em; }
+#sc2EventosFrame.sc2VerAnteriores :is(#scMonth, #sc2CalPrev, #sc2CalNext, #scToday, #sc2CalDiaTitulo) { display: none; }
+#sc2EventosFrame.sc2VerAnteriores #sc2CalBody { display: block; }
+#sc2EventosFrame.sc2VerAnteriores #sc2CalMes { text-align: left; }
+.sc2CalEvento {
+    display: grid;
+    gap: .35em;
+    align-content: start;
+    padding: .9em 1em;
+    border-radius: 10px;
+    background: linear-gradient(106deg, #193f67, #0f2e50);
+    border: 1px solid #446688;
+    border-left: 4px solid var(--yellow);
+    overflow-wrap: anywhere;
+}
+.sc2CalEventoHora { color: #ffdd85; font-weight: 650; }
+.sc2CalEventoNombre { font-size: 1.27em; line-height: 1.2; font-weight: 760; }
+.sc2CalEvento.sc2EventLive { border-left-color: #6cf3ad; }
+.sc2CalEvento.sc2EventLive .sc2CalEventoHora { color: #6cf3ad; }
+.sc2CalEventoPasado { background: var(--tile); border-left-color: #6c9bc7; }
+.sc2CalEventoPasado .sc2CalEventoHora, .sc2CalEventoDesc { color: var(--cloud); }
+.sc2CalEventoDesc { white-space: pre-line; }
+.sc2CalEventoPodio { color: #ffdd85; font-weight: 650; }
+.sc2CalEvento .scFavorite { justify-self: start; margin-top: .4em; }
+.sc2CalEvento .scFavorite[aria-pressed="true"] { color: var(--yellow); box-shadow: inset 0 0 0 1px var(--yellow); }
+.sc2CalMsg {
+    margin: 0;
+    color: var(--cloud);
+    font-size: 1.04em;
+    padding: 1em;
+    border: 1px dashed var(--rim);
+    border-radius: 10px;
+    background: #0d2741;
+}
+
+/* Release notes and the article reader have one scroll area per tab. */
+#sc2NewsSwitch .sc2NewsSwitchBtn { flex: 1; }
+#sc2NewsSwitch #sc2NewsTabNoticias { flex: .66; }
+:is(#sc2NovServPunto, #sc2LauncherPunto, .sc2NovSinVer) {
+    display: inline-block;
+    width: .55em;
+    height: .55em;
+    margin-left: .7em;
+    border-radius: 100%;
+    background: var(--yellow);
+    box-shadow: 0 0 0 2px #ffcf4f39;
+}
+#sc2NewsFrame:is(.sc2VerModpack, .sc2VerServidor) > :is(#newsContent, #newsErrorContainer),
+#sc2NewsFrame #newsContent:not([style*="none"]) ~ #newsErrorContainer,
+#sc2NovServTitulo, #sc2NovServEstado:empty, #sc2ModpackFecha:empty, #newsArticleComments:empty { display: none !important; }
+#sc2NovServEstado:not(:empty) { display: block; color: var(--cloud); margin: .15em 0 .75em; }
+#sc2NovServPanel, #sc2ModpackPanel, #sc2GaleriaGrid, #newsArticleContainer { flex: 1; }
+.sc2NovFiltros { display: flex; gap: .6em; }
+.scDock .sc2NovFiltro {
+    display: inline-flex;
+    align-items: center;
+    gap: .52em;
+    font-size: .95em;
+    padding: .3em .88em;
+    min-height: max(38px, 2.4em);
+    border-radius: 8px;
+}
+.sc2NovFiltroN, .sc2NovDiaN {
+    display: inline-block;
+    background: #05173096;
+    color: var(--cloud);
+    border-radius: 6px;
+    padding: .1em .45em;
+    font-size: .9em;
+    font-variant-numeric: tabular-nums;
+}
+.sc2NovDia {
+    display: flex;
+    align-items: center;
+    gap: .7em;
+    margin: 1em 0 .52em;
+    font-size: 1.04em;
+    color: #ffda7b;
+    font-weight: 700;
+}
+.sc2NovDia::after { content: ''; height: 1px; background: #426389; flex: 1; }
+.sc2NovGrupo, #sc2ModpackLista { display: grid; gap: .35em; }
+.sc2NovFila, .sc2ModpackItem {
+    border-radius: 9px;
+    background: var(--tile);
+    border: 1px solid #365b7d;
+    overflow-wrap: anywhere;
+}
+.sc2NovFila:has([aria-expanded="true"]) { border-color: #719ed0; background: #193e64; }
+.scDock .sc2NovFilaCab {
+    width: 100%;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 5.7em minmax(0, 1fr) auto .85em;
+    text-align: left;
+    padding: .45em 1em .45em .65em;
+    min-height: max(46px, 3em);
+    gap: .8em;
+    border-radius: 8px;
+}
+.scDock .sc2NovFilaCab:disabled { opacity: 1; }
+.scDock .sc2NovFilaCab:enabled:hover { background: #1b4165; }
+#sc2LauncherLista .sc2NovFilaCab { grid-template-columns: 11em minmax(0, 1fr) auto .85em; }
+.sc2NovFilaTitulo { color: #fffaf0; font-size: 1.06em; line-height: 1.23; }
+.sc2NovFlecha { grid-column: 4; display: grid; place-items: center; min-height: 1.32em; color: #bddeff; }
+.sc2NovFlecha::after { transform: rotate(135deg); margin: -.2em 0 0; }
+[aria-expanded="true"] .sc2NovFlecha::after { transform: rotate(-45deg); margin-top: .15em; }
+.sc2NovEtiqueta {
+    text-align: center;
+    font-size: .9em;
+    color: #b7deff;
+    background: #1a4f85;
+    border-radius: 6px;
+    padding: .23em .22em;
+}
+:is(.sc2NovClase-nuevo, .sc2NovServ-pack, .sc2NovServ-movil) .sc2NovEtiqueta { background: #115349; color: #a2f9d1; }
+:is(.sc2NovClase-arreglo, .sc2NovServ-launcher) .sc2NovEtiqueta { background: #563e1b; color: #ffde8b; }
+.sc2NovClase-retoque .sc2NovEtiqueta { background: #354769; color: #deebff; }
+.sc2NovServPuntos {
+    margin: .16em 1.2em 1em;
+    padding: .65em 0 0 1.25em;
+    border-top: 1px solid #4c7298;
+    color: #e1efff;
+    font-size: 1.05em;
+    line-height: 1.45;
+}
+.sc2NovServPuntos li::marker { color: var(--yellow); }
+.sc2NovServPuntos li + li { margin-top: .42em; }
+.sc2NovVerMas { display: block; margin: 1em auto .3em; }
+.scDock #sc2LauncherTitulo, .scDock #sc2ModpackTitulo { display: block; margin: .35em 0; }
+.scDock #sc2ModpackTitulo { margin-top: 1.6em; }
+#sc2ModpackFecha { display: block; color: var(--cloud); }
+#sc2ModpackLista { margin: 1em 0 .3em; }
+.sc2ModpackItem { padding: .55em .8em; border-left: 4px solid #7ec8ff; }
+.sc2ModpackItem.sc2Mp-nuevo { border-left-color: #6cf3ad; }
+.sc2ModpackItem.sc2Mp-quitado { border-left-color: #ff9b94; }
+#sc2NewsFrame:not(.sc2VerServidor, .sc2VerModpack) #newsContent:not([style*="none"]) {
+    display: flex !important;
+    flex-direction: column;
+    gap: var(--gutter);
+    flex: 1;
+    min-height: 0;
+}
+#newsErrorContainer { margin: auto; text-align: center; }
+#newsErrorRetry { display: block; margin: .8em auto; }
+#newsStatusContent { flex: 1; min-width: 0; max-height: 7em; overflow: auto; overflow-wrap: anywhere; }
+#newsArticleTitle { display: inline-flex; align-items: center; min-height: var(--control); color: #fffaf0; font-size: 1.38em; line-height: 1.15; text-decoration: none; }
+#newsArticleTitle:hover { color: var(--yellow); }
+#newsMetaContainer { display: flex; align-items: baseline; gap: .7em; font-size: .95em; color: var(--cloud); }
+#newsNavigationContainer { display: flex; align-items: center; gap: .8em; }
+#newsNavigationStatus { font-weight: 700; color: var(--yellow); font-variant-numeric: tabular-nums; }
+#newsArticleContentScrollable {
+    overflow-wrap: anywhere;
+    --v5-tinta: #fffaf0;
+    --v5-azul: #91ceff;
+    color: #e0efff;
+    font-size: 1.12em;
+    line-height: 1.5;
+}
+#newsArticleContentScrollable #newsArticleContentWrapper { margin: 0; padding: 0; }
+#newsArticleContentScrollable a { color: #9ed7ff; }
+#newsArticleContentScrollable figcaption { font-size: .84em; color: var(--cloud); }
+#newsArticleContentScrollable .scNoticiaAmpliar { background: #061834eb; border-radius: 6px; color: white; }
+#scNoticiaVisor {
+    inset: var(--sc2-bar, 30px) 0 0 0;
+    background: #071a32f7;
+    color: #fffaf0;
+    font: 600 clamp(15px, 1.5vw, 24px)/1.35 'Source Sans 3', sans-serif;
+}
+#scNoticiaVisor :is(#scNoticiaVisorAyuda, #scNoticiaVisorArticulo) { font-size: .95em; color: #c6dff8; }
+#scNoticiaVisor #scNoticiaVisorTitulo { font-size: 1.25em; color: #ffcf4f; }
+body #scNoticiaCerrar { font: inherit; border: none; }
+
+/* Local captures and the verified landscape catalog. */
+#sc2GaleriaTitulo { display: flex; gap: .6em; align-items: center; }
+#sc2GaleriaTitulo::before { background-image: url('../images/pokenav/camara.png'); width: 1.95em; }
+#sc2GaleriaCuenta { margin-left: .4em; color: var(--cloud); }
+#scLandscapes { margin-left: auto; }
+#sc2GaleriaGrid {
+    display: grid;
+    gap: var(--gutter);
+    grid-template-columns: repeat(auto-fill, minmax(clamp(202px, 20vw, 360px), 1fr));
+    align-content: start;
+    grid-auto-rows: max-content;
+}
+.scDock .sc2Foto {
+    background: var(--tile);
+    border: 1px solid var(--rim);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+}
+.scDock .sc2Foto:is(:focus-visible, :hover) { border-color: var(--yellow); }
+.sc2Foto img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.sc2FotoSinMini img { background: #0b1e39 url('../images/pokenav/camara.png') center / 24% no-repeat; }
+.sc2FotoPie { display: block; margin: .5em .8em; font-variant-numeric: tabular-nums; }
+#sc2GaleriaGrid:has(.sc2GaleriaMsg) { align-content: center; }
+.scDock .sc2GaleriaMsg {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 38ch;
+    padding: 1em;
+    text-align: center;
+    font-size: 1.22em;
+    border: none;
+    background: none;
+}
+.scDock .sc2GaleriaMsg::before {
+    content: '';
+    display: block;
+    margin: 0 auto .8em;
+    width: min(14cqh, 6em);
+    aspect-ratio: 1;
+    background: url('../images/pokenav/camara.png') center / contain no-repeat;
+}
+#scAlbum::backdrop { background: #02112bc7; }
+#scAlbum[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(11em, 32%);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--gutter);
+    width: min(88vw, 150vh, 1340px);
+    height: min(78vh, 60vw, 820px);
+    padding: 1.25em;
+    background: linear-gradient(115deg, #113152, #091b33);
+    border: 1px solid #6698c2;
+    box-shadow: 0 12px 56px #010922c7;
+    border-radius: 14px;
+    font: inherit;
+    color: #fffaf0;
+    box-sizing: border-box;
+    margin: auto;
+}
+#scAlbumTitle { grid-column: 1 / -1; }
+#scPreviewBox {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1672 / 941;
+    border-radius: 10px;
+    overflow: clip;
+    box-shadow: 0 0 0 1px #6394c0;
+    background: #051228;
+}
+#scPreviewBox > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#scChoices { display: grid; grid-auto-rows: max-content; gap: .5em; align-self: stretch; padding-bottom: 3px; }
+.scDock #scChoices button { text-align: left; overflow-wrap: anywhere; font-weight: 650; }
+#scChoices button[aria-pressed="true"]::before { content: '✓ '; color: var(--yellow); }
+#scAlbum [role="status"] { grid-column: 1; grid-row: 3; color: #ffb6a8; margin: 0; padding-right: 8em; }
+#scAlbum #scClose { grid-column: 1; grid-row: 3; justify-self: end; }
+#scAlbum #scApply { grid-column: 2; grid-row: 3; }
+
+/* Update notifications live outside the scene. The skin link has its own layout. */
+#scAvisoUpd {
+    position: fixed;
+    bottom: max(12vh, 68px);
+    right: 3.1vw;
+    z-index: 400;
+    font: 500 clamp(15px, min(1.56vw, 2.42vh), 26px)/1.34 'Source Sans 3', sans-serif;
+    color: #fffaf0;
+}
+#scAvisoUpd[hidden], #scAvisoUpd .scAvisoAccion[hidden] { display: none !important; }
+#scAvisoUpd:not([data-clave='vincularSkin']):not([hidden]) {
+    display: grid;
+    width: min(40vw, 560px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .7em;
+    padding: 1em;
+    box-sizing: border-box;
+    border: 1px solid #6fa1d3;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px #010c2da6;
+    background: linear-gradient(130deg, #173b60, #081a32);
+}
+#scAvisoUpd .scAvisoTextos { grid-column: 1 / -1; display: grid; gap: .3em; overflow-wrap: anywhere; }
+#scAvisoUpd .scAvisoKicker { font: 700 .92em/1.25 'Silkscreen', monospace; color: #ffcf4f; }
+#scAvisoUpd .scAvisoTitulo { font-weight: 750; font-size: 1.27em; line-height: 1.2; }
+#scAvisoUpd .scAvisoTexto { color: #cfe3f7; }
+#scAvisoUpd button { cursor: pointer; font: inherit; border: none; }
+#scAvisoUpd .scAvisoCerrar { grid-column: 2; }
+#scAvisoUpd:not([data-clave='vincularSkin']) .scAvisoCerrar { font-size: 1.5em; line-height: 1; padding: 0; }
+.scAvisoCerrar::before { content: '×'; }
+@media (max-height: 630px), (max-width: 980px) {
+    .scPort .scDockView { --gutter: 10px; --control: 38px; }
+    .scDock #scMonth { gap: 6px; }
+    #sc2CalGrid { gap: 3px; }
+    .scDock #sc2CalMes { font-size: 15px; }
+    #sc2CalGrid .sc2CalDiaBtn { font-size: 16px; }
+    #scAlbum[open] { padding: 1em; }
+}

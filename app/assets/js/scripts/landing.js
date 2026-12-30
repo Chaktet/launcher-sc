@@ -466,6 +466,16 @@ function scMarcarCambiarSkin(authUser){
 }
 updateSelectedAccount(ConfigManager.getSelectedAccount())
 
+// The manifest's versioned IDs stay stable on disk. Only the goal is shown to players.
+function scPriority(serv, detail = false){
+    const id = serv?.rawServer?.id
+    if(!/^ServidorCobblemon(?:SuperLite|Lite)?-\d+(?:\.\d+)+$/i.test(id || '')){
+        return ''
+    }
+    const key = { superlite: 'saveMemory', lite: 'balance', pro: 'graphics' }[ScRendimiento.nivelDePerfil(id)]
+    return Lang.queryJS('settings.sc2.' + key + (detail ? 'Detail' : ''))
+}
+
 // Bind selected server
 function updateSelectedServer(serv, manual = false){
     if(getCurrentView() === VIEWS.settings){
@@ -483,12 +493,10 @@ function updateSelectedServer(serv, manual = false){
     }
     ConfigManager.setSelectedServer(serv != null ? serv.rawServer.id : null)
     ConfigManager.save()
-    const fullName = serv?.rawServer.name || Lang.queryJS('landing.selectedServer.noSelection')
-    const tier = fullName.match(/·\s*(SUPER LITE|LITE|PRO)\b/)
-    server_selection_button.dataset.manual = tier ? Lang.queryJS('landing.selectedServer.profile') + ' ' + tier[1] : fullName
+    server_selection_button.dataset.manual = Lang.queryJS(serv ? 'landing.selectedServer.manual' : 'landing.selectedServer.noSelection')
     server_selection_button.textContent = ConfigManager.getAdaptive() && serv
         ? Lang.queryJS('landing.selectedServer.automatic') : server_selection_button.dataset.manual
-    server_selection_button.title = fullName
+    server_selection_button.title = serv && !ConfigManager.getAdaptive() ? scPriority(serv) : server_selection_button.textContent
     if(getCurrentView() === VIEWS.settings){
         animateSettingsTabRefresh()
     }

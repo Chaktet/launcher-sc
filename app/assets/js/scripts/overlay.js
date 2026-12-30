@@ -14,48 +14,74 @@ function isOverlayVisible(){
 }
 
 let overlayHandlerContent
+let overlayDismissable
+let overlayTrigger
+let overlayWasInert
+let overlayHeldKey
 
-/**
- * Overlay keydown handler for a non-dismissable overlay.
- * 
- * @param {KeyboardEvent} e The keydown event.
- */
-function overlayKeyHandler (e){
-    if(e.key === 'Enter' || e.key === 'Escape'){
-        document.getElementById(overlayHandlerContent).getElementsByClassName('overlayKeybindEnter')[0].click()
+// A held key must not activate the next dialog or the restored trigger.
+document.addEventListener('keyup', e => {
+    if(e.key === overlayHeldKey) overlayHeldKey = null
+}, true)
+document.addEventListener('keydown', e => {
+    if(!overlayHandlerContent && !overlayHeldKey) return
+    if(e.isComposing || e.defaultPrevented || document.querySelector('dialog:modal')) return
+    if(e.repeat && e.key === overlayHeldKey){
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        return
     }
-}
-/**
- * Overlay keydown handler for a dismissable overlay.
- * 
- * @param {KeyboardEvent} e The keydown event.
- */
-function overlayKeyDismissableHandler (e){
-    if(e.key === 'Enter'){
-        document.getElementById(overlayHandlerContent).getElementsByClassName('overlayKeybindEnter')[0].click()
-    } else if(e.key === 'Escape'){
-        document.getElementById(overlayHandlerContent).getElementsByClassName('overlayKeybindEsc')[0].click()
-    }
-}
-
-/**
- * Bind overlay keydown listeners for escape and exit.
- * 
- * @param {boolean} state Whether or not to add new event listeners.
- * @param {string} content The overlay content which will be shown.
- * @param {boolean} dismissable Whether or not the overlay is dismissable 
- */
-function bindOverlayKeys(state, content, dismissable){
-    overlayHandlerContent = content
-    document.removeEventListener('keydown', overlayKeyHandler)
-    document.removeEventListener('keydown', overlayKeyDismissableHandler)
-    if(state){
-        if(dismissable){
-            document.addEventListener('keydown', overlayKeyDismissableHandler)
-        } else {
-            document.addEventListener('keydown', overlayKeyHandler)
+    if(!overlayHandlerContent || !['Tab', 'Escape', 'Enter', ' '].includes(e.key)) return
+    const panel = document.getElementById(overlayHandlerContent)
+    const target = e.target
+    e.stopImmediatePropagation()
+    if(e.key === 'Tab'){
+        const controls = Array.from(panel.querySelectorAll('button:enabled, a[href], [tabindex="0"]'))
+            .filter(node => node.tabIndex >= 0 && node.getClientRects().length)
+        const first = controls[0]
+        const last = controls[controls.length - 1]
+        if(!controls.includes(target) || target === (e.shiftKey ? first : last)){
+            e.preventDefault()
+            const next = e.shiftKey ? last : first
+            if(next) next.focus()
         }
+        return
     }
+
+    overlayHeldKey = e.key
+    // A premium-name warning deliberately reserves its secondary option for a mouse click.
+    if(e.repeat || !panel.getClientRects().length || $(panel).is(':animated') ||
+        (e.key !== 'Escape' && !overlayDismissable && target.closest?.('.overlayKeybindEsc'))){
+        e.preventDefault()
+        return
+    }
+    // Leave buttons, links and the scrollable description to their native keyboard handling.
+    if(e.key !== 'Escape' && target !== panel){
+        if(!panel.contains(target)) e.preventDefault()
+        return
+    }
+    e.preventDefault()
+    if(e.key === ' ') return
+    const selector = e.key === 'Escape' && overlayDismissable ? '.overlayKeybindEsc' : '.overlayKeybindEnter'
+    panel.querySelector(selector)?.click()
+}, true)
+
+function bindOverlayKeys(state, content, dismissable){
+    overlayHandlerContent = state ? content : null
+    overlayDismissable = dismissable
+    if(!state) return
+    requestAnimationFrame(() => {
+        if(overlayHandlerContent !== content) return
+        const panel = document.getElementById(content)
+        if(content === 'overlayContent'){
+            const desc = document.getElementById('overlayDesc')
+            desc.scrollTop = 0
+            desc.tabIndex = desc.scrollHeight > desc.clientHeight ? 0 : -1
+        }
+        const selected = panel.querySelector('button[selected]')
+        if(selected) selected.focus()
+        else panel.focus({ preventScroll: true })
+    })
 }
 
 /**
@@ -77,6 +103,7 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
         content = dismissable
         dismissable = false
     }
+    const main = document.getElementById('main')
     bindOverlayKeys(toggleState, content, dismissable)
     const overlayContainer = document.getElementById('overlayContainer')
     if(toggleState){
@@ -84,9 +111,13 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
             clearTimeout(overlayHideTimeout)
             overlayHideTimeout = null
         }
-        document.getElementById('main').setAttribute('overlay', true)
-        // Make things untabbable.
-        $('#main *').attr('tabindex', '-1')
+        if(!isOverlayVisible()){
+            overlayTrigger = document.activeElement
+            overlayWasInert = main.inert
+        }
+        main.setAttribute('overlay', true)
+        main.inert = true
+        overlayContainer.inert = false
         $('#' + content).parent().children().hide()
         $('#' + content).show()
         if(dismissable){
@@ -99,11 +130,17 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
         }
         overlayContainer.style.display = 'flex'
         // Doble rAF: garantiza que el display ya está aplicado antes de iniciar la transición.
-        requestAnimationFrame(() => requestAnimationFrame(() => overlayContainer.setAttribute('visible', '')))
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            if(isOverlayVisible()) overlayContainer.setAttribute('visible', '')
+        }))
     } else {
-        document.getElementById('main').removeAttribute('overlay')
-        // Make things tabbable.
-        $('#main *').removeAttr('tabindex')
+        overlayContainer.inert = true
+        if(isOverlayVisible()){
+            main.removeAttribute('overlay')
+            main.inert = overlayWasInert
+            overlayTrigger?.focus({ preventScroll: true })
+            overlayTrigger = null
+        }
         if(getCurrentView() === VIEWS.settings){
             document.getElementById('settingsContainer').style.backgroundColor = 'rgba(0, 0, 0, 0.50)'
         }
@@ -120,11 +157,6 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
             }
         }, 200)
     }
-}
-
-async function toggleServerSelection(toggleState){
-    await prepareServerSelectionList()
-    toggleOverlay(toggleState, true, 'serverSelectContent')
 }
 
 /**
@@ -186,22 +218,7 @@ function setDismissHandler(handler){
     }
 }
 
-/* Server Select View */
-
-document.getElementById('serverSelectConfirm').addEventListener('click', async () => {
-    const listings = document.getElementsByClassName('serverListing')
-    const choice = Array.from(listings).find(item => item.hasAttribute('selected'))
-    if(!choice){
-        return
-    }
-    const id = choice.getAttribute('servid')
-    const serv = (await DistroAPI.getDistribution()).getServerById(id)
-    if(serv && choice.isConnected && choice.hasAttribute('selected') && getCurrentView() === VIEWS.settings){
-        updateSelectedServer(serv, true)
-        refreshServerStatus(true)
-    }
-    toggleOverlay(false)
-})
+/* Account Select View */
 
 document.getElementById('accountSelectConfirm').addEventListener('click', async () => {
     const listings = document.getElementsByClassName('accountListing')
@@ -231,40 +248,19 @@ document.getElementById('accountSelectConfirm').addEventListener('click', async 
     }
 })
 
-// Bind server select cancel button.
-document.getElementById('serverSelectCancel').addEventListener('click', () => {
-    toggleOverlay(false)
-})
-
 document.getElementById('accountSelectCancel').addEventListener('click', () => {
     $('#accountSelectContent').fadeOut(250, () => {
+        if(overlayHandlerContent !== 'accountSelectContent') return
+        bindOverlayKeys(true, 'overlayContent', true)
         $('#overlayContent').fadeIn(250)
     })
 })
 
-function setServerListingHandlers(){
-    const listings = Array.from(document.getElementsByClassName('serverListing'))
-    listings.map((val) => {
-        val.onclick = e => {
-            if(val.hasAttribute('selected')){
-                return
-            }
-            const cListings = document.getElementsByClassName('serverListing')
-            for(let i=0; i<cListings.length; i++){
-                if(cListings[i].hasAttribute('selected')){
-                    cListings[i].removeAttribute('selected')
-                }
-            }
-            val.setAttribute('selected', '')
-            document.activeElement.blur()
-        }
-    })
-}
-
 function setAccountListingHandlers(){
     const listings = Array.from(document.getElementsByClassName('accountListing'))
     listings.map((val) => {
-        val.onclick = e => {
+        val.setAttribute('aria-pressed', String(val.hasAttribute('selected')))
+        val.onclick = () => {
             if(val.hasAttribute('selected')){
                 return
             }
@@ -272,49 +268,13 @@ function setAccountListingHandlers(){
             for(let i=0; i<cListings.length; i++){
                 if(cListings[i].hasAttribute('selected')){
                     cListings[i].removeAttribute('selected')
+                    cListings[i].setAttribute('aria-pressed', 'false')
                 }
             }
             val.setAttribute('selected', '')
-            document.activeElement.blur()
+            val.setAttribute('aria-pressed', 'true')
         }
     })
-}
-
-async function populateServerListings(){
-    const distro = await DistroAPI.getDistribution()
-    const servers = distro.servers
-    // PRO, LITE or SUPER LITE by this PC's RAM, cores and graphics card (screndimiento.perfilRecomendado).
-    // With an older manifest the recommended level may not exist: the closest available one is marked instead.
-    const recId = ScRendimiento.perfilDisponible(servers)
-    const esRecomendado = serv => serv.rawServer.id === recId
-    const giaSel = ConfigManager.getSelectedServer()
-    let htmlString = ''
-    for(const serv of servers){
-        // The signed profile name includes its hardware tier in parentheses.
-        const nombre = String(serv.rawServer.name || '')
-        const corto = nombre.includes('·') ? nombre.slice(nombre.lastIndexOf('·') + 1).trim() : nombre
-        const parentesis = corto.indexOf('(')
-        const principal = parentesis > 0 ? corto.slice(0, parentesis).trim() : corto
-        const apellido = parentesis > 0 ? corto.slice(parentesis) : ''
-        const id = String(serv.rawServer.id || '')
-        // La línea evolutiva marca el peso del perfil: Raichu PRO, Pikachu LITE, Pichu SUPER LITE.
-        const pokemon = /superlite/i.test(id) ? 'pichu' : (/lite/i.test(id) ? 'pikachu' : 'raichu')
-        htmlString += `<button class="serverListing" servid="${sc$escapeHtml(id)}" ${serv.rawServer.id === giaSel ? 'selected' : ''} title="${sc$escapeHtml(nombre)}" aria-label="${sc$escapeHtml(nombre)}">
-            <img class="serverListingImg" src="./assets/images/ui/pokemon-${pokemon}@2x.png" alt=""/>
-            <div class="serverListingDetails">
-                <span class="serverListingName">${sc$escapeHtml(principal)}${apellido ? ` <small>${sc$escapeHtml(apellido)}</small>` : ''}</span>
-                <span class="serverListingDescription">${sc$escapeHtml(serv.rawServer.description || '')}</span>
-            </div>
-            <div class="scPerfilMeta">
-                ${esRecomendado(serv) ? `<span class="serverListingRecomendado">★ ${Lang.queryJS('landing.sc2.recommended')}</span>` : ''}
-                <span class="scPerfilElegido">✓ ${Lang.queryJS('overlay.sc2.seleccionado')}</span>
-                <span class="scPerfilVersion">${Lang.queryJS('overlay.sc2.minecraft', { v: sc$escapeHtml(serv.rawServer.minecraftVersion || '') })}</span>
-            </div>
-            <span class="scPerfilMarca" aria-hidden="true"></span>
-        </button>`
-    }
-    document.getElementById('serverSelectListScrollable').innerHTML = htmlString
-
 }
 
 function populateAccountListings(){
@@ -322,18 +282,18 @@ function populateAccountListings(){
     const accounts = Array.from(Object.keys(accountsObj), v=>accountsObj[v])
     let htmlString = ''
     for(let i=0; i<accounts.length; i++){
-        htmlString += `<button class="accountListing" uuid="${accounts[i].uuid}" ${i===0 ? 'selected' : ''}>
-            <img src="https://minotar.net/helm/${encodeURIComponent(String(accounts[i].uuid).replace(/-/g, ''))}/40.png" alt="">
-            <div class="accountListingName">${accounts[i].displayName}</div>
+        htmlString += `<button class="accountListing" uuid="${sc$escapeHtml(String(accounts[i].uuid))}" ${i===0 ? 'selected' : ''}>
+            <span class="accountAvatar"><img hidden src="https://minotar.net/helm/${encodeURIComponent(String(accounts[i].uuid).replace(/-/g, ''))}/40.png" alt=""></span>
+            <div class="accountListingName">${sc$escapeHtml(String(accounts[i].displayName))}</div>
         </button>`
     }
-    document.getElementById('accountSelectListScrollable').innerHTML = htmlString
+    const list = document.getElementById('accountSelectListScrollable')
+    list.innerHTML = htmlString
+    for(const avatar of list.querySelectorAll('img')){
+        avatar.onload = () => { avatar.hidden = false }
+        if(avatar.complete && avatar.naturalWidth) avatar.hidden = false
+    }
 
-}
-
-async function prepareServerSelectionList(){
-    await populateServerListings()
-    setServerListingHandlers()
 }
 
 function prepareAccountSelectionList(){

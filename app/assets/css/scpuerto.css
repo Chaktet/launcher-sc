@@ -506,11 +506,7 @@ body[data-sc-fondo="puerto-2026-12"] #scScenery .scPartner, .scPortPreview .scPa
     .scPort #sc_version_badge::before { border-radius: 50% !important; }
     .scPort :is(#sc2EventosView, #sc2GaleriaView, #newsContainer) {
         inset: max(13cqh, 78px) 2vw max(11.5cqh, 64px) calc(var(--rail) + 2vw) !important;
-        background: var(--pk-cream) !important;
-        border-radius: var(--corner) !important;
-        box-shadow: 0 5px 16px #010b2f52, 0 0 0 3px #1f3b5b !important;
         box-sizing: border-box !important;
-        padding: min(1.8cqh, 20px) !important;
     }
     .scPort:is(.sc2NewsOpen, .sc2GaleriaOpen, .sc2EventosOpen) #lower { display: none !important; }
     .scPort #launch_details {
@@ -620,21 +616,6 @@ body[data-sc-fondo="puerto-2026-12"] #scScenery .scPartner, .scPortPreview .scPa
     border-radius: 50% !important;
 }
 .scPort #launch_content { display: flex; }
-body:has(#sc2TabJugar[aria-current]) #scAvisoUpd:not([data-clave='vincularSkin']):not([hidden]) {
-    left: auto;
-    right: 3.1vw;
-    transform: none;
-    width: min(40vw, 560px) !important;
-    box-sizing: border-box;
-    animation: none;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 9px;
-    clip-path: none;
-    border-radius: 12px;
-}
-#scAvisoUpd:not([data-clave='vincularSkin']) .scAvisoTextos { grid-column: 1 / -1; }
-#scAvisoUpd:not([data-clave='vincularSkin']) .scAvisoCerrar { min-height: 38px; min-width: 38px; }
 .scPort #launch_button img { order: -1; width: 16%; max-height: 78%; object-fit: contain; filter: drop-shadow(0 .075em .028em #061e59ac); }
 .scPort #launch_button b { display: flex; gap: .06em; filter: drop-shadow(.05em .07em 0 #143076); }
 .scPort #launch_button b::before, .scPort #launch_button b::after {

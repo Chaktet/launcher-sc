@@ -5,7 +5,6 @@ remoteMain.initialize()
 const { app, BrowserWindow, ipcMain, Menu, shell, Tray } = require('electron')
 const autoUpdater                       = require('electron-updater').autoUpdater
 const ejse                              = require('ejs-electron')
-const fs                                = require('fs')
 const isDev                             = require('./app/assets/js/isdev')
 const path                              = require('path')
 const semver                            = require('semver')
@@ -425,7 +424,7 @@ function createWindow() {
             // funcionando aunque no esté delante.
             backgroundThrottling: false
         },
-        backgroundColor: '#171614'
+        backgroundColor: '#071b34'
     })
     remoteMain.enable(win.webContents)
 
@@ -447,7 +446,6 @@ function createWindow() {
     for(const event of ['blur', 'hide', 'minimize']) launcher.on(event, () => notifyForeground(false))
 
     const data = {
-        bkid: Math.floor((Math.random() * fs.readdirSync(path.join(__dirname, 'app', 'assets', 'images', 'backgrounds')).length)),
         lang: (str, placeHolders) => LangLoader.queryEJS(str, placeHolders)
     }
     Object.entries(data).forEach(([key, val]) => ejse.data(key, val))

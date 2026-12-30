@@ -20,7 +20,7 @@ body::before {
 #frameButtonDockWin .frameButton:hover { background: #bc2835 !important; }
 #frameButtonDockWin #frameButton_close:hover { background: #e21a32 !important; }
 #landingContainer::before { border-radius: 12px !important; clip-path: none; }
-body :is(#sc2Panel,#sc2EventCard,#sc2NewsCard,#user_content,#sc2EventosFrame,#sc2NewsFrame,#sc2GaleriaFrame) {
+body :is(#sc2Panel,#sc2EventCard,#sc2NewsCard,#user_content) {
     background: transparent !important;
     box-shadow: none !important;
     clip-path: none !important;
@@ -152,36 +152,7 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
 /* Keep all three hit targets inside the draggable window at any scale. */
 #frameContentWin { flex: 1; min-width: 0; }
 #frameButtonDockWin { right: 0; display: flex; }
-#sc2NewsFrame .sc2NovDia {
-    color: #112e55;
-    background: #d3e9fb;
-    border: 1px solid #608ab4;
-    border-left: 5px solid #214d85;
-    border-radius: 5px;
-    padding: 4px 10px;
-}
-#sc2NewsFrame .sc2NovDiaN { color: #264362; }
-#sc2NewsFrame .sc2NovFila {
-    margin: 4px 0 0;
-    background: #fffbef;
-    border: 1px solid #c6b697;
-    border-radius: 6px;
-    overflow: hidden;
-}
-#sc2NewsFrame .sc2NovFilaCab { padding-inline: 10px; color: #102845; }
-#sc2NewsFrame .sc2NovFilaCab:is(:hover,[aria-expanded=true]) { background: #e6f2ff; }
-#sc2NewsFrame .sc2NovServNueva { box-shadow: inset 4px 0 #ac182b; background: #fff1c7; }
-#sc2NewsFrame .sc2NovSinVer { background: #b31227; box-shadow: 0 0 0 2px white, 0 0 0 3px #912437; }
-#sc2NewsFrame .sc2NovEtiqueta { border-radius: 4px; }
-#sc2NewsFrame .sc2NovClase-nuevo .sc2NovEtiqueta { color: #115330; background: #d3f1d5; }
-#sc2NewsFrame .sc2NovClase-cambio .sc2NovEtiqueta { color: #113c79; background: #d7e9ff; }
-#sc2NewsFrame .sc2NovClase-arreglo .sc2NovEtiqueta { color: #753707; background: #ffe2a7; }
-#sc2NewsFrame .sc2NovClase-retoque .sc2NovEtiqueta { color: #493474; background: #ebe2ff; }
-#sc2NewsFrame .sc2NovFiltroN { opacity: 1; }
-
-/* Keep calendar, gallery and settings controls consistent at all sizes. */
-#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,.sc2NovVerMas,#sc2GaleriaCarpeta,#scLandscapes,.scFavorite,#scAlbum button,#newsErrorRetry),
-#settingsContainer :is(.settingsNavItem,#settingsNavDone,#settingsNavViewLogs,#settingsNavViewLauncherLogs,.settingsAddAuthAccount,.settingsSwitchServerButton,#settingsRpFolder,#settingsRpImport,#settingsShadersImport,.settingsFileSelButton,#settingsUpdateActionButton,#scTools) {
+#settingsContainer :is(.settingsNavItem,#settingsNavDone,#settingsNavViewLogs,#settingsNavViewLauncherLogs,.settingsAddAuthAccount,#settingsRpFolder,#settingsRpImport,#settingsShadersImport,.settingsFileSelButton,#settingsUpdateActionButton,#scTools) {
     background: var(--sc-control-face) !important;
     border: 1px solid #16385e !important;
     border-image: none !important;
@@ -198,46 +169,18 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
     justify-content: center !important;
     padding: 4px 17px !important;
 }
-#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro)[aria-selected=true],
-#landingContainer :is(.scFavorite,#scAlbum button)[aria-pressed=true],
-#landingContainer #scApply, #settingsContainer #settingsNavDone, #settingsContainer .settingsNavItem[selected] {
+#settingsContainer #settingsNavDone, #settingsContainer .settingsNavItem[selected] {
     --sc-control-face: var(--sc-blue);
     --sc-control-label: white;
 }
-#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,#sc2GaleriaCarpeta,#scLandscapes,.scFavorite,#scAlbum button):hover,
 #settingsContainer :is(.settingsNavItem,#settingsNavDone,#scTools):hover { filter: brightness(1.09); }
-#landingContainer :is(#sc2CalNext,#sc2CalPrev,#newsNavigateLeft,#newsNavigateRight,.sc2CalDiaBtn) {
-    clip-path: none;
-    border-radius: 6px !important;
-}
-#landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro,.scFavorite,#scAlbum button,#scLandscapes):focus-visible,
 #settingsContainer .settingsNavItem:focus-visible { outline: 3px solid #b35b00 !important; outline-offset: -3px !important; }
-#sc2GaleriaHeader #sc2GaleriaCarpeta { margin-left: 0; }
-#scLandscapes { margin-left: auto; }
-#scAlbum {
-    width: min(740px,80vw);
-    max-height: 82vh;
-    overflow: auto;
-    margin: auto;
-    padding: 24px;
-    background: #fff4d6;
-    border: 4px solid #193e6f;
-    border-radius: 12px;
-    text-align: center;
-    color: var(--sc-control-ink);
-}
-#scAlbum::backdrop { background: #0a173dcc; }
-#scPreviewBox { position: relative; width: min(100%, 56.86vh); aspect-ratio: 1672/941; margin: 10px auto; }
-#scPreviewBox > img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.scPortPreview .scPartner { z-index: 1; pointer-events: none; }
-#scChoices { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
-#scTools, #scAlbum button, #scLandscapes, .scFavorite {
+#scTools {
     padding: 7px 18px;
     min-height: 38px;
     font: 700 15px/1.3 var(--pk-font-body);
     align-self: center;
 }
-.scFavorite { margin-top: 8px; }
 #scSupport, .scPreference {
     display: flex;
     align-items: center;
@@ -249,9 +192,6 @@ body :is(#sc2Nav,#scAjustesNav,#sc2Panel,#sc2Links) :is(button,a):focus-visible 
 }
 #scSupport p { flex: 1 1 260px; margin: 0; }
 #scMotionSetting { appearance: auto; accent-color: #15488e; width: 20px; height: 20px; }
-#sc2GaleriaGrid .sc2Foto { padding: 9px; border-radius: 6px; background: #fff9ea; }
-
-/* Center content within the painted face below the snow line. */
 body :is(#sc2Nav,#scAjustesNav) .sc2Tab,
 body #landingContainer #sc2Links .sc2Link,
 body #landingContainer #sc2Panel #sc2ProfileChange {
@@ -265,114 +205,6 @@ body #landingContainer #sc2Links .sc2Link { min-width: 80px !important; }
 body #landingContainer #sc2Links .sc2Link,body #landingContainer #sc2Panel #sc2ProfileChange { padding-top: 6px !important; }
 body #landingContainer #sc2Links .sc2Link:active { padding-top: 6px !important; }
 body #landingContainer #sc2Panel #launch_button { padding: 0 !important; }
-body #landingContainer :is(.sc2NewsSwitchBtn,.sc2NovFiltro) {
-    display: inline-flex !important;
-    padding: 8px 21px 2px !important;
-}
-body #landingContainer #sc2EventosFrame.sc2VerAnteriores :is(#scToday,#scMonth) { display: none !important; }
-
-/* The calendar is a fitted seven-column tray with a separate scrolling agenda. */
-body #sc2CalHeader { gap: 9px !important; padding: 0 !important; border: 0 !important; }
-body #sc2CalMes { font-size: clamp(16px,1.7vw,24px) !important; }
-body #sc2CalBody { gap: 16px !important; }
-body :is(#sc2CalHeader,#sc2NewsFrame) :is(#sc2CalPrev,#sc2CalNext,#newsNavigateLeft,#newsNavigateRight) {
-    background: linear-gradient(#397adb,#123f86) !important;
-    box-shadow: inset 0 3px #9fe6ff,inset 0 -4px #0a2351 !important;
-    border: 2px solid #112952 !important;
-    border-radius: 12px !important;
-}
-body :is(#sc2CalHeader,#sc2NewsFrame) :is(#sc2CalPrev,#sc2CalNext,#newsNavigateLeft,#newsNavigateRight)::before { background: #ffdc6f !important; }
-#scMonth {
-    display: flex;
-    flex: 0 0 41%;
-    box-sizing: border-box;
-    flex-direction: column;
-    padding: 8px 12px;
-    background: radial-gradient(ellipse at top,#275da1,#102c5c 74%);
-    border: 3px solid #091e41;
-    box-shadow: inset 0 3px #79cfff,inset 0 -3px #061836;
-    border-radius: 15px;
-}
-#scMonth #sc2CalGrid {
-    flex: 1;
-    grid-template-columns: repeat(7,minmax(0,1fr)) !important;
-    grid-template-rows: 22px repeat(var(--weeks,6),minmax(0,1fr));
-    gap: clamp(3px,.7vh,8px) !important;
-}
-#scMonth .sc2CalSemana { color: #fff !important; }
-#scMonth .sc2CalSemana:nth-child(n+6) { color: #ffdc72 !important; }
-#scMonth .sc2CalDiaBtn {
-    display: grid;
-    place-items: center;
-    padding: 0 !important;
-    min-height: 0;
-    background: linear-gradient(#ffffff,#bad9f9) !important;
-    color: #102e57 !important;
-    box-shadow: inset 0 -3px #709ac4,0 2px #071e44 !important;
-    border-radius: 8px !important;
-    font-size: clamp(14px,2.5vh,21px) !important;
-}
-#scMonth .sc2CalConEvento { background: linear-gradient(#ffefbd,#ffca57) !important; box-shadow: inset 0 -3px #c27e19 !important; }
-#scMonth .sc2CalSoloPasados { background: linear-gradient(#c5dfec,#91b7d3) !important; }
-#scMonth .sc2CalHoy { outline: 2px solid #ffda5a !important; }
-#scMonth .sc2CalDiaBtn[aria-selected=true] {
-    background: linear-gradient(#d92840,#93142e) !important;
-    box-shadow: inset 0 0 0 2px white,inset 0 -5px #70102a !important;
-    color: white !important;
-}
-#scMonth .sc2CalConEvento::after,#scLegend span::before {
-    content: "";
-    width: 9px !important;
-    height: 9px !important;
-    background: linear-gradient(#eb3641 40%,#132444 40% 60%,white 60%) !important;
-    border: 1px solid #132444;
-    border-radius: 50% !important;
-    left: auto;
-    right: 4px;
-    bottom: 4px !important;
-}
-#scMonth .sc2CalSoloPasados::after,#scLegend span:last-child::before { filter: grayscale(1); }
-#scLegend,#scLegend span { display: flex; justify-content: center; align-items: center; gap: 6px; }
-#scLegend { color: white; gap: 18px; padding-top: 8px; font: 700 14px/20px var(--pk-font-body); }
-body #sc2CalDia { padding: 0 6px 4px 0 !important; border: 0; gap: 10px !important; }
-body #sc2CalDiaTitulo {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    padding: 8px 10px 8px 52px;
-    background: url(../images/pokenav/eventos.png) 12px center / 30px no-repeat,linear-gradient(115deg,#142e60,#225ca5);
-    border-radius: 10px;
-    color: white !important;
-    box-shadow: inset 0 -3px #0b2148;
-}
-body #sc2CalLista { gap: 10px !important; }
-body #sc2CalLista .sc2CalEvento, body #sc2CalLista .sc2CalMsg {
-    background: #fffdf3 !important;
-    border: 2px solid #8ba9ca !important;
-    border-radius: 12px;
-    padding: 12px 14px !important;
-    box-shadow: 0 2px #b9ada0;
-    overflow-wrap: anywhere;
-}
-body #sc2CalLista .sc2CalEventoNombre {
-    padding-left: 34px;
-    background: url(../images/pokenav/bola_cubica.png) left center / 25px no-repeat;
-    font-family: var(--pk-font-body) !important;
-}
-body #sc2CalLista .sc2CalEventoHora { color: #15467a !important; }
-body #sc2CalLista .sc2CalEventoPodio {
-    padding: 5px 10px;
-    background: #ffecaf;
-    border-radius: 6px;
-}
-body #sc2CalLista .scFavorite { align-self: start; }
-#scMonth .sc2CalDiaBtn:is(:focus-visible,:hover) { outline: 2px solid white !important; filter: brightness(1.1); }
-@media (max-height: 640px), (max-width: 980px) {
-    #scMonth { padding: 4px 8px; }
-    #scLegend { padding-top: 4px; font-size: 12px; }
-    #scMonth .sc2CalConEvento::after { width: 6px !important; height: 6px !important; right: 2px; bottom: 3px !important; }
-    body #sc2CalDiaTitulo { font-size: 17px !important; padding-block: 4px; }
-}
 @media (prefers-reduced-motion: no-preference) {
     :root:not([data-sc-still]) body :is(.sc2Tab,#sc2Links a,#sc2ProfileChange,#launch_button,.sc2NewsSwitchBtn,.sc2NovFiltro,.settingsNavItem,.sc2CalDiaBtn,#sc2CalNext,#sc2CalPrev,.scFavorite,#scLandscapes,#sc2GaleriaCarpeta,#settingsNavDone,#scTools) {
         transition: scale 150ms ease-out, filter 150ms ease-out !important;
@@ -393,43 +225,6 @@ body #sc2CalLista .scFavorite { align-self: start; }
     100% { rotate: -6deg; scale: 1.03; }
 }
 
-/* Use one continuous painted face even at fractional zoom. */
-body #scSkin #scSkinPanel:not(.atencion) {
-    background: transparent !important;
-    border-image: url(../images/pokenav/paper.png) 112 fill / 24px !important;
-    box-shadow: none !important;
-    clip-path: none !important;
-}
-body #scSkin .panel-head h2 {
-    color: #842029 !important;
-    padding-left: 1.65em;
-    background: url(../images/pokenav/bola_cubica.png) left center / 1.4em auto no-repeat;
-    font-size: clamp(17px,2vw,25px) !important;
-}
-body #scSkin .panel-head, body #scSkin .panel-foot { border-color: #c8a86e !important; }
-body #scSkin .preview-stage {
-    background: linear-gradient(#d3ebff,#f3fbff) !important;
-    border-radius: 8px;
-}
-body #scSkin .dropzone:not(.dragging) { background: #f4fbff !important; outline-color: #477fb3 !important; }
-body #scSkin .model:has(input:checked) { background: #e0f3eb !important; box-shadow: inset 0 0 0 3px #136445 !important; }
-body #scSkin .model input { accent-color: #136445 !important; }
-body #scSkin #scSkinPanel :is(.btn,.tab) {
-    background: var(--sc-control-face) !important;
-    border: 1px solid #16385e !important;
-    border-image: none !important;
-    border-radius: 8px !important;
-    box-shadow: inset 0 2px #ffffff66,inset 0 -3px #05346e55,0 2px #102943 !important;
-    clip-path: none !important;
-    color: var(--sc-control-ink) !important;
-    padding-inline: 20px !important;
-}
-body #scSkin #scSkinPanel :is(.btn.primary,.tab[aria-selected=true]) {
-    --sc-control-face: var(--sc-blue);
-    color: white !important;
-}
-body #scSkin #scSkinPanel :is(.btn,.tab):disabled { filter: grayscale(1); opacity: .65; }
-body #scSkin #scSkinPanel :is(.btn,.tab):enabled:hover { filter: brightness(1.1); }
 @keyframes scLivepulse { 50% { filter: brightness(1.12); } }
 @keyframes scLivelift { 50% { translate: 0 -2px; } }
 @media (prefers-reduced-motion: reduce) {

@@ -1,20 +1,5 @@
-/* =============================================================================
- * SC Launcher · rediseño v2 (diseno-v2/ENSAMBLAJE.md) + fondo v4.
- *
- * The landing is drawn on a 1280×688 logical canvas (the 1280×720 design minus
- * the 32 px window bar). --px is one logical pixel at the current window size,
- * so every measure below is "design px × var(--px)". Frames are 9-slice PNGs
- * from the design (border-image with the @2x file and doubled slices), never a
- * stretched PNG. The header sticks to the top, the footer to the bottom and the
- * right-hand cards to the bottom-right, so taller windows just add air.
- * ========================================================================== */
-
-@font-face {
-    font-family: 'Inter';
-    src: url('../fonts/Inter.woff2') format('woff2');
-    font-weight: 100 900;
-    font-display: block;
-}
+/* Legacy positioning rules still shared by the frame, launch progress and settings.
+   --px scales the original 1280 x 688 content area below the window bar. */
 
 :root {
     --sc2-blue: #4fa9de;
@@ -50,12 +35,10 @@
     background: none no-repeat center / 44px 32px;
     transition: background-color 120ms ease;
 }
-#frameButton_minimize { background-image: url('../images/ui/window-minimize-normal@2x.png'); }
-#frameButton_minimize:hover, #frameButton_minimize:focus-visible { background-image: url('../images/ui/window-minimize-hover@2x.png'); background-color: rgba(166, 184, 188, 0.10); }
-#frameButton_minimize:active { background-image: url('../images/ui/window-minimize-pressed@2x.png'); }
-#frameButton_close { background-image: url('../images/ui/window-close-normal@2x.png'); }
-#frameButton_close:hover, #frameButton_close:focus-visible { background-image: url('../images/ui/window-close-hover@2x.png'); }
-#frameButton_close:active { background-image: url('../images/ui/window-close-pressed@2x.png'); background-color: rgba(150, 48, 44, 0.65) !important; }
+
+#frameButton_minimize:hover, #frameButton_minimize:focus-visible {  background-color: rgba(166, 184, 188, 0.10); }
+
+#frameButton_close:active {  background-color: rgba(150, 48, 44, 0.65) !important; }
 /* Maximise has no design asset: same square glyph, drawn with the same weight. */
 #frameButton_restoredown svg { display: inline; opacity: 0.75; }
 #frameButton_restoredown:hover, #frameButton_restoredown:focus-visible { background-color: rgba(166, 184, 188, 0.10); }
@@ -98,34 +81,6 @@ body {
 #landingContainer :focus { outline: none; }
 
 /* 9-slice families (slices are doubled for the @2x file). */
-.sc2Frame {
-    border-style: solid;
-    border-color: transparent;
-    border-image-source: url('../images/ui/frame-panel@2x.png');
-    border-image-slice: 24 fill;
-    border-image-width: calc(var(--px) * 12);
-    border-width: calc(var(--px) * 12);
-    box-sizing: border-box;
-}
-.sc2Btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    border-style: solid;
-    border-color: transparent;
-    border-image-slice: 16 64 16 32 fill;
-    border-image-width: calc(var(--px) * 8) calc(var(--px) * 32) calc(var(--px) * 8) calc(var(--px) * 16);
-    border-width: calc(var(--px) * 8) calc(var(--px) * 32) calc(var(--px) * 8) calc(var(--px) * 16);
-    font-weight: 650;
-    font-size: calc(var(--px) * 14);
-    height: calc(var(--px) * 44);
-    transition: opacity 120ms ease;
-}
-.sc2BtnSecondary { border-image-source: url('../images/ui/button-secondary-normal@2x.png'); }
-.sc2BtnSecondary:hover { border-image-source: url('../images/ui/button-secondary-hover@2x.png'); }
-.sc2BtnSecondary:active { border-image-source: url('../images/ui/button-secondary-pressed@2x.png'); padding-top: calc(var(--px) * 1) !important; }
-.sc2BtnSecondary:disabled { border-image-source: url('../images/ui/button-secondary-disabled@2x.png'); color: var(--sc2-ink-3) !important; }
 
 /* ---- Header ------------------------------------------------------------------ */
 /* Soft dark band behind the header: the account name sits over the bright sky. */
@@ -172,9 +127,7 @@ body {
     font-size: calc(var(--px) * 13) !important;
     font-weight: 600;
 }
-.sc2Tab:hover { border-image-source: url('../images/ui/tab-hover@2x.png') !important; }
-.sc2Tab:active { border-image-source: url('../images/ui/tab-pressed@2x.png') !important; }
-.sc2Tab[aria-current] { border-image-source: url('../images/ui/tab-selected@2x.png') !important; }
+
 #newsButtonAlert {
     top: calc(var(--px) * -4);
     right: calc(var(--px) * -4);
@@ -326,9 +279,6 @@ body {
     display: block;
     margin-top: calc(var(--px) * 19);
 }
-#launch_button:hover { background-image: url('../images/ui/jugar-hover@2x.png') !important; }
-#launch_button:active { background-image: url('../images/ui/jugar-pressed@2x.png') !important; }
-#launch_button:disabled { background-image: url('../images/ui/jugar-disabled@2x.png') !important; }
 
 /* Progress: replaces JUGAR while downloading or starting. */
 #launch_details {
@@ -473,13 +423,6 @@ body {
     text-decoration: none;
     transition: opacity 120ms ease;
 }
-.sc2Link:hover { border-image-source: url('../images/ui/footer-hover@2x.png'); }
-.sc2Link:active { border-image-source: url('../images/ui/footer-pressed@2x.png'); }
-.sc2IconWeb { background-image: url('../images/ui/icon-web@2x.png'); }
-.sc2IconShop { background-image: url('../images/ui/icon-shop@2x.png'); }
-.sc2IconDiscord { background-image: url('../images/ui/icon-discord@2x.png'); }
-.sc2IconRepair { background-image: url('../images/ui/icon-repair@2x.png'); }
-.sc2IconZip { background-image: url('../images/ui/icon-zip@2x.png'); }
 
 /* Tools under the launch panel: Reparar archivos + ZIP de soporte (1.10.0). */
 #sc2Tools {
@@ -487,115 +430,7 @@ body {
     margin-top: calc(var(--px) * 14);
 }
 
-/* ---- News view ------------------------------------------------------------------ */
-#newsContainer {
-    position: absolute;
-    z-index: 2;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 160ms ease, visibility 0s linear 160ms;
-}
-#landingContainer.sc2NewsOpen > #newsContainer {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 160ms ease;
-}
-#landingContainer.sc2NewsOpen > #lower {
-    opacity: 0;
-    visibility: hidden;
-}
-#sc2NewsFrame {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-image-source: url('../images/ui/frame-panel@2x.png');
-    display: flex;
-    flex-direction: column;
-}
-#newsContent {
-    flex: 1;
-    min-height: 0;
-    flex-direction: column;
-}
-#newsContent:not([style*="none"]) {
-    display: flex !important;
-}
-#newsStatusContainer {
-    display: flex;
-    justify-content: space-between;
-    gap: calc(var(--px) * 20);
-}
-#newsArticleTitle {
-    display: block;
-    font-size: calc(var(--px) * 24);
-    font-weight: 700;
-    text-decoration: none;
-}
-#newsMetaContainer {
-    display: flex;
-    gap: calc(var(--px) * 14);
-    margin-top: calc(var(--px) * 6);
-    font-size: calc(var(--px) * 12);
-}
-#newsArticleComments {
-    text-decoration: none;
-}
-#newsArticleComments:empty, #newsArticleAuthor:empty { display: none; }
-#newsArticleContentScrollable p { margin: 0 0 1em; }
-#newsNavigationContainer {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: calc(var(--px) * 10);
-    font-size: calc(var(--px) * 12);
-}
-#newsNavigateLeft:hover, #newsNavigateRight:hover { background-image: url('../images/ui/iconbutton-chevron-hover@2x.png') !important; }
-#newsArticleContainer {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-}
-#newsArticleContentScrollable {
-    font-size: calc(var(--px) * 14);
-    line-height: 1.55;
-}
-#newsArticleContentScrollable h1, #newsArticleContentScrollable h2, #newsArticleContentScrollable h3 {
-    font-weight: 700;
-    line-height: 1.25;
-}
-#newsArticleContentScrollable blockquote {
-    margin: 1em 0;
-    padding-left: 1em;
-}
-#newsErrorContainer {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-#newsContent:not([style*="none"]) ~ #newsErrorContainer { display: none; }
-#newsErrorFailed:not([style*="none"]) {
-    display: flex !important;
-    flex-direction: column;
-    align-items: center;
-    gap: calc(var(--px) * 14);
-}
-.newsErrorContent {
-    font-size: calc(var(--px) * 14);
-}
-
 /* ---- Profile picker: recommendation for this PC (1.9.0) --------------------- */
-.serverListingRecomendado {
-    display: inline-block;
-    align-self: flex-start;
-    margin: 4px 0 2px;
-    padding: 2px 8px;
-    font-size: 11px;
-    font-weight: 650;
-    color: #07141c;
-    background: var(--sc2-orange);
-    border-radius: 2px;
-}
 
 /* ---- Settings: automatic RAM + graphics presets (1.9.0) --------------------- */
 .rangeSlider[disabled] {
@@ -616,17 +451,17 @@ body {
     height: 54px;
     box-sizing: border-box;
     border: 8px solid transparent !important;
-    border-image: url('../images/ui/tab-normal@2x.png') 16 fill / 8px !important;
+
     background: none !important;
     color: var(--sc2-ink-2) !important;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Source Sans 3', sans-serif;
     cursor: pointer;
 }
 .settingsCalidad span { font-size: 14px; font-weight: 650; }
 .settingsCalidad small { font-size: 11px; opacity: 0.85; }
-.settingsCalidad:hover { border-image-source: url('../images/ui/tab-hover@2x.png') !important; color: var(--sc2-ink) !important; }
-.settingsCalidad:active { border-image-source: url('../images/ui/tab-pressed@2x.png') !important; }
-.settingsCalidad[selected] { border-image-source: url('../images/ui/tab-selected@2x.png') !important; color: var(--sc2-ink) !important; }
+.settingsCalidad:hover {  color: var(--sc2-ink) !important; }
+
+.settingsCalidad[selected] {  color: var(--sc2-ink) !important; }
 #settingsCalidadEstado {
     min-height: 16px;
 }
@@ -663,7 +498,7 @@ body {
 #sc2EventCard {
     right: 0;
     bottom: calc(100% + var(--px) * 282);
-    border-image-source: url('../images/ui/frame-event@2x.png');
+
     display: flex;
     flex-direction: column;
 }
@@ -691,189 +526,9 @@ body {
 #sc2EventCalendar {
     position: absolute !important;
 }
-#sc2EventCalendar:hover { background-image: url('../images/ui/iconbutton-calendar-hover@2x.png') !important; }
+
 #sc2EventCalendar[hidden] { display: none; }
 
-#sc2EventosView {
-    position: absolute;
-    z-index: 2;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 160ms ease, visibility 0s linear 160ms;
-}
-#landingContainer.sc2EventosOpen > #sc2EventosView {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 160ms ease;
-}
-#landingContainer.sc2EventosOpen > #lower {
-    opacity: 0;
-    visibility: hidden;
-}
-#sc2EventosFrame {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-#sc2CalHeader {
-    display: flex;
-    align-items: center;
-}
-#sc2CalMes {
-    text-align: center;
-    font-size: calc(var(--px) * 22);
-    font-weight: 700;
-}
-#sc2CalPrev:hover, #sc2CalNext:hover { background-image: url('../images/ui/iconbutton-chevron-hover@2x.png') !important; }
-#sc2CalZona {
-    margin-left: auto;
-    font-size: calc(var(--px) * 12);
-}
-#sc2CalBody {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-}
-#sc2CalGrid {
-    display: grid;
-    align-content: start;
-}
-.sc2CalSemana {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(var(--px) * 11);
-    font-weight: 600;
-}
-.sc2CalDiaBtn {
-    position: relative;
-    box-sizing: border-box;
-    font-size: calc(var(--px) * 13) !important;
-    font-weight: 600;
-}
-.sc2CalDiaBtn:hover { border-image-source: url('../images/ui/tab-hover@2x.png') !important; color: var(--sc2-ink) !important; }
-.sc2CalDiaBtn[aria-selected="true"] { border-image-source: url('../images/ui/tab-selected@2x.png') !important; }
-.sc2CalHoy { color: var(--sc2-blue) !important; }
-.sc2CalConEvento::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-}
-#sc2CalDia {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-}
-#sc2CalDiaTitulo {
-    font-size: calc(var(--px) * 17);
-    font-weight: 700;
-}
-#sc2CalLista {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--px) * 10);
-}
-.sc2CalMsg {
-    margin: 0;
-    font-size: calc(var(--px) * 14);
-    line-height: 1.45;
-}
-.sc2CalEvento {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--px) * 4);
-}
-.sc2CalEventoNombre {
-    font-size: calc(var(--px) * 15);
-    font-weight: 700;
-}
-.sc2CalEventoHora {
-    font-size: calc(var(--px) * 12);
-    font-variant-numeric: tabular-nums;
-}
-.sc2CalEventoDesc {
-    font-size: calc(var(--px) * 13);
-    line-height: 1.45;
-    white-space: pre-line;
-}
-
-/* ---- Modpack changes + gallery (1.12.0) ------------------------------------ */
-#sc2NewsSwitch {
-    display: flex;
-}
-.sc2NewsSwitchBtn {
-    box-sizing: border-box;
-    font-size: calc(var(--px) * 13) !important;
-    font-weight: 600;
-}
-.sc2NewsSwitchBtn:hover { border-image-source: url('../images/ui/tab-hover@2x.png') !important; color: var(--sc2-ink) !important; }
-.sc2NewsSwitchBtn[aria-selected="true"] { border-image-source: url('../images/ui/tab-selected@2x.png') !important; }
-#sc2NewsFrame.sc2VerModpack > #newsContent,
-#sc2NewsFrame.sc2VerModpack > #newsErrorContainer,
-#sc2NewsFrame.sc2VerServidor > #newsContent,
-#sc2NewsFrame.sc2VerServidor > #newsErrorContainer { display: none !important; }
-
-/* ---- Server release notes (1.14.0) ----------------------------------------- */
-#sc2NewsTabServidor { position: relative; }
-#sc2NovServPunto {
-    top: calc(var(--px) * -6);
-    right: calc(var(--px) * -10);
-}
-#sc2NovServPanel {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-}
-#sc2NovServPanel[hidden] { display: none; }
-#sc2NovServTitulo {
-    font-size: calc(var(--px) * 22);
-    font-weight: 700;
-}
-#sc2NovServEstado {
-    font-size: calc(var(--px) * 12);
-    margin-bottom: calc(var(--px) * 6);
-}
-#sc2NovServEstado:empty { display: none; }
-#sc2NovServLista {
-    display: flex;
-    flex-direction: column;
-}
-.sc2NovServItem {
-    flex-shrink: 0;
-}
-.sc2NovServCab {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--px) * 10);
-    font-size: calc(var(--px) * 11);
-}
-.sc2NovServTipo {
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-}
-.sc2NovServNuevo {
-    margin-left: auto;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-}
-.sc2NovServItemTitulo {
-    margin: calc(var(--px) * 6) 0 0;
-    font-size: calc(var(--px) * 16);
-    font-weight: 700;
-}
-.sc2NovServPuntos {
-    margin: calc(var(--px) * 6) 0 0;
-    padding-left: calc(var(--px) * 18);
-    font-size: calc(var(--px) * 13);
-    line-height: 1.45;
-}
-.sc2NovServPuntos li + li { margin-top: calc(var(--px) * 3); }
 /* 1.16.1 · featured news on the landing card: gold kicker and a warm edge */
 #sc2NewsCard[data-destacada] { box-shadow: 0 0 0 calc(var(--px) * 2) rgba(255, 209, 102, .55); }
 #sc2NewsCard .sc2CardTitle {
@@ -882,179 +537,6 @@ body {
     white-space: nowrap;
     text-overflow: ellipsis;
 }
-#sc2ModpackPanel {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-}
-#sc2ModpackPanel[hidden] { display: none; }
-#sc2ModpackTitulo {
-    font-size: calc(var(--px) * 22);
-    font-weight: 700;
-}
-#sc2ModpackFecha {
-    font-size: calc(var(--px) * 12);
-    margin-bottom: calc(var(--px) * 10);
-}
-#sc2ModpackLista {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--px) * 6);
-}
-.sc2ModpackItem {
-    padding: calc(var(--px) * 8) calc(var(--px) * 12);
-    font-size: calc(var(--px) * 13);
-}
-/* 1.16.13: novedades del launcher arriba de la pestaña "Launcher y modpack", con los
-   mismos estilos que "Novedades del servidor" (sc2NovServItem) y su mismo puntito. */
-#sc2LauncherTitulo {
-    font-size: calc(var(--px) * 22);
-    font-weight: 700;
-}
-#sc2LauncherLista {
-    display: flex;
-    flex-direction: column;
-    margin: calc(var(--px) * 4) 0 calc(var(--px) * 18);
-}
-#sc2LauncherPunto {
-    top: calc(var(--px) * -6);
-    right: calc(var(--px) * -10);
-}
-
-#sc2GaleriaView {
-    position: absolute;
-    z-index: 2;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 160ms ease, visibility 0s linear 160ms;
-}
-#landingContainer.sc2GaleriaOpen > #sc2GaleriaView {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 160ms ease;
-}
-#landingContainer.sc2GaleriaOpen > #lower {
-    opacity: 0;
-    visibility: hidden;
-}
-#sc2GaleriaFrame {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-#sc2GaleriaHeader {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--px) * 14);
-}
-#sc2GaleriaTitulo {
-    font-size: calc(var(--px) * 22);
-    font-weight: 700;
-}
-#sc2GaleriaCuenta {
-    font-size: calc(var(--px) * 12);
-}
-#sc2GaleriaCarpeta {
-    margin-left: auto;
-}
-#sc2GaleriaGrid {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(calc(var(--px) * 260), 1fr));
-    gap: calc(var(--px) * 16);
-    align-content: start;
-}
-.sc2GaleriaMsg { grid-column: 1 / -1; }
-.sc2Foto {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--px) * 6);
-    text-align: left;
-}
-.sc2Foto img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    transition: outline-color 120ms ease, filter 120ms ease;
-}
-.sc2Foto:hover img { outline-color: var(--sc2-blue); }
-.sc2FotoPie {
-    font-size: calc(var(--px) * 12);
-}
-
 @media (prefers-reduced-motion: reduce) {
     #landingContainer *, #newsContainer { transition: none !important; }
-}
-
-/* ---- Update notices while the launcher is open (1.15.0, avisos.js) -------- */
-#scAvisoUpd {
-    position: fixed;
-    left: 50%;
-    z-index: 400; /* under the overlay (500) */
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: calc(var(--px) * 14);
-    border-style: solid !important;
-    animation: scAvisoEntra 200ms ease;
-}
-#scAvisoUpd[hidden] { display: none; }
-#scAvisoUpd::before {
-    content: '';
-    position: absolute;
-    top: calc(var(--px) * -12);
-    left: calc(var(--px) * -12);
-    width: calc(var(--px) * 130);
-    height: 2px;
-    background: var(--sc2-orange);
-}
-@keyframes scAvisoEntra {
-    from { opacity: 0; transform: translate(-50%, calc(var(--px) * 10)); }
-    to { opacity: 1; transform: translate(-50%, 0); }
-}
-.scAvisoTextos {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--px) * 3);
-}
-.scAvisoKicker {
-    font-size: calc(var(--px) * 10);
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}
-.scAvisoTitulo {
-    font-size: calc(var(--px) * 15);
-    font-weight: 700;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-.scAvisoTexto {
-    font-size: calc(var(--px) * 12);
-}
-.scAvisoAccion {
-    flex-shrink: 0;
-    font-size: calc(var(--px) * 13) !important;
-}
-.scAvisoAccion[hidden] { display: none; }
-.scAvisoCerrar {
-    flex-shrink: 0;
-    width: calc(var(--px) * 26);
-    height: calc(var(--px) * 26);
-    border: none;
-    background: transparent;
-    font-size: calc(var(--px) * 20);
-    line-height: 1;
-    cursor: pointer;
-}
-.scAvisoCerrar::before { content: '×'; }
-@media (prefers-reduced-motion: reduce) {
-    #scAvisoUpd { animation: none; }
 }

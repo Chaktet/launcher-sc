@@ -1,9 +1,12 @@
-<div id="waitingContainer" style="display: none;">
+<div id="waitingContainer" class="scAccess" style="display: none;">
     <%- include('scentrada') %>
-    <div id="waitingContent">
-        <div class="waitingSpinner"></div>
-        <div id="waitingTextContainer">
-            <h2><%- lang('waiting.waitingText') %></h2>
+    <div id="waitingContent" class="scAccessBody">
+        <div class="scAccessBrand"><img src="./assets/images/LoadingSeal.png" alt=""><span><%- lang('landing.sc2.brandKicker') %><b><%- lang('landing.sc2.brandName') %></b></span></div>
+        <span class="scEntradaEtiqueta"><%- lang('loginOptions.sc2.etiqueta') %></span>
+        <div id="waitingTextContainer" role="status">
+            <h2><%- lang('waiting.waitingText').replace(/…$/, '<span class="scAccessEllipsis">…</span>') %></h2>
+            <p class="scEntradaLead"><%- lang('loginOptions.sc2.nota') %></p>
+            <div class="scAccessProgress" aria-hidden="true"></div>
         </div>
         <button id="waitingCancelButton"><%- lang('waiting.cancelButton') %></button>
     </div>

@@ -1,0 +1,254 @@
+/* Overlay content can grow independently of its fixed action strip.
+   Keep the inline display values set by overlay.js and its fade callbacks. */
+@layer scDialogos {
+#overlayContainer {
+    --dialog-padding: clamp(18px, 3.5vh, 32px);
+    --dialog-gap: clamp(12px, 2.3vh, 20px);
+    --dialog-text: clamp(16px, 1.54vw, 20px);
+    position: absolute !important;
+    inset: var(--sc2-bar, 30px) 0 0 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: clamp(12px, 3vh, 36px) 4vw !important;
+    background: #020d20c9 !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+#overlayContainer, #overlayContainer * {
+    box-sizing: border-box !important;
+    font-family: var(--pk-font-body) !important;
+}
+#overlayContainer > :is(#accountSelectContent,#overlayContent) {
+    position: relative !important;
+    inset: auto !important;
+    width: min(670px,100%) !important;
+    height: auto !important;
+    max-height: 100% !important;
+    padding: var(--dialog-padding) !important;
+    gap: var(--dialog-gap) !important;
+    background: linear-gradient(140deg,#102e50,#081b33 80%) !important;
+    border: 1px solid #47759a !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 36px #010b1c99 !important;
+    color: #fffaf0 !important;
+    filter: none !important;
+    clip-path: none !important;
+    overflow: hidden !important;
+    outline: none;
+}
+#overlayContainer #accountSelectContent { width: min(550px,100%) !important; }
+#overlayContainer #scAvisoCabecera {
+    align-items: center;
+    gap: 16px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+#overlayContainer #scAvisoIcono {
+    width: clamp(46px,7vh,58px) !important;
+    aspect-ratio: 1;
+    height: auto !important;
+    color: #b9e6ff !important;
+    background: #174a7b !important;
+    border: 1px solid #4e89bc !important;
+    font: 800 30px/1 var(--pk-font-body) !important;
+    border-radius: 11px !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+}
+#overlayContent[tipo="error"] #scAvisoIcono { background: #84273b !important; border-color: #cc596b !important; color: #fffaf0 !important; }
+#overlayContent[tipo="atencion"] #scAvisoIcono { background: #553717 !important; border-color: #d19a43 !important; color: #ffcf4f !important; }
+#overlayContainer #scAvisoTitulos { display: flex; flex-direction: column-reverse; gap: 4px; min-width: 0; }
+#overlayContainer :is(#overlayTitle,#accountSelectHeader) {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #fffaf0 !important;
+    font: 750 clamp(22px,2.3vw,30px)/1.29 var(--pk-font-body) !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    overflow-wrap: anywhere;
+}
+#overlayContainer #accountSelectHeader {
+    font: 700 clamp(19px,1.9vw,26px)/1.2 var(--pk-font-pixel) !important;
+    letter-spacing: -.04em !important;
+}
+#overlayContainer .scAvisoTipo {
+    font: 700 13px/1.2 var(--pk-font-pixel) !important;
+    text-transform: uppercase !important;
+    color: #ffcf4f !important;
+}
+#overlayContainer #overlayDesc {
+    font: 450 var(--dialog-text)/1.38 var(--pk-font-body) !important;
+    color: #d5e8fa !important;
+    white-space: normal;
+    max-height: none !important;
+    width: 100% !important;
+    padding: 1px 7px 1px 0 !important;
+    border: none !important;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+#overlayContainer #overlayDesc { overflow: hidden auto !important; }
+#overlayDesc :is(b,strong) { color: #fffaf0 !important; font-weight: 750 !important; }
+#overlayDesc :is(a,#scJavaCopy) { color: #90d6ff !important; text-decoration: underline; text-underline-offset: 3px; }
+#overlayDesc :is(a,#scJavaCopy):hover { color: #ffcf4f !important; }
+#overlayDesc :is(.sc-ruta,code,.sc-cod-error) {
+    user-select: text !important;
+    font: 600 15px/1.35 Consolas,monospace !important;
+    padding: 8px 12px !important;
+    background: #05142b !important;
+    border: 1px solid #426687 !important;
+    border-radius: 8px !important;
+    color: #d8efff !important;
+    opacity: 1 !important;
+    overflow-wrap: anywhere;
+}
+#overlayDesc .sc-cod-error {
+    margin: 0 10px 6px 0 !important;
+    letter-spacing: .04em;
+    color: #ffcf4f !important;
+    white-space: nowrap !important;
+}
+#overlayDesc .sc-cod-ayuda { color: #cfe3f7 !important; font-size: 15px !important; }
+#overlayContainer #accountSelectList {
+    flex: 0 1 auto !important;
+    min-height: 0;
+    overflow: hidden !important;
+}
+#overlayContainer :is(#accountSelectListScrollable,#overlayDesc) {
+    scrollbar-color: #5483aa #06172d;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+}
+#overlayContainer #accountSelectListScrollable {
+    grid-template-columns: minmax(0,1fr);
+    grid-auto-rows: max-content;
+    gap: clamp(8px,1.4vh,14px) !important;
+    padding: 3px 8px 3px 3px !important;
+    overflow-x: hidden !important;
+}
+#overlayContainer .accountListing {
+    position: relative;
+    padding: clamp(8px,1.45vh,16px) 16px !important;
+    gap: 14px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    height: auto !important;
+    background: #0a203b !important;
+    border: 1px solid #40678a !important;
+    border-radius: 11px !important;
+    color: #fffaf0 !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+#overlayContainer .accountListing:hover { border-color: #8ed6ff !important; background: #123350 !important; }
+#overlayContainer .accountListing[selected] {
+    background: linear-gradient(115deg,#144e83,#0d335d) !important;
+    border-color: #73c6ff !important;
+    box-shadow: inset 4px 0 #ffcf4f !important;
+}
+#overlayContainer .accountListingName {
+    color: #fffaf0 !important;
+    font-size: calc(var(--dialog-text) + 2px) !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+#overlayContainer .accountListing::after {
+    display: grid !important;
+    place-items: center;
+    width: 22px !important;
+    height: 22px !important;
+    border: 2px solid #759ec1 !important;
+    border-radius: 50% !important;
+    background: #071931 !important;
+    color: #071931 !important;
+    flex-shrink: 0;
+}
+#overlayContainer .accountListing[selected]::after { content: '✓' !important; font: 900 16px/1 var(--pk-font-body) !important; }
+#overlayContainer .accountListing[selected]::after { background: #ffcf4f !important; border-color: #ffcf4f !important; }
+#overlayContainer .accountListing::after { position: static !important; }
+#overlayContainer .accountAvatar {
+    flex: none;
+    position: relative;
+    height: 40px;
+    width: 40px;
+    border-radius: 7px;
+    background: #20588a;
+}
+#overlayContainer .accountAvatar::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    background: #deefff;
+    clip-path: polygon(20% 0,80% 0,80% 55%,20% 55%,20% 0,20% 70%,100% 70%,100% 100%,0 100%,0 70%,20% 70%);
+}
+#overlayContainer .accountListing img {
+    position: relative;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: inherit;
+}
+#overlayContainer .accountListing img[hidden] { display: none !important; }
+#overlayDesc .sc-ruta + br { display: none; }
+#overlayDesc .sc-cod-ayuda { margin-right: 10px; }
+#overlayContainer :is(#accountSelectActions,#overlayActionContainer) {
+    padding: var(--dialog-gap) 0 0 !important;
+    margin: 0 !important;
+    border-top: 1px solid #345675 !important;
+    gap: 12px !important;
+}
+#overlayContainer #overlayDismissWrapper:has(#overlayDismiss[style*="none"]) { display: none !important; }
+#overlayContainer :is(#overlayActionContainer,#accountSelectActions) button,
+#overlayDesc :is(.sc-btn-driver,#scJavaCopy) {
+    min-width: 114px !important;
+    min-height: clamp(44px,6.8vh,56px) !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 9px 18px !important;
+    border: 1px solid #6799c2 !important;
+    border-radius: 10px !important;
+    background: linear-gradient(#173d66,#0c2440) !important;
+    color: #fffaf0 !important;
+    box-shadow: inset 0 2px #ffffff16,0 2px #020c21 !important;
+    font: 700 clamp(16px,1.5vw,20px)/1.15 var(--pk-font-body) !important;
+    text-shadow: 0 1px #02182c !important;
+    letter-spacing: normal !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    clip-path: none !important;
+    filter: none !important;
+    cursor: pointer !important;
+}
+#overlayDesc :is(.sc-btn-driver,#scJavaCopy) { display: inline-flex; align-items: center; margin: 7px 5px 7px 0 !important; }
+#overlayContainer #overlayActionContainer #overlayAcknowledge,
+#overlayContainer #accountSelectActions #accountSelectConfirm {
+    border: 2px solid #90dbff !important;
+    background: linear-gradient(#27aafa,#0878ea 51%,#0957ca 52%,#0644af) !important;
+    box-shadow: inset 0 3px #ffffff55,inset 0 -4px #00227780,0 3px #03112d !important;
+}
+#overlayContainer :is(button,a):enabled:hover, #overlayContainer a:hover { border-color: #ffcf4f !important; }
+#overlayContainer #overlayActionContainer #overlayAcknowledge[aria-busy="true"] {
+    width: 100% !important;
+    background: linear-gradient(90deg,#1563be var(--sc-java-pct,0%),#143657 0) !important;
+    box-shadow: none !important;
+    pointer-events: none;
+    opacity: 1 !important;
+    text-align: center !important;
+}
+#overlayContainer button:disabled { cursor: default !important; }
+#overlayContainer button::before, #overlayContainer button:not(.accountListing)::after { content: none !important; }
+#overlayContainer :is(button,a,#overlayDesc):focus-visible {
+    outline: 3px solid #ffcf4f !important;
+    outline-offset: -3px !important;
+}
+@media (prefers-reduced-motion:reduce) {
+    #overlayContainer, #overlayContainer * { animation: none !important; transition: none !important; }
+}
+}
+

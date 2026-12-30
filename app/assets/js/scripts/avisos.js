@@ -30,7 +30,6 @@ function scAvisoCaja(){
     }
     caja = document.createElement('div')
     caja.id = 'scAvisoUpd'
-    caja.className = 'sc2Frame'
     caja.setAttribute('role', 'status')
     caja.hidden = true
     const textos = document.createElement('div')
@@ -42,7 +41,7 @@ function scAvisoCaja(){
     }
     const accion = document.createElement('button')
     accion.type = 'button'
-    accion.className = 'sc2Btn sc2BtnSecondary scAvisoAccion'
+    accion.className = 'scAvisoAccion'
     const cerrar = document.createElement('button')
     cerrar.type = 'button'
     cerrar.className = 'scAvisoCerrar'

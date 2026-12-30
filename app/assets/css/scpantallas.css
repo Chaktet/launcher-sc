@@ -1,18 +1,4 @@
-/* =============================================================================
- * SC Launcher · rediseño v5 de las pantallas que seguían con el estilo de Helios
- * (diseno-v5-pantallas/ESPECIFICACION.md): Ajustes, selector de perfil y de
- * cuenta, avisos, puerta de actualización y pantallas de entrada.
- *
- * Va la última porque pisa tres capas viejas (launcher.css de Helios, sus parches
- * "sc" y rediseno.css). Por eso lleva !important en lo que esas capas ya fijaban
- * con !important; NUNCA en `display` de los contenedores, que jQuery muestra y
- * oculta con estilos en línea (un display !important dejaría la vista siempre
- * visible).
- *
- * --u es un píxel del diseño a 1100×700 (la ventana por defecto). Se queda entre
- * 0,86 (900×540, el mínimo) y 1,5 (1920×1080). Los marcos son PNG 9-slice con
- * border-image y el @2x a cortes dobles, nunca un PNG estirado entero.
- * ========================================================================== */
+/* Shared form layout and scale, plus responsive article typography. */
 
 :root {
     --u: clamp(0.86px, min(calc(100vw / 1100), calc((100vh - 30px) / 670)), 1.5px);
@@ -40,10 +26,8 @@
 
 /* Botones: superficies v2 sin texto; el texto es HTML encima. */
 #settingsNavViewLogs, #settingsNavViewLauncherLogs,
-#settingsNavDone, #serverSelectConfirm, #accountSelectConfirm, #overlayAcknowledge,
-#scPuertaBoton, #loginButton, #welcomeButton, #loginOptionMicrosoft, #loginOptionMojang,
-#serverSelectCancel, #accountSelectCancel, #overlayDismiss, #waitingCancelButton,
-.settingsSwitchServerButton, .settingsAddAuthAccount, .settingsAuthAccountSelect:not([selected]),
+#settingsNavDone, #accountSelectConfirm, #overlayAcknowledge,
+#scPuertaBoton, #loginButton, #welcomeButton, #loginOptionMicrosoft, #loginOptionMojang, #accountSelectCancel, #overlayDismiss, #waitingCancelButton, .settingsAddAuthAccount, .settingsAuthAccountSelect:not([selected]),
 .settingsAuthAccountLogOut, .settingsDropinRemoveButton, #settingsRpFolder, #settingsRpImport,
 #settingsShadersImport, .settingsFileSelButton, #settingsUpdateActionButton, .settingsRpDelete {
     position: relative;
@@ -66,45 +50,16 @@
     opacity: 1;
     outline: none;
 }
-#settingsNavViewLogs:hover, #settingsNavViewLauncherLogs:hover,
-#loginOptionMojang:hover, #serverSelectCancel:hover, #accountSelectCancel:hover,
-#overlayDismiss:hover, #waitingCancelButton:hover, .settingsSwitchServerButton:hover,
-.settingsAddAuthAccount:hover, .settingsAuthAccountSelect:not([selected]):hover,
-.settingsAuthAccountLogOut:hover, .settingsDropinRemoveButton:hover, #settingsRpFolder:hover,
-#settingsRpImport:hover, #settingsShadersImport:hover, .settingsFileSelButton:hover,
-#settingsUpdateActionButton:hover, .settingsRpDelete:hover {
-    border-image-source: url('../images/ui/button-secondary-hover@2x.png') !important;
-}
-#loginOptionMojang:active, #serverSelectCancel:active, #accountSelectCancel:active,
-#overlayDismiss:active, #waitingCancelButton:active, .settingsSwitchServerButton:active,
-.settingsAddAuthAccount:active, .settingsAuthAccountSelect:not([selected]):active,
-.settingsAuthAccountLogOut:active, .settingsDropinRemoveButton:active, #settingsRpFolder:active,
-#settingsRpImport:active, #settingsShadersImport:active, .settingsFileSelButton:active,
-#settingsUpdateActionButton:active, .settingsRpDelete:active {
-    border-image-source: url('../images/ui/button-secondary-pressed@2x.png') !important;
-}
-#settingsNavDone, #serverSelectConfirm, #accountSelectConfirm, #overlayAcknowledge,
-#scPuertaBoton, #loginButton, #welcomeButton, #loginOptionMicrosoft {
-    border-image-source: url('../images/ui/button-primary-normal@2x.png') !important;
-}
-#settingsNavDone:hover, #serverSelectConfirm:hover, #accountSelectConfirm:hover, #overlayAcknowledge:hover,
-#scPuertaBoton:hover, #loginButton:not(:disabled):hover, #welcomeButton:hover, #loginOptionMicrosoft:hover {
-    border-image-source: url('../images/ui/button-primary-hover@2x.png') !important;
-}
-#settingsNavDone:active, #serverSelectConfirm:active, #accountSelectConfirm:active, #overlayAcknowledge:active,
+
+#settingsNavDone:active, #accountSelectConfirm:active, #overlayAcknowledge:active,
 #scPuertaBoton:active, #loginButton:not(:disabled):active, #welcomeButton:active, #loginOptionMicrosoft:active {
-    border-image-source: url('../images/ui/button-primary-pressed@2x.png') !important;
     color: #020b10 !important;
 }
 #settingsNavDone:disabled, #loginButton:disabled, #settingsUpdateActionButton:disabled,
 #settingsNavDone[disabled] {
-    border-image-source: url('../images/ui/button-primary-disabled@2x.png') !important;
     color: var(--v5-tinta-3) !important;
     cursor: default;
     pointer-events: none;
-}
-#settingsUpdateActionButton:disabled {
-    border-image-source: url('../images/ui/button-secondary-disabled@2x.png') !important;
 }
 
 /* Foco de teclado: marco v2 a 3 px por fuera, sin mover nada. */
@@ -117,7 +72,6 @@
     inset: calc(-11 * var(--u)) calc(-35 * var(--u)) calc(-11 * var(--u)) calc(-19 * var(--u));
     pointer-events: none;
     border: calc(8 * var(--u)) solid transparent;
-    border-image: url('../images/ui/focus-ring@2x.png') 16 fill / calc(8 * var(--u));
 }
 
 /* Interruptor: PNG v2 de 46×24 con el checkbox real encima. */
@@ -144,12 +98,7 @@
     transition: none !important;
     pointer-events: none;
 }
-#settingsContainer .toggleSwitch input:hover + .toggleSwitchSlider { background-image: url('../images/ui/toggle-off-hover@2x.png') !important; }
-#settingsContainer .toggleSwitch input:checked + .toggleSwitchSlider { background-image: url('../images/ui/toggle-on-normal@2x.png') !important; }
-#settingsContainer .toggleSwitch input:checked:hover + .toggleSwitchSlider { background-image: url('../images/ui/toggle-on-hover@2x.png') !important; }
-#settingsContainer .toggleSwitch input:disabled + .toggleSwitchSlider,
-#settingsContainer .toggleSwitch[reqmod] .toggleSwitchSlider { background-image: url('../images/ui/toggle-on-disabled@2x.png') !important; }
-#settingsContainer .toggleSwitch input:disabled:not(:checked) + .toggleSwitchSlider { background-image: url('../images/ui/toggle-off-disabled@2x.png') !important; }
+
 #settingsContainer .toggleSwitch[reqmod] { pointer-events: none; opacity: 1 !important; }
 
 /* Campo de texto: input real sobre el marco v2. */
@@ -163,16 +112,6 @@
     border-radius: 0 !important;
     text-overflow: ellipsis;
     outline: none;
-}
-#settingsContainer input[type=text]:focus, #settingsContainer input[type=number]:focus,
-#loginContainer .loginField:focus {
-    border-image-source: url('../images/ui/input-focus@2x.png') !important;
-}
-#settingsContainer input[type=number][error], #loginContainer .loginField[error] {
-    border-image-source: url('../images/ui/input-error@2x.png') !important;
-}
-#settingsContainer input[type=text]:disabled {
-    border-image-source: url('../images/ui/input-disabled@2x.png') !important;
 }
 
 /* Barras de scroll del rediseño. */
@@ -266,11 +205,8 @@
     text-align: left;
     cursor: pointer;
 }
-.settingsNavItem:hover {
-    border-image-source: url('../images/ui/tab-hover@2x.png') !important;
-}
+
 .settingsNavItem[selected] {
-    border-image-source: url('../images/ui/tab-selected@2x.png') !important;
     cursor: default;
 }
 .settingsNavItem[selected]::before {
@@ -291,8 +227,7 @@
     width: 100%;
     border-width: calc(8 * var(--u)) !important;
 }
-#settingsNavViewLogs:hover, #settingsNavViewLauncherLogs:hover { border-image-source: url('../images/ui/footer-hover@2x.png') !important; }
-#settingsNavViewLogs:active, #settingsNavViewLauncherLogs:active { border-image-source: url('../images/ui/footer-pressed@2x.png') !important; }
+
 #settingsNavDone {
     width: 100%;
     letter-spacing: normal !important;
@@ -349,46 +284,6 @@
 #settingsContainer .settingsFieldRight { flex-shrink: 0; display: flex; align-items: center; }
 
 /* Tarjeta del perfil activo (Mods y Java). */
-#settingsContainer .settingsSelServContainer {
-    display: flex !important;
-    align-items: center;
-    gap: calc(12 * var(--u));
-    width: auto !important;
-    border-radius: 0 !important;
-}
-#settingsContainer .settingsSelServContent {
-    flex: 1;
-    min-width: 0;
-    display: flex !important;
-    align-items: center;
-    gap: calc(12 * var(--u));
-    width: auto !important;
-    padding: 0 !important;
-    background: none !important;
-}
-#settingsContainer .settingsSelServContent .serverListingDetails { min-width: 0; padding: 0 !important; }
-#settingsContainer .settingsSelServContent .serverListingName {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-#settingsContainer .settingsSelServContent .serverListingDescription {
-    display: block;
-    margin: calc(3 * var(--u)) 0 !important;
-}
-#settingsContainer .settingsSelServContent .serverListingInfo { margin: 0 !important; display: flex; }
-#settingsContainer .settingsSelServContent .serverListingVersion {
-    display: inline-flex;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-}
-#settingsContainer .settingsSelServContent .serverListingRevision,
-#settingsContainer .settingsSelServContent .serverListingStarWrapper { display: none !important; }
-#settingsContainer .settingsSwitchServerContainer,
-#settingsContainer .settingsSwitchServerContent { display: flex; padding: 0 !important; margin: 0 !important; height: auto !important; }
-#settingsContainer .settingsSwitchServerButton { opacity: 1 !important; }
 
 /* Minecraft: calidad, resolución. */
 #settingsCalidadContainer {
@@ -543,8 +438,7 @@
     text-align: center;
     cursor: pointer;
 }
-#settingsContainer #settingsDropinFileSystemButton:hover,
-#settingsContainer #settingsDropinFileSystemButton[drag] { border-image-source: url('../images/ui/dropzone-hover@2x.png') !important; }
+
 #settingsDropinRefreshNote {
     display: block !important;
     font-weight: 400 !important;
@@ -598,8 +492,7 @@
     transform: none !important;
     cursor: pointer;
 }
-.settingsShaderRow:hover { border-image-source: url('../images/ui/profile-lite-hover@2x.png') !important; }
-.settingsShaderRow[selected] { border-image-source: url('../images/ui/profile-lite-selected@2x.png') !important; }
+
 .settingsShaderRadio {
     margin: 0 !important;
     border-radius: 0 !important;
@@ -670,9 +563,9 @@
     border-radius: 0 !important;
     cursor: pointer;
 }
-#settingsContainer .rangeSliderTrack:hover { background-image: url('../images/ui/slider-knob-hover@2x.png') !important; }
+
 #settingsContainer .rangeSlider[disabled] { opacity: 0.65 !important; }
-#settingsContainer .rangeSlider[disabled] .rangeSliderTrack { background-image: url('../images/ui/slider-knob-disabled@2x.png') !important; }
+
 .settingsMemoryLabel {
     min-width: calc(52 * var(--u));
     text-align: right;
@@ -846,7 +739,7 @@
 #overlayContainer {
     backdrop-filter: none !important;
 }
-#serverSelectContent, #accountSelectContent, #overlayContent {
+#accountSelectContent, #overlayContent {
     flex-direction: column;
     max-width: 100% !important;
     max-height: 100% !important;
@@ -857,28 +750,19 @@
     align-items: stretch !important;
     animation: none !important;
 }
-#serverSelectContent:not([style*="none"]), #accountSelectContent:not([style*="none"]), #overlayContent:not([style*="none"]) { display: flex !important; }
-#overlayContent > *, #serverSelectContent > *, #accountSelectContent > * { margin: 0 !important; }
+#accountSelectContent:not([style*="none"]), #overlayContent:not([style*="none"]) { display: flex !important; }
+#overlayContent > *, #accountSelectContent > * { margin: 0 !important; }
 
 /* Cabeceras. */
-#serverSelectHeader, #accountSelectHeader {
+#accountSelectHeader {
     display: block;
     flex-shrink: 0;
     padding: 0 0 calc(17 * var(--u)) !important;
     text-align: left !important;
 }
-#serverSelectPista {
-    flex-shrink: 0;
-    margin: calc(-8 * var(--u)) 0 calc(14 * var(--u)) !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: none !important;
-    line-height: 1.5 !important;
-    text-align: left !important;
-}
 
 /* Filas de perfil. */
-#serverSelectList, #accountSelectList {
+#accountSelectList {
     flex: 1;
     min-height: 0;
     width: auto !important;
@@ -891,7 +775,7 @@
     overflow: hidden;
     display: flex;
 }
-#serverSelectListScrollable, #accountSelectListScrollable {
+#accountSelectListScrollable {
     flex: 1;
     display: grid !important;
     align-content: start;
@@ -901,81 +785,6 @@
     margin: 0 !important;
     overflow-y: auto !important;
 }
-#overlayContainer .serverListing {
-    position: relative;
-    display: flex !important;
-    align-items: center;
-    gap: calc(16 * var(--u)) !important;
-    width: 100% !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    transform: none !important;
-    opacity: 1 !important;
-    text-align: left;
-    cursor: pointer;
-    transition: opacity 120ms ease !important;
-}
-#overlayContainer .serverListing:hover { border-image-source: url('../images/ui/profile-lite-hover@2x.png') !important; }
-#overlayContainer .serverListing[selected] { border-image-source: url('../images/ui/profile-lite-selected@2x.png') !important; }
-#overlayContainer .serverListingImg, #settingsContainer .settingsSelServContent .serverListingImg {
-    border: 0 !important;
-    background: none !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-#overlayContainer .serverListingDetails {
-    flex: 1;
-    min-width: 0;
-    display: flex !important;
-    flex-direction: column;
-    padding: 0 !important;
-    margin: 0 !important;
-}
-#overlayContainer .serverListingName {
-    display: block;
-    font-weight: 700 !important;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-#overlayContainer .serverListingName small {
-    letter-spacing: 0;
-}
-#overlayContainer .serverListingDescription {
-    display: block;
-    margin-top: calc(3 * var(--u)) !important;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.scPerfilMeta {
-    display: grid;
-    gap: calc(6 * var(--u));
-    justify-items: end;
-    flex-shrink: 0;
-}
-#overlayContainer .serverListingRecomendado, .scPerfilElegido {
-    display: inline-flex !important;
-    align-items: center;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    line-height: 1.4;
-    white-space: nowrap;
-}
-.scPerfilElegido { display: none !important; }
-#overlayContainer .serverListing[selected] .scPerfilElegido { display: inline-flex !important; }
-.scPerfilVersion { white-space: nowrap; }
-.scPerfilMarca {
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    color: var(--v5-azul);
-    font-size: calc(17 * var(--u));
-    line-height: 1;
-}
-#overlayContainer .serverListing[selected] .scPerfilMarca { border-color: var(--v5-azul); }
 
 /* Filas de cuenta. */
 #overlayContainer .accountListing {
@@ -988,8 +797,7 @@
     border-radius: 0 !important;
     cursor: pointer;
 }
-#overlayContainer .accountListing:hover { border-image-source: url('../images/ui/profile-lite-hover@2x.png') !important; }
-#overlayContainer .accountListing[selected] { border-image-source: url('../images/ui/profile-lite-selected@2x.png') !important; }
+
 #overlayContainer .accountListing img { width: calc(40 * var(--u)) !important; height: calc(40 * var(--u)) !important; image-rendering: pixelated; margin: 0 !important; }
 #overlayContainer .accountListingName { display: block !important; height: auto !important; width: auto !important; padding: 0 !important; margin: 0 !important; }
 #overlayContainer .accountListing::after {
@@ -1006,7 +814,7 @@
 }
 
 /* Acciones (Confirmar/Cancelar/Aceptar): fuera del scroll, secundario a la izquierda. */
-#serverSelectActions, #accountSelectActions, #overlayActionContainer {
+#accountSelectActions, #overlayActionContainer {
     display: flex !important;
     flex-direction: row !important;
     justify-content: flex-end !important;
@@ -1017,7 +825,7 @@
     margin: calc(21 * var(--u)) 0 0 !important;
     padding: calc(21 * var(--u)) 0 0 !important;
 }
-#serverSelectCancelWrapper, #accountSelectCancelWrapper, #overlayDismissWrapper {
+#accountSelectCancelWrapper, #overlayDismissWrapper {
     order: -1;
     display: flex !important;
     margin: 0 !important;
@@ -1041,8 +849,7 @@
 #overlayContent[tipo="atencion"] #scAvisoIcono::after { content: '!'; }
 #overlayContent[tipo="error"] #scAvisoIcono { border-color: #ac625d; }
 #overlayContent[tipo="error"] #scAvisoIcono::after { content: '×'; }
-#overlayContent[tipo="atencion"] { border-image-source: url('../images/ui/frame-event@2x.png') !important; }
-#overlayContent[tipo="error"] { border-image-source: url('../images/ui/frame-error@2x.png') !important; }
+
 #scAvisoTitulos { display: grid; gap: calc(5 * var(--u)); min-width: 0; }
 #overlayTitle {
     display: block;
@@ -1073,26 +880,11 @@
     white-space: normal;
 }
 /* Tarjeta del perfil propuesto en el aviso de memoria. */
-.scAvisoPerfil {
-    display: flex;
-    align-items: center;
-    gap: calc(12 * var(--u));
-    margin: calc(16 * var(--u)) 0;
-}
-.scAvisoPerfil img { width: calc(38 * var(--u)); height: calc(38 * var(--u)); object-fit: contain; flex-shrink: 0; }
-.scAvisoPerfil > span { display: grid; gap: calc(3 * var(--u)); min-width: 0; }
-.scAvisoPerfil small {
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-}
-.scAvisoPerfil b { line-height: 1.3; }
-.scAvisoPerfil em { font-style: normal; line-height: 1.4; }
 
 @media (max-height: 580px) {
     #scAvisoCabecera { padding-bottom: calc(15 * var(--u)); }
-    #overlayContainer .serverListing { height: calc(86 * var(--u)) !important; }
-    #serverSelectActions, #accountSelectActions, #overlayActionContainer { margin-top: calc(17 * var(--u)) !important; padding-top: calc(17 * var(--u)) !important; }
+
+    #accountSelectActions, #overlayActionContainer { margin-top: calc(17 * var(--u)) !important; padding-top: calc(17 * var(--u)) !important; }
 }
 
 /* =============================================================================
@@ -1108,7 +900,7 @@
     text-align: left !important;
     animation: none !important;
 }
-#scPuerta[estado="error"] #scPuertaCaja, #scPuerta[estado="fallo"] #scPuertaCaja { border-image-source: url('../images/ui/frame-error@2x.png') !important; }
+
 #scPuertaCabecera { display: flex; }
 #scPuertaIcono {
     flex-shrink: 0;
@@ -1333,7 +1125,7 @@
     border-radius: 0 !important;
 }
 #loginContainer .loginCheckmark::after { display: none !important; }
-#loginContainer #checkmarkContainer input:checked ~ .loginCheckmark { background-image: url('../images/ui/toggle-on-normal@2x.png') !important; }
+
 #loginContainer #checkmarkContainer input:focus-visible ~ .loginCheckmark { outline-offset: 3px; }
 #loginDisclaimer {
     align-items: stretch !important;
@@ -1412,7 +1204,7 @@
 #newsArticleContentScrollable img{display:block;width:auto!important;height:auto!important;max-width:min(100%,var(--sc-noticia-ancho,100%))!important;max-height:var(--sc-noticia-imagen)!important;object-fit:contain;border-radius:0!important;float:none!important;margin:0!important}
 #newsArticleContentScrollable img.scNoticiaSuelta{cursor:zoom-in}
 #newsArticleContentScrollable img.scNoticiaSuelta:focus-visible{outline:2px solid var(--v5-azul);outline-offset:3px}
-#newsArticleContentScrollable .scNoticiaAmpliar{position:absolute;right:calc(8 * var(--u));bottom:calc(8 * var(--u));display:grid;place-items:center;width:calc(28 * var(--u));height:calc(28 * var(--u));font:calc(18 * var(--u))/1 Inter,sans-serif;pointer-events:none}
+#newsArticleContentScrollable .scNoticiaAmpliar{position:absolute;right:calc(8 * var(--u));bottom:calc(8 * var(--u));display:grid;place-items:center;width:calc(28 * var(--u));height:calc(28 * var(--u));font:calc(18 * var(--u))/1 'Source Sans 3',sans-serif;pointer-events:none}
 #newsArticleContentScrollable figcaption{font-size:calc(11 * var(--u));line-height:1.4;text-align:center;overflow-wrap:anywhere;max-width:100%}
 #newsArticleContentScrollable figcaption a{text-decoration:underline}
 #newsArticleContentScrollable #newsArticleContentWrapper>.scNoticiaFigura{width:fit-content;max-width:100%;margin:calc(22 * var(--u)) 0;justify-items:start}
@@ -1427,7 +1219,6 @@
 #scNoticiaVisorTitulo{margin:0;font-size:calc(18 * var(--u));font-weight:700;line-height:1.3}
 #scNoticiaVisorArticulo{display:block;font-size:calc(11 * var(--u));font-weight:400;margin-top:calc(5 * var(--u))}
 #scNoticiaCerrar{white-space:nowrap;cursor:pointer;flex:none}
-#scNoticiaCerrar:hover{border-image-source:url('../images/ui/button-secondary-hover@2x.png')}
 #scNoticiaCerrar:focus-visible{outline-offset:3px}
 #scNoticiaLienzo{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;border-top:1px solid #34464e;border-bottom:1px solid #34464e;padding:calc(12 * var(--u));cursor:zoom-out}
 #scNoticiaImagen{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:default}
