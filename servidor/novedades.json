@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-launcher-1.22.1",
+      "fecha": "2026-12-30",
+      "tipo": "launcher",
+      "version": "1.22.1",
+      "titulo": "El launcher vuelve a abrir la versión correcta al actualizar",
+      "puntos": [
+        "En Windows, al terminar la actualización se abre el launcher recién instalado. Si sigue apareciendo la versión anterior, cierra el juego y el launcher y vuelve a abrir SC Launcher desde Inicio.",
+        "Ya puedes jugar en ventana con el ajuste automático o el ahorro de batería. Hemos corregido un fallo que mostraba SC-06 antes de iniciar Java.",
+        "El agua y la luz del puerto se mueven también cuando tienes otra ventana seleccionada. La animación se pausa al minimizar el launcher, al jugar o si activas el ahorro de batería."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Ya-se-ve-la-skin-alien-de-Minior",
       "fecha": "2026-12-30",
       "tipo": "servidor",
