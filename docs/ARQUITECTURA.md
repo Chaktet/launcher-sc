@@ -53,6 +53,10 @@ Automatic memory starts Java at 1 GiB. Before each launch, planRam limits growth
 available memory, total memory, logical processors and shared graphics. It reserves space for
 native memory and the OS and warns if the pack minimum exceeds the remaining budget. A valid
 manual configuration stays manual. Settings show estimates because the available memory can change.
+For stock automatic Java 21 launches on the two lighter profiles with a 1 GiB initial heap and
+a 2–4 GiB maximum, use 2 MiB G1 regions, lower free-space targets and string deduplication.
+On Windows only, use the system allocator for LWJGL native buffers in these launches.
+Keep stored JVM options intact. Custom options or a manifest allocator opt out of this tuning.
 Run node tools/prueba-ram.js to exercise desktop profiles and launch configuration.
 
 El nivel se saca con `screndimiento.nivelDePerfil(id)` («SuperLite» antes que «Lite»); la recomendación

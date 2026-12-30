@@ -80,3 +80,67 @@ const meta = ui.indexOf('function calculateRangeSliderMeta')
 vm.runInNewContext(ui.slice(meta, ui.indexOf('\n}', meta) + 2) + '\n' + change, controls)
 controls.settingsMaxRAMRange.onchange({ target: { getElementsByClassName: () => [{ style: {} }] } })
 assert.equal(controls.settingsMinRAMLabel.innerHTML, '4.0G')
+
+// Exercise the production config module without reading or writing a real profile.
+const configSource = fs.readFileSync(path.join(__dirname, '../app/assets/js/configmanager.js'), 'utf8')
+for(const platform of ['win32', 'darwin', 'linux']){
+    const manager = {}
+    vm.runInNewContext(configSource + '\nconfig = DEFAULT_CONFIG', {
+        exports: manager, process: { platform, env: process.env },
+        require(id){
+            const mocks = {
+                'fs-extra': { existsSync: () => false },
+                'helios-core': { LoggerUtil: { getLogger: () => ({}) } },
+                '@electron/remote': { app: { getPath: () => __dirname } },
+                './scsesion': { crear: () => ({}) }, './screndimiento': perf
+            }
+            return mocks[id] || require(id)
+        }
+    })
+    for(const [suffix, profile] of [['SuperLite', 0], ['Lite', 1], ['', 2]]){
+        const id = 'ServidorCobblemon' + suffix + '-1.21.1'
+        const run = (major = 21) => manager.getLaunchJVMOptions(id, major)
+        manager.ensureJavaConfig(id, { suggestedMajor: 21 }, profiles[profile])
+        const stock = manager.getJVMOptions(id)
+        const expected = [...stock]
+        assert(stock.includes('-XX:G1HeapRegionSize=32M'))
+        assert.equal(run(), stock)
+        manager.setMinRAM(id, '1G')
+        for(const maximum of ['2G', '2560M', '3G', '3584M', '4G', '4608M', '6G']){
+            manager.setMaxRAM(id, maximum)
+            const options = run()
+            if(!suffix || maximum === '4608M' || maximum === '6G'){
+                assert.equal(options, stock)
+                continue
+            }
+            assert.deepEqual([...options], [
+                '-XX:+UnlockExperimentalVMOptions', '-XX:+UseG1GC', '-XX:G1NewSizePercent=10',
+                '-XX:G1ReservePercent=10', '-XX:MaxGCPauseMillis=50', '-XX:G1HeapRegionSize=2M',
+                '-XX:MinHeapFreeRatio=20', '-XX:MaxHeapFreeRatio=35', '-XX:+UseStringDeduplication',
+                ...(platform === 'win32' ? ['-Dorg.lwjgl.system.allocator=system'] : []),
+                stock.at(-1)
+            ])
+            assert(stock.at(-1).startsWith('-Dorg.lwjgl.system.SharedLibraryExtractPath='))
+            assert.equal(manager.getMaxRAM(id), maximum)
+            assert.equal(manager.getMinRAM(id), '1G')
+            assert.equal(run(17), stock)
+            const allocator = '-Dorg.lwjgl.system.allocator=jemalloc'
+            for(const arg of [allocator, { value: allocator }, { value: ['-Dfoo', allocator] }]){
+                assert.equal(manager.getLaunchJVMOptions(id, 21, [arg]), stock)
+            }
+            manager.setAdaptive(false)
+            assert.equal(run(), stock)
+            manager.setAdaptive(true)
+            manager.setRamAuto(id, false)
+            assert.equal(run(), stock)
+            manager.setRamAuto(id, true)
+            for(const custom of [[], ['-XX:+UseZGC'], [...stock, allocator], [...stock, '-Dsc.memoria.shared=false'],
+                [...stock.slice(0, -1), '-Dorg.lwjgl.system.SharedLibraryExtractPath=custom']]){
+                manager.setJVMOptions(id, custom)
+                assert.equal(run(), custom)
+            }
+            manager.setJVMOptions(id, stock)
+            assert.deepEqual([...manager.getJVMOptions(id)], expected)
+        }
+    }
+}

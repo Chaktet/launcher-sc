@@ -506,7 +506,9 @@ class ProcessBuilder {
         }
         args.push('-Xmx' + ConfigManager.getMaxRAM(this.server.rawServer.id))
         args.push('-Xms' + ConfigManager.getMinRAM(this.server.rawServer.id))
-        args = args.concat(ConfigManager.getJVMOptions(this.server.rawServer.id))
+        args = args.concat(ConfigManager.getLaunchJVMOptions(
+            this.server.rawServer.id, this.server.effectiveJavaOptions?.suggestedMajor, args
+        ))
         args = args.concat(this.sc$argsAvisos())
 
         // Main Java Class

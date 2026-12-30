@@ -710,20 +710,31 @@ function defaultJavaConfig17(ram) {
         minRAM: resolveSelectedRAM(ram),
         maxRAM: resolveSelectedRAM(ram),
         executable: null,
-        jvmOptions: [
-            '-XX:+UnlockExperimentalVMOptions',
-            '-XX:+UseG1GC',
-            '-XX:G1NewSizePercent=20',
-            '-XX:G1ReservePercent=20',
-            '-XX:MaxGCPauseMillis=50',
-            '-XX:G1HeapRegionSize=32M',
-            // LWJGL extrae sus DLL a %TEMP% por defecto y falla si el antivirus
-            // lo bloquea o si la ruta contiene tildes/ñ (usuarios españoles):
-            // "Failed to locate library: lwjgl.dll". Extraemos a una ruta ASCII
-            // fija fuera del perfil del usuario y de %TEMP%.
-            '-Dorg.lwjgl.system.SharedLibraryExtractPath=' + lwjglExtractPath()
-        ],
+        jvmOptions: javaOptions17(),
     }
+}
+
+function javaOptions17(compact = false) {
+    return [
+        '-XX:+UnlockExperimentalVMOptions',
+        '-XX:+UseG1GC',
+        '-XX:G1NewSizePercent=' + (compact ? 10 : 20),
+        '-XX:G1ReservePercent=' + (compact ? 10 : 20),
+        '-XX:MaxGCPauseMillis=50',
+        '-XX:G1HeapRegionSize=' + (compact ? '2M' : '32M'),
+        ...(compact ? [
+            '-XX:MinHeapFreeRatio=20',
+            '-XX:MaxHeapFreeRatio=35',
+            '-XX:+UseStringDeduplication',
+            // Keep the native allocator on the other platforms unchanged.
+            ...(process.platform === 'win32' ? ['-Dorg.lwjgl.system.allocator=system'] : [])
+        ] : []),
+        // LWJGL extrae sus DLL a %TEMP% por defecto y falla si el antivirus
+        // lo bloquea o si la ruta contiene tildes/ñ (usuarios españoles):
+        // "Failed to locate library: lwjgl.dll". Extraemos a una ruta ASCII
+        // fija fuera del perfil del usuario y de %TEMP%.
+        '-Dorg.lwjgl.system.SharedLibraryExtractPath=' + lwjglExtractPath()
+    ]
 }
 
 /**
@@ -890,6 +901,27 @@ exports.setJavaExecutable = function(serverid, executable){
  */
 exports.getJVMOptions = function(serverid){
     return config.javaConfig[serverid].jvmOptions
+}
+
+// Apply only to a stock adaptive setup at launch. In particular, never persist
+// the run-specific GC flags or edit the options that Settings shows and saves.
+exports.getLaunchJVMOptions = function(serverid, javaMajor, manifestArgs = []){
+    const saved = exports.getJVMOptions(serverid)
+    if(javaMajor !== 21 || !exports.getAdaptive() || !exports.getRamAuto(serverid)
+        || require('./screndimiento').nivelDePerfil(serverid) === 'pro'
+        || exports.getMinRAM(serverid) !== '1G'
+        || !/^(?:[234]G|2560M|3584M)$/.test(exports.getMaxRAM(serverid))){
+        return saved
+    }
+    const hasAllocator = value => typeof value === 'string' && /^-Dorg\.lwjgl\.system\.allocator(?:=|$)/.test(value)
+    if(manifestArgs.some(arg => hasAllocator(arg) || (Array.isArray(arg?.value) ? arg.value.some(hasAllocator) : hasAllocator(arg?.value)))){
+        return saved
+    }
+    const defaults = javaOptions17()
+    if(!Array.isArray(saved) || saved.length !== defaults.length || defaults.some((v, i) => v !== saved[i])){
+        return saved
+    }
+    return javaOptions17(true)
 }
 
 /**
