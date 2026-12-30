@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-modpack-Busca-en-las-ayudas-y-menus-del-PokeNav",
+      "fecha": "2026-12-30",
+      "tipo": "modpack",
+      "clase": "cambio",
+      "titulo": "Busca en las ayudas y menús del PokéNav",
+      "puntos": [
+        "Cómo se usa: en Pesca, abre «Cómo funciona» y escribe «caña» para saltar al consejo que necesitas. También puedes buscar en las ayudas de Minería y Safari.",
+        "Al elegir la Poké Ball en Mejorar Pokémon, puedes buscarla en español o en inglés. Escribe «great» para encontrar la Super Ball.",
+        "En «Más de Crianza», el nido con un signo más te lleva a un hueco libre.",
+        "En «Servicios del banco», pulsa la calculadora para simular un préstamo.",
+        "En «Más de Raids», abre «Misiones y logros» para ver tu progreso o pulsa el reloj de arena para consultar la última raid.",
+        "Al abrir un anuncio de Pokémon en el GTS, puedes consultar sus IV y comparar precios antes de pulsar «Revisar compra»."
+      ]
+    },
+    {
       "id": "2026-12-30-launcher-1.22.1",
       "fecha": "2026-12-30",
       "tipo": "launcher",
