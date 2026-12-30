@@ -2,6 +2,22 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-pack-SC-3.3.144",
+      "fecha": "2026-12-30",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.144",
+      "titulo": "Community Day: colores nuevos para 900 Pokémon",
+      "puntos": [
+        "Qué es: los Pokémon del Community Day traen ahora colores nuevos en degradado. El cuerpo es el de siempre y solo cambian los tonos.",
+        "Cómo se usa: los miércoles y domingos, escribe /community warp, elige una zona y captura al Pokémon del día. Cada captura puede salirte con los colores nuevos.",
+        "Si lo evolucionas o lo megaevolucionas, conserva esos colores.",
+        "Si además te sale shiny, tiene otra combinación de colores.",
+        "El Pokémon de cada evento sale por sorteo y ya no se repite con los mismos colores hasta que hayan salido todos.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para verlos."
+      ]
+    },
+    {
       "id": "2026-12-30-launcher-0.1.33",
       "fecha": "2026-12-30",
       "tipo": "launcher",
