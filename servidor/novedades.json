@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-launcher-1.22.0",
+      "fecha": "2026-12-29",
+      "tipo": "launcher",
+      "version": "1.22.0",
+      "titulo": "Pulsa Jugar y deja que el launcher ajuste el rendimiento",
+      "puntos": [
+        "La primera vez que juegas, elegimos los mods según la memoria, el procesador y la gráfica de tu PC. Si ya jugabas, el ajuste automático respeta tus mods y tu límite manual de RAM.",
+        "Si prefieres elegir entre ahorrar memoria y dar más detalle a los gráficos, abre Ajustes → Mods y desactiva «Ajuste automático». Aparecerá «Prioridad».",
+        "Ahora ves el puerto de la Liga al entrar. Para dejar el paisaje quieto, pulsa Buscar en Ajustes o usa Ctrl + K, escribe «Animaciones de la interfaz» y desmarca la casilla.",
+        "Al actualizar, el launcher reutiliza archivos y te muestra cuánto queda por descargar.",
+        "Si falta un archivo de Java, abre Ayuda y pulsa «Volver a descargar Java». Conservas tus mundos y ajustes."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Ya-se-entrega-el-gorro-de-los-100-regalos",
       "fecha": "2026-12-29",
       "tipo": "servidor",
