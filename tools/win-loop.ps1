@@ -5,10 +5,10 @@ if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Window
     $env:GITHUB_REF -cne 'refs/heads/test/win-1221-loop' -or $env:GITHUB_ACTIONS -cne 'true') {
     throw 'Hosted Windows loop test only'
 }
-$base = '1.22.0'
+$base = '1.21.6'
 $target = '1.22.1'
-$baseHash = '69b78eac3b444c41ceefbead6b68e093309f2d0b64c4655f166d3179766f24e3'
-$baseBytes = 109845472
+$baseHash = '93cbc1d861932bb952129cfa352f8aa77063226a6f42c9c793263644c3bf79d5'
+$baseBytes = 119931136
 $targetHash = 'b0759c68c0e2622900d8e8d1a57673967e2e7debc1dfd68e3a09511c599a3aa4'
 $work = (New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'loop-test')).FullName
 $profileDir = Join-Path $env:APPDATA 'SC Launcher'
