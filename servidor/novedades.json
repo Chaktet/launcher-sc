@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-El-arpon-ya-acierta-donde-ves-al-Magikarp",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El arpón ya acierta donde ves al Magikarp",
+      "puntos": [
+        "Pescando, cuando saltaba un Magikarp y le hacías clic, muchos golpes no contaban aunque lo tuvieras en el centro de la pantalla.",
+        "Ahora el golpe cuenta cuando haces clic encima del Magikarp que ves."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-En-Bedrock-ya-no-hace-falta-vincular-Discord",
       "fecha": "2026-12-30",
       "tipo": "servidor",
