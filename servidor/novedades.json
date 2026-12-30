@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-Bedrock-arreglados-el-inicial-el-chat-y-las-monturas",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock: arreglados el inicial, el chat y las monturas",
+      "puntos": [
+        "Primer Pokémon: desde el móvil o la consola solo se veían tres regiones. Ahora tocas una región y salen sus tres Pokémon. Si te quedaste sin elegir, vuelve a entrar: la ventana se abre sola.",
+        "Chat: algunos mensajes no salían en tu pantalla, ni siquiera los que escribías tú. Ahora los ves todos.",
+        "Monturas: tu Pokémon va hacia donde empujas el joystick, salta igual que en el ordenador y nunca es más lento que ir a pie.",
+        "Poké Ball: ya puedes lanzarla a un Pokémon que esté a 12 bloques.",
+        "Equipo: la casilla 8 de la barra enseña la cara de tu primer Pokémon. Tócala para abrir tu equipo."
+      ]
+    },
+    {
       "id": "2026-12-30-modpack-Los-rotulos-de-la-Torre-de-Batalla-ya-se-ven-completos",
       "fecha": "2026-12-30",
       "tipo": "modpack",
