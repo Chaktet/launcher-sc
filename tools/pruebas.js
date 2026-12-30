@@ -18,5 +18,15 @@ for(const p of PRUEBAS){
         console.log((r.stdout + r.stderr).trim().split('\n').slice(-40).join('\n'))
     }
 }
+const candidate = '1.22.2'
+const env = process.env
+if(!mal && process.platform === 'win32' && env.GITHUB_ACTIONS === 'true' &&
+    env.RUNNER_ENVIRONMENT === 'github-hosted' && env.GITHUB_REPOSITORY === 'Chaktet/launcher-sc' &&
+    env.GITHUB_EVENT_NAME === 'push' && env.GITHUB_REF === 'refs/heads/test/win-' + candidate.replaceAll('.', '') + '-install'){
+    const result = spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-File',
+        path.join(__dirname, 'win-install.ps1'), '-RunInstallerTest', '-Candidate', candidate],
+    {stdio: 'inherit', timeout: 900000})
+    if(result.status !== 0) mal++
+}
 console.log(mal === 0 ? 'PRUEBAS OK' : `${mal} FICHEROS DE PRUEBA FALLAN`)
 process.exit(mal === 0 ? 0 : 1)

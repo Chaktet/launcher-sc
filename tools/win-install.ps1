@@ -25,8 +25,9 @@ foreach ($key in $manifest.Keys) {
         throw 'Invalid relative file name or payload digest'
     }
 }
-$expectedBytes = @{ '1.21.6' = 119931136; '1.22.0' = 109845472; '1.17.24' = 93732760 }
+$expectedBytes = @{ '1.21.6' = 119931136; '1.22.0' = 109845472; '1.17.24' = 93732760; '1.22.1' = 109846360 }
 $checks = @{
+    '1.22.1'  = 'b0759c68c0e2622900d8e8d1a57673967e2e7debc1dfd68e3a09511c599a3aa4'
     '1.21.6'  = '93cbc1d861932bb952129cfa352f8aa77063226a6f42c9c793263644c3bf79d5'
     '1.22.0'  = '69b78eac3b444c41ceefbead6b68e093309f2d0b64c4655f166d3179766f24e3'
     '1.17.24' = 'fcf96ab1b4fd9f2b587238410a1d994b6006dc2c94f8b5d898348761afba05b6'
