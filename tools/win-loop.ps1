@@ -5,9 +5,10 @@ if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Window
     $env:GITHUB_REF -cne 'refs/heads/test/win-1221-loop' -or $env:GITHUB_ACTIONS -cne 'true') {
     throw 'Hosted Windows loop test only'
 }
-$base = '1.17.24'
+$base = '1.22.0'
 $target = '1.22.1'
-$baseHash = 'fcf96ab1b4fd9f2b587238410a1d994b6006dc2c94f8b5d898348761afba05b6'
+$baseHash = '69b78eac3b444c41ceefbead6b68e093309f2d0b64c4655f166d3179766f24e3'
+$baseBytes = 109845472
 $targetHash = 'b0759c68c0e2622900d8e8d1a57673967e2e7debc1dfd68e3a09511c599a3aa4'
 $work = (New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'loop-test')).FullName
 $profileDir = Join-Path $env:APPDATA 'SC Launcher'
@@ -88,8 +89,9 @@ if ($stable.tag_name -ne "v$target") { throw "Unexpected GitHub latest: $($stabl
 Write-Host "PASS public GitHub latest v$target"
 if ((Test-Path -LiteralPath $profileDir) -or (Test-Path -LiteralPath $links[0]) -or (Test-Path -LiteralPath $links[1])) { throw 'Not a clean VM' }
 $setup = Join-Path $work 'baseline.exe'
-curl.exe --disable --fail --silent --show-error --proto '=https' --retry 2 --max-time 180 --max-filesize 93732760 --output $setup 'https://descargas.servidorcobblemon.es/SC-Launcher-setup.exe'
-if ($LASTEXITCODE -or (Get-Item -LiteralPath $setup).Length -ne 93732760) { throw 'Bad baseline download' }
+$url = "https://github.com/Chaktet/launcher-sc/releases/download/v$base/SC-Launcher-setup-$base.exe"
+curl.exe --disable --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 180 --max-filesize $baseBytes --output $setup $url
+if ($LASTEXITCODE -or (Get-Item -LiteralPath $setup).Length -ne $baseBytes) { throw 'Bad baseline download' }
 Test-Signed $setup $baseHash
 $installer = Start-Process -FilePath $setup -ArgumentList '/S' -PassThru -WindowStyle Hidden
 if (!$installer.WaitForExit(150000) -or $installer.ExitCode -ne 0) { throw 'Baseline setup failed' }
