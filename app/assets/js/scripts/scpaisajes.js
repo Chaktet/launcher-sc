@@ -11,17 +11,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     let visible = false
     const nativeFocus = typeof ipcRenderer !== 'undefined'
-    let foreground = false
+    let foreground = document.hasFocus()
+    let windowVisible = !document.hidden
     if(nativeFocus){
-        ipcRenderer.on('sc-window-active', (_event, active) => {
+        ipcRenderer.on('sc-window-active', (_event, active, shown) => {
             foreground = active === true
+            windowVisible = shown === true || foreground
             update()
         })
     }
     function update(){
         if(!setRunning) return
         try {
-            const active = visible && (nativeFocus ? foreground : document.hasFocus()) && !document.hidden &&
+            const focused = nativeFocus ? foreground : document.hasFocus()
+            const active = visible && (!nativeFocus || windowVisible) && !document.hidden &&
                 document.body.dataset.scFondo === 'puerto-2026-12' &&
                 !document.documentElement.matches('[data-sc-still],[data-sc-game-hidden],[data-pause-scene]') &&
                 byId('loadingContainer').hidden && getCurrentView() === VIEWS.landing &&
@@ -33,7 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 getComputedStyle(scene).backgroundImage.includes('/puerto/puerto.webp')
             // Use the already selected pack and browser hints, never probe WebGL or read files.
             const server = active && ConfigManager.getSelectedServer()
-            const full = server && !/lite/i.test(server) && navigator.hardwareConcurrency >= 6 && navigator.deviceMemory >= 8
+            const full = focused && server && !/lite/i.test(server) && navigator.hardwareConcurrency >= 6 && navigator.deviceMemory >= 8
+            scene.toggleAttribute('data-ambient', active && !focused)
             setRunning(active, !full)
         } catch {
             // A broken decoration must not affect launching, updates or account views.

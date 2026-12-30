@@ -46,7 +46,49 @@ const sandbox = {
 const source = fs.readFileSync(src, 'utf8')
 vm.runInNewContext(source + '\npedirConRespaldo = fetchImage', sandbox)
 const api = sandbox.module.exports
+
+// Chromium may still claim focus while the native window is in the tray.
+function testWindowVisibility(){
+    const events = {}
+    let mode, ambient
+    const element = {
+        addEventListener(){}, querySelector: () => element, hasAttribute: attr => attr === 'aria-current',
+        toggleAttribute(attr, value){ if(attr === 'data-ambient') ambient = value },
+        matches: () => false, style: { display: 'none' }, hidden: true
+    }
+    const document = {
+        documentElement: element, body: { dataset: { scFondo: 'puerto-2026-12' } },
+        getElementById: () => element, querySelector: () => null, hasFocus: () => true,
+        addEventListener(key, fn){ events[key] = fn }
+    }
+    const ctx = {
+        document, localStorage: { getItem: () => null }, proc: null, require: () => api,
+        window: {
+            addEventListener(){}, matchMedia: () => element,
+            scHarborMotion: () => (run, light) => { mode = !run ? 'off' : light ? 'light' : 'full' }
+        },
+        ipcRenderer: { on(key, fn){ events[key] = fn } },
+        IntersectionObserver: class {
+            constructor(fn){ this.observe = () => fn([{ isIntersecting: true }]) }
+        },
+        MutationObserver: class { observe(){} },
+        navigator: { hardwareConcurrency: 8, deviceMemory: 8 },
+        getComputedStyle: () => ({backgroundImage:'url("/puerto/puerto.webp")'}),
+        getCurrentView: () => 'start', VIEWS: { landing: 'start' },
+        ConfigManager: { getBatterySaver: () => false, getSelectedServer: () => 'default' }
+    }
+    vm.runInNewContext(fs.readFileSync(path.join(path.dirname(src), 'scripts/scpaisajes.js'), 'utf8'), ctx)
+    events.DOMContentLoaded()
+    assert.equal(mode, 'full')
+    for(const [focused, visible, expected] of [[false,true,'light'], [false,false,'off'], [false,true,'light'], [true,true,'full']]){
+        events['sc-window-active'](null, focused, visible)
+        assert.equal(mode, expected)
+        assert.equal(ambient, visible && !focused)
+    }
+}
+
 async function test(){
+    testWindowVisibility()
     index(old, stale, remote)
     data.set(local(old.archivos[1280]), image)
     assert(!api.catalogo().some(x => x.id === retired || x.id === remote.id))

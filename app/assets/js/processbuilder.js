@@ -164,8 +164,8 @@ class ProcessBuilder {
         if(ConfigManager.getAdaptive()){
             require('./screndimiento').adaptiveJvm(args)
         }
-        if(ConfigManager.getBatterySaver() && !args.some(arg => arg.startsWith('-Dsc.memoria.battery='))){
-            args.unshift('-Dsc.memoria.battery=true')
+        if(ConfigManager.getBatterySaver()){
+            require('./screndimiento').enableJvmFlag(args, '-Dsc.memoria.battery')
         }
 
         if(mcVersionAtLeast('1.13', this.server.rawServer.minecraftVersion)){

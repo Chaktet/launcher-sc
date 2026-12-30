@@ -314,8 +314,11 @@ function scComprobarActualizacionEnCurso(){
         return
     }
     const actual = remote.app.getVersion()
-    const reciente = marca != null && typeof marca.ts === 'number' && Date.now() - marca.ts < 3 * 60 * 1000
-    const masNueva = marca != null && marca.version && marca.version !== actual
+    const age = marca && typeof marca.ts === 'number' ? Date.now() - marca.ts : Infinity
+    const reciente = age >= 0 && age < 3 * 60 * 1000
+    const semver = require('semver')
+    const masNueva = reciente && semver.valid(marca.version) && semver.valid(actual)
+        && semver.gt(marca.version, actual)
     if(!reciente || !masNueva){
         // Recién actualizado a esta versión: lo que ha tardado desde pulsar el botón
         // hasta abrirse de nuevo es la estimación de la barra de la próxima vez.

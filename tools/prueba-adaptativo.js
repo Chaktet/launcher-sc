@@ -75,6 +75,20 @@ function profiles(){
     for(const [renderer, expected] of [['', 'lite'], ['SwiftShader', 'superlite'], ['Radeon 780M', 'lite'], ['NVIDIA', 'pro']]){
         assert.equal(perf.perfilRecomendado(16 * gb, 8, { renderer }).nivel, expected)
     }
+    const dimensions = ['--width', 1280, '--height', 720]
+    for(const [cores, free] of [[2, 8], [4, 6], [12, 2]]){
+        const windowed = ['-Xmx4G', ...dimensions]
+        for(let attempt = 0; attempt < 2; attempt++){
+            perf.adaptiveJvm(windowed, 16 * gb, free * gb, cores, { renderer: 'NVIDIA' })
+            perf.enableJvmFlag(windowed, '-Dsc.memoria.battery')
+        }
+        assert.deepEqual(windowed, ['-Dsc.memoria.battery=true', '-Dsc.memoria.shared=true', '-Xmx4G', ...dimensions])
+    }
+    const explicit = [...dimensions, '-Dsc.memoria.shared=false', '-Dsc.memoria.battery=false']
+    const copy = [...explicit]
+    perf.adaptiveJvm(explicit, 6 * gb, 2 * gb, 2, {})
+    perf.enableJvmFlag(explicit, '-Dsc.memoria.battery')
+    assert.deepEqual(explicit, copy)
     const flags = ['-Xmx4G']
     perf.adaptiveJvm(flags, 16 * gb, 2 * gb, 8, { renderer: 'NVIDIA' })
     assert.deepEqual(flags, ['-Dsc.memoria.shared=true', '-Xmx4G'])

@@ -26,12 +26,12 @@
 .scBreeze .scTide2 { --lag: -.74s; --period: 2s; }
 .scBreeze .scTide3 { --lag: -1.74s; --period: 2s; }
 @keyframes scSurface {
-    0% { opacity: 0; transform: translate3d(.63%, .2%, 0) scaleY(.941); }
-    22% { opacity: .31; }
-    42% { opacity: .71; }
-    55% { opacity: .74; }
-    77% { opacity: .37; }
-    100% { opacity: 0; transform: translate3d(-.74%, .23%, 0) scaleY(1.04); }
+    0% { opacity: 0; transform: translate3d(1.13%, .2%, 0) scaleY(.923); }
+    22% { opacity: .44; }
+    42% { opacity: .89; }
+    55% { opacity: .96; }
+    77% { opacity: .47; }
+    100% { opacity: 0; transform: translate3d(-1.2%, .23%, 0) scaleY(1.059); }
 }
 .scBreeze .scInlet { --wind: scInlet; --period: 2s; }
 @keyframes scInlet {
@@ -193,7 +193,9 @@
     100% { opacity: 0; transform: translate3d(1121.43%, 2516.67%, 0) rotate(-6deg) rotateX(793deg); }
 }
 /* Keep the water moving without a dozen composited surfaces on low-end devices. */
-.scBreeze[data-sc-motion="light"] > :is(.scTide2, .scTide3, .scInlet, .scWisp, .scMotes, .scHearth, .scLantern, .scVine, .scLeftBank) { display: none; }
+.scBreeze[data-sc-motion="light"] > :is(.scTide2, .scTide3, .scInlet, .scWisp, .scMotes, .scHearth, .scNear, .scVine, .scLeftBank, .scRays) { display: none; }
+/* A visible but inactive window only keeps the two wave layers and the pier light. */
+#scScenery[data-ambient] .scBreeze > :is(.scCumulus, .scLeaf, .scWake) { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .scBreeze[data-sc-motion] { display: none !important; }
 }

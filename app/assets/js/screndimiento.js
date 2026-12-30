@@ -401,14 +401,21 @@ function inheritDisabled(source, target, server, instances){
     }
 }
 
+// Window dimensions are numbers in the game argument list. Only JVM flags are strings.
+function enableJvmFlag(args, key){
+    if(!args.some(arg => typeof arg === 'string' && arg.startsWith(key + '='))){
+        args.unshift(key + '=true')
+    }
+}
+
 function adaptiveJvm(args, total = os.totalmem(), free = memoriaDisponible(), cores = procesadores(), gpu = infoGpu()){
     // Leave explicit player arguments intact. Bound texture uploads on shared graphics,
     // slow CPUs and machines with little headroom, including users who already run PRO.
     const tier = perfilRecomendado(total, cores, gpu).nivel
-    if((tier !== 'pro' || free < 5 * GB) && !args.some(x => x.startsWith('-Dsc.memoria.shared='))){
-        args.unshift('-Dsc.memoria.shared=true')
+    if(tier !== 'pro' || free < 5 * GB){
+        enableJvmFlag(args, '-Dsc.memoria.shared')
     }
 }
 
-module.exports = { initialProfile, inheritDisabled, adaptiveJvm, planRam, memoriaDisponible, ramAutomatica, formatoJvm, formatoGb, perfilRecomendado, aplicarCalidad, CALIDADES, shaderPorDefecto,
+module.exports = { initialProfile, inheritDisabled, adaptiveJvm, enableJvmFlag, planRam, memoriaDisponible, ramAutomatica, formatoJvm, formatoGb, perfilRecomendado, aplicarCalidad, CALIDADES, shaderPorDefecto,
     NIVELES, nivelDePerfil, infoGpu, perfilMasLigero, perfilDisponible, cierrePorMemoria }
