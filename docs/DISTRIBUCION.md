@@ -339,24 +339,24 @@ gh workflow run build.yml -R Chaktet/launcher-sc --ref master
 # 2b. Windows, firmado, desde PowerShell con SimplySign Desktop conectado (pasa antes lint y pruebas)
 npm run dist:win:firmado
 
-# 3. release de GitHub con los TRES ficheros (es lo que alimenta el auto-update)
-gh release create vX.Y.Z --repo Chaktet/launcher-sc \
+# 3. Use the current release branch for these commands and tests. Open a draft from the reviewed commit. Upload all platform assets before promotion.
+gh release create vX.Y.Z --draft --verify-tag --repo Chaktet/launcher-sc \
   --title "SC Launcher X.Y.Z" --notes-file notas.md \
   dist/SC-Launcher-setup-X.Y.Z.exe \
   dist/SC-Launcher-setup-X.Y.Z.exe.blockmap \
   dist/latest.yml
 
-# 3b. el aviso para los launchers 1.16.16-1.16.18 arriba de las notas (obligatorio: sale con 1 si falta)
+# Include the notice for 1.16.16 through 1.16.18 and verify the published text.
 node tools/notas-release.js vX.Y.Z --aplica && node tools/notas-release.js vX.Y.Z
 
-# 4. el .exe al VPS: SOLO el versionado (SC-Launcher-setup-X.Y.Z.exe), que el VPS baja de GitHub.
-#    ⛔ Los estables (SC-Launcher-setup.exe y -1.0.0.exe) están CONGELADOS en la 1.17.24 (Felix 02-11 en la 1.17.15;
-#    renovados el 07-11 a la 1.17.22 porque la 1.17.15 se atasca con la marca de vigilante huérfana, y el 17-11 a la
-#    1.17.24, la primera sin PowerShell/tasklist/taskkill; chattr +i; copias de las anteriores en
-#    /home/ubuntu/_backups/launcher-exe-congelado-1.17.15/ y -1.17.22/). Para que gane reputación NO se cambia en
-#    semanas: las versiones siguientes del launcher llegan por la actualización automática, no por este enlace.
-#    los antivirus y Microsoft aprueban por fichero exacto. Quien lo instala se actualiza solo al abrirlo. No se
-#    renuevan sin que Felix lo pida (entonces: sudo chattr -i, renovar, sudo chattr +i y volver a mandarlo a los antivirus).
+# 4. Stage ONLY the signed versioned Windows executable on the download host.
+#    Keep both web aliases immutable at 1.17.24. Verify them before and after release.
+node tools/prueba-actualizacion.js --public
+#    Check all 19 artifacts, including four updater descriptors, and the installer
+#    tests in PRUEBA-INSTALADOR.md. Promote the verified draft only when ready.
+gh release edit vX.Y.Z -R Chaktet/launcher-sc --draft=false --latest
+#    Repeat the public updater test from each supported baseline and reopen from Start.
+node tools/prueba-actualizacion.js --public
 
 # 5. la entrada para jugadores en «Novedades del servidor» (launcher/novedades.json)
 node E:/RESOURCE-MC/herramientas/anade_novedad.js --tipo launcher --version X.Y.Z \
@@ -481,24 +481,28 @@ El otro vhost de la máquina (`redireccion_tienda.conf`) solo redirige `servidor
 │  └─ stats.html
 ├─ movil/                           ← versión móvil
 ├─ pruebas/  ·  .congelado/         ← pruebas y material congelado
-├─ SC-Launcher-setup.exe            ← SIEMPRE la última versión (desde el 18/10/2026, ver abajo)
+├─ SC-Launcher-setup.exe            ← frozen Windows download at 1.17.24
+├─ SC-Launcher-setup-1.0.0.exe      ← frozen compatibility alias at 1.17.24
 ├─ SC-Launcher-setup-<version>.exe  ← histórico, uno por versión
 └─ SC-<version>.zip                 ← paquetes sueltos
 ```
 
-> **`SC-Launcher-setup.exe` (y su gemelo `SC-Launcher-setup-1.0.0.exe`) se renuevan en CADA versión desde la 1.16.11**
-> (Felix, 18/10/2026). Estuvo congelado en la 1.5.2 (`sha256 f8b4fd56…`, copia en
-> `/home/ubuntu/_backups/launcher-exe-congelado-1.5.2/` de OVH-A) para acumular reputación de SmartScreen por hash,
-> pero el jugador nuevo instalaba la 1.5.2, con sus pantallas viejas, y nada más abrirla se actualizaba y se
-> volvía a instalar. Felix eligió que no se instale dos veces aunque el aviso *"Windows protegió su PC"* salga
-> mientras el exe no esté firmado. Desde la **1.16.16 (19/10/2026)** sale firmado con Certum: la reputación de SmartScreen va al editor y se conserva entre versiones.
+> **Frozen Windows downloads**. Both `SC-Launcher-setup.exe` and
+> `SC-Launcher-setup-1.0.0.exe` serve the original signed 1.17.24 installer.
+> Each file contains 93,732,760 bytes and has SHA-256
+> `fcf96ab1b4fd9f2b587238410a1d994b6006dc2c94f8b5d898348761afba05b6`.
+> Both files were restored and made immutable on 2026-12-30.
 >
-> Ya **no** llevan `chattr +i` (lo tenían para que nadie los pisara mientras estaban congelados). Se sustituyen
-> copiando el versionado a `<nombre>.nuevo` con el dueño y permisos del actual, y `mv -f` encima: así una
-> descarga en curso no recibe un fichero a medias. Comprobar después por Cloudflare que `Content-Length`
-> coincide con el del versionado (el vhost manda `no-cache` para los .exe).
-
-Al publicar se suben **el versionado y los dos estables**.
+> Keep the exact bytes, including the original signature. Reputation can depend on
+> the specific file. A new signature, an updater release, or the opportunity to save
+> one download does not authorize replacing these files. Do not rebuild, redirect,
+> unlock or rotate either alias as part of a release. Only Felix can request a separate
+> replacement. Archive the originals before any authorized change. Preserve both locks
+> and check the public downloads, signatures and timestamps afterward.
+>
+> Publish new Windows installers under versioned names. On first launch the installed
+> app uses the GitHub release channel to get the current version. Verify that journey
+> with the [installer and updater tests](https://github.com/Chaktet/launcher-sc/blob/28ff55d/docs/PRUEBA-INSTALADOR.md).
 
 ### ⚠️ La caché: la trampa importante
 
