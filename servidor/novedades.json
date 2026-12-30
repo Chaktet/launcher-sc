@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-30-servidor-La-bienvenida-ya-no-te-saca-del-servidor",
+      "fecha": "2026-12-30",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "La bienvenida ya no te saca del servidor",
+      "puntos": [
+        "Bienvenida: si hacías clic mientras veías la escena de la plaza, el juego te sacaba con el mensaje «Cannot interact with self!» y te volvía a salir al entrar. Ya no pasa.",
+        "Para saltarla, mantén pulsado Shift. Para verla de nuevo, escribe /bienvenida en el spawn."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Bedrock-ya-salen-los-crafteos-en-la-mesa",
       "fecha": "2026-12-30",
       "tipo": "servidor",
