@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-29-servidor-Movil-y-consola-ya-no-hace-falta-contrasena",
+      "fecha": "2026-12-29",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Móvil y consola: ya no hace falta contraseña",
+      "puntos": [
+        "Qué cambia: si juegas desde el móvil, la tableta, el Minecraft de Windows o una consola, entras directamente, sin escribir ninguna contraseña. Vale también si ya la habías creado.",
+        "Cómo entrar: la primera vez toca «Jugar ya» y elige región. Si ya juegas en el ordenador, toca «Usar mi cuenta de Java» y tendrás tus Pokémon.",
+        "Tu cuenta sigue siendo solo tuya: la reconocemos por tu cuenta de Microsoft, la misma con la que abres Minecraft."
+      ]
+    },
+    {
       "id": "2026-12-29-servidor-Expediciones-Normal-es-mas-facil",
       "fecha": "2026-12-29",
       "tipo": "servidor",
