@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-La-Arena-Pokemon-tiene-dos-mapas-nuevos",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "La Arena Pokémon tiene dos mapas nuevos",
+      "puntos": [
+        "Qué es: dos campos de pelea, el Valle de los Cerezos y el Cráter del Volcán, en lugar del estadio de antes.",
+        "Ya no hay muros ni rocas en el campo: ves siempre a tu rival y tus ataques no chocan por el camino.",
+        "Cómo se usa: apúntate cuando la rueda anuncie la Arena, o abre /arena para practicar. Cada partida se juega en un mapa distinto al de la anterior.",
+        "Mientras esperas puedes mirar el mapa desde una terraza y calentar con las dianas."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Bingo-semanal-ya-cuenta-lo-que-haces-en-Mundo-Nuevo",
       "fecha": "2026-12-31",
       "tipo": "servidor",
