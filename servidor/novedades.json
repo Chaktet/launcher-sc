@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Bedrock-tactil-tus-toques-aciertan-en-el-pase-de-gimnasio",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock táctil: tus toques aciertan en el pase de gimnasio",
+      "puntos": [
+        "Qué pasaba: si juegas en Bedrock tocando la pantalla, en los minijuegos del pase de gimnasio (/pase) tocabas algo lejano y muchas veces no contaba, aunque lo tocaras bien.",
+        "Ahora cuenta lo que tocas con el dedo. Se nota en «¿Quién es ese Pokémon?», «¿Cuál es el shiny?», «Simón de colores» y «Fábrica de Poké Balls».",
+        "En «Suelo de hielo», con pantalla táctil el camino hasta la salida es más corto.",
+        "En «Busca y encuentra», con pantalla táctil la Poké Ball más cercana brilla antes si llevas un rato sin encontrar ninguna."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Los-gimnasios-te-dicen-cuanto-te-falta-para-retar",
       "fecha": "2026-12-31",
       "tipo": "servidor",
