@@ -15,6 +15,21 @@
       ]
     },
     {
+      "id": "2026-12-30-pack-SC-3.3.145",
+      "fecha": "2026-12-30",
+      "tipo": "pack",
+      "clase": "nuevo",
+      "version": "SC-3.3.145",
+      "titulo": "42 skins de carnaval en la ruleta Fin de Año",
+      "puntos": [
+        "Qué es: la ruleta Fin de Año tiene 42 skins más, de un carnaval de terror. Dos son míticas: Zarude y Mew.",
+        "Cómo se usa: escribe /ruleta y elige Fin de Año. Cada tirada te da un Pokémon con una de las 257 skins de esa ruleta.",
+        "También están Tyranitar con espadas en la espalda, Banette, Celebi, Yveltal y las evoluciones de Eevee.",
+        "La ruleta estará abierta hasta el 29 de marzo.",
+        "Ojo: si tienes el juego abierto, ciérralo y vuelve a entrar con el launcher para ver las skins."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Bedrock-ya-puedes-guardar-cosas-en-la-mochila",
       "fecha": "2026-12-30",
       "tipo": "servidor",
