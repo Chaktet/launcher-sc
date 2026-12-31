@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Las-canas-especiales-ya-no-se-borran-del-suelo",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las cañas especiales ya no se borran del suelo",
+      "puntos": [
+        "Si una caña especial quedaba en el suelo sin ningún jugador cerca, se borraba y no había forma de recuperarla.",
+        "Ya no pasa: la caña se queda en el suelo y puedes volver a recogerla."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-El-Kit-Joven-te-llega-solo-al-elegir-tu-inicial",
       "fecha": "2026-12-31",
       "tipo": "servidor",
