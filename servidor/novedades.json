@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Bedrock-apuntate-a-los-juegos-desde-una-ventana",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Bedrock: apúntate a los juegos desde una ventana",
+      "puntos": [
+        "Qué es: si juegas en móvil, consola o Windows, unos minutos antes de un juego del servidor (Arena Pokémon, Escondite, Royale…) te sale una ventana para apuntarte.",
+        "Cómo se usa: toca «Unirme» y te llevamos a la partida. Al acabar vuelves a donde estabas, con tus cosas. Si ese día no quieres más ventanas, toca «No preguntar hoy».",
+        "En la PokéNav tienes también «Juegos de hoy»: qué juego toca, cuánto falta, los juegos del día con premio y la pregunta del chat, que puedes responder ahí mismo.",
+        "Ojo: la ventana sale como mucho una vez por hora, y nunca en mitad de un combate ni con un menú abierto."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Bedrock-retos-guia-pesca-y-Switch-original-arreglados",
       "fecha": "2026-12-31",
       "tipo": "servidor",
