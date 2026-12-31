@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Todo-tu-tiempo-de-juego-cuenta-para-tu-clan",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Todo tu tiempo de juego cuenta para tu clan",
+      "puntos": [
+        "Desde el 30 de diciembre, parte del tiempo que jugabas en Kanto y Kalos no se sumaba a tus horas activas en el clan.",
+        "Ya se suma todo, estés en el mundo que estés. No tienes que hacer nada. Cuenta así desde hoy, 31 de diciembre."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Volar-con-el-dedo-en-movil",
       "fecha": "2026-12-31",
       "tipo": "servidor",
