@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-El-Kit-Joven-te-llega-solo-al-elegir-tu-inicial",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "El Kit Joven te llega solo al elegir tu inicial",
+      "puntos": [
+        "Cómo lo recibes: si eres nuevo, al elegir tu primer Pokémon el Kit Joven te llega al inventario. No hay que abrir ningún menú.",
+        "Trae 28 Poké Balls de tres tipos, comida, herramientas de hierro, una caña, una Pokédex y la herramienta para proteger tu terreno.",
+        "Si tienes el inventario lleno, el chat te dice cuántos huecos te faltan. En cuanto los liberes, te llega.",
+        "Si empezaste desde el 22 de diciembre y nunca lo habías recogido, lo recibes al volver a entrar. Funciona igual en Java y en Bedrock."
+      ]
+    },
+    {
       "id": "2026-12-30-servidor-Bedrock-ya-puedes-guardar-cosas-en-la-mochila",
       "fecha": "2026-12-30",
       "tipo": "servidor",
