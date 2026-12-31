@@ -2,6 +2,21 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Bedrock-retos-guia-pesca-y-Switch-original-arreglados",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock: retos, guía, pesca y Switch original, arreglados",
+      "puntos": [
+        "Retos: cuando otro jugador te reta a un combate, te salen los botones «Aceptar el reto» y «Rechazar». Antes costaba encontrarlos.",
+        "Guía del novato: ya se abre con sus capítulos y premios desde PokéNav → Ayuda. Antes solo salían unas líneas en el chat.",
+        "Historia: si un personaje te llama o otro jugador te pide ser su pareja en un combate de la Historia, te sale una ventana para contestar.",
+        "Pesca: al picar un pez solo tienes que tocar cuando el cuadro llega a lo verde. El juego del arpón ya no sale en Bedrock, porque era muy difícil acertar con el dedo.",
+        "Intercambios directos con otro jugador: necesitas 3 horas de juego activo. Si te faltan, te lo decimos al pedir el intercambio y no al final. También en Java.",
+        "Nintendo Switch original: ya puedes entrar. Antes, la mayoría de las veces se cortaba mientras cargaba."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Historia-el-reto-Un-solo-tipo-ya-tiene-los-18-tipos",
       "fecha": "2026-12-31",
       "tipo": "servidor",
