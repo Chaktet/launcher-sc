@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Bingo-semanal-ya-cuenta-lo-que-haces-en-Mundo-Nuevo",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bingo semanal: ya cuenta lo que haces en Mundo Nuevo",
+      "puntos": [
+        "Si capturabas, evolucionabas, pescabas o ganabas combates en Mundo Nuevo, tu cartón del Bingo semanal no sumaba esas casillas.",
+        "Ya suma en todos los mundos de Kanto y Kalos, en Java y en Bedrock. Cuenta así desde hoy, 31 de diciembre.",
+        "No tienes que hacer nada para que cuente. Para ver tu cartón, escribe /bingo."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Bedrock-apuntate-a-los-juegos-desde-una-ventana",
       "fecha": "2026-12-31",
       "tipo": "servidor",
