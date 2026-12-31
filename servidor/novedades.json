@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Volar-con-el-dedo-en-movil",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Volar con el dedo en móvil",
+      "puntos": [
+        "Qué es: con pantalla táctil, tu Pokémon volador sube y baja según hacia dónde mires.",
+        "Cómo se usa: móntate y avanza. Desliza el dedo por la pantalla para mirar arriba y sube; mira abajo y baja. Si miras al frente, va recto.",
+        "Con mando se vuela igual que antes."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-En-movil-y-consola-ya-funcionan-la-Historia-y-los-cosmeticos",
       "fecha": "2026-12-31",
       "tipo": "servidor",
