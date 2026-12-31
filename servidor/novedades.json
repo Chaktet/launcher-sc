@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-modpack-El-modo-oscuro-ya-funciona-en-el-GTS",
+      "fecha": "2026-12-31",
+      "tipo": "modpack",
+      "clase": "arreglo",
+      "titulo": "El modo oscuro ya funciona en el GTS",
+      "puntos": [
+        "El GTS (el mercado entre jugadores) salía siempre en claro aunque tuvieras puesto el tema oscuro. Ahora se ve oscuro entero: anuncios, fichas, subastas, vender y cobros.",
+        "Otros menús del PokéNav se quedaban a medias, con cuadros claros sobre fondo oscuro. Están corregidos, entre ellos el PC, el Día comunitario, las cacerías de hoy y Comparar precios.",
+        "El tema se elige en el PokéNav, con el botón del sol que hay en el menú de la izquierda (Temas). El oscuro se llama Obsidiana."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Pesca-tu-racha-a-la-vista-y-vender-peces-raros",
       "fecha": "2026-12-31",
       "tipo": "servidor",
