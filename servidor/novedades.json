@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Los-legendarios-salvajes-se-turnan-entre-Kanto-y-Kalos",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Los legendarios salvajes se turnan entre Kanto y Kalos",
+      "puntos": [
+        "Cómo lo notas: sale un legendario salvaje en Kanto y, hora y media después, otro en Kalos. Antes las dos cacerías podían coincidir. Cada región sigue teniendo una cada 3 horas.",
+        "Cómo entrar: cuando aparece uno, sale un aviso en el chat con el botón «Ir a cazarlo». Púlsalo y te lleva al mundo donde está. Con /legendarios ves en qué fase va la cacería.",
+        "También pueden aparecer en Mundo Nuevo. Los fallos que ya llevas en esa región, que te suben la probabilidad de captura, cuentan igual allí.",
+        "Ojo: si una cacería se retrasa, la de la otra región espera para que pasen al menos 45 minutos entre las dos."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Todo-tu-tiempo-de-juego-cuenta-para-tu-clan",
       "fecha": "2026-12-31",
       "tipo": "servidor",
