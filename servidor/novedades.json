@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-En-movil-y-consola-ya-funcionan-la-Historia-y-los-cosmeticos",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "En móvil y consola ya funcionan la Historia y los cosméticos",
+      "puntos": [
+        "Historia: los personajes ahora te dejan elegir una respuesta. Antes salía su texto sin botones y no podías avanzar. Escribe /historia para empezar.",
+        "Cosméticos: la tienda y tu armario vuelven a abrirse desde el PokéNav.",
+        "Cofre del clan y cofre de casados: si coges algo con la bolsa llena, se queda en el cofre. Antes se perdía.",
+        "Ya puedes montarte en tu Pokémon aunque lleves un objeto en la mano."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Bedrock-tactil-tus-toques-aciertan-en-el-pase-de-gimnasio",
       "fecha": "2026-12-31",
       "tipo": "servidor",
