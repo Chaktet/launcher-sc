@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Los-gimnasios-te-dicen-cuanto-te-falta-para-retar",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los gimnasios te dicen cuánto te falta para retar",
+      "puntos": [
+        "Para retar a un líder de gimnasio necesitas 3 horas de juego activo. Estar quieto no cuenta.",
+        "Si aún no las tienes, la pantalla de gimnasios y la ficha de cada líder te dicen cuánto te falta, por ejemplo «2 h 18 min».",
+        "Antes te mandaba a ganar un pase o a ponerte en la cola aunque todavía no pudieras retar. Ya no, tampoco en Bedrock."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Al-End-se-va-con-end-o-desde-el-PokeNav",
       "fecha": "2026-12-31",
       "tipo": "servidor",
