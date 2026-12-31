@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Al-End-se-va-con-end-o-desde-el-PokeNav",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Al End se va con /end o desde el PokéNav",
+      "puntos": [
+        "Los portales del End ya no te llevan al End.",
+        "Cómo entrar: escribe /end, o abre Viajar en el PokéNav y elige End."
+      ]
+    },
+    {
       "id": "2026-12-31-modpack-El-modo-oscuro-ya-funciona-en-el-GTS",
       "fecha": "2026-12-31",
       "tipo": "modpack",
