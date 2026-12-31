@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Historia-el-reto-Un-solo-tipo-ya-tiene-los-18-tipos",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Historia: el reto «Un solo tipo» ya tiene los 18 tipos",
+      "puntos": [
+        "En el reto «Un solo tipo» solo luchan en la Historia tus Pokémon del tipo que elijas. Faltaban hielo, fantasma, dragón, siniestro, tierra, roca, lucha y acero. Ya puedes elegirlos.",
+        "Cómo se usa: escribe /historia y empieza un viaje. Elige «Con mi equipo», después «Un solo tipo» y tu tipo.",
+        "Ojo: si eliges «Aventura desde cero» sigue habiendo 10 tipos. Los otros 8 no se pueden atrapar antes del primer gimnasio y te quedarías sin nadie con quien luchar.",
+        "Funciona igual en Java y en Bedrock."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Los-legendarios-salvajes-se-turnan-entre-Kanto-y-Kalos",
       "fecha": "2026-12-31",
       "tipo": "servidor",
