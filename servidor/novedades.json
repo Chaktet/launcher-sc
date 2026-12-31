@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2026-12-31-servidor-Pesca-tu-racha-a-la-vista-y-vender-peces-raros",
+      "fecha": "2026-12-31",
+      "tipo": "servidor",
+      "clase": "nuevo",
+      "titulo": "Pesca: tu racha a la vista y vender peces raros",
+      "puntos": [
+        "Qué es: en la portada de Pesca hay una tarjeta Premio diario con tu racha, y otra para vender también los peces Diamante o mejor.",
+        "Cómo se usa: abre Pesca en el PokéNav. Para vender raros necesitas la venta automática (Auto-Sell), que se compra en la pestaña Mochila de Pesca.",
+        "Ojo: Vender raros viene apagada y pide dos toques para encenderse."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-Las-canas-especiales-ya-no-se-borran-del-suelo",
       "fecha": "2026-12-31",
       "tipo": "servidor",
