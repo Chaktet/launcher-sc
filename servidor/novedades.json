@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-Minijuegos-de-la-rueda-solo-viajas-si-tienes-plaza",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Minijuegos de la rueda: solo viajas si tienes plaza",
+      "puntos": [
+        "Antes te llevábamos a partidas ya llenas, como el Royale, y volvías sin jugar. Ahora solo viajas si tienes plaza.",
+        "Cómo entrar: escribe /rueda apuntar cuando el chat avise del próximo juego. Verás las plazas cogidas, por ejemplo «11/16 plazas».",
+        "Si pone «Lleno», sigues donde estás, en lista de espera. Si alguien falla al empezar, entra el siguiente de la lista.",
+        "Arreglado: a veces salía «No has podido entrar» en el Royale aunque quedaran plazas. Ahora esperas unos segundos y entras."
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-Bedrock-tu-primera-partida-de-pesca-mas-facil",
       "fecha": "2027-01-01",
       "tipo": "servidor",
