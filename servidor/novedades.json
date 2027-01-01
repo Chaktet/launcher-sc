@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-Futbol-ya-puedes-comprar-en-su-tienda",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Fútbol: ya puedes comprar en su tienda",
+      "puntos": [
+        "En la tienda de Fútbol, los botones «Comprar» y «Equipar» no hacían nada, ni en Java ni en Bedrock. Ya funcionan.",
+        "Para probarlo, escribe /futbol menu y entra en la pestaña Tienda. Hay balones, efectos al marcar gol, estelas y saltos.",
+        "Antes de pagar ves el precio y lo que te quedará. Lo que compras se equipa solo."
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-Bedrock-tactil-mas-facil-acertar-en-Tiro-con-arco",
       "fecha": "2027-01-01",
       "tipo": "servidor",
