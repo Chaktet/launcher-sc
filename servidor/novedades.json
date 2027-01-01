@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-Bedrock-tu-primera-partida-de-pesca-mas-facil",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Bedrock: tu primera partida de pesca, más fácil",
+      "puntos": [
+        "Si juegas en Bedrock (móvil, tablet, consola o Windows), al pescar a veces sale un juego: un cuadro se mueve y tienes que tocar cuando llega a lo verde. Muchos perdían la primera vez sin entenderlo.",
+        "Cómo lo notas: en tu primera partida, fallar no te quita corazones hasta que aciertes una vez. Si tocas antes de tiempo, sale «Espera a que llegue a lo verde».",
+        "Solo pasa una vez por jugador. Si ya habías pescado antes, también te toca una partida así.",
+        "Ojo: después del primer acierto, los fallos ya quitan corazones, y sigues teniendo 30 segundos. Los premios son los mismos."
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-Los-iPhone-e-iPad-mas-nuevos-ya-entran-a-la-primera",
       "fecha": "2027-01-01",
       "tipo": "servidor",
