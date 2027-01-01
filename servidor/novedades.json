@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-Los-iPhone-e-iPad-mas-nuevos-ya-entran-a-la-primera",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Los iPhone e iPad más nuevos ya entran a la primera",
+      "puntos": [
+        "Si juegas en Bedrock con uno de los iPhone o iPad más recientes, el juego se te podía cerrar la primera vez que entrabas al servidor. Ya puedes entrar con normalidad.",
+        "En Bedrock, el dibujo de algunos Pokémon con skin salía morado en la lista de tu equipo. Ahora se ve bien."
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-Futbol-ya-puedes-comprar-en-su-tienda",
       "fecha": "2027-01-01",
       "tipo": "servidor",
