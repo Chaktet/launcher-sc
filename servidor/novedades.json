@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-El-huevo-regalo-de-Ano-Nuevo-ya-no-se-pierde",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El huevo regalo de Año Nuevo ya no se pierde",
+      "puntos": [
+        "Si colocabas el huevo en algunas partes de Kanto o Kalos, se volvía un huevo normal. Ya no se puede colocar ahí: escribe /adviento y ábrelo con clic derecho.",
+        "Si perdiste el tuyo así, te llega otro al entrar en el spawn del evento con /adviento. Deja un hueco libre en el inventario."
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-Minijuegos-de-la-rueda-solo-viajas-si-tienes-plaza",
       "fecha": "2027-01-01",
       "tipo": "servidor",
