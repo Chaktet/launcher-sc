@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-modpack-Mira-cuanta-gente-hay-en-cada-mundo-antes-de-viajar",
+      "fecha": "2027-01-01",
+      "tipo": "modpack",
+      "clase": "nuevo",
+      "titulo": "Mira cuánta gente hay en cada mundo antes de viajar",
+      "puntos": [
+        "Qué es: la pantalla «Viajar» enseña cuántos jugadores hay ahora en cada mundo, para que veas cuál está más lleno.",
+        "Cómo se usa: escribe /viajar o abre el PokéNav y toca «Viajar». El número sale en la tarjeta de cada mundo.",
+        "Si un mundo pone «Lleno», puedes tocarlo igual. Antes de moverte te avisa de que hay cola y tú decides si entras en ella.",
+        "Mientras esperas en la cola, tu puesto sale abajo, encima de tus objetos.",
+        "En PC, cierra el juego y ábrelo otra vez desde el launcher para verlo. En Minecraft Bedrock ya sale sin hacer nada."
+      ]
+    },
+    {
       "id": "2026-12-31-servidor-La-Arena-Pokemon-tiene-dos-mapas-nuevos",
       "fecha": "2026-12-31",
       "tipo": "servidor",
