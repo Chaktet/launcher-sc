@@ -2,6 +2,20 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-Bedrock-menus-de-la-PokeNav-mas-faciles-de-leer",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "cambio",
+      "titulo": "Bedrock: menús de la PokéNav más fáciles de leer",
+      "puntos": [
+        "Si juegas en móvil, tablet o consola, los menús de la PokéNav tienen botones más grandes y textos más cortos. Antes muchas pantallas eran párrafos largos en letra pequeña.",
+        "Cómo lo notas: abre la PokéNav y entra en cualquier sección. Las ayudas están partidas en pestañas y las lecciones van paso a paso.",
+        "Si una tarjeta tiene más explicación, está en el botón «Más información». Los precios y los avisos de lo que puedes perder siguen a la vista.",
+        "Historia: al elegir tu primer Pokémon ahora ves cuatro por fila, cada uno con su dibujo grande y el botón «Elegir» debajo.",
+        "Ojo: la primera vez que entres, el juego descarga los menús nuevos. Espera a que termine sin cerrarlo."
+      ]
+    },
+    {
       "id": "2027-01-01-modpack-Mira-cuanta-gente-hay-en-cada-mundo-antes-de-viajar",
       "fecha": "2027-01-01",
       "tipo": "modpack",
