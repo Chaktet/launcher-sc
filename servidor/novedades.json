@@ -2,6 +2,19 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-Bedrock-tactil-mas-facil-acertar-en-Tiro-con-arco",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Bedrock táctil: más fácil acertar en «Tiro con arco»",
+      "puntos": [
+        "Qué pasaba: si juegas en Bedrock tocando la pantalla, en «Tiro con arco», un minijuego del pase de gimnasio (/pase), costaba mucho dar a las dianas y nada explicaba cómo se apunta.",
+        "Cómo se dispara: deja el dedo puesto en la pantalla, muévelo hasta tener la diana en el centro y levántalo.",
+        "Ahora, si apuntas muy cerca de una diana, la flecha va hacia ella. También funciona con las que se mueven.",
+        "Si solo das toques cortos, el juego te avisa de que no sueltes el dedo."
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-Bedrock-menus-de-la-PokeNav-mas-faciles-de-leer",
       "fecha": "2027-01-01",
       "tipo": "servidor",
