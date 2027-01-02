@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-El-huevo-regalo-ya-se-abre-estes-donde-estes",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "El huevo regalo ya se abre estés donde estés",
+      "puntos": [
+        "En Kanto y Kalos a veces el huevo regalo de Navidad no hacía nada al usarlo. Ya se abre: cógelo en la mano y haz clic derecho.",
+        "Al escribir una orden que te cambia de sitio, como /adviento, ya no debería salirte el menú antiguo."
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-Las-flechas-de-los-oficios-ya-guian-bien-en-Bedrock",
       "fecha": "2027-01-01",
       "tipo": "servidor",
