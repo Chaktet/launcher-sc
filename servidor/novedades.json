@@ -2,6 +2,17 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-02-servidor-Gimnasios-de-Hoenn-y-Alola-arreglados",
+      "fecha": "2027-01-02",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Gimnasios de Hoenn y Alola arreglados",
+      "puntos": [
+        "Arreglado: al abrir un gimnasio que está en la zona de Hoenn (Kanto) o de Alola (Kalos), el líder aparecía en otro sitio",
+        "Líderes: id a vuestro gimnasio y abridlo desde allí con /gimnasiolider. Retadores: apuntaos en /gimnasios y el juego os lleva hasta él"
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-El-huevo-regalo-ya-se-abre-estes-donde-estes",
       "fecha": "2027-01-01",
       "tipo": "servidor",
