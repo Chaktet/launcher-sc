@@ -2,6 +2,18 @@
   "version": 1,
   "entradas": [
     {
+      "id": "2027-01-01-servidor-Las-flechas-de-los-oficios-ya-guian-bien-en-Bedrock",
+      "fecha": "2027-01-01",
+      "tipo": "servidor",
+      "clase": "arreglo",
+      "titulo": "Las flechas de los oficios ya guían bien en Bedrock",
+      "puntos": [
+        "Al trabajar en un oficio desde el móvil o la consola, las flechas del suelo apuntaban siempre a la derecha, fuera el camino adonde fuera.",
+        "Ahora cada flecha señala hacia dónde tienes que andar: adelante, atrás, izquierda o derecha. Si te giras, la flecha cambia contigo.",
+        "Vale para los trece oficios. Para probarlo: abre el PokéNav, pulsa Jugar, Clásico y Oficios, elige uno y pulsa «Ir a trabajar»."
+      ]
+    },
+    {
       "id": "2027-01-01-servidor-El-huevo-regalo-de-Ano-Nuevo-ya-no-se-pierde",
       "fecha": "2027-01-01",
       "tipo": "servidor",
